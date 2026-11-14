@@ -3,6 +3,7 @@
  * gefiltert über die verknüpfte Waffe. `attackCalc` rechnet damit.
  */
 import type { AttackEffect } from '../schemas/attackEffect';
+import { ABILITY_ABBR_DE, type AbilityKey } from '../schemas/abilities';
 import type { SpellAttack } from '../schemas/spellAttack';
 import type { FeatureGrant } from '../schemas/grants';
 import { situationalLabelDe } from '../schemas/situationalBonus';
@@ -54,6 +55,10 @@ export interface AppliedAttackEffects {
   rows: AttackEffectRow[];
   attackNotes: string[];
   damageNotes: string[];
+  /** Attribute, die statt STÄ/GES zählen dürfen (`kind: 'ability'`); `attackCalc` nimmt das höchste. */
+  abilities: { labelDe: string; ability: AbilityKey }[];
+  /** Quelle einer Übung, die der Angriff selbst nicht trägt (`kind: 'proficient'`). */
+  proficientBy?: string;
 }
 
 export function attackEffectSources(
@@ -113,12 +118,26 @@ export function criticalRange(features: readonly AttackEffectFeature[]): Critica
 
 export const criticalRangeDe = (c: CriticalRange): string => `Kritischer Treffer bei ${c.minRoll}–20 (${c.labelDe})`;
 
+/** Ob ein Merkmal die Paktwaffe kennt — erst dann bietet der Angriff den Haken an. */
+export const hasPactWeaponEffects = (declared: DeclaredAttackEffects | undefined): boolean =>
+  !!declared?.sources.some((s) => s.effect.pactWeapon);
+
+/** Höchste Zahl gewinnt — Zusätzlicher Angriff aus zwei Quellen addiert sich nicht. */
+function bestAttackCount<T extends { effect: AttackEffect }>(sources: readonly T[]): T | undefined {
+  let best: T | undefined;
+  for (const s of sources)
+    if (s.effect.kind === 'attackCount' && (best?.effect.kind !== 'attackCount' || s.effect.count > best.effect.count)) best = s;
+  return best;
+}
+
+const attackCountDe = (count: number): string => `${count} Angriffe je Angriffsaktion`;
+
 const filtered = (e: AttackEffect): boolean =>
   e.range !== 'any' || !!e.weapons?.length || !!e.properties?.length || !!e.damageTypes?.length;
 
 /** Zauberzeilen tragen nur, was ausdrücklich auch für Zauberangriffswürfe gilt. */
 function spellMatches(e: AttackEffect, spell: SpellAttack): boolean {
-  if (!e.spellAttacks || spell.roll !== 'attack') return false;
+  if (e.pactWeapon || !e.spellAttacks || spell.roll !== 'attack') return false;
   if (e.range !== 'any' && e.range !== spell.range) return false;
   if (e.weapons?.length || e.properties?.length) return false;
   return !e.damageTypes?.length || spell.damage.some((d) => !!d.type && (e.damageTypes as readonly string[]).includes(d.type));
@@ -139,8 +158,9 @@ const enteredByHand = (a: Attack, labelDe: string): boolean =>
 const touches = (e: AttackEffect): { attack: boolean; damage: boolean } =>
   e.kind === 'bonus' ? { attack: e.attack !== 0, damage: e.damage !== 0 }
   : e.kind === 'dice' ? { attack: false, damage: true }
-  : e.kind === 'note' ? { attack: true, damage: false }
-  : { attack: e.roll === 'attack', damage: e.roll === 'damage' };
+  : e.kind === 'situational' ? { attack: e.roll === 'attack', damage: e.roll === 'damage' }
+  : e.kind === 'ability' ? { attack: true, damage: true }
+  : { attack: true, damage: false };
 
 type DiceEffect = Extract<AttackEffect, { kind: 'dice' }>;
 
@@ -155,6 +175,7 @@ function diceNote(labelDe: string, e: DiceEffect, level: number): string | null 
 /** „ (Nahkampf; Schwer oder Vielseitig; Stichschaden)" — für wen die Zeile unter der Tabelle gilt. */
 function filterDe(e: AttackEffect): string {
   const parts = [
+    e.pactWeapon ? 'Paktwaffe' : '',
     e.range === 'melee' ? WEAPON_RANGE_LABELS.Melee : e.range === 'ranged' ? WEAPON_RANGE_LABELS.Ranged : '',
     (e.properties ?? []).map((p) => PROPERTY_LABELS[p] ?? p).join(' oder '),
     (e.damageTypes ?? []).map((t) => DAMAGE_TYPE_LABELS[t]).join(' oder '),
@@ -164,6 +185,7 @@ function filterDe(e: AttackEffect): string {
 
 function footnote(labelDe: string, e: AttackEffect, level: number): string | null {
   if (e.kind === 'note') return `${labelDe}: ${situationalLabelDe(e)}${filterDe(e)}`;
+  if (e.kind === 'attackCount') return `${labelDe}: ${attackCountDe(e.count)}${filterDe(e)}`;
   if (e.kind !== 'dice') return null;
   const text = diceNote(labelDe, e, level);
   return text && text + filterDe(e);
@@ -185,7 +207,9 @@ export function attackFootnoteLines(
   spells: readonly AttackEffectSpell[] = [],
 ): AttackFootnote[] {
   const range = criticalRange(features);
-  const lines = attackEffectSources([], features, spells).flatMap(({ labelDe, origin, effect, level }) => {
+  const sources = attackEffectSources([], features, spells);
+  const count = bestAttackCount(sources);
+  const lines = sources.filter((s) => s.effect.kind !== 'attackCount' || s === count).flatMap(({ labelDe, origin, effect, level }) => {
     const text = footnote(labelDe, effect, level ?? 1);
     return text ? [{ origin, labelDe, text }] : [];
   });
@@ -205,12 +229,17 @@ function ownEffectSources(weapon: ItemInfo | undefined): AttackEffectSource[] {
 }
 
 /** Die Zeilen, die unter dem Namen einer Waffe stehen: was nur dieses Stück kann. */
-export function ownWeaponNotes(a: Pick<Attack, 'sourceKey' | 'name' | 'spell'>, declared: DeclaredAttackEffects | undefined): AttackFootnote[] {
+export function ownWeaponNotes(
+  a: Pick<Attack, 'sourceKey' | 'name' | 'spell' | 'pactWeapon'>,
+  declared: DeclaredAttackEffects | undefined,
+): AttackFootnote[] {
   if (a.spell || !declared) return [];
-  return ownEffectSources(declared.weaponOf(a)).flatMap(({ labelDe, origin, effect }) => {
+  const pact: AttackFootnote[] =
+    a.pactWeapon && hasPactWeaponEffects(declared) ? [{ origin: 'feature', labelDe: 'Paktwaffe', text: 'Paktwaffe' }] : [];
+  return [...pact, ...ownEffectSources(declared.weaponOf(a)).flatMap(({ labelDe, origin, effect }) => {
     const text = ownNote(effect);
     return text ? [{ origin, labelDe, text }] : [];
-  });
+  })];
 }
 
 /** Ohne den Namen davor — die Zeile steht schon unter der Waffe. */
@@ -226,6 +255,8 @@ function ownNote(e: AttackEffect): string | null {
     const value = e.value === 'proficiency-bonus' ? 'ÜB' : sign(e.value);
     return `${e.roll === 'attack' ? 'Angriff' : 'Schaden'} ${value}: ${situationalLabelDe(e)}`;
   }
+  if (e.kind === 'ability') return `${ABILITY_ABBR_DE[e.ability]} statt STÄ/GES`;
+  if (e.kind === 'attackCount') return attackCountDe(e.count);
   return null;
 }
 
@@ -242,7 +273,7 @@ export function attackEffectRows(
   profBonus: number,
   spell?: SpellAttack,
 ): AppliedAttackEffects {
-  const out: AppliedAttackEffects = { rows: [], attackNotes: [], damageNotes: [] };
+  const out: AppliedAttackEffects = { rows: [], attackNotes: [], damageNotes: [], abilities: [] };
   if (!declared) return out;
   const weapon = spell ? undefined : declared.weaponOf(a);
   const note = (e: AttackEffect, text: string) => {
@@ -251,9 +282,13 @@ export function attackEffectRows(
     if (t.damage) out.damageNotes.push(text);
   };
 
-  for (const { labelDe, effect, level } of [...declared.sources, ...ownEffectSources(weapon)]) {
+  const applied: AttackEffectSource[] = [];
+  for (const source of [...declared.sources, ...ownEffectSources(weapon)]) {
+    const { labelDe, effect } = source;
     if (spell) {
       if (!spellMatches(effect, spell)) continue;
+    } else if (effect.pactWeapon && !a.pactWeapon) {
+      continue;
     } else if (!effect.self && filtered(effect)) {
       if (!weapon) {
         note(effect, `${labelDe}: Waffe nicht mit der Bibliothek verknüpft`);
@@ -265,15 +300,23 @@ export function attackEffectRows(
       note(effect, `${labelDe}: schon als Effekt eingetragen`);
       continue;
     }
+    applied.push(source);
+  }
+
+  const count = bestAttackCount(applied);
+  for (const source of applied) {
+    const { labelDe, effect, level } = source;
     if (effect.kind === 'bonus') out.rows.push({ labelDe, attack: effect.attack, damage: effect.damage });
     else if (effect.kind === 'dice') {
       const text = diceNote(labelDe, effect, level ?? 1);
       if (text) note(effect, text);
     } else if (effect.kind === 'note') note(effect, `${labelDe}: ${situationalLabelDe(effect)}`);
-    else {
+    else if (effect.kind === 'situational') {
       const value = effect.value === 'proficiency-bonus' ? profBonus : effect.value;
       note(effect, `${labelDe} ${sign(value)}: ${situationalLabelDe(effect)}`);
-    }
+    } else if (effect.kind === 'ability') out.abilities.push({ labelDe, ability: effect.ability });
+    else if (effect.kind === 'proficient') out.proficientBy ??= labelDe;
+    else if (source === count) note(effect, `${labelDe}: ${attackCountDe(effect.count)}`);
   }
 
   const libraryMagic = staleMagicBonus(a, weapon);

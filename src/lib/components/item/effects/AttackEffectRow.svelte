@@ -8,22 +8,24 @@
 
   let { effect = $bindable() }: { effect: AttackEffect } = $props();
 
-  const KINDS: Record<AttackEffect['kind'], string> = {
+  type FormKind = 'bonus' | 'situational' | 'dice' | 'note';
+  const KINDS: Record<FormKind, string> = {
     bonus: 'Zuschlag', situational: 'Zuschlag in einer Lage', dice: 'Zusatzwürfel', note: 'Hinweis',
   };
   const RANGE_DE: Record<(typeof ATTACK_WEAPON_RANGES)[number], string> = {
     any: 'alle Waffen', melee: 'Nahkampfwaffen', ranged: 'Fernkampfwaffen',
   };
 
-  // Würfel nach Stufe und der Übungsbonus kommen an Gegenständen nicht vor.
+  // Würfel nach Stufe, der Übungsbonus und die Paktwaffe kommen an Gegenständen nicht vor.
   const editable = $derived(
-    !(effect.kind === 'dice' && typeof effect.dice !== 'string')
+    effect.kind in KINDS && !effect.pactWeapon
+    && !(effect.kind === 'dice' && typeof effect.dice !== 'string')
     && !(effect.kind === 'situational' && effect.value === 'proficiency-bonus'),
   );
   // Die übrigen Filter bleiben erhalten, das Formular zeigt sie nur an.
   const listFilters = $derived(!!(effect.weapons?.length || effect.properties?.length || effect.damageTypes?.length));
 
-  function setKind(kind: AttackEffect['kind']) {
+  function setKind(kind: FormKind) {
     const { range, weapons, properties, damageTypes, spellAttacks, self } = effect;
     const filter = { range, weapons, properties, damageTypes, spellAttacks, self };
     const condition = 'condition' in effect ? { condition: effect.condition, conditionDe: effect.conditionDe } : { condition: '' };
@@ -42,7 +44,7 @@
 
 {#if editable}
   <span class="fx">
-    <select class="edit-select" value={effect.kind} onchange={(e) => setKind((e.target as HTMLSelectElement).value as AttackEffect['kind'])}>
+    <select class="edit-select" value={effect.kind} onchange={(e) => setKind((e.target as HTMLSelectElement).value as FormKind)}>
       {#each Object.entries(KINDS) as [k, label]}<option value={k}>{label}</option>{/each}
     </select>
     {#if effect.kind === 'bonus'}
@@ -68,7 +70,7 @@
       </select>
       {#if listFilters}<span class="hint">{attackEffectText(effect)}</span>{/if}
     {/if}
-    {#if effect.kind !== 'bonus'}
+    {#if effect.kind === 'situational' || effect.kind === 'dice' || effect.kind === 'note'}
       <ConditionFields bind:target={effect} />
     {/if}
   </span>

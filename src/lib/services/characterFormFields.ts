@@ -116,8 +116,8 @@ export function attackContext(
 ): AttackCalcContext {
   const m = abilityMods(f, effects);
   return {
-    strMod: m.str, dexMod: m.dex, proficiencyBonus: effectiveProficiencyBonus(f), declared,
-    ...(spellOf ? { spells: { spellOf, mods: m, characterLevel: totalLevel(f.classes) || 1 } } : {}),
+    mods: m, proficiencyBonus: effectiveProficiencyBonus(f), declared,
+    ...(spellOf ? { spells: { spellOf, characterLevel: totalLevel(f.classes) || 1 } } : {}),
   };
 }
 

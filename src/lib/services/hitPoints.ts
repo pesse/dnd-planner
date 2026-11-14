@@ -4,11 +4,13 @@
  */
 import { resolveClassFeatures, resolveFeatLinks, resolveSpeciesTraits, type ResolvedFeature } from './characterFeatures';
 import { chosenOption } from './declaration/optionList';
+import { chosenPoolOption } from './declaration/optionPool';
 import { ledgerAnswers } from './declaration/ledgerAnswers';
 import { getProgressionByKey } from './classProgression';
 import { characterLevel } from './declaration/carriers';
 import { hpFlatSum, hpPerLevelSources, hpPerLevelSum, type PerLevelFeature, type PerLevelSource } from './perLevelEffects';
 import type { Character } from '../schemas/characterSchema';
+import type { ChoiceOption } from '../schemas/featureChoice';
 import { adjustmentSum } from '../schemas/combatAdjustment';
 import { getBackgroundByKey } from '$lib/backgroundsLibrary';
 
@@ -58,7 +60,7 @@ export interface OwnedGrantFeature extends PerLevelFeature {
   level: number;
 }
 
-export type OwnedLinks = Pick<Character, 'species' | 'classes' | 'features' | 'backgroundRef'>;
+export type OwnedLinks = Pick<Character, 'species' | 'classes' | 'features' | 'backgroundRef'> & Partial<Pick<Character, 'optionPicks'>>;
 
 /** Die Merkmale, die der Charakter JETZT trägt: Volk, Klassen bis zur Stufe, Talent-Links, Herkunftstalent. */
 export async function ownedGrantFeatures(c: OwnedLinks): Promise<OwnedGrantFeature[]> {
@@ -80,27 +82,39 @@ export async function ownedGrantFeatures(c: OwnedLinks): Promise<OwnedGrantFeatu
   ];
   return [
     ...owned.map(({ f, level }) => ({ key: f.key ?? '', name: f.name, desc: f.desc, grants: f.grants, level })),
-    ...chosenOptionGrants(owned, c.features ?? []),
+    ...chosenOptionGrants(owned, c.features ?? [], c.optionPicks ?? []),
   ];
 }
 
 /**
  * Was die gewählte Option gewährt, steht neben der Option statt am Merkmal (Drachenabstammung →
- * Resistenz). Der Rider schreibt davon nur Übungen und Sprachen in die Datei; was zur Laufzeit
- * wirkt, fehlte sonst.
+ * Resistenz, Pakt der Klinge). Der Rider schreibt davon nur Übungen und Sprachen in die Datei;
+ * was zur Laufzeit wirkt, fehlte sonst. Pool-Wahlen stehen in `optionPicks`, nicht im Ledger.
  */
 function chosenOptionGrants(
   features: readonly { f: ResolvedFeature; level: number }[],
   ledger: Character['features'],
+  picks: Character['optionPicks'],
 ): OwnedGrantFeature[] {
   const out: OwnedGrantFeature[] = [];
   for (const { f, level } of features) {
     if (!f.key || !f.grantsChoice?.length) continue;
-    for (const answer of ledgerAnswers(ledger, f.key)) {
-      const option = chosenOption(f, answer);
-      const key = `${f.key}:${option?.value}`;
-      if (!option?.grants || out.some((o) => o.key === key)) continue;
-      out.push({ key, name: `${f.name} (${option.labelDe || option.value})`, desc: '', grants: option.grants, level });
+    const label = (o: ChoiceOption): string => o.labelDe || o.value;
+    // Eine Anrufung steht für sich — „Schauerliche Anrufungen (Pakt der Klinge)“ wäre nur länger.
+    const chosen = [
+      ...ledgerAnswers(ledger, f.key).map((answer) => {
+        const o = chosenOption(f, answer);
+        return o && { o, name: `${f.name} (${label(o)})` };
+      }),
+      ...picks.filter((p) => p.sourceKey === f.key).map((p) => {
+        const o = chosenPoolOption(f, p.value);
+        return o && { o, name: label(o) };
+      }),
+    ];
+    for (const c of chosen) {
+      const key = `${f.key}:${c?.o.value}`;
+      if (!c?.o.grants || out.some((x) => x.key === key)) continue;
+      out.push({ key, name: c.name, desc: '', grants: c.o.grants, level });
     }
   }
   return out;

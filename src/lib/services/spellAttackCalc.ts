@@ -18,7 +18,6 @@ export interface SpellAttackSource {
 
 export interface SpellAttackContext {
   spellOf: (key: string) => SpellAttackSource | undefined;
-  mods: Record<AbilityKey, number>;
   characterLevel: number;
 }
 
@@ -111,7 +110,7 @@ export function spellParts(
   roll: 'attack' | 'damage',
 ): AttackParts {
   const ability = a.spell.ability;
-  const mod = { labelDe: ABILITY_ABBR_DE[ability], value: ctx.spells.mods[ability] ?? 0 };
+  const mod = { labelDe: ABILITY_ABBR_DE[ability], value: ctx.mods[ability] ?? 0 };
   const declared = attackEffectRows(a, ctx.declared, ctx.proficiencyBonus, spell.attack);
   const fromDeclared = declared.rows.filter((r) => r[roll]).map((r) => ({ labelDe: r.labelDe, value: r[roll] }));
 

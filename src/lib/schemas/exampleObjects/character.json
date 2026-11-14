@@ -111,6 +111,7 @@
       "auto": false,
       "ability": "str",
       "proficient": false,
+      "pactWeapon": false,
       "baseDamage": "string",
       "magicBonus": -9007199254740991,
       "modifiers": [

@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { situationalBonusSchema } from './situationalBonus';
 import { levelStepsOf } from './amount';
 import { DAMAGE_TYPES, WEAPON_PROPERTIES } from './vocabulary';
+import { ABILITY_KEYS } from './abilities';
 
 export const ATTACK_WEAPON_RANGES = ['any', 'melee', 'ranged'] as const;
 export type AttackWeaponRange = (typeof ATTACK_WEAPON_RANGES)[number];
@@ -29,6 +30,10 @@ const weaponFilter = {
     .boolean()
     .optional()
     .describe('Nur an einer Waffe: gilt allein für Angriffe mit genau diesem Stück (Flammenzunge), angelegt oder nicht; die übrigen Filter entfallen.'),
+  pactWeapon: z
+    .boolean()
+    .optional()
+    .describe('true = gilt nur für Angriffe, die der Spieler als Paktwaffe markiert hat (Pakt der Klinge, Dürstende Klinge).'),
 };
 
 const diceSchema = z.string().regex(/^\d+d\d+$/).describe('Würfel wie "1d4"; `byLevel` nach Klassenstufe, bei Trait und Talent nach Charakterstufe.');
@@ -69,5 +74,25 @@ export const attackEffectSchema = z.discriminatedUnion('kind', [
       ...weaponFilter,
     })
     .describe('Wirkung ohne Zahl, die der Angriff nennen soll (Schlagende Wurzeln: Reichweite +3 m in deinem Zug).'),
+  z
+    .object({
+      kind: z.literal('ability'),
+      ability: z.enum(ABILITY_KEYS),
+      ...weaponFilter,
+    })
+    .describe('Dieses Attribut statt Stärke oder Geschicklichkeit für Angriffs- und Schadenswurf, wo es höher ist (Pakt der Klinge: "cha").'),
+  z
+    .object({
+      kind: z.literal('proficient'),
+      ...weaponFilter,
+    })
+    .describe('Übung mit der Waffe, auch ohne Waffenübung der Kategorie (Pakt der Klinge).'),
+  z
+    .object({
+      kind: z.literal('attackCount'),
+      count: z.number().int().min(2).max(5),
+      ...weaponFilter,
+    })
+    .describe('Angriffe je Angriffsaktion; mehrere Quellen addieren sich nicht, die höchste zählt (Dürstende Klinge: 2, Verschlingende Klinge: 3).'),
 ]);
 export type AttackEffect = z.infer<typeof attackEffectSchema>;

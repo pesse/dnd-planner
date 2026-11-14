@@ -83,13 +83,11 @@ export function createCharacterSheetModel(read: () => Character | null, libs: Re
   const attackCtx = $derived.by<AttackCalcContext | null>(() => {
     const c = read();
     return c && libs.itemsLoaded && owned.current ? {
-      strMod: mod(abilities.resolved.str.score),
-      dexMod: mod(abilities.resolved.dex.score),
+      mods: abilityRecordOf((k) => mod(abilities.resolved[k].score)),
       proficiencyBonus: effectiveProficiencyBonus(c),
       declared: declaredAttackEffects(libs.itemIndex, c.inventory ?? [], owned.current, spellRiders),
       spells: {
         spellOf: spellAttackSourceOf(libs.spellIndex),
-        mods: abilityRecordOf((k) => mod(abilities.resolved[k].score)),
         characterLevel: totalLevel(c.classes ?? []) || 1,
       },
     } : null;

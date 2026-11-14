@@ -8,10 +8,10 @@ import { formatDamageDice, ftToMVal } from '../itemFormat';
 import { DAMAGE_TYPE_LABELS, damageTypeShort } from '../itemLabels';
 import { isProficientWithWeapon, type WeaponProficiencies } from './weaponProficiency';
 import { itemKeyOf } from '../schemas/item';
-import { ABILITY_ABBR_DE } from '../schemas/abilities';
+import { ABILITY_ABBR_DE, type AbilityScores } from '../schemas/abilities';
 import type { Attack } from '../schemas/characterSchema';
 import type { Item } from '../types';
-import { attackEffectRows, type DeclaredAttackEffects } from './attackEffects';
+import { attackEffectRows, type AppliedAttackEffects, type DeclaredAttackEffects } from './attackEffects';
 import {
   castLevel, spellBonusText, spellDamageText, spellHit, spellParts,
   type SpellAttackContext, type SpellAttackSource,
@@ -27,8 +27,8 @@ export type WeaponAttackSource = Pick<Item,
 >;
 
 export interface AttackCalcContext {
-  strMod: number;
-  dexMod: number;
+  /** Alle sechs: ein Merkmal kann CHA statt STÄ/GES zählen lassen (Pakt der Klinge). */
+  mods: AbilityScores;
   proficiencyBonus: number;
   /** Fehlt, solange Merkmale und Inventar nicht aufgelöst sind — dann zählt nur, was am Angriff steht. */
   declared?: DeclaredAttackEffects;
@@ -54,10 +54,20 @@ export interface AttackParts {
 
 const ATTACK_ABILITY_LABEL: Record<string, string> = { ...ABILITY_ABBR_DE, finesse: 'Finesse' };
 
-export function attackAbilityMod(a: Pick<Attack, 'ability'>, ctx: AttackCalcContext): number {
-  if (a.ability === 'dex') return ctx.dexMod;
-  if (a.ability === 'finesse') return Math.max(ctx.strMod, ctx.dexMod);
-  return ctx.strMod;
+export function attackAbilityMod(a: Pick<Attack, 'ability'>, ctx: Pick<AttackCalcContext, 'mods'>): number {
+  if (a.ability === 'dex') return ctx.mods.dex;
+  if (a.ability === 'finesse') return Math.max(ctx.mods.str, ctx.mods.dex);
+  return ctx.mods.str;
+}
+
+/** Das gewählte Attribut, außer ein Merkmal erlaubt ein höheres — der Spieler nähme es. */
+function abilityPart(a: Attack, ctx: AttackCalcContext, declared: AppliedAttackEffects): AttackPart {
+  let best: AttackPart = { labelDe: ATTACK_ABILITY_LABEL[a.ability ?? 'str'], value: attackAbilityMod(a, ctx) };
+  for (const alt of declared.abilities) {
+    const value = ctx.mods[alt.ability];
+    if (value > best.value) best = { labelDe: `${ABILITY_ABBR_DE[alt.ability]} (${alt.labelDe})`, value };
+  }
+  return best;
 }
 
 type SpellRow = {
@@ -76,15 +86,16 @@ function spellRow(a: Attack, ctx: AttackCalcContext): SpellRow | null {
 function partsFor(a: Attack, ctx: AttackCalcContext, roll: 'attack' | 'damage'): AttackParts {
   const row = spellRow(a, ctx);
   if (row) return spellParts(row.a, row.spell, row.ctx, roll);
-  const parts: AttackPart[] = [{ labelDe: ATTACK_ABILITY_LABEL[a.ability ?? 'str'], value: attackAbilityMod(a, ctx) }];
+  const declared = attackEffectRows(a, ctx.declared, ctx.proficiencyBonus);
+  const parts: AttackPart[] = [abilityPart(a, ctx, declared)];
   // Der Übungsbonus zählt nur beim Angriffswurf.
-  if (roll === 'attack' && a.proficient) parts.push({ labelDe: 'geübt', value: ctx.proficiencyBonus });
+  if (roll === 'attack' && (a.proficient || declared.proficientBy))
+    parts.push({ labelDe: a.proficient ? 'geübt' : `geübt (${declared.proficientBy})`, value: ctx.proficiencyBonus });
   if (a.magicBonus) parts.push({ labelDe: 'Magie', value: a.magicBonus });
   for (const m of a.modifiers ?? []) {
     const value = (roll === 'attack' ? m.attackBonus : m.damageBonus) || 0;
     if (value) parts.push({ labelDe: m.label.trim() || 'Effekt', value });
   }
-  const declared = attackEffectRows(a, ctx.declared, ctx.proficiencyBonus);
   for (const r of declared.rows) if (r[roll]) parts.push({ labelDe: r.labelDe, value: r[roll] });
   return { parts, notes: roll === 'attack' ? declared.attackNotes : declared.damageNotes };
 }
@@ -146,6 +157,7 @@ export function attackDamageTip(a: Attack, ctx: AttackCalcContext): string {
 export function attackForDiff(a: Attack, ctx: AttackCalcContext): Attack {
   const r = { ...a };
   if (!r.modifiers?.length) delete r.modifiers;
+  if (!r.pactWeapon) delete r.pactWeapon;
   if (!r.note?.trim()) delete r.note;
   if (r.auto) {
     r.bonus = computeAttackBonus(r, ctx);
@@ -167,6 +179,7 @@ export function attackForSave(a: Attack, ctx: AttackCalcContext): Attack {
   else delete out.modifiers;
   if (out.note?.trim()) out.note = out.note.trim();
   else delete out.note;
+  if (!out.pactWeapon) delete out.pactWeapon;
   return out;
 }
 

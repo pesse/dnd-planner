@@ -51,12 +51,14 @@ const SPELL_ATTACK: AttackEffectFeature = {
   key: 'homebrew_blessed', name: 'Gesegnet', grants: grants([{ kind: 'bonus', attack: 1, damage: 0, range: 'any' }]),
 };
 
+const MODS = { str: 1, dex: 3, con: 0, int: 0, wis: 0, cha: 0 };
+
 function ctx(worn: WornItem[], features: AttackEffectFeature[]): AttackCalcContext {
   const declared: DeclaredAttackEffects = {
     sources: attackEffectSources(worn, features),
     weaponOf: (a) => WEAPONS.find((w) => w.key === a.sourceKey),
   };
-  return { strMod: 1, dexMod: 3, proficiencyBonus: 2, declared };
+  return { mods: MODS, proficiencyBonus: 2, declared };
 }
 
 const attack = (weapon: ItemInfo | undefined, extra: Partial<Attack> = {}): Attack => ({
@@ -174,7 +176,7 @@ describe('Deklarierte Angriffswirkungen', () => {
   });
 
   it('ohne Deklarationen rechnet der Angriff wie bisher', () => {
-    expect(computeAttackBonus(attack(LONGBOW), { strMod: 1, dexMod: 3, proficiencyBonus: 2 })).toBe('+5');
+    expect(computeAttackBonus(attack(LONGBOW), { mods: MODS, proficiencyBonus: 2 })).toBe('+5');
   });
 
   it('ein Merkmal aus zwei Quellen wirkt einmal', () => {
@@ -212,5 +214,51 @@ describe('Wirkung nur der eigenen Waffe (`self`)', () => {
     const c = ctx([flameTongue], []);
     expect(ownWeaponNotes(attack(LONGSWORD), c.declared)).toEqual([]);
     expect(attackDamageParts(attack(LONGSWORD), c).notes.join()).not.toContain('Feuer');
+  });
+});
+
+describe('Paktwaffe (`pactWeapon`)', () => {
+  const pact = { range: 'any' as const, pactWeapon: true };
+  const BLADE: AttackEffectFeature = {
+    key: 'srd-2024_eldritch-invocations:Pact of the Blade', name: 'Pakt der Klinge',
+    grants: grants([{ kind: 'ability', ability: 'cha', ...pact }, { kind: 'proficient', ...pact }]),
+  };
+  const THIRSTING: AttackEffectFeature = { key: 'thirsting', name: 'Dürstende Klinge', grants: grants([{ kind: 'attackCount', count: 2, ...pact }]) };
+  const DEVOURING: AttackEffectFeature = { key: 'devouring', name: 'Verschlingende Klinge', grants: grants([{ kind: 'attackCount', count: 3, ...pact }]) };
+  const warlock = (features: AttackEffectFeature[], cha = 4): AttackCalcContext =>
+    ({ ...ctx([], features), mods: { ...MODS, cha } });
+  const sword = (extra: Partial<Attack> = {}) => attack(LONGSWORD, { proficient: false, ...extra });
+
+  it('CHA statt STÄ und Übung, aber nur am markierten Angriff', () => {
+    const c = warlock([BLADE]);
+    expect(computeAttackBonus(sword({ pactWeapon: true }), c)).toBe('+6');
+    expect(computeAttackDamage(sword({ pactWeapon: true }), c)).toBe('1W8+4');
+    expect(attackBonusParts(sword({ pactWeapon: true }), c).parts.map((p) => p.labelDe))
+      .toEqual(['CHA (Pakt der Klinge)', 'geübt (Pakt der Klinge)']);
+    expect(computeAttackBonus(sword(), c)).toBe('+1');
+  });
+
+  it('ein höherer STÄ-Wert bleibt stehen', () => {
+    expect(attackBonusParts(sword({ pactWeapon: true }), warlock([BLADE], 0)).parts[0].labelDe).toBe('STÄ');
+  });
+
+  it('zählt den Übungsbonus nicht doppelt', () => {
+    expect(computeAttackBonus(sword({ pactWeapon: true, proficient: true }), warlock([BLADE]))).toBe('+6');
+  });
+
+  it('braucht keine Bibliotheks-Verknüpfung', () => {
+    expect(computeAttackBonus(attack(undefined, { proficient: false, pactWeapon: true }), warlock([BLADE]))).toBe('+6');
+  });
+
+  it('Zusätzlicher Angriff: die höchste Zahl zählt, einmal', () => {
+    const c = warlock([BLADE, THIRSTING, DEVOURING]);
+    expect(attackBonusParts(sword({ pactWeapon: true }), c).notes).toEqual(['Verschlingende Klinge: 3 Angriffe je Angriffsaktion']);
+    expect(attackFootnotes([BLADE, THIRSTING, DEVOURING]))
+      .toEqual(['Verschlingende Klinge: 3 Angriffe je Angriffsaktion (Paktwaffe)']);
+  });
+
+  it('der Name der Waffe trägt den Vermerk nur, wenn ein Merkmal die Paktwaffe kennt', () => {
+    expect(ownWeaponNotes(sword({ pactWeapon: true }), warlock([BLADE]).declared).map((n) => n.text)).toEqual(['Paktwaffe']);
+    expect(ownWeaponNotes(sword({ pactWeapon: true }), warlock([]).declared)).toEqual([]);
   });
 });

@@ -161,7 +161,7 @@
   <!-- Merkmale stehen in der rechten Seitenleiste (CharacterFeaturePanel) — auf
        jedem Tab sichtbar und dort auch änderbar. -->
 
-  <SheetInventoryBlock {character} {itemIndex} {figureUrl} dexMod={attackCtx?.dexMod ?? character.mods.dex} />
+  <SheetInventoryBlock {character} {itemIndex} {figureUrl} dexMod={attackCtx?.mods.dex ?? character.mods.dex} />
   <SheetSpellBlock characterName={character.name} casting={spellcasting} {spellIndex} />
 </div>
 

@@ -97,6 +97,16 @@ export async function optionPoolOffers(input: OptionPoolInput): Promise<OptionPo
   return out;
 }
 
+/** Die Option eines Pools am Merkmal, gematcht über den kanonischen (englischen) Wert. */
+export function chosenPoolOption(f: DeclaredChoiceSource, value: string): ChoiceOption | null {
+  const want = value.trim();
+  for (const r of optionPoolRefs(f)) {
+    const option = r.grant.options.find((o) => o.value === want);
+    if (option) return option;
+  }
+  return null;
+}
+
 export const poolPicks = (picks: readonly OptionPick[], featureKey: string): OptionPick[] =>
   picks.filter((p) => p.sourceKey === featureKey);
 
@@ -124,8 +134,8 @@ export function unmetPrerequisite(
 
 /**
  * Am Maximum BLOCKIEREN statt die älteste Wahl herauszuschieben — der Tausch soll bewusst
- * sein. Zurückzunehmen ist dabei nichts: eine Pool-Option gewährt keine Mechanik, die am
- * Bogen stünde.
+ * sein. Zurückzunehmen ist dabei nichts: was eine Pool-Option gewährt, wirkt nur zur Laufzeit
+ * (`chosenOptionGrants`) und steht nicht in der Datei.
  */
 export function toggleOptionPick(
   picks: readonly OptionPick[],

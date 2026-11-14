@@ -8,7 +8,7 @@
     attackBonusTip, attackDamageTip, attackForDiff, blankAttack,
     computeAttackBonus, computeAttackDamage, toggleAttackMode, type WeaponAttackContext,
   } from '../../services/attackCalc';
-  import { ownWeaponNotes, staleMagicBonus, type AttackFootnote } from '../../services/attackEffects';
+  import { hasPactWeaponEffects, ownWeaponNotes, staleMagicBonus, type AttackFootnote } from '../../services/attackEffects';
   import { attackFootnoteHtml } from '../../services/attackOrigin';
   import { ABILITY_ABBR_DE, ABILITY_KEYS } from '../../schemas/abilities';
   import { classifyChange, diffMark } from '../../utils/diffHighlight';
@@ -26,6 +26,7 @@
   } = $props();
 
   const gradeLabel = (level: number): string => (level === 0 ? 'Zaubertrick' : `Grad ${level}`);
+  const pactOffered = $derived(hasPactWeaponEffects(ctx.declared));
 </script>
 
 {#snippet modifierRows(atk: Attack)}
@@ -103,7 +104,7 @@
               <label class="ac-field">Zauberattribut
                 <select bind:value={atk.spell.ability}>
                   {#each ABILITY_KEYS as k (k)}
-                    <option value={k}>{ABILITY_ABBR_DE[k]} ({sign(ctx.spells?.mods[k] ?? 0)})</option>
+                    <option value={k}>{ABILITY_ABBR_DE[k]} ({sign(ctx.mods[k])})</option>
                   {/each}
                 </select>
               </label>
@@ -141,14 +142,19 @@
             <div class="auto-controls">
               <label class="ac-field">Attribut
                 <select bind:value={atk.ability}>
-                  <option value="str">STR ({sign(ctx.strMod)})</option>
-                  <option value="dex">GES ({sign(ctx.dexMod)})</option>
-                  <option value="finesse">Finesse ({sign(Math.max(ctx.strMod, ctx.dexMod))})</option>
+                  <option value="str">STR ({sign(ctx.mods.str)})</option>
+                  <option value="dex">GES ({sign(ctx.mods.dex)})</option>
+                  <option value="finesse">Finesse ({sign(Math.max(ctx.mods.str, ctx.mods.dex))})</option>
                 </select>
               </label>
               <label class="ac-check">
                 <input type="checkbox" bind:checked={atk.proficient} /> geübt (+{ctx.proficiencyBonus})
               </label>
+              {#if pactOffered || atk.pactWeapon}
+                <label class="ac-check" title="An diese Waffe bist du durch den Pakt der Klinge gebunden.">
+                  <input type="checkbox" bind:checked={atk.pactWeapon} /> Paktwaffe
+                </label>
+              {/if}
               <label class="ac-field">Würfel
                 <input class="ac-dice" bind:value={atk.baseDamage} placeholder="1W8" />
               </label>

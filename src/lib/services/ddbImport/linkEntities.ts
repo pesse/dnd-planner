@@ -64,7 +64,7 @@ function runLegacyFixes(c: Character, libs: ImportLinkLibraries): string[] {
     spellcasting: c.spellcasting,
     proficiencies: c.proficiencies,
     attacks: c.attacks,
-    weaponCtx: { strMod: c.mods.str, dexMod: c.mods.dex, proficiencyBonus: c.proficiencyBonus ?? 2, proficiencies: c.proficiencies },
+    weaponCtx: { mods: c.mods, proficiencyBonus: c.proficiencyBonus ?? 2, proficiencies: c.proficiencies },
     hpMax: c.hpMax,
     hpDiceTotal: c.hpDiceTotal,
     combatAdjustments: (c.combatAdjustments ??= emptyCombatAdjustments()),

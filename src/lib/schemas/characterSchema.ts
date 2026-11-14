@@ -32,6 +32,8 @@ const attackSchema = z.object({
   auto: z.boolean().optional().describe('true = bonus/damage werden aus den Feldern berechnet.'),
   ability: z.enum(['str', 'dex', 'finesse']).optional().describe('Welcher Attributsmodifikator zählt.'),
   proficient: z.boolean().optional().describe('Übungsbonus auf den Angriffswurf addieren?'),
+  pactWeapon: z.boolean().optional()
+    .describe('Die gebundene Paktwaffe (Pakt der Klinge): nur hier wirken Merkmals-Effekte mit `pactWeapon`.'),
   baseDamage: z.string().optional().describe('Schadenswürfel ohne Modifikator, z.B. "1W8".'),
   magicBonus: z.number().int().optional().describe('Magischer Bonus (+X) auf Angriff UND Schaden.'),
   modifiers: z.array(attackModifierSchema).optional()

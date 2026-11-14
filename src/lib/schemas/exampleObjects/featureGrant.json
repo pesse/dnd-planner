@@ -84,7 +84,8 @@
         "acid"
       ],
       "spellAttacks": false,
-      "self": false
+      "self": false,
+      "pactWeapon": false
     },
     {
       "kind": "situational",
@@ -103,7 +104,8 @@
         "acid"
       ],
       "spellAttacks": false,
-      "self": false
+      "self": false,
+      "pactWeapon": false
     },
     {
       "kind": "dice",
@@ -122,7 +124,8 @@
         "acid"
       ],
       "spellAttacks": false,
-      "self": false
+      "self": false,
+      "pactWeapon": false
     },
     {
       "kind": "note",
@@ -139,7 +142,58 @@
         "acid"
       ],
       "spellAttacks": false,
-      "self": false
+      "self": false,
+      "pactWeapon": false
+    },
+    {
+      "kind": "ability",
+      "ability": "str",
+      "range": "any",
+      "weapons": [
+        "string"
+      ],
+      "properties": [
+        "ammunition"
+      ],
+      "damageTypes": [
+        "acid"
+      ],
+      "spellAttacks": false,
+      "self": false,
+      "pactWeapon": false
+    },
+    {
+      "kind": "proficient",
+      "range": "any",
+      "weapons": [
+        "string"
+      ],
+      "properties": [
+        "ammunition"
+      ],
+      "damageTypes": [
+        "acid"
+      ],
+      "spellAttacks": false,
+      "self": false,
+      "pactWeapon": false
+    },
+    {
+      "kind": "attackCount",
+      "count": 2,
+      "range": "any",
+      "weapons": [
+        "string"
+      ],
+      "properties": [
+        "ammunition"
+      ],
+      "damageTypes": [
+        "acid"
+      ],
+      "spellAttacks": false,
+      "self": false,
+      "pactWeapon": false
     }
   ],
   "savingThrow": [

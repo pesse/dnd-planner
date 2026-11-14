@@ -88,6 +88,7 @@ export function savingThrowEffectText(e: SavingThrowEffect): string {
 function weaponFilterText(e: AttackEffect): string {
   if (e.self) return 'mit dieser Waffe';
   const parts: string[] = [];
+  if (e.pactWeapon) parts.push('der Paktwaffe');
   if (e.range === 'melee') parts.push('Nahkampfwaffen');
   if (e.range === 'ranged') parts.push('Fernkampfwaffen');
   if (e.weapons?.length) parts.push(e.weapons.join(', '));
@@ -111,6 +112,9 @@ export function attackEffectText(e: AttackEffect): string {
     const dice = typeof e.dice === 'string' ? `+${formatDamageDice(e.dice)}` : '+Würfel nach Stufe';
     return join(dice, e.damageType && damageTypeShort(DAMAGE_TYPE_LABELS[e.damageType]), filter, situationalLabelDe(e));
   }
+  if (e.kind === 'ability') return join(`${ABILITY_ABBR_DE[e.ability]} statt STÄ/GES`, filter);
+  if (e.kind === 'proficient') return join('geübt', filter);
+  if (e.kind === 'attackCount') return join(`${e.count} Angriffe je Angriffsaktion`, filter);
   return join(situationalLabelDe(e), paren(filter));
 }
 

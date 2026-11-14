@@ -55,8 +55,8 @@ function ctx(characterLevel: number, riders: SpellInfo[] = []): AttackCalcContex
     weaponOf: () => undefined,
   };
   return {
-    strMod: MODS.str, dexMod: MODS.dex, proficiencyBonus: 3, declared,
-    spells: { spellOf: spellAttackSourceOf(INDEX), mods: MODS, characterLevel },
+    mods: MODS, proficiencyBonus: 3, declared,
+    spells: { spellOf: spellAttackSourceOf(INDEX), characterLevel },
   };
 }
 

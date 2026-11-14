@@ -73,7 +73,7 @@ function target(other: string, individual: string[] = []): LegacyLinkTarget {
     features: [], optionPicks: [],
     spells: undefined, dropSpells: () => {}, spellcasting: emptySpellcasting(),
     proficiencies: { ...emptyProficiencies(), individualWeapons: individual, otherWeapons: other },
-    attacks: [], weaponCtx: { strMod: 0, dexMod: 0, proficiencyBonus: 0, proficiencies: emptyProficiencies() },
+    attacks: [], weaponCtx: { mods: { str: 0, dex: 0, con: 0, int: 0, wis: 0, cha: 0 }, proficiencyBonus: 0, proficiencies: emptyProficiencies() },
     hpMax: '', hpDiceTotal: undefined, combatAdjustments: emptyCombatAdjustments(), splitHitPoints: () => {},
   } as LegacyLinkTarget;
 }

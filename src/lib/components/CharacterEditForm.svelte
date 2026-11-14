@@ -84,7 +84,7 @@
   const figureUrl = characterAssetUrl(() => dirPath, () => form.figureFile);
 
   const abilities = createCharacterAbilities(() => form, () => libs);
-  const owned = createOwnedGrantFeatures(() => ({ species: form.species, classes: form.classes, features: character.features, backgroundRef: form.backgroundRef }));
+  const owned = createOwnedGrantFeatures(() => ({ species: form.species, classes: form.classes, features: character.features, backgroundRef: form.backgroundRef, optionPicks: form.optionPicks }));
   const toolTags = $derived(toolSuggestions(libs.itemsByDir.tools ?? []));
   // Der Zauberblock UND der Umzug der Altform lesen dieselbe Auflösung.
   const casting = createFormCasting(() => castingInput(form, character.features ?? [], character.spells, abilities.effects));
@@ -446,7 +446,7 @@
         <EquipmentFigure inventory={form.inventory} itemIndex={libs.itemIndex}
           speciesKey={form.species.sourceKey} presentation={form.presentation || undefined}
           ownSrc={form.figureFile ? figureUrl() : undefined}
-          trainingOf={(lib) => itemTrainingNote(lib, form.proficiencies, weaponCtx.dexMod, weaponCtx.weaponByName)} />
+          trainingOf={(lib) => itemTrainingNote(lib, form.proficiencies, weaponCtx.mods.dex, weaponCtx.weaponByName)} />
         <div class="inv-main">
           <InventoryTable
             inventory={form.inventory}

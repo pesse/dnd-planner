@@ -119,7 +119,7 @@
   let dataByPath = $state(new Map<string, Item | null>());
   const tip = createHoverTip<Item>();
   let tipTraining = $state<ItemTrainingNote | undefined>();
-  const trainingOf = (lib: ItemInfo) => itemTrainingNote(lib, proficiencies, attackCtx.dexMod, attackCtx.weaponByName);
+  const trainingOf = (lib: ItemInfo) => itemTrainingNote(lib, proficiencies, attackCtx.mods.dex, attackCtx.weaponByName);
 
   async function loadItem(path: string): Promise<Item | null> {
     const cached = dataByPath.get(path);

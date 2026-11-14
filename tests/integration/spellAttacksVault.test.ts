@@ -69,8 +69,8 @@ describe('Prüflinge', () => {
     const { state } = await loadSpellcasting(c);
     const flame = spellAttackOptions(state, idx).find((o) => o.info.name_en === 'Sacred Flame')!;
     const ctx: AttackCalcContext = {
-      strMod: 3, dexMod: 2, proficiencyBonus: 2,
-      spells: { spellOf: spellAttackSourceOf(idx), mods: { str: 3, dex: 2, con: 2, int: 1, wis: 0, cha: -1 }, characterLevel: 1 },
+      mods: { str: 3, dex: 2, con: 2, int: 1, wis: 0, cha: -1 }, proficiencyBonus: 2,
+      spells: { spellOf: spellAttackSourceOf(idx), characterLevel: 1 },
     };
     const atk = buildAttackFromSpell(flame.info, 'wis', ctx);
     expect(atk).toMatchObject({ bonus: 'SG 10 GES', damage: '1W8', type: 'Gleißend' });

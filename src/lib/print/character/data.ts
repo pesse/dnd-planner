@@ -125,11 +125,12 @@ const safe = <T>(p: Promise<T>, fallback: T): Promise<T> => p.catch(() => fallba
 
 function printAttacks(
   c: Character,
+  mods: AbilityScores,
   declared: DeclaredAttackEffects | undefined,
   spells: SpellAttackContext | undefined,
   masteryOf?: (name: string) => string | undefined,
 ): PrintAttack[] {
-  const ctx = { strMod: c.mods.str, dexMod: c.mods.dex, proficiencyBonus: effectiveProficiencyBonus(c), declared, spells };
+  const ctx = { mods, proficiencyBonus: effectiveProficiencyBonus(c), declared, spells };
   return (c.attacks ?? []).map((a) => {
     const mastery = masteryOf?.(a.name);
     return {
@@ -216,8 +217,8 @@ export async function loadCharacterPrintData(input: PrintDataInput): Promise<Cha
     portraitUrl: input.portraitUrl ?? '',
     companionImageUrl: input.companionImageUrl ?? '',
     freetext: input.freetext ?? '',
-    attacks: printAttacks(shown, declared, spellIndex
-      ? { spellOf: spellAttackSourceOf(spellIndex), mods, characterLevel: totalLevel(c.classes ?? []) || 1 }
+    attacks: printAttacks(shown, mods, declared, spellIndex
+      ? { spellOf: spellAttackSourceOf(spellIndex), characterLevel: totalLevel(c.classes ?? []) || 1 }
       : undefined, input.masteryOf),
     saves,
     auras,
