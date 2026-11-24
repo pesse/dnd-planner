@@ -59,6 +59,13 @@ export interface AppliedAttackEffects {
   abilities: { labelDe: string; ability: AbilityKey }[];
   /** Quelle einer Übung, die der Angriff selbst nicht trägt (`kind: 'proficient'`). */
   proficientBy?: string;
+  /** Angriffe je Angriffsaktion mit dieser Waffe, nur die stärkste Quelle (`kind: 'attackCount'`). */
+  attacks?: AttackCount;
+}
+
+export interface AttackCount {
+  count: number;
+  labelDe: string;
 }
 
 export function attackEffectSources(
@@ -130,7 +137,7 @@ function bestAttackCount<T extends { effect: AttackEffect }>(sources: readonly T
   return best;
 }
 
-const attackCountDe = (count: number): string => `${count} Angriffe je Angriffsaktion`;
+export const attackCountTip = (c: AttackCount): string => `${c.labelDe}: ${c.count} Angriffe je Angriffsaktion`;
 
 const filtered = (e: AttackEffect): boolean =>
   e.range !== 'any' || !!e.weapons?.length || !!e.properties?.length || !!e.damageTypes?.length;
@@ -185,7 +192,6 @@ function filterDe(e: AttackEffect): string {
 
 function footnote(labelDe: string, e: AttackEffect, level: number): string | null {
   if (e.kind === 'note') return `${labelDe}: ${situationalLabelDe(e)}${filterDe(e)}`;
-  if (e.kind === 'attackCount') return `${labelDe}: ${attackCountDe(e.count)}${filterDe(e)}`;
   if (e.kind !== 'dice') return null;
   const text = diceNote(labelDe, e, level);
   return text && text + filterDe(e);
@@ -201,15 +207,15 @@ export interface AttackFootnote {
 /**
  * Was für alle Angriffe gilt, als Zeilen unter der Angriffstabelle: kritischer Bereich und
  * Zusatzwürfel. Im Tooltip des Schadens fände sie niemand, und der Druck hat keinen.
+ * Die Angriffszahl fehlt hier — sie hängt an der Zeile (`attackCountOf`), weil Filter wie die
+ * Paktwaffe sie je Waffe verschieden machen.
  */
 export function attackFootnoteLines(
   features: readonly AttackEffectFeature[],
   spells: readonly AttackEffectSpell[] = [],
 ): AttackFootnote[] {
   const range = criticalRange(features);
-  const sources = attackEffectSources([], features, spells);
-  const count = bestAttackCount(sources);
-  const lines = sources.filter((s) => s.effect.kind !== 'attackCount' || s === count).flatMap(({ labelDe, origin, effect, level }) => {
+  const lines = attackEffectSources([], features, spells).flatMap(({ labelDe, origin, effect, level }) => {
     const text = footnote(labelDe, effect, level ?? 1);
     return text ? [{ origin, labelDe, text }] : [];
   });
@@ -256,7 +262,6 @@ function ownNote(e: AttackEffect): string | null {
     return `${e.roll === 'attack' ? 'Angriff' : 'Schaden'} ${value}: ${situationalLabelDe(e)}`;
   }
   if (e.kind === 'ability') return `${ABILITY_ABBR_DE[e.ability]} statt STÄ/GES`;
-  if (e.kind === 'attackCount') return attackCountDe(e.count);
   return null;
 }
 
@@ -316,7 +321,7 @@ export function attackEffectRows(
       note(effect, `${labelDe} ${sign(value)}: ${situationalLabelDe(effect)}`);
     } else if (effect.kind === 'ability') out.abilities.push({ labelDe, ability: effect.ability });
     else if (effect.kind === 'proficient') out.proficientBy ??= labelDe;
-    else if (source === count) note(effect, `${labelDe}: ${attackCountDe(effect.count)}`);
+    else if (source === count) out.attacks = { count: effect.count, labelDe };
   }
 
   const libraryMagic = staleMagicBonus(a, weapon);
@@ -327,3 +332,7 @@ export function attackEffectRows(
   }
   return out;
 }
+
+/** Auch für von Hand eingetragene Zeilen: die Zahl hängt nur an Waffe und Paktwaffen-Haken. */
+export const attackCountOf = (a: Attack, declared: DeclaredAttackEffects | undefined): AttackCount | undefined =>
+  a.spell ? undefined : attackEffectRows(a, declared, 0).attacks;

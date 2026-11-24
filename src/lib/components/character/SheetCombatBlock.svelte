@@ -14,7 +14,7 @@
   import type { WeaponMastery } from '../../schemas/vocabulary';
   import type { Character } from '../../schemas/characterSchema';
   import type { CombatTips } from '../../services/characterSheetTips';
-  import { ownWeaponNotes, type AttackFootnote } from '../../services/attackEffects';
+  import { attackCountOf, attackCountTip, ownWeaponNotes, type AttackFootnote } from '../../services/attackEffects';
   import { attackFootnoteHtml, attackOriginIcon, attackOriginLegend, attackOriginOf } from '../../services/attackOrigin';
 
   let { character, tips, masteryOf, hpTipHtml, acTipHtml, attackCtx, attackNotes }: {
@@ -85,6 +85,7 @@
           {@const damage = calc ? computeAttackDamage(atk, calc) : atk.damage}
           {@const dice = calc ? attackBaseDice(atk, calc) : ''}
           {@const origin = attackOriginOf(atk)}
+          {@const count = attackCountOf(atk, attackCtx?.declared)}
           <tr>
             <td>
               {#if origin}{@html attackOriginIcon(origin)}{/if}{atk.name}
@@ -99,7 +100,7 @@
               {/each}
             </td>
             <td class="has-tip">
-              {bonus}
+              {bonus}{#if count}<span class="attack-count" use:textTip={attackCountTip(count)}>{count.count}×</span>{/if}
               <span class="tip tip-left">{@html calc
                 ? attackBonusPartsTip(attackBonusParts(atk, calc), bonus)
                 : attackBonusTip(atk.bonus)}</span>
@@ -140,6 +141,8 @@
   .section :global(.atk-origin) { display: inline-block; width: 0.9em; margin-right: 0.3rem; vertical-align: -0.1em; color: var(--ink-muted); }
   .section :global(.atk-origin svg) { display: block; }
   .section :global(.atk-origin-spell) { color: var(--arcane); }
+
+  .attack-count { margin-left: 0.3rem; font-size: 0.7rem; font-weight: 600; color: var(--copper); cursor: help; }
 
   .attack-note {
     display: block;

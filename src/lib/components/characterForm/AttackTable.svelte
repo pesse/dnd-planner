@@ -8,7 +8,9 @@
     attackBonusTip, attackDamageTip, attackForDiff, blankAttack,
     computeAttackBonus, computeAttackDamage, toggleAttackMode, type WeaponAttackContext,
   } from '../../services/attackCalc';
-  import { hasPactWeaponEffects, ownWeaponNotes, staleMagicBonus, type AttackFootnote } from '../../services/attackEffects';
+  import {
+    attackCountOf, attackCountTip, hasPactWeaponEffects, ownWeaponNotes, staleMagicBonus, type AttackFootnote,
+  } from '../../services/attackEffects';
   import { attackFootnoteHtml } from '../../services/attackOrigin';
   import { ABILITY_ABBR_DE, ABILITY_KEYS } from '../../schemas/abilities';
   import { classifyChange, diffMark } from '../../utils/diffHighlight';
@@ -58,6 +60,11 @@
 {/each}
 {/snippet}
 
+{#snippet countBadge(atk: Attack)}
+{@const count = attackCountOf(atk, ctx.declared)}
+{#if count}<span class="atk-count" use:textTip={attackCountTip(count)}>{count.count}×</span>{/if}
+{/snippet}
+
 {#snippet noteAndAdd(atk: Attack)}
 <label class="ac-field an-note">Notiz
   <input bind:value={atk.note} placeholder="+1W6 jede lange Rast" />
@@ -80,10 +87,10 @@
           {#if atk.spell}<span class="spell-tag" title="Zauber — Werte aus der Zauberbibliothek">✦</span>{/if}
         </td>
         {#if atk.auto}
-          <td><span class="computed-cell" use:textTip={attackBonusTip(atk, ctx)}>{computeAttackBonus(atk, ctx)}</span></td>
+          <td class="atk-bonus"><span class="computed-cell" use:textTip={attackBonusTip(atk, ctx)}>{computeAttackBonus(atk, ctx)}</span>{@render countBadge(atk)}</td>
           <td><span class="computed-cell" use:textTip={attackDamageTip(atk, ctx)}>{computeAttackDamage(atk, ctx) || '—'}</span></td>
         {:else}
-          <td><input bind:value={atk.bonus} placeholder="+5" /></td>
+          <td class="atk-bonus"><input bind:value={atk.bonus} placeholder="+5" />{@render countBadge(atk)}</td>
           <td><input bind:value={atk.damage} placeholder="1W8+3" /></td>
         {/if}
         <td><input bind:value={atk.type} placeholder="Hieb" /></td>
@@ -198,6 +205,9 @@
   .spell-name { white-space: nowrap; }
   .spell-name input { width: calc(100% - 1.2rem); }
   .spell-tag { margin-left: 0.25rem; color: var(--copper); cursor: help; }
+  .atk-bonus { white-space: nowrap; }
+  .atk-bonus input { width: calc(100% - 1.8rem); }
+  .atk-count { margin-left: 0.3rem; font-size: 0.75rem; font-weight: 600; color: var(--copper); cursor: help; }
   .atk-fx { margin: 0; font-size: 0.72rem; font-style: italic; color: var(--ink-muted); }
   .atk-fx :global(.atk-origin) { display: inline-block; width: 1em; margin-right: 0.3rem; vertical-align: -0.12em; }
   .atk-fx :global(.atk-origin svg) { display: block; }

@@ -6,7 +6,7 @@
  *   npm run test -- attackEffectsVault
  */
 import { describe, expect, it } from 'vitest';
-import { attackFootnotes, loadDeclaredAttackEffects } from '../../src/lib/services/attackEffects';
+import { attackCountOf, attackFootnotes, loadDeclaredAttackEffects } from '../../src/lib/services/attackEffects';
 import { ownedGrantFeatures } from '../../src/lib/services/hitPoints';
 import { buildAttackFromWeapon, computeAttackBonus, computeAttackDamage } from '../../src/lib/services/attackCalc';
 import { buildItemIndex, getAllItemsByDir, matchItem } from '../../src/lib/itemLibrary';
@@ -66,10 +66,20 @@ describe('Angriffswirkungen aus dem Vault', () => {
     expect(computeAttackBonus(a, ctx)).toBe('+7');
     expect(computeAttackDamage(a, ctx)).toBe('1W8+4');
     expect(computeAttackBonus({ ...a, pactWeapon: false }, ctx)).toBe('+1');
-    expect(attackFootnotes(await ownedGrantFeatures(c))).toEqual(expect.arrayContaining([
-      'Dürstende Klinge: 2 Angriffe je Angriffsaktion (Paktwaffe)',
+    expect(attackCountOf(a, ctx.declared)).toEqual({ count: 2, labelDe: 'Dürstende Klinge' });
+    expect(attackCountOf({ ...a, pactWeapon: false }, ctx.declared)).toBeUndefined();
+    const notes = attackFootnotes(await ownedGrantFeatures(c));
+    expect(notes).toEqual(expect.arrayContaining([
       expect.stringMatching(/^Schauerliches Niederstrecken \+4W8 Energieschaden: einmal pro Zug/),
     ]));
+    expect(notes.join()).not.toContain('Angriffe je Angriffsaktion');
+  });
+
+  it('Zusätzlicher Angriff des Kämpfers: das Merkmal der höchsten Stufe zählt', async () => {
+    const c = characterSchema.parse({ name: 'Prüfling', classes: [{ sourceKey: 'srd-2024_fighter', name: 'Kämpfer', level: 11 }] });
+    const ctx = { mods: mods(3, 0), proficiencyBonus: 4, declared: await loadDeclaredAttackEffects(c) };
+    const a = buildAttackFromWeapon(await weapon('srd-2024_longsword'), { ...ctx, proficiencies: MARTIAL });
+    expect(attackCountOf(a, ctx.declared)?.count).toBe(3);
   });
 });
 

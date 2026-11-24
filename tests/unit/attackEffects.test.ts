@@ -6,7 +6,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import {
-  attackEffectSources, attackFootnotes, criticalRange, criticalRangeDe, ownWeaponNotes,
+  attackCountOf, attackEffectSources, attackFootnotes, criticalRange, criticalRangeDe, ownWeaponNotes,
   type AttackEffectFeature, type DeclaredAttackEffects,
 } from '../../src/lib/services/attackEffects';
 import {
@@ -250,11 +250,15 @@ describe('Paktwaffe (`pactWeapon`)', () => {
     expect(computeAttackBonus(attack(undefined, { proficient: false, pactWeapon: true }), warlock([BLADE]))).toBe('+6');
   });
 
-  it('Zusätzlicher Angriff: die höchste Zahl zählt, einmal', () => {
-    const c = warlock([BLADE, THIRSTING, DEVOURING]);
-    expect(attackBonusParts(sword({ pactWeapon: true }), c).notes).toEqual(['Verschlingende Klinge: 3 Angriffe je Angriffsaktion']);
-    expect(attackFootnotes([BLADE, THIRSTING, DEVOURING]))
-      .toEqual(['Verschlingende Klinge: 3 Angriffe je Angriffsaktion (Paktwaffe)']);
+  it('Zusätzlicher Angriff: die höchste Zahl zählt, je Zeile statt als Fußnote', () => {
+    const EXTRA: AttackEffectFeature = { key: 'extra', name: 'Zusätzlicher Angriff', grants: grants([{ kind: 'attackCount', count: 2, range: 'any' }]) };
+    const c = warlock([BLADE, EXTRA, THIRSTING, DEVOURING]);
+    expect(attackCountOf(sword({ pactWeapon: true }), c.declared)).toEqual({ count: 3, labelDe: 'Verschlingende Klinge' });
+    expect(attackCountOf(sword(), c.declared)).toEqual({ count: 2, labelDe: 'Zusätzlicher Angriff' });
+    expect(attackCountOf({ ...sword(), auto: false }, c.declared)?.count).toBe(2);
+    expect(attackCountOf({ ...sword(), spell: { key: 'x', ability: 'cha' } }, c.declared)).toBeUndefined();
+    expect(attackBonusParts(sword({ pactWeapon: true }), c).notes).toEqual([]);
+    expect(attackFootnotes([BLADE, EXTRA, THIRSTING, DEVOURING])).toEqual([]);
   });
 
   it('der Name der Waffe trägt den Vermerk nur, wenn ein Merkmal die Paktwaffe kennt', () => {

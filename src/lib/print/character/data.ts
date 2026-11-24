@@ -14,7 +14,7 @@ import { valueTracks, type ValueTrack } from '$lib/domain/classResources';
 import { resolveResources, type ResolvedResource } from '$lib/services/resources/resolve';
 import { computeAttackBonus, computeAttackDamage } from '$lib/services/attackCalc';
 import {
-  attackFootnoteLines, loadDeclaredAttackEffects, ownWeaponNotes, type AttackEffectFeature, type AttackFootnote,
+  attackCountOf, attackFootnoteLines, loadDeclaredAttackEffects, ownWeaponNotes, type AttackEffectFeature, type AttackFootnote,
   type DeclaredAttackEffects,
 } from '$lib/services/attackEffects';
 import { attackOriginOf, type AttackOrigin } from '$lib/services/attackOrigin';
@@ -133,10 +133,12 @@ function printAttacks(
   const ctx = { mods, proficiencyBonus: effectiveProficiencyBonus(c), declared, spells };
   return (c.attacks ?? []).map((a) => {
     const mastery = masteryOf?.(a.name);
+    const count = attackCountOf(a, declared);
+    const bonus = a.auto ? computeAttackBonus(a, ctx) : a.bonus;
     return {
       origin: attackOriginOf(a),
       name: mastery ? `${a.name} (${mastery})` : a.name,
-      bonus: a.auto ? computeAttackBonus(a, ctx) : a.bonus,
+      bonus: count ? `${bonus} (${count.count}×)` : bonus,
       // Handeingetragener Schaden steht oft als „1d8+2" in der Datei — der Bogen schreibt W.
       damage: a.auto ? computeAttackDamage(a, ctx) : formatDamageDice(a.damage),
       type: a.type,
