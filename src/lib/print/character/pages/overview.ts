@@ -39,7 +39,8 @@ const pill = (label: string, value: string, cls = ''): string =>
  */
 const vitalDiscs = (d: CharacterPrintData): string => {
   const c = d.character;
-  const forms = d.acForms.map((f) => `<span class="o-disc-alt">${f.value} ${esc(f.whenDe)}</span>`).join('');
+  const forms = [...d.acForms.map((f) => `${f.value} ${f.whenDe}`), ...d.acSituational]
+    .map((t) => `<span class="o-disc-alt">${esc(t)}</span>`).join('');
   // Der Schild beschriftet sich selbst durch seine Form.
   const shield = `<div class="o-disc o-shield" title="Rüstungsklasse"><span class="o-disc-val">${esc(c.ac)}</span>${forms}</div>`;
   const speed = `<div class="o-disc"><span class="o-disc-val">${esc(c.speed)}</span><span class="tcap">Bewegungsrate</span></div>`;
@@ -108,7 +109,9 @@ const skillsBox = (d: CharacterPrintData): string => {
       `<span class="o-val">${sign(row?.value ?? 0)}${d.skillAdvantage.includes(def.key) ? ' V' : ''}</span>` +
       `<span class="o-lbl">${esc(def.label)} <em>(${esc(ABILITY_ABBR_DE[def.attr])})</em></span></div>`;
   }).join('');
-  return frame('Fertigkeiten', lines(rows), 'o-skills');
+  const notes = d.skillNotes.map((n) =>
+    `<div class="o-savenote"><b>${n.scopeDe ? esc(n.scopeDe) : 'Alle'}</b> ${esc(n.text)}</div>`).join('');
+  return frame('Fertigkeiten', lines(rows) + notes, 'o-skills');
 };
 
 const headPills = (d: CharacterPrintData): string => {

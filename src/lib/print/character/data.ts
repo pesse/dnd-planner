@@ -3,7 +3,7 @@
  * darunter ist synchron, damit ein Häkchen im Vorschau-Dialog kein Nachladen auslöst. Einzige
  * Ausnahme sind die Volltext-Karten: die messen im DOM und kommen erst beim Anhaken dazu.
  */
-import { armorClassForms, armorClassSources, type ArmorClassForm } from '$lib/services/armorClass';
+import { armorClassForms, armorClassSituational, armorClassSources, type ArmorClassForm } from '$lib/services/armorClass';
 import type { Character } from '$lib/schemas/characterSchema';
 import { resolveCharacterFeatures, type ResolvedCharacterFeatures } from '$lib/services/characterFeatures';
 import { loadSpellcasting, type LoadedSpellcasting } from '$lib/services/spellcasting/project';
@@ -19,7 +19,7 @@ import {
   type DeclaredAttackEffects,
 } from '$lib/services/attackEffects';
 import { attackOriginOf, type AttackOrigin } from '$lib/services/attackOrigin';
-import { checkSources, skillCheckEffects } from '$lib/services/abilityChecks';
+import { checkSources, conditionalCheckNotes, skillCheckEffects, type CheckNote } from '$lib/services/abilityChecks';
 import type { ItemInfo } from '$lib/itemLibrary';
 import { abilityRecordOf, type AbilityKey, type AbilityScores } from '$lib/schemas/abilities';
 import { SKILL_DEFS, mod } from '$lib/domain/skills';
@@ -74,12 +74,15 @@ export interface CharacterPrintData {
   saves: Record<AbilityKey, SavingThrowDerivation>;
   saveNotes: SavingThrowNote[];
   acForms: ArmorClassForm[];
+  /** „+2 gegen Fernkampf" — zählt nicht in die RK. */
+  acSituational: string[];
   initiativeAdvantage: boolean;
   deathSaveAdvantage: boolean;
   /** Leer ohne erweiterten Bereich. */
   attackNotes: AttackFootnote[];
   /** Bogen-Schlüssel der Fertigkeiten mit Vorteil ohne Bedingung. */
   skillAdvantage: string[];
+  skillNotes: CheckNote[];
   auras: CharacterAura[];
   defenses: CharacterDefense[];
   movement: MovementLine[];
@@ -210,6 +213,7 @@ export async function loadCharacterPrintData(input: PrintDataInput): Promise<Cha
     sources: saveSources,
   });
 
+  const acSources = armorClassSources(saveInputs.worn, saveInputs.features);
   return {
     character: shown,
     initiativeAdvantage: fallbacks.initiativeAdvantage.length > 0,
@@ -218,6 +222,7 @@ export async function loadCharacterPrintData(input: PrintDataInput): Promise<Cha
     skillAdvantage: SKILL_DEFS
       .filter((def) => skillCheckEffects(def, checks, { mods, profBonus: effectiveProficiencyBonus(c) }).advantage)
       .map((def) => def.key),
+    skillNotes: conditionalCheckNotes(checks),
     scores,
     portraitUrl: input.portraitUrl ?? '',
     companionImageUrl: input.companionImageUrl ?? '',
@@ -227,7 +232,8 @@ export async function loadCharacterPrintData(input: PrintDataInput): Promise<Cha
       : undefined, input.masteryOf),
     saves,
     saveNotes: savingThrowNotes(saveSources, mods, effectiveProficiencyBonus(c)),
-    acForms: armorClassForms(armorClassSources(saveInputs.worn, saveInputs.features), mods),
+    acForms: armorClassForms(acSources, mods),
+    acSituational: armorClassSituational(acSources).map((b) => b.line),
     auras,
     defenses: characterDefenses(saveInputs.features, effectiveProficiencyBonus(c), saveInputs.worn, c.manualDefenses),
     movement: characterMovement(saveInputs.features, declaredSpeed(saveInputs.features)?.feet ?? null),

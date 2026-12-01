@@ -167,6 +167,13 @@ export function armorClassForms(sources: readonly ArmorClassSource[], mods: Abil
     }));
 }
 
+/** Zuschläge nur in einer Lage — sie zählen nie in die Summe. */
+export function armorClassSituational(sources: readonly ArmorClassSource[]): { labelDe: string; line: string }[] {
+  return sources
+    .filter((s): s is { labelDe: string; effect: Situational } => s.effect.kind === 'situational')
+    .map((b) => ({ labelDe: b.labelDe, line: `${sign(b.effect.value)} ${situationalLabelDe(b.effect)}` }));
+}
+
 export function armorClassDerivation(input: {
   ac: string;
   worn: readonly WornItem[];
@@ -185,7 +192,6 @@ export function armorClassDerivation(input: {
   const sources = armorClassSources(input.worn, input.features);
   const formulas = sources.filter((s): s is { labelDe: string; effect: Unarmored } => s.effect.kind === 'unarmored');
   const bonuses = sources.filter((s): s is { labelDe: string; effect: Bonus } => s.effect.kind === 'bonus');
-  const situational = sources.filter((s): s is { labelDe: string; effect: Situational } => s.effect.kind === 'situational');
 
   const rows = baseRows(armor, !!shield, formulas, input.mods);
   if (shield) rows.push({ labelDe: displayName(shield), value: itemAc(shield), notes: magicNotes(shield) });
@@ -196,12 +202,11 @@ export function armorClassDerivation(input: {
     if (conditionMet(b.effect.when, !!armor, !!shield)) rows.push({ labelDe: b.labelDe, value: b.effect.value, notes: [] });
     else notes.push(`${b.labelDe} ${sign(b.effect.value)}: ${CONDITION_DE[b.effect.when]}`);
   }
-  for (const b of situational) {
-    const line = `${sign(b.effect.value)} ${situationalLabelDe(b.effect)}`;
+  for (const { labelDe, line } of armorClassSituational(sources)) {
     // Unter der Zeile des eigenen Gegenstands, wo es eine gibt — sonst stünde sein Name doppelt.
-    const own = rows.find((r) => r.labelDe === b.labelDe);
+    const own = rows.find((r) => r.labelDe === labelDe);
     if (own) own.notes.push(line);
-    else notes.push(`${b.labelDe} ${line}`);
+    else notes.push(`${labelDe} ${line}`);
   }
 
   for (const f of armorClassForms(sources, input.mods)) notes.push(`${f.whenDe}: ${f.value} (${f.formulaDe})`);

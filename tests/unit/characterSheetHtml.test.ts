@@ -28,9 +28,11 @@ const dataFor = (character: CharacterPrintData['character']): CharacterPrintData
   initiativeAdvantage: false,
   deathSaveAdvantage: false,
   acForms: [],
+  acSituational: [],
   saveNotes: [],
   attackNotes: [],
   skillAdvantage: [],
+  skillNotes: [],
   movement: [],
   features: { speciesGroups: [], classGroups: [], backgroundGroups: [], featEntries: [], orphanChoices: [] },
   grouped: { sources: [], resources: [], extra: [], issues: [], blocks: [] },
@@ -236,6 +238,16 @@ describe('HTML-Charakterbogen', () => {
     expect(attacks).not.toContain('Beschreibung');
     // Zauber: eine Zeile je gewähltem Zauber, plus eine je offener Wahl.
     expect(html.match(/<span class="sname write"><\/span>/g)).toHaveLength(2);
+  });
+
+  it('druckt Lagen-Zuschläge zur RK und bedingten Vorteil auf Fertigkeiten', () => {
+    const d = dataFor(allProficienciesCharacter);
+    d.acSituational = ['+2 gegen Fernkampf'];
+    d.skillNotes = [{ scopeDe: 'Heimlichkeit', text: 'Vorteil (Schleicher): in gedämpftem Licht' }];
+    const html = build(d);
+
+    expect(html.split('class="o-disc o-shield"')[1]).toContain('<span class="o-disc-alt">+2 gegen Fernkampf</span>');
+    expect(html.split('<span class="tcap">Fertigkeiten</span>')[0].split('o-skills')[1]).toContain('<b>Heimlichkeit</b> Vorteil (Schleicher): in gedämpftem Licht');
   });
 
   it('hängt die Angriffsnotiz unter den Namen', () => {

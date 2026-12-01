@@ -1,6 +1,6 @@
 /** Deklarierte Zuschläge und Vorteil auf Fertigkeitswürfe; Editor, Bogen und Druck rechnen damit. */
 import type { CheckEffect } from '../schemas/abilityCheck';
-import type { AbilityScores } from '../schemas/abilities';
+import { ABILITY_ABBR_DE, type AbilityScores } from '../schemas/abilities';
 import type { FeatureGrant } from '../schemas/grants';
 import { SKILL_DEFS, type SkillDef } from '../domain/skills';
 import type { Character } from '../schemas/characterSchema';
@@ -27,6 +27,25 @@ export function checkSources(features: readonly { key?: string; name: string; gr
     if (seen.has(id)) return [];
     seen.add(id);
     return (f.grants?.checks ?? []).map((effect) => ({ labelDe: f.name, effect }));
+  });
+}
+
+export interface CheckNote {
+  /** Leer = alle Würfe. */
+  scopeDe: string;
+  text: string;
+}
+
+/** Vorteil unter einer Lage — der Druck hat kein Tooltip, also steht er als Zeile unter den Fertigkeiten. */
+export function conditionalCheckNotes(sources: readonly CheckSource[]): CheckNote[] {
+  return sources.flatMap(({ labelDe, effect }) => {
+    const when = effect.kind === 'advantage' ? situationalLabelDe(effect) : '';
+    if (!when) return [];
+    const scope = [
+      ...effect.abilities.map((k) => ABILITY_ABBR_DE[k]),
+      ...effect.skills.map((en) => SKILL_DEFS.find((d) => d.en === en)?.label ?? en),
+    ];
+    return [{ scopeDe: scope.join(', '), text: `Vorteil (${labelDe}): ${when}` }];
   });
 }
 
