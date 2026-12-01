@@ -62,23 +62,35 @@
 
   /** Abwählen löscht, was darin steht — bei Inhalt erst nach Rückfrage. */
   async function mayDrop(box: HTMLInputElement, filled: boolean, what: string): Promise<boolean> {
-    if (box.checked || !filled) return true;
-    const ok = await confirmAction({
-      title: `${what} entfernen`,
-      message: `Alles, was unter „${what}" eingetragen ist, geht dabei verloren.`,
-      confirmLabel: 'Entfernen',
-      danger: true,
-    });
+    if (box.checked) return true;
+    const ok = await confirmDrop(filled, what);
     if (!ok) box.checked = true;
     return ok;
   }
 
   const checkbox = (e: Event) => e.target as HTMLInputElement;
 
-  async function toggleChoice(e: Event) {
-    const box = checkbox(e);
-    if (!(await mayDrop(box, !!feature.grantsChoice?.length, 'Gewährt Wahl'))) return;
-    feature.grantsChoice = box.checked ? [emptyChoice()] : undefined;
+  /** Fehlt = nie angesehen, leer = geprüft und gewährt nichts — drei Zustände, kein Häkchen. */
+  type Coverage = 'unchecked' | 'none' | 'some';
+  const COVERAGE_DE: Record<Coverage, string> = { unchecked: 'nicht geprüft', none: 'keine', some: 'ja' };
+
+  async function confirmDrop(filled: boolean, what: string): Promise<boolean> {
+    if (!filled) return true;
+    return confirmAction({
+      title: `${what} entfernen`,
+      message: `Alles, was unter „${what}" eingetragen ist, geht dabei verloren.`,
+      confirmLabel: 'Entfernen',
+      danger: true,
+    });
+  }
+
+  const choiceCoverage = $derived<Coverage>(!feature.grantsChoice ? 'unchecked' : feature.grantsChoice.length ? 'some' : 'none');
+  async function setChoiceCoverage(c: Coverage, select: HTMLSelectElement) {
+    if (c !== 'some' && !(await confirmDrop(!!feature.grantsChoice?.length, 'Wahl'))) {
+      select.value = choiceCoverage;
+      return;
+    }
+    feature.grantsChoice = c === 'unchecked' ? undefined : c === 'none' ? [] : [emptyChoice()];
     onchange();
   }
   const addChoice = () => {
@@ -89,10 +101,18 @@
     feature.grantsChoice = (feature.grantsChoice ?? []).filter((_, j) => j !== i);
     onchange();
   };
-  async function toggleGrants(e: Event) {
-    const box = checkbox(e);
-    if (!(await mayDrop(box, !!feature.grants && !isEmptyFeatureGrant(feature.grants), 'Gewährt Mechanik'))) return;
-    feature.grants = box.checked ? featureGrantSchema.parse({}) : undefined;
+  // „ja" ohne Effekt ist dieselbe Datei wie „keine" — nur bis zum ersten Effekt ein eigener Zustand.
+  let grantsOpened = $state(false);
+  const grantsCoverage = $derived<Coverage>(
+    !feature.grants ? 'unchecked' : grantsOpened || !isEmptyFeatureGrant(feature.grants) ? 'some' : 'none',
+  );
+  async function setGrantsCoverage(c: Coverage, select: HTMLSelectElement) {
+    if (c !== 'some' && !(await confirmDrop(!!feature.grants && !isEmptyFeatureGrant(feature.grants), 'Mechanik'))) {
+      select.value = grantsCoverage;
+      return;
+    }
+    grantsOpened = c === 'some';
+    feature.grants = c === 'unchecked' ? undefined : featureGrantSchema.parse({});
     onchange();
   }
   const toggleSpells = (on: boolean) => {
@@ -162,14 +182,20 @@
   }
 </script>
 
+{#snippet coverageSelect(label: string, value: Coverage, onpick: (c: Coverage, el: HTMLSelectElement) => void)}
+  <label class="lbl" class:off={value === 'unchecked'}>
+    {label}
+    <select class="ef coverage" {value} onchange={(e) => onpick((e.target as HTMLSelectElement).value as Coverage, e.target as HTMLSelectElement)}>
+      {#each Object.entries(COVERAGE_DE) as [k, de]}<option value={k}>{de}</option>{/each}
+    </select>
+  </label>
+{/snippet}
+
 <div class="decl">
   <div class="row">
-    <label class="lbl" class:off={!feature.grantsChoice}>
-      <input type="checkbox" checked={!!feature.grantsChoice} onchange={toggleChoice} />
-      Gewährt Wahl
-    </label>
-    {#if feature.grantsChoice}
-      <button type="button" class="add" onclick={addChoice}>+ Wahl</button>
+    {@render coverageSelect('Gewährt Wahl', choiceCoverage, setChoiceCoverage)}
+    {#if choiceCoverage === 'some'}
+      <button type="button" class="add" onclick={addChoice}>+ weitere Wahl</button>
     {/if}
   </div>
 
@@ -185,16 +211,10 @@
         onremove={() => removeChoice(i)}
       />
     {/each}
-    {#if !feature.grantsChoice.length}
-      <span class="note">Geprüft: dieses Merkmal gewährt keine Wahl</span>
-    {/if}
   {/if}
 
   <div class="row">
-    <label class="lbl" class:off={!feature.grants}>
-      <input type="checkbox" checked={!!feature.grants} onchange={toggleGrants} />
-      Gewährt Mechanik
-    </label>
+    {@render coverageSelect('Gewährt Mechanik', grantsCoverage, setGrantsCoverage)}
     <label class="lbl" class:off={!feature.grantsSpells}>
       <input type="checkbox" checked={!!feature.grantsSpells} onchange={(e) => toggleSpells((e.target as HTMLInputElement).checked)} />
       Gewährt Zauberliste
@@ -210,7 +230,7 @@
     {/if}
   </div>
 
-  {#if feature.grants}
+  {#if feature.grants && grantsCoverage === 'some'}
     <FeatureGrantEditForm bind:grant={feature.grants} {scope} {onchange} />
   {/if}
 
@@ -253,6 +273,7 @@
   .lbl.off { opacity: 0.6; }
   .row :global(.chips) { flex: 1; }
   .sub { padding-left: 1.4rem; }
+  .coverage { width: auto; font-size: 0.8rem; }
   .note-block { display: flex; flex-direction: column; gap: 0.15rem; margin-top: 0.2rem; }
   .note { font-size: 0.75rem; color: var(--ink-soft); font-style: italic; }
   .add {
