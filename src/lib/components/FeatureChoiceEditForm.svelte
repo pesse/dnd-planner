@@ -136,6 +136,13 @@
         tauschbar je Klassenstufe
       </label>
     {/if}
+    {#if kind === 'weaponMastery' && carrier === 'feature'}
+      <span class="lbl">Waffenarten
+        <input class="ef num" type="number" min="1" bind:value={grant.count} oninput={mark} />
+      </span>
+    {:else if kind === 'weaponMastery'}
+      <span class="note">Anzahl aus der Stufentabelle der Klasse</span>
+    {/if}
     {#if kind === 'feat'}
       <FeatCategoryEditForm bind:grant {onchange} />
     {/if}

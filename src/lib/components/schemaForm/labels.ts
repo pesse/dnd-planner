@@ -135,6 +135,7 @@ const VALUE: Record<string, string> = {
   situational: 'Zuschlag in einer Lage',
   advantage: 'Vorteil',
   note: 'Hinweis ohne Zahl',
+  form: 'eigene RK in einer Lage',
   proficient: 'Übung mit der Waffe',
   attackCount: 'Angriffe je Aktion',
   slots: 'Zauberplatz',
@@ -228,12 +229,13 @@ const VARIANT_BY_KEY: Record<string, string> = {
 export const variantKeyLabel = (key: string): string => VARIANT_BY_KEY[key] ?? fieldLabel(key);
 
 const KIND_LABEL: Record<string, string> = {
-  string: 'Text', number: 'Zahl', boolean: 'ja/nein', enum: 'eins', array: 'mehrere', record: 'je Stufe',
+  string: 'fest', number: 'fester Wert', boolean: 'ja/nein', array: 'Auswahl', record: 'je Stufe',
 };
 
 export function variantLabel(option: ZodType, discriminator?: string): string {
   const n = nodeOf(unwrap(option).inner);
   if (n.kind === 'literal') return valueLabel(n.value);
+  if (n.kind === 'enum') return n.values.map(valueLabel).join(' / ');
   if (n.kind !== 'object') return KIND_LABEL[n.kind] ?? n.kind;
   const tag = discriminator && n.fields.find(([k]) => k === discriminator);
   if (tag) {

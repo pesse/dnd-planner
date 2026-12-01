@@ -32,7 +32,8 @@ import { CLASS_TABLE_CHOICE_KINDS, featureChoiceGrantSchema } from '../../src/li
 import { castingGrantSchema } from '../../src/lib/schemas/casting';
 import { spellAccessGrantOf } from '../../src/lib/services/spellcasting/access';
 import { optionActivatesQuota, optionListRider, optionSpellNames, unredactedChoiceFeatures, withoutDeclaredChoiceFeatures } from '../../src/lib/services/declaration/optionList';
-import { getSpeciesByKey } from '../../src/lib/speciesLibrary';
+import { getSpeciesByKey, getSpeciesList } from '../../src/lib/speciesLibrary';
+import { getFeats } from '../../src/lib/featsLibrary';
 import { declaredFeatures as tagged, type DeclaredFeature } from '../../src/lib/services/declaredFeature';
 import { declaredGrantRiders } from '../../src/lib/services/declaration/grants';
 
@@ -672,7 +673,21 @@ describe('die Senke des kind entscheidet, nicht der Träger', () => {
   // „Eingeweihter der Magie" seinen Editor — und es ist der einzige Vault-Eintrag mit `kind`.
   it('braucht nur die Stufentabellen-kinds die Klasse', () => {
     expect([...CLASS_TABLE_CHOICE_KINDS].sort())
-      .toEqual(['optionPool', 'spellcasting', 'weaponMastery']);
+      .toEqual(['optionPool', 'spellcasting']);
+  });
+
+  // Was der Vault an Talent oder Spezies deklariert, muss der Editor dort anbieten — sonst
+  // steht es als „Aus JSON" da und ist nicht mehr bearbeitbar (Waffenmeister: weaponMastery).
+  it('bietet jedes an Talent und Spezies deklarierte kind auch dort an', async () => {
+    const species = await Promise.all((await getSpeciesList()).map((s) => getSpeciesByKey(s.key!)));
+    expect(species.filter(Boolean).length).toBeGreaterThan(0);
+    const carriers: DeclaredChoiceSource[] = [
+      ...(await getFeats()),
+      ...species.flatMap((s) => s?.traits ?? []),
+    ];
+    const offending = carriers.flatMap((c) =>
+      (c.grantsChoice ?? []).filter((g) => CLASS_TABLE_CHOICE_KINDS.includes(g.kind)).map((g) => `${c.name}: ${g.kind}`));
+    expect(offending).toEqual([]);
   });
 
   it('liest denselben Zauber-Zugang an Klassenmerkmal, Speziesmerkmal und Talent', () => {

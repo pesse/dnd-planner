@@ -46,7 +46,6 @@ export type FeatureChoiceKind = (typeof FEATURE_CHOICE_KINDS)[number];
  * `spellAccess`, dessen einziger Vault-Eintrag ein Talent ist.
  */
 export const CLASS_TABLE_CHOICE_KINDS: readonly FeatureChoiceKind[] = [
-  'weaponMastery',
   'spellcasting',
   'optionPool',
 ];
