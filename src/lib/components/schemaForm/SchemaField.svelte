@@ -6,7 +6,8 @@
   import type { ZodType } from 'zod';
   import Self from './SchemaField.svelte';
   import { initialValue, nodeOf, switchVariant, unwrap, variantIndex } from './introspect';
-  import { RECORD_KEYS, fieldLabel, valueLabel, variantLabel } from './labels';
+  import Modal from '../ui/Modal.svelte';
+  import { RECORD_KEYS, fieldLabel, summaryOf, valueLabel, variantLabel } from './labels';
 
   let {
     schema,
@@ -14,6 +15,7 @@
     onchange,
     name = '',
     hide = [],
+    popups = true,
   }: {
     schema: ZodType;
     value: unknown;
@@ -22,7 +24,11 @@
     name?: string;
     /** Felder dieses Objekts, die woanders bearbeitet werden. */
     hide?: string[];
+    /** Listeneinträge mit eigenen Feldern als Zeile, bearbeitet im Dialog; im Dialog selbst aus. */
+    popups?: boolean;
   } = $props();
+
+  let editing = $state<number | null>(null);
 
   const u = $derived(unwrap(schema));
   const node = $derived(nodeOf(u.inner));
@@ -101,12 +107,12 @@
   {#if node.kind === 'object'}
     <div class="sf-obj">
       {#each node.fields.filter(([k]) => !hide.includes(k)) as [k, s] (k)}
-        <Self schema={s} value={obj[k]} name={k} onchange={(v) => setField(k, v)} />
+        <Self schema={s} value={obj[k]} name={k} onchange={(v) => setField(k, v)} {popups} />
       {/each}
     </div>
   {:else if node.kind === 'union' && node.options[variant]}
     {@render variantSelect()}
-    <Self schema={node.options[variant]} {value} {onchange} hide={node.discriminator ? [node.discriminator] : []} />
+    <Self schema={node.options[variant]} {value} {onchange} {popups} hide={node.discriminator ? [node.discriminator] : []} />
   {:else if node.kind === 'array' && checkValues}
     <div class="sf-checks">
       {#each checkValues as v}
@@ -115,13 +121,33 @@
       {/each}
     </div>
   {:else if node.kind === 'array'}
+    {@const boxed = itemNode?.kind === 'object' || itemNode?.kind === 'union'}
     {#each list as item, i}
-      <div class="sf-item" class:boxed={itemNode?.kind === 'object' || itemNode?.kind === 'union'}>
-        <Self schema={node.item} value={item} onchange={(v) => setItem(i, v)} />
-        <button type="button" class="sf-rm" onclick={() => removeItem(i)} title="Entfernen">×</button>
-      </div>
+      {#if boxed && popups}
+        <div class="sf-item">
+          <button type="button" class="sf-summary" onclick={() => (editing = i)} title="Bearbeiten">
+            <span class="sf-sumtext">{summaryOf(node.item, item) || '(leer)'}</span><span class="sf-edit">✎</span>
+          </button>
+          <button type="button" class="sf-rm" onclick={() => removeItem(i)} title="Entfernen">×</button>
+        </div>
+      {:else}
+        <div class="sf-item" class:boxed>
+          <Self schema={node.item} value={item} onchange={(v) => setItem(i, v)} popups={false} />
+          <button type="button" class="sf-rm" onclick={() => removeItem(i)} title="Entfernen">×</button>
+        </div>
+      {/if}
     {/each}
-    <button type="button" class="sf-add" onclick={() => onchange([...list, initialValue(node.item)])}>+ {label || 'hinzufügen'}</button>
+    <button type="button" class="sf-add" onclick={() => {
+      onchange([...list, initialValue(node.item)]);
+      if (boxed && popups) editing = list.length;
+    }}>+ {label || 'hinzufügen'}</button>
+    {#if editing !== null && list[editing] !== undefined}
+      {@const i = editing}
+      <Modal title={`${label || 'Eintrag'} ${i + 1}`} draggable={false} width="min(720px, 94vw)" onclose={() => (editing = null)}>
+        <Self schema={node.item} value={list[i]} onchange={(v) => setItem(i, v)} popups={false} />
+        <div class="sf-done"><button type="button" class="sf-add" onclick={() => (editing = null)}>Fertig</button></div>
+      </Modal>
+    {/if}
   {:else if node.kind === 'record'}
     {#each entries as [k, v], i}
       <div class="sf-item">
@@ -136,7 +162,7 @@
         {:else}
           <input class="ef key" value={k} oninput={(e) => setEntry(i, (e.target as HTMLInputElement).value, v)} />
         {/if}
-        <Self schema={node.value} value={v} onchange={(next) => setEntry(i, k, next)} />
+        <Self schema={node.value} value={v} onchange={(next) => setEntry(i, k, next)} {popups} />
         <button type="button" class="sf-rm" onclick={() => removeEntry(i)} title="Entfernen">×</button>
       </div>
     {/each}
@@ -199,6 +225,15 @@
   .num { width: 4.5rem; }
   .key { width: 10rem; flex: 0 0 auto; }
   .variant { width: auto; }
+  .sf-summary {
+    flex: 1; min-width: 0; display: flex; align-items: center; gap: 0.4rem; text-align: left;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 4px; cursor: pointer;
+    color: var(--ink); font: inherit; font-size: 0.78rem; padding: 0.2rem 0.5rem;
+  }
+  .sf-sumtext { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sf-summary:hover { border-color: var(--mef-accent, var(--arcane)); }
+  .sf-edit { margin-left: auto; color: var(--ink-muted); }
+  .sf-done { display: flex; justify-content: flex-end; }
   .sf-rm { background: none; border: none; cursor: pointer; color: var(--ink-muted); font-size: 1rem; line-height: 1; padding: 0 0.15rem; }
   .sf-rm:hover { color: var(--danger); }
   .sf-add {

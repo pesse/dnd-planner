@@ -7,7 +7,7 @@ import { CONDITIONS, SPELL_SCHOOLS } from '$lib/schemas/vocabulary';
 import { DAMAGE_TYPE_LABELS, PROPERTY_LABELS } from '$lib/itemLabels';
 import { skillLabelDe } from '$lib/domain/skills';
 import type { ZodType } from 'zod';
-import { nodeOf, unwrap } from './introspect';
+import { nodeOf, unwrap, variantIndex } from './introspect';
 
 const FIELD: Record<string, string> = {
   kind: 'Art',
@@ -239,4 +239,46 @@ export function variantLabel(option: ZodType, discriminator?: string): string {
   }
   const first = n.fields.find(([, s]) => !unwrap(s).optional && !unwrap(s).hasDefault) ?? n.fields[0];
   return first ? variantKeyLabel(first[0]) : '—';
+}
+
+const SUMMARY_MAX = 90;
+
+function scalarText(schema: ZodType, value: unknown): string {
+  if (value === undefined || value === null || value === '') return '';
+  const n = nodeOf(unwrap(schema).inner);
+  if (n.kind === 'array') {
+    if (!Array.isArray(value) || !value.length) return '';
+    const parts = value.map((v) => scalarText(n.item, v)).filter(Boolean);
+    return parts.length === value.length ? parts.join(', ') : `${value.length}×`;
+  }
+  if (n.kind === 'union') return scalarText(n.options[variantIndex(n.options, value, n.discriminator)], value);
+  if (n.kind === 'object') {
+    if (typeof value !== 'object') return '';
+    return summaryOf(schema, value, 2);
+  }
+  if (n.kind === 'record')
+    return typeof value === 'object'
+      ? Object.entries(value as object).map(([k, v]) => `${valueLabel(k)} ${valueLabel(v)}`).join(', ')
+      : '';
+  if (n.kind === 'boolean') return value ? '✓' : '';
+  return typeof value === 'object' ? '' : valueLabel(value);
+}
+
+/** Eine Zeile über einen Listeneintrag: die ersten gefüllten Felder mit Beschriftung. */
+export function summaryOf(schema: ZodType, value: unknown, maxFields = 4): string {
+  const n = nodeOf(unwrap(schema).inner);
+  if (n.kind === 'union') return summaryOf(n.options[variantIndex(n.options, value, n.discriminator)], value, maxFields);
+  if (n.kind !== 'object' || typeof value !== 'object' || !value) return scalarText(schema, value);
+  const obj = value as Record<string, unknown>;
+  const parts: string[] = [];
+  for (const [k, s] of n.fields) {
+    if (parts.length >= maxFields) break;
+    const lit = nodeOf(unwrap(s).inner);
+    if (lit.kind === 'literal') { parts.push(valueLabel(obj[k] ?? lit.value)); continue; }
+    const text = scalarText(s, obj[k]);
+    if (!text) continue;
+    parts.push(k === 'id' ? text : `${fieldLabel(k)} ${text}`);
+  }
+  const line = parts.join(' · ');
+  return line.length > SUMMARY_MAX ? `${line.slice(0, SUMMARY_MAX - 1)}…` : line;
 }
