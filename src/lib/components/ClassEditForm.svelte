@@ -10,6 +10,8 @@
   import OriginalText from './ui/OriginalText.svelte';
   import LibraryFormHeader from './ui/LibraryFormHeader.svelte';
   import FeatureRow from './ui/FeatureRow.svelte';
+  import SummaryChips from './ui/SummaryChips.svelte';
+  import { declarationChips } from '$lib/services/declarationSummary';
 
   let {
     klass = $bindable<ClassProgression>(),
@@ -130,6 +132,7 @@
           title="Stufen, z.B. 1, 4, 8"
         />
       {/snippet}
+      {#snippet summary()}<SummaryChips chips={declarationChips(feature)} />{/snippet}
       <DeclarationEditForm bind:feature={klass.features[i]} carrier="class" {onchange} />
       <textarea class="ef feat-desc" rows={3} bind:value={feature.descDe} oninput={mark} placeholder="Beschreibung (DE)"></textarea>
       <OriginalText>

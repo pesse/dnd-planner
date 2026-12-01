@@ -46,7 +46,7 @@ export function declaredGrantChanges(
  * neues Feld, das hier fehlte, ließe ein Merkmal, dessen einzige Mechanik es ist, komplett
  * ausfallen — noch bevor die geprüften Senken es zu sehen bekämen.
  */
-function filledGrantFields(g: FeatureGrant): (keyof FeatureGrant)[] {
+export function filledGrantFields(g: FeatureGrant): (keyof FeatureGrant)[] {
   const filled: { [K in keyof FeatureGrant]-?: () => boolean } = {
     proficiencies: () => !isEmptyProficiencyGrant(g.proficiencies),
     languages: () => g.languages.length > 0,

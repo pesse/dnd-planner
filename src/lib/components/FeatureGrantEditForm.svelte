@@ -11,7 +11,11 @@
   import { ABILITY_LABEL_BY_NAME, ABILITY_NAMES, type AbilityName } from '$lib/schemas/abilities';
   import { type FeatureGrant } from '$lib/schemas/grants';
   import { characterPropertyLabelDe } from '$lib/services/characterProperties';
+  import { featureGrantSchema } from '$lib/schemas/grants';
+  import { filledGrantFields } from '$lib/services/declaration/grants';
+  import { GRANT_FIELD_DE } from '$lib/services/declarationSummary';
   import ProficiencyGrantEditForm from './ProficiencyGrantEditForm.svelte';
+  import JsonFieldEditor from './ui/JsonFieldEditor.svelte';
 
   let {
     grant = $bindable<FeatureGrant>(),
@@ -24,6 +28,28 @@
   } = $props();
 
   function mark() {
+    onchange();
+  }
+
+  /** Über `keyof FeatureGrant` total: ein neues Feld ohne Formular landet im JSON-Block statt im Nichts. */
+  const HAS_FORM: { [K in keyof FeatureGrant]-?: boolean } = {
+    proficiencies: true, abilities: true, extraCantrips: true, extraPreparedCount: true,
+    perLevel: true, hpMaxBonus: true, halfProficiencySkills: true, properties: true,
+    languages: false, armorClass: false, attack: false, savingThrow: false, aura: false,
+    defenses: false, speeds: false, senses: false, initiative: false, checks: false,
+    criticalHit: false, attunementLimit: false,
+  };
+  const JSON_FIELDS = (Object.keys(HAS_FORM) as (keyof FeatureGrant)[]).filter((k) => !HAS_FORM[k]);
+  const jsonSchema = featureGrantSchema.pick(
+    Object.fromEntries(JSON_FIELDS.map((k) => [k, true])) as { [K in keyof FeatureGrant]?: true },
+  );
+
+  const jsonFilled = $derived(filledGrantFields(grant).filter((k) => !HAS_FORM[k]));
+  // Nur belegte Felder: die übrigen füllt das Schema beim Übernehmen mit ihrer Vorgabe.
+  const jsonValue = $derived(Object.fromEntries(jsonFilled.map((k) => [k, grant[k]])));
+
+  function applyJson(parsed: Partial<FeatureGrant>) {
+    for (const k of JSON_FIELDS) (grant as Record<string, unknown>)[k] = parsed[k];
     onchange();
   }
 
@@ -123,10 +149,22 @@
 
   <div class="sub-title">Übungen</div>
   <ProficiencyGrantEditForm bind:grant={grant.proficiencies} {scope} {onchange} />
+
+  <div class="sub-title">Weitere Effekte</div>
+  <div class="more">
+    {#if jsonFilled.length}
+      {jsonFilled.map((k) => GRANT_FIELD_DE[k]).join(' · ')}
+    {:else}
+      <span class="none">keine — Schlüssel: {JSON_FIELDS.join(', ')}</span>
+    {/if}
+  </div>
+  <JsonFieldEditor label="Weitere Effekte als JSON bearbeiten" value={jsonValue} schema={jsonSchema} onapply={applyJson} />
 </div>
 
 <style>
   .num { width: 56px; text-align: center; }
+  .more { font-size: 0.8rem; color: var(--green); }
+  .none { color: var(--ink-muted); font-style: italic; font-size: 0.75rem; }
 
   .grant-block { display: flex; flex-direction: column; gap: 0.3rem; }
   .num-row { display: flex; flex-wrap: wrap; gap: 0.7rem; }

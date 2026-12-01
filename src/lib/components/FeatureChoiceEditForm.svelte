@@ -1,24 +1,14 @@
 <script module lang="ts">
+  import { CHOICE_KIND_DE } from '$lib/services/declarationSummary';
   import { CLASS_TABLE_CHOICE_KINDS, FEATURE_CHOICE_KINDS, featureChoiceGrantSchema, type FeatureChoiceGrant, type FeatureChoiceKind } from '$lib/schemas/featureChoice';
 
   export type DeclarationCarrier = 'class' | 'feature';
 
   /** `fightingStyle` ist in Wahrheit `featCategory: 'Fighting Style'`. */
-  const KIND_UI: Record<FeatureChoiceKind, { value: string; de: string }> = {
-    weaponMastery: { value: 'weaponMastery', de: 'Waffenbeherrschung' },
-    featCategory: { value: 'fightingStyle', de: 'Kampfstil' },
-    spellcasting: { value: 'spellcasting', de: 'Zauberwirken' },
-    spellAccess: { value: 'spellAccess', de: 'Zauber-Zugang' },
-    optionList: { value: 'optionList', de: 'Optionsliste (Zweigwahl)' },
-    optionPool: { value: 'optionPool', de: 'Options-Pool (Editor-Wahl)' },
-    expertise: { value: 'expertise', de: 'Expertise' },
-    skillProficiency: { value: 'skillProficiency', de: 'Fertigkeitsübung' },
-    languages: { value: 'languages', de: 'Sprachen' },
-    toolProficiency: { value: 'toolProficiency', de: 'Werkzeug-Übung' },
-    characterProperty: { value: 'characterProperty', de: 'Grundeigenschaft' },
-    abilityIncrease: { value: 'abilityIncrease', de: 'Attributserhöhung' },
-    savingThrowProficiency: { value: 'savingThrowProficiency', de: 'Rettungswurf-Übung' },
-  };
+  const KIND_UI: Record<FeatureChoiceKind, { value: string; de: string }> = Object.fromEntries(
+    FEATURE_CHOICE_KINDS.map((k) => [k, { value: k, de: CHOICE_KIND_DE[k] }]),
+  ) as Record<FeatureChoiceKind, { value: string; de: string }>;
+  KIND_UI.featCategory = { value: 'fightingStyle', de: 'Kampfstil' };
 
   /**
    * Aus der SENKE des `kind` abgeleitet, nicht je Artefakt gepflegt: nur was die Klassen-
@@ -41,6 +31,7 @@
 <script lang="ts">
   /** EINE Wahl eines Merkmals; die Liste darüber führt `DeclarationEditForm`. */
   import { ABILITY_LABEL_BY_NAME, ABILITY_NAMES, type AbilityName } from '$lib/schemas/abilities';
+  import type { CastingGrant } from '$lib/schemas/casting';
   import CharacterPropertyEditForm from './CharacterPropertyEditForm.svelte';
   import ChoiceOptionEditForm from './ChoiceOptionEditForm.svelte';
   import SpellAccessEditForm from './SpellAccessEditForm.svelte';
@@ -48,11 +39,13 @@
   let {
     grant = $bindable<FeatureChoiceGrant>(),
     carrier = 'feature',
+    casting,
     scope = 'full',
     onchange = () => void 0,
     onremove,
   }: {
     grant: FeatureChoiceGrant;
+    casting?: CastingGrant;
     carrier?: DeclarationCarrier;
     scope?: 'full' | 'skills';
     onchange?: () => void;
@@ -200,7 +193,7 @@
   </div>
 
   {#if kind === 'optionList' || kind === 'optionPool'}
-    <ChoiceOptionEditForm bind:options={grant.options} {scope} {onchange} />
+    <ChoiceOptionEditForm bind:options={grant.options} pool={kind === 'optionPool'} {casting} {scope} {onchange} />
   {/if}
 
   {#if kind === 'spellAccess'}

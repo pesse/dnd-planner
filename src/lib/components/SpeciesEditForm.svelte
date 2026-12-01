@@ -6,6 +6,8 @@
   import OriginalText from './ui/OriginalText.svelte';
   import LibraryFormHeader from './ui/LibraryFormHeader.svelte';
   import FeatureRow from './ui/FeatureRow.svelte';
+  import SummaryChips from './ui/SummaryChips.svelte';
+  import { declarationChips } from '$lib/services/declarationSummary';
 
   let {
     species = $bindable<Species>(),
@@ -66,6 +68,7 @@
           title="Charakterstufe, ab der das Merkmal gilt — leer = ab Stufe 1"
         />
       {/snippet}
+      {#snippet summary()}<SummaryChips chips={declarationChips(trait)} />{/snippet}
       <textarea class="ef feat-desc" rows={3} bind:value={trait.descDe} oninput={mark} placeholder="Beschreibung (DE)"></textarea>
       {#if trait.desc}
         <OriginalText text={trait.desc} />
