@@ -19,7 +19,7 @@ import { sizeChoiceOf } from '../speciesSize';
 import type { AnalysisChoice } from '../analysis/types';
 import type { FeatureClassContext, GainedFeature } from '../analysis/types';
 import type { SummaryFeature } from '../aiActions/fieldSummaryAction';
-import { declarationOf, declaredFeatures, type DeclaredFeature } from '../declaredFeature';
+import { declarationOf, declaredFeatures, ownsSheetLine, type DeclaredFeature } from '../declaredFeature';
 import { ABILITY_LABEL_BY_NAME } from '$lib/schemas/abilities';
 import { classCastingAbility } from '../spellcasting/classOffer';
 
@@ -65,7 +65,7 @@ export interface FeatOwner {
 function level1Features(p: ClassProgression | null, source: 'class' | 'subclass'): GainedFeature[] {
   if (!p) return [];
   return featuresUpTo(p, 1)
-    .filter((f) => !isFlowOwnedChoiceFeature(f) || f.aiInterpretsRest)
+    .filter((f) => !isFlowOwnedChoiceFeature(f) || ownsSheetLine(f))
     .map((f) => ({
       name: f.name || f.nameDe || '',
       nameDe: f.nameDe || f.name,

@@ -239,4 +239,8 @@ export const featureDeclarationFields = {
     .boolean()
     .optional()
     .describe('true = die Deklaration deckt nur EINEN Teil des Merkmals; den Rest deutet die KI. Nur Pass C, nie die Analyse — die stellte die deklarierte Frage sonst ein zweites Mal.'),
+  sheetNoteDe: z
+    .string()
+    .optional()
+    .describe('Kurzbeschreibung für den Bogen, deutsch: steht statt des ersten Satzes der Beschreibung im Merkmalsfeld — auch für Prosa, die keine Deklaration fasst.'),
 } as const;

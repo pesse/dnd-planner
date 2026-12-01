@@ -79,7 +79,7 @@ const FIELD: Record<string, string> = {
   since: 'ab Stufe',
   tier: 'Stufe der Verfügbarkeit',
   levels: 'Grade',
-  pool: 'Auswahl',
+  pool: 'Pool',
   lists: 'Klassenlisten (EN-Key)',
   listMode: 'Listen',
   schools: 'Schulen',

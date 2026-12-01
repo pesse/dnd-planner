@@ -11,8 +11,8 @@ export type DeclarationFields = {
   [K in keyof typeof featureDeclarationFields]?: z.infer<(typeof featureDeclarationFields)[K]>;
 };
 
-/** Was Mechanik gewährt; `aiInterpretsRest` erklärt eine Deklaration, ist selbst keine. */
-export type GrantFields = Omit<DeclarationFields, 'aiInterpretsRest'>;
+/** Was Mechanik gewährt; `aiInterpretsRest` und `sheetNoteDe` begleiten eine Deklaration, sind selbst keine. */
+export type GrantFields = Omit<DeclarationFields, 'aiInterpretsRest' | 'sheetNoteDe'>;
 
 /** Total getippt: ein sechstes Gewährungsfeld im Schema ist hier ein Compile-Fehler. */
 const GRANT_FIELDS: Record<keyof GrantFields, true> = {
@@ -26,7 +26,11 @@ const GRANT_FIELDS: Record<keyof GrantFields, true> = {
 
 export const GRANT_KEYS = Object.keys(GRANT_FIELDS) as (keyof GrantFields)[];
 
-const DECLARATION_KEYS: (keyof DeclarationFields)[] = [...GRANT_KEYS, 'aiInterpretsRest'];
+const DECLARATION_KEYS: (keyof DeclarationFields)[] = [...GRANT_KEYS, 'aiInterpretsRest', 'sheetNoteDe'];
+
+/** Das Merkmal bringt seine Bogenzeile mit — eigene Kurzbeschreibung oder den Satz aus der Beschreibung. */
+export const ownsSheetLine = (f: Pick<DeclarationFields, 'aiInterpretsRest' | 'sheetNoteDe'>): boolean =>
+  !!f.aiInterpretsRest || !!f.sheetNoteDe?.trim();
 
 /**
  * Die Deklaration eines Bibliotheks-Merkmals, vollständig. Jede handaufgezählte Kopie ließ

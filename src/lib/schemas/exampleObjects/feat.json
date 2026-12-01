@@ -989,6 +989,7 @@
   },
   "grantsSubclass": true,
   "aiInterpretsRest": false,
+  "sheetNoteDe": "string",
   "document": {
     "key": "string",
     "gamesystem": "string"

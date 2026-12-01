@@ -5,6 +5,7 @@
  * Vorbild ist `DeclaredSpells.unreadable`: laut melden statt still verlieren.
  */
 import type { DeclarableFeature } from './declarationCoverage';
+import { ownsSheetLine } from './declaredFeature';
 
 export type DeclarationGapKind = 'spells' | 'resource' | 'ability' | 'choice';
 
@@ -20,6 +21,7 @@ export interface GapCandidate extends DeclarableFeature {
   nameDe?: string;
   desc?: string;
   aiInterpretsRest?: boolean;
+  sheetNoteDe?: string;
 }
 
 /**
@@ -59,9 +61,9 @@ const GAP_RULES: {
 /** Alle offenen Arten eines Merkmals, in Regel-Reihenfolge — für den Linter, nicht die Anzeige. */
 export function declarationGapKinds(f: GapCandidate): DeclarationGapKind[] {
   const desc = f.desc ?? '';
-  // `aiInterpretsRest` heißt ausdrücklich „die Prosa bekommt eine Bogenzeile, sonst nichts" —
+  // Eine eigene Bogenzeile heißt ausdrücklich „die Prosa bekommt eine Zeile, sonst nichts" —
   // das ist eine Entscheidung, keine Lücke.
-  if (!desc.trim() || f.aiInterpretsRest) return [];
+  if (!desc.trim() || ownsSheetLine(f)) return [];
   return (Object.keys(GAP_RULES) as DeclarationGapKind[]).filter(
     (k) => GAP_RULES[k].signal.test(desc) && !GAP_RULES[k].declared(f),
   );

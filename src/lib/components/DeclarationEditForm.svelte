@@ -21,6 +21,7 @@
     grantsResource?: ResourceGrant;
     grantsSubclass?: true;
     aiInterpretsRest?: boolean;
+    sheetNoteDe?: string;
   }
 </script>
 
@@ -116,10 +117,13 @@
     feature.grantsSubclass = on || undefined;
     onchange();
   };
-  const toggleAiRest = (on: boolean) => {
-    feature.aiInterpretsRest = on || undefined;
+  // Die Kurzbeschreibung ersetzt das alte Kennzeichen: beide sagen „das Merkmal bringt seine
+  // Bogenzeile mit", aber nur sie legt den Wortlaut fest.
+  function setSheetNote(text: string) {
+    feature.sheetNoteDe = text.trim() ? text : undefined;
+    if (feature.sheetNoteDe) feature.aiInterpretsRest = undefined;
     onchange();
-  };
+  }
   const castingOps: CastingOps = {
     add(pick) {
       const c = (feature.grantsCasting ??= castingGrantSchema.parse({}));
@@ -232,10 +236,10 @@
     <div class="sub"><SchemaField schema={resourceGrantSchema} value={feature.grantsResource} onchange={(v) => applyResource(v as ResourceGrant)} /></div>
   {/if}
 
-  <label class="lbl" class:off={!feature.aiInterpretsRest}
-    title="Die Deklaration deckt nur einen Teil des Merkmals; den Rest deutet die KI beim Aufstieg.">
-    <input type="checkbox" checked={!!feature.aiInterpretsRest} onchange={(e) => toggleAiRest(checkbox(e).checked)} />
-    Rest deutet die KI
+  <label class="note-block">
+    <span class="lbl">Kurzbeschreibung für den Bogen (DE)</span>
+    <input class="ef" value={feature.sheetNoteDe ?? ''} oninput={(e) => setSheetNote((e.target as HTMLInputElement).value)}
+      placeholder="leer = erster Satz der Beschreibung" />
   </label>
 </div>
 
@@ -249,6 +253,7 @@
   .lbl.off { opacity: 0.6; }
   .row :global(.chips) { flex: 1; }
   .sub { padding-left: 1.4rem; }
+  .note-block { display: flex; flex-direction: column; gap: 0.15rem; margin-top: 0.2rem; }
   .note { font-size: 0.75rem; color: var(--ink-soft); font-style: italic; }
   .add {
     border: 1px solid var(--border); border-radius: 4px; background: none; cursor: pointer;

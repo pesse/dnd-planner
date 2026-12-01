@@ -18,6 +18,7 @@ export interface DeclaredChoiceSource {
   grantsCasting?: CastingGrant;
   /** Deklaration deckt nur einen Teil; den Rest deutet Pass C (`unredactedChoiceFeatures`). */
   aiInterpretsRest?: boolean;
+  sheetNoteDe?: string;
 }
 
 /**

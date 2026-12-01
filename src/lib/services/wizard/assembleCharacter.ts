@@ -23,6 +23,7 @@ import { spellAccessNoteLines } from '../spellcasting/access';
 import { declaredGrantChanges } from '../declaration/grants';
 import { abilityIncreasesOf, cappedScore } from '../declaration/abilityIncrease';
 import { optionListNoteLines } from '../declaration/optionList';
+import { ownSheetNote } from '../levelUp/sheetNotes';
 import { characterPropertyAnswerChanges } from '../characterProperties';
 import { forClassFeaturesField } from '../declaredFeature';
 import { resolveSizeCat, sizeChoiceId } from '../speciesSize';
@@ -155,8 +156,10 @@ function applyFeatureText(c: Character, w: CharacterWizard, answerOf: AnswerLook
     Object.fromEntries(w.declaredAnswers.map((a) => [a.id, a.choice])),
   );
   // `forClassFeaturesField` ist die EINZIGE Stelle, an der die Herkunft entscheidet.
-  const branchNotes = optionListNoteLines(w.declared.filter(forClassFeaturesField), answerOf);
-  c.classFeatures = [...branchNotes, ...accessNotes].join('\n');
+  const classSide = w.declared.filter(forClassFeaturesField);
+  const branchNotes = optionListNoteLines(classSide, answerOf);
+  const ownNotes = classSide.map(ownSheetNote).filter(Boolean);
+  c.classFeatures = [...ownNotes, ...branchNotes, ...accessNotes].join('\n');
 }
 
 async function applyEquipment(c: Character, w: CharacterWizard): Promise<void> {

@@ -10,6 +10,7 @@ import { type ChoiceOption } from '../../schemas/featureChoice';
 import type { FeatureGrant } from '../../schemas/grants';
 import { isCharacterPropertyRef } from '../characterProperties';
 import { emptyRider } from './rider';
+import { ownsSheetLine } from '../declaredFeature';
 import {
   choiceGrants, choiceIdSuffix, declaredChoicesOf, declaredChoicesOfKind, featureIdPart,
   type DeclaredChoiceRef, type DeclaredChoiceSource,
@@ -119,7 +120,7 @@ export function unredactedChoiceFeatures<T extends DeclaredChoiceSource & { choi
 ): (T & { choice: string })[] {
   const out: (T & { choice: string })[] = [];
   for (const f of features) {
-    if (f.aiInterpretsRest) {
+    if (ownsSheetLine(f)) {
       out.push({ ...f, choice: '' });
       continue;
     }

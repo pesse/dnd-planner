@@ -51,4 +51,9 @@ describe('fallbackSheetNotes', () => {
   it('lässt ein Merkmal ohne Namen weg — eine leere Bogenzeile hilft niemandem', () => {
     expect(fallbackSheetNotes([feature({ name: '', nameDe: '' })])).toEqual([]);
   });
+
+  it('nimmt die eigene Kurzbeschreibung statt des ersten Satzes', () => {
+    const [note] = fallbackSheetNotes([feature({ sheetNoteDe: '1W10 + Stufe TP, Bonusaktion' })]);
+    expect(note.sheetNote).toBe('Durchschnaufen: 1W10 + Stufe TP, Bonusaktion');
+  });
 });

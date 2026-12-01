@@ -180,10 +180,11 @@ export function declarationChips(f: DeclarationFields): SummaryChip[] {
   if (f.grantsCasting) chips.push(...castingChips(f.grantsCasting));
   if (f.grantsResource) chips.push(...resourceChips(f.grantsResource));
   if (f.grantsSubclass) chips.push({ text: 'Unterklassenwahl', tone: 'choice' });
-  if (f.aiInterpretsRest) chips.push({ text: 'Rest deutet die KI', tone: 'note' });
+  if (f.sheetNoteDe?.trim()) chips.push({ text: 'Bogenzeile', tone: 'note' });
+  else if (f.aiInterpretsRest) chips.push({ text: 'Bogenzeile aus Beschreibung', tone: 'note' });
 
-  const declared = Object.entries(f).some(([k, v]) => k !== 'aiInterpretsRest' && k.startsWith('grants') && v !== undefined);
-  if (!declared) return [{ text: 'Undeklariert · KI deutet', tone: 'open' }];
+  const declared = Object.entries(f).some(([k, v]) => k.startsWith('grants') && v !== undefined);
+  if (!declared) return f.sheetNoteDe?.trim() ? chips : [{ text: 'Undeklariert', tone: 'open' }];
   if (!chips.length) return [{ text: 'Geprüft · ohne Mechanik', tone: 'note' }];
   return chips;
 }

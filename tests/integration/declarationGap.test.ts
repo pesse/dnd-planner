@@ -115,6 +115,7 @@ describe('Lückenmelder', () => {
   it('lässt sich mit aiInterpretsRest abstellen', async () => {
     const invocations = await classFeature('srd-2024_warlock', 'srd-2024_warlock_eldritch-invocations');
     expect(declarationGapLines([{ ...invocations, aiInterpretsRest: true }])).toEqual([]);
+    expect(declarationGapLines([{ ...invocations, sheetNoteDe: 'Anrufungen: siehe Bogen' }])).toEqual([]);
     // Ohne Prosa gibt es kein Signal — ein leeres `desc` ist keine Lücke.
     expect(declarationGapLines([{ ...invocations, desc: '' }])).toEqual([]);
   });

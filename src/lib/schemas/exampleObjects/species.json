@@ -998,7 +998,8 @@
         ]
       },
       "grantsSubclass": true,
-      "aiInterpretsRest": false
+      "aiInterpretsRest": false,
+      "sheetNoteDe": "string"
     }
   ]
 }

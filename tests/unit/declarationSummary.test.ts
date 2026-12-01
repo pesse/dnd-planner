@@ -13,7 +13,7 @@ const texts = (chips: { text: string }[]) => chips.map((c) => c.text);
 
 describe('declarationChips', () => {
   it('unterscheidet undeklariert von geprüft ohne Mechanik', () => {
-    expect(texts(declarationChips({}))).toEqual(['Undeklariert · KI deutet']);
+    expect(texts(declarationChips({}))).toEqual(['Undeklariert']);
     expect(texts(declarationChips({ grants: featureGrantSchema.parse({}) }))).toEqual(['Geprüft · ohne Mechanik']);
     expect(texts(declarationChips({ grantsChoice: [] }))).toEqual(['Geprüft · ohne Mechanik']);
   });

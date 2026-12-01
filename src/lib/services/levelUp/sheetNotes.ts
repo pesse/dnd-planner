@@ -13,6 +13,12 @@ export function sheetNoteLines(notes: FeatureNote[]): string[] {
   return notes.map((n) => n.sheetNote.trim()).filter(Boolean);
 }
 
+/** Die Zeile aus `sheetNoteDe`, wo das Merkmal eine eigene Kurzbeschreibung trägt; sonst leer. */
+export function ownSheetNote(f: { name: string; nameDe?: string; sheetNoteDe?: string }): string {
+  const note = f.sheetNoteDe?.trim();
+  return note ? clamp(`${f.nameDe || f.name}: ${note}`, SHEET_NOTE_MAX_CHARS) : '';
+}
+
 function firstSentence(text: string): string {
   const flat = text.replace(/\s*[\r\n]+\s*/g, ' ').trim();
   return /^(.*?[.!?])(\s|$)/.exec(flat)?.[1] ?? flat;
@@ -26,7 +32,8 @@ function clamp(text: string, max: number): string {
 }
 
 /**
- * Die Bogen-Notizen OHNE KI: deutscher Merkmalsname plus erster Satz der Regelprosa. Sie liest
+ * Die Bogen-Notizen OHNE KI: die eigene Kurzbeschreibung des Merkmals, sonst deutscher Name
+ * plus erster Satz der Regelprosa. Sie liest
  * sich ungelenker als eine formulierte Zeile — aber ein Merkmal, das gar nicht auf dem Bogen
  * steht, ist der teurere Fehler, und am `class-features`-Checkpoint wird ohnehin editiert.
  */
@@ -42,7 +49,7 @@ export function fallbackSheetNotes(features: readonly GainedFeature[]): FeatureN
     notes.push({
       featureName: f.name,
       featureKey: f.key ?? '',
-      sheetNote: clamp(sentence ? `${name}: ${sentence}` : name, SHEET_NOTE_MAX_CHARS),
+      sheetNote: ownSheetNote(f) || clamp(sentence ? `${name}: ${sentence}` : name, SHEET_NOTE_MAX_CHARS),
     });
   }
   return notes;
