@@ -11,7 +11,7 @@
   <ul class="values">
     {#each values as cls (cls.className)}
       {#each cls.tracks as t (t.column)}
-        <li><strong>{t.label}</strong> {t.text}{#if classes.length > 1} <span class="source">({cls.className})</span>{/if}</li>
+        <li><strong>{t.label}</strong> {t.text}{#if classes.length > 1}{' '}<span class="source">({cls.className})</span>{/if}</li>
       {/each}
     {/each}
   </ul>

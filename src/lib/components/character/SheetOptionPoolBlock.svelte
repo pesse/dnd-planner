@@ -11,7 +11,7 @@
   <h3>{offer.titleDe} <small>max. {offer.allowance}</small></h3>
   <ul class="picks">
     {#each shown.lines as l (l.labelDe)}
-      <li><strong>{l.labelDe}</strong>{#if l.helpDe}<span class="help"> – {l.helpDe}</span>{/if}</li>
+      <li><strong>{l.labelDe}</strong>{#if l.helpDe}{' '}<span class="help">– {l.helpDe}</span>{/if}</li>
     {/each}
   </ul>
   {#if shown.open}<p class="open">{shown.open} offen</p>{/if}
