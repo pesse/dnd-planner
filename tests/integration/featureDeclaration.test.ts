@@ -71,6 +71,7 @@ describe('deklarierte Zweigwahlen', () => {
       'srd-2024_druid_elemental-fury',
       'srd-2024_sorcerer_draconic-sorcery_elemental-affinity',
       'phb-2024_barbarian_path-of-the-wild-heart_aspect-of-the-wilds',
+      'phb-2024_ranger_beast-master_primal-companion',
     ].sort());
   });
 
