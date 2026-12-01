@@ -84,7 +84,7 @@ export function savingThrowEffectText(e: SavingThrowEffect): string {
   if (e.kind === 'bonus') return `${saveValueText(e.value)} ${savesOf(e.abilities)}`;
   if (e.kind === 'situational') return `${saveValueText(e.value)} ${savesOf(e.abilities)} ${situationalLabelDe(e)}`;
   const target = e.deathSave ? 'auf Todesrettungswürfe' : savesOf(e.abilities);
-  return join(`Vorteil ${target}`, e.conditionDe?.trim() || e.condition);
+  return join(`Vorteil ${target}`, situationalLabelDe(e));
 }
 
 function weaponFilterText(e: AttackEffect): string {
@@ -121,7 +121,7 @@ export function attackEffectText(e: AttackEffect): string {
 }
 
 export function defenseLines(d: DefenseEffect & { when?: Record<string, string> }, optionLabel: (v: string) => string): DeclarationLine[] {
-  const cond = join(d.conditionDe?.trim() || d.condition, d.when?.option && `bei ${optionLabel(d.when.option)}`);
+  const cond = join(situationalLabelDe(d), d.when?.option && `bei ${optionLabel(d.when.option)}`);
   const line = (label: string, text: string): DeclarationLine => ({ label, text: join(text, paren(cond)) });
   const out: DeclarationLine[] = [];
   if (d.resistances.length) out.push(line('Resistenz', damageList(d.resistances)));

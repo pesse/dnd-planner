@@ -1,5 +1,6 @@
 /** Ein Bonus, der nur in einer Lage gilt, die die App nicht kennt — er zählt nie, er steht als Hinweis. */
 import { z } from 'zod';
+import { linkLabels } from '../utils/text';
 
 export const situationalBonusSchema = z.object({
   value: z.number().int(),
@@ -8,4 +9,6 @@ export const situationalBonusSchema = z.object({
 });
 export type SituationalBonus = z.infer<typeof situationalBonusSchema>;
 
-export const situationalLabelDe = (b: Pick<SituationalBonus, 'condition' | 'conditionDe'>): string => b.conditionDe?.trim() || b.condition;
+/** Die Lage als Klartext — die Vault-Fassung trägt Regel-Links, die Klartext-Senken roh zeigten. */
+export const situationalLabelDe = (b: { condition?: string; conditionDe?: string }): string =>
+  linkLabels(b.conditionDe?.trim() || b.condition?.trim() || '');

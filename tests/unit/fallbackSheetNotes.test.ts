@@ -26,6 +26,11 @@ describe('fallbackSheetNotes', () => {
     expect(note.featureName).toBe('Second Wind');
   });
 
+  it('schneidet nicht nach Ordnungszahl oder Abkürzung', () => {
+    const [note] = fallbackSheetNotes([feature({ descDe: 'Wähle zwei Zauber des 3. Grades, z. B. Feuerball. Danach mehr.' })]);
+    expect(note.sheetNote).toBe('Durchschnaufen: Wähle zwei Zauber des 3. Grades, z. B. Feuerball.');
+  });
+
   it('fällt ohne deutsche Prosa auf den englischen Text zurück', () => {
     const [note] = fallbackSheetNotes([feature({ descDe: undefined })]);
     expect(note.sheetNote).toBe('Durchschnaufen: You have a limited well of physical and mental stamina.');

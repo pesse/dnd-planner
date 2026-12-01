@@ -19,9 +19,17 @@ export function ownSheetNote(f: { name: string; nameDe?: string; sheetNoteDe?: s
   return note ? clamp(`${f.nameDe || f.name}: ${note}`, SHEET_NOTE_MAX_CHARS) : '';
 }
 
+/** Kein Satzende nach Ordnungszahl oder Abkürzung: „Wähle zwei Zauber des 3. Grades", „z. B.". */
+const NOT_AN_END = /(?:\d|\b(?:z|B|bzw|ca|ggf|evtl|usw|vgl|Nr|max|min|St))\.$/;
+
 function firstSentence(text: string): string {
   const flat = text.replace(/\s*[\r\n]+\s*/g, ' ').trim();
-  return /^(.*?[.!?])(\s|$)/.exec(flat)?.[1] ?? flat;
+  const ends = /[.!?](?=\s|$)/g;
+  for (let m = ends.exec(flat); m; m = ends.exec(flat)) {
+    const head = flat.slice(0, m.index + 1);
+    if (!NOT_AN_END.test(head)) return head;
+  }
+  return flat;
 }
 
 function clamp(text: string, max: number): string {

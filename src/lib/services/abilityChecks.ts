@@ -6,6 +6,7 @@ import { SKILL_DEFS, type SkillDef } from '../domain/skills';
 import type { Character } from '../schemas/characterSchema';
 import { featureIdOf } from '../utils/text';
 import { resolveSaveBonus } from './savingThrows';
+import { situationalLabelDe } from '../schemas/situationalBonus';
 
 export interface CheckSource {
   labelDe: string;
@@ -44,7 +45,7 @@ export function skillCheckEffects(
       out.rows.push({ labelDe, value: resolveSaveBonus(effect.value, ctx.mods, ctx.profBonus) });
       continue;
     }
-    const when = effect.conditionDe?.trim() || effect.condition?.trim();
+    const when = situationalLabelDe(effect);
     out.notes.push(`Vorteil (${labelDe})${when ? `: ${when}` : ''}`);
     if (!when) out.advantage = true;
   }

@@ -71,7 +71,7 @@ export const deathSaveAdvantage = (sources: readonly SavingThrowSource[]): strin
 function noteOf(labelDe: string, e: SavingThrowEffect, mods: AbilityScores, profBonus: number): string | null {
   if (e.kind === 'situational') return `${labelDe} ${sign(resolveSaveBonus(e.value, mods, profBonus))}: ${situationalLabelDe(e)}`;
   if (e.kind === 'advantage') {
-    const when = e.conditionDe?.trim() || e.condition?.trim();
+    const when = situationalLabelDe(e);
     return `Vorteil (${labelDe})${when ? `: ${when}` : ''}`;
   }
   return null;

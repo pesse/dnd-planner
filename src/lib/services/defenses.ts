@@ -7,6 +7,7 @@ import { displayName, type ItemInfo } from '../itemLibrary';
 import { featureIdOf } from '../utils/text';
 import type { WornItem } from './wornItems';
 import { branchMatch } from './declaration/branch';
+import { situationalLabelDe } from '../schemas/situationalBonus';
 
 export interface DefenseFeature {
   key?: string;
@@ -72,4 +73,4 @@ function defenseTextDe(e: DefenseEffect, profBonus: number): string {
   ].join('; ');
 }
 
-export const defenseWhenDe = (e: DefenseEffect): string => e.conditionDe?.trim() || e.condition?.trim() || '';
+export const defenseWhenDe = (e: DefenseEffect): string => situationalLabelDe(e);

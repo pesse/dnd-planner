@@ -8,6 +8,7 @@ import { DAMAGE_TYPE_LABELS, PROPERTY_LABELS } from '$lib/itemLabels';
 import { skillLabelDe } from '$lib/domain/skills';
 import type { ZodType } from 'zod';
 import { nodeOf, unwrap, variantIndex } from './introspect';
+import { linkLabels } from '$lib/utils/text';
 
 const FIELD: Record<string, string> = {
   kind: 'Art',
@@ -266,7 +267,7 @@ function scalarText(schema: ZodType, value: unknown): string {
       ? Object.entries(value as object).map(([k, v]) => `${valueLabel(k)} ${valueLabel(v)}`).join(', ')
       : '';
   if (n.kind === 'boolean') return value ? '✓' : '';
-  return typeof value === 'object' ? '' : valueLabel(value);
+  return typeof value === 'object' ? '' : linkLabels(valueLabel(value));
 }
 
 /** Eine Zeile über einen Listeneintrag: die ersten gefüllten Felder mit Beschriftung. */

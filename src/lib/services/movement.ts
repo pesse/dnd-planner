@@ -6,6 +6,7 @@ import { ftToMVal } from '../itemFormat';
 import { featureIdOf } from '../utils/text';
 import { levelStep } from './resources/amount';
 import { MOVEMENT_LABELS, SENSE_LABELS } from './monsterFormat';
+import { situationalLabelDe } from '../schemas/situationalBonus';
 
 export interface MovementFeature {
   key?: string;
@@ -57,7 +58,7 @@ function collect(features: readonly MovementFeature[]): { speeds: Sourced<LevelF
 /** Mit Komma wie die Bewegungsrate im Kampfblock (`declaredSpeed`). */
 const ftToM = (ft: number): string => `${String(ftToMVal(ft)).replace('.', ',')} m`;
 
-const whenOf = (e: { condition?: string; conditionDe?: string }): string => e.conditionDe?.trim() || e.condition?.trim() || '';
+const whenOf = situationalLabelDe;
 
 /** Ohne bekannte Bewegungsrate bleibt „wie Bewegungsrate" stehen statt einer erfundenen Zahl. */
 function speedValueDe(feet: LevelFreeSpeed['feet'], walkFeet: number | null): { feet: number | null; text: string } {
