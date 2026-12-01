@@ -125,6 +125,10 @@ const FIELD: Record<string, string> = {
   pact: 'nur Paktplatz',
   target: 'Ziel',
   addMax: 'Maximum plus',
+  // Gegenstände
+  onSetBy: 'nur auf Wert von (Item-Key)',
+  descDe: 'Beschreibung (DE)',
+  options: 'Ausprägungen',
 };
 
 const VALUE: Record<string, string> = {
@@ -195,6 +199,8 @@ const VALUE: Record<string, string> = {
   standard: 'normale Zauberplätze',
   option: 'Antwort der Wahl ist',
   pick: 'gewählt wurde',
+  set: 'beträgt',
+  add: 'Zuschlag',
   ...ABILITY_LABEL,
   ...ABILITY_LABEL_BY_NAME,
   ...DAMAGE_TYPE_LABELS,
@@ -204,7 +210,7 @@ const VALUE: Record<string, string> = {
 };
 
 /** Freitexte, die selten in eine Zeile passen. */
-export const MULTILINE = new Set(['condition', 'conditionDe', 'effect', 'effectDe', 'noteDe', 'whenDe']);
+export const MULTILINE = new Set(['condition', 'conditionDe', 'effect', 'effectDe', 'noteDe', 'whenDe', 'descDe']);
 
 export const fieldLabel = (key: string): string => FIELD[key] ?? key;
 
