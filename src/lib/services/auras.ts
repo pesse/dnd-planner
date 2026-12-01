@@ -3,7 +3,7 @@ import type { AbilityScores } from '../schemas/abilities';
 import type { FeatureGrant } from '../schemas/grants';
 import { CONDITIONS, type Condition, type DamageType } from '../schemas/vocabulary';
 import { DAMAGE_TYPE_LABELS } from '../itemLabels';
-import { featureIdOf } from '../utils/text';
+import { featureIdOf, linkLabels } from '../utils/text';
 import { sign } from '../utils/num';
 import { resolveSaveBonus } from './savingThrows';
 
@@ -54,12 +54,12 @@ export function characterAuras(
   return [...byId.values()];
 }
 
-/** Die Wirkungen als Zeilen — Bogen und Druck zeigen dieselben. */
+/** Die Wirkungen als Klartext-Zeilen — Bogen und Druck zeigen dieselben. */
 export function auraLinesDe(aura: CharacterAura): string[] {
   return [
     ...(aura.saveBonus !== undefined ? [`${sign(aura.saveBonus)} auf alle Rettungswürfe`] : []),
     ...(aura.resistances.length ? [`Resistenz gegen ${aura.resistances.map((t) => DAMAGE_TYPE_LABELS[t]).join(', ')}`] : []),
     ...(aura.conditionImmunities.length ? [`immun gegen ${aura.conditionImmunities.map((c) => CONDITIONS[c]).join(', ')}`] : []),
-    ...aura.effects.map((e) => `${e.text} (${e.labelDe})`),
+    ...aura.effects.map((e) => `${linkLabels(e.text)} (${e.labelDe})`),
   ];
 }

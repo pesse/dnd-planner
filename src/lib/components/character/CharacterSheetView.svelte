@@ -19,16 +19,20 @@
   import type { MovementLine } from '../../services/movement';
   import type { CombatTips } from '../../services/characterSheetTips';
   import type { AttackFootnote } from '../../services/attackEffects';
+  import type { ClassValues } from '../../services/classValues';
+  import type { OptionPoolOffer } from '../../services/declaration/optionPool';
   import SheetCombatBlock from './SheetCombatBlock.svelte';
   import SheetProficiencyBlock from './SheetProficiencyBlock.svelte';
   import SheetAuraBlock from './SheetAuraBlock.svelte';
   import SheetDefenseBlock from './SheetDefenseBlock.svelte';
   import SheetMovementBlock from './SheetMovementBlock.svelte';
+  import SheetClassValuesBlock from './SheetClassValuesBlock.svelte';
+  import SheetOptionPoolBlock from './SheetOptionPoolBlock.svelte';
   import SheetInventoryBlock from './SheetInventoryBlock.svelte';
   import SheetSpellBlock from './SheetSpellBlock.svelte';
 
   let { character, itemIndex, spellIndex, spellcasting, masteryOf, masteryChips,
-        companionImageUrl, figureUrl, abilities, combatTips, hpTipHtml, acTipHtml, attackCtx, saves, deathSaveAdvantage, auras, defenses, movement, attackNotes, checks }: {
+        companionImageUrl, figureUrl, abilities, combatTips, hpTipHtml, acTipHtml, attackCtx, saves, deathSaveAdvantage, auras, defenses, movement, attackNotes, checks, classValues, pools }: {
     character: Character;
     itemIndex: ItemIndex;
     spellIndex: SpellIndex;
@@ -49,6 +53,8 @@
     attackNotes: AttackFootnote[];
     movement: MovementLine[];
     checks: readonly CheckSource[];
+    classValues: ClassValues[];
+    pools: OptionPoolOffer[];
   } = $props();
 
   // Bewusst `Map<string, …>`: die Schlüssel kommen aus `character.skills` (offener
@@ -82,6 +88,8 @@
   {#if movement.length}<SheetMovementBlock lines={movement} />{/if}
   {#if defenses.length}<SheetDefenseBlock {defenses} />{/if}
   {#if auras.length}<SheetAuraBlock {auras} />{/if}
+  {#if classValues.length}<SheetClassValuesBlock values={classValues} />{/if}
+  {#each pools as offer (offer.featureKey)}<SheetOptionPoolBlock {offer} picks={character.optionPicks ?? []} />{/each}
 
   <div class="section">
     <h3>Fertigkeiten {character.alleskoenner ? '<small>(Alleskönner)</small>' : ''}</h3>

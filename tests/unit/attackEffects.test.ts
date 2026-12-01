@@ -6,7 +6,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import {
-  attackCountOf, attackEffectSources, attackFootnotes, criticalRange, criticalRangeDe, ownWeaponNotes,
+  attackCountOf, attackEffectSources, attackFootnoteLines, attackFootnotes, criticalRange, criticalRangeDe, ownWeaponNotes,
   type AttackEffectFeature, type DeclaredAttackEffects,
 } from '../../src/lib/services/attackEffects';
 import {
@@ -181,6 +181,31 @@ describe('Deklarierte Angriffswirkungen', () => {
 
   it('ein Merkmal aus zwei Quellen wirkt einmal', () => {
     expect(computeAttackBonus(attack(LONGBOW), ctx([], [ARCHERY, ARCHERY]))).toBe('+7');
+  });
+});
+
+describe('Zeilen unter der Angriffstabelle', () => {
+  it('nennen den Lage-Zuschlag eines Merkmals mit Wurf und Klartext-Lage', () => {
+    const linked: AttackEffectFeature = {
+      key: 'homebrew_gwm', name: 'Meister der Großwaffen',
+      grants: grants([{ kind: 'situational', roll: 'damage', value: 'proficiency-bonus', condition: 'on a hit', conditionDe: 'bei [Treffer](rule:hit)', range: 'melee' }]),
+    };
+    expect(attackFootnotes([DUELING, linked])).toEqual([
+      'Duellieren +2 Schaden: ohne zweite Waffe (Nahkampf)',
+      'Meister der Großwaffen +ÜB Schaden: bei Treffer (Nahkampf)',
+    ]);
+  });
+
+  it('tragen die Hinweise angelegter Gegenstände, die nicht nur für sie selbst gelten', () => {
+    const wraps: WornItem = {
+      id: 'wraps', item: info('wraps', 'Wickel der waffenlosen Macht', {
+        category: 'wondrous-item',
+        attackEffects: [{ kind: 'note', condition: '+1 unarmed', conditionDe: '+1 auf waffenlose Schläge', range: 'any' }],
+      }),
+    };
+    expect(attackFootnoteLines([wraps, BRACERS, { id: 'flame', item: FLAME_TONGUE }], [])).toEqual([
+      { origin: 'item', labelDe: 'Wickel der waffenlosen Macht', text: 'Wickel der waffenlosen Macht: +1 auf waffenlose Schläge' },
+    ]);
   });
 });
 

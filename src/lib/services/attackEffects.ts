@@ -190,8 +190,14 @@ function filterDe(e: AttackEffect): string {
   return parts.length ? ` (${parts.join('; ')})` : '';
 }
 
+type SituationalEffect = Extract<AttackEffect, { kind: 'situational' }>;
+
+const situationalValueDe = (e: SituationalEffect): string => (e.value === 'proficiency-bonus' ? '+ÜB' : sign(e.value));
+const rollDe = (e: SituationalEffect): string => (e.roll === 'attack' ? 'Angriff' : 'Schaden');
+
 function footnote(labelDe: string, e: AttackEffect, level: number): string | null {
   if (e.kind === 'note') return `${labelDe}: ${situationalLabelDe(e)}${filterDe(e)}`;
+  if (e.kind === 'situational') return `${labelDe} ${situationalValueDe(e)} ${rollDe(e)}: ${situationalLabelDe(e)}${filterDe(e)}`;
   if (e.kind !== 'dice') return null;
   const text = diceNote(labelDe, e, level);
   return text && text + filterDe(e);
@@ -205,17 +211,18 @@ export interface AttackFootnote {
 }
 
 /**
- * Was für alle Angriffe gilt, als Zeilen unter der Angriffstabelle: kritischer Bereich und
- * Zusatzwürfel. Im Tooltip des Schadens fände sie niemand, und der Druck hat keinen.
- * Die Angriffszahl fehlt hier — sie hängt an der Zeile (`attackCountOf`), weil Filter wie die
- * Paktwaffe sie je Waffe verschieden machen.
+ * Was für alle Angriffe gilt, als Zeilen unter der Angriffstabelle: kritischer Bereich,
+ * Zusatzwürfel, Lage-Zuschläge und Hinweise. Im Tooltip des Schadens fände sie niemand, und der
+ * Druck hat keinen. Die Angriffszahl fehlt hier — sie hängt an der Zeile (`attackCountOf`), weil
+ * Filter wie die Paktwaffe sie je Waffe verschieden machen.
  */
 export function attackFootnoteLines(
+  worn: readonly WornItem[],
   features: readonly AttackEffectFeature[],
   spells: readonly AttackEffectSpell[] = [],
 ): AttackFootnote[] {
   const range = criticalRange(features);
-  const lines = attackEffectSources([], features, spells).flatMap(({ labelDe, origin, effect, level }) => {
+  const lines = attackEffectSources(worn, features, spells).flatMap(({ labelDe, origin, effect, level }) => {
     const text = footnote(labelDe, effect, level ?? 1);
     return text ? [{ origin, labelDe, text }] : [];
   });
@@ -225,7 +232,7 @@ export function attackFootnoteLines(
 export const attackFootnotes = (
   features: readonly AttackEffectFeature[],
   spells: readonly AttackEffectSpell[] = [],
-): string[] => attackFootnoteLines(features, spells).map((l) => l.text);
+): string[] => attackFootnoteLines([], features, spells).map((l) => l.text);
 
 /** Was die Waffe nur für Angriffe mit sich selbst deklariert (`self`). */
 function ownEffectSources(weapon: ItemInfo | undefined): AttackEffectSource[] {
@@ -257,10 +264,7 @@ function ownNote(e: AttackEffect): string | null {
     const type = e.damageType ? ` ${DAMAGE_TYPE_LABELS[e.damageType]}` : '';
     return `+${formatDamageDice(dice)}${type}: ${situationalLabelDe(e)}`;
   }
-  if (e.kind === 'situational') {
-    const value = e.value === 'proficiency-bonus' ? 'ÜB' : sign(e.value);
-    return `${e.roll === 'attack' ? 'Angriff' : 'Schaden'} ${value}: ${situationalLabelDe(e)}`;
-  }
+  if (e.kind === 'situational') return `${rollDe(e)} ${situationalValueDe(e)}: ${situationalLabelDe(e)}`;
   if (e.kind === 'ability') return `${ABILITY_ABBR_DE[e.ability]} statt STÄ/GES`;
   return null;
 }

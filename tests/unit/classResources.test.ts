@@ -4,6 +4,8 @@
  */
 import { describe, expect, it } from 'vitest';
 import { CLASS_RESOURCE_COLUMNS, valueTracks } from '../../src/lib/domain/classResources';
+import { classValuesOf } from '../../src/lib/services/classValues';
+import { classProgressionSchema } from '../../src/lib/schemas/classProgression';
 
 const byColumn = (columns: Record<string, string>): Record<string, { label: string; text: string }> =>
   Object.fromEntries(valueTracks(columns).map((t) => [t.column, t]));
@@ -45,5 +47,29 @@ describe('Werte aus der Klassentabelle', () => {
     const expected = Object.keys(CLASS_RESOURCE_COLUMNS).filter((c) => order.includes(c));
 
     expect(order).toEqual(expected);
+  });
+});
+
+describe('Klassenwerte eines Charakters (Bogen und Druck)', () => {
+  const prog = (key: string, rows: Record<number, Record<string, string>>) => classProgressionSchema.parse({
+    key, source: 'homebrew-sam', name: key, nameDe: key,
+    levels: Object.entries(rows).map(([level, columns]) => ({ level: Number(level), columns })),
+    features: [],
+  });
+
+  it('liest die Spalten auf der Klassenstufe, die Subklasse ergänzt', () => {
+    const rogue = prog('test_rogue', { 3: { 'Sneak Attack': '2d6' }, 5: { 'Sneak Attack': '3d6' } });
+    const sub = prog('test_sub', { 5: { 'Martial Arts': '1d6' } });
+    expect(classValuesOf('Schurke', rogue, sub, 5)).toEqual({
+      className: 'Schurke',
+      tracks: [
+        { column: 'Sneak Attack', label: 'Hinterhältiger Angriff', text: '3W6' },
+        { column: 'Martial Arts', label: 'Kampfkunst', text: '1W6' },
+      ],
+    });
+  });
+
+  it('liefert nichts ohne Wertespalte', () => {
+    expect(classValuesOf('Magier', prog('test_wizard', { 1: { Cantrips: '3' } }), null, 1)).toBeNull();
   });
 });

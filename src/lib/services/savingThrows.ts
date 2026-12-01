@@ -88,7 +88,7 @@ export function savingThrowNotes(sources: readonly SavingThrowSource[], mods: Ab
   const out: SavingThrowNote[] = [];
   for (const { effect: e } of sources) {
     if (e.kind === 'bonus' || isDeathSave(e)) continue;
-    const when = e.kind === 'situational' ? situationalLabelDe(e) : e.conditionDe?.trim() || e.condition?.trim() || '';
+    const when = situationalLabelDe(e);
     const text = e.kind === 'situational' ? `${sign(resolveSaveBonus(e.value, mods, profBonus))} ${when}` : `Vorteil${when ? ` ${when}` : ''}`;
     const same = out.find((n) => n.text === text);
     if (!same) out.push({ abilities: [...e.abilities], text });

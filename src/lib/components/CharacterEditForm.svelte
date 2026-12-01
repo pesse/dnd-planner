@@ -90,7 +90,7 @@
   const casting = createFormCasting(() => castingInput(form, character.features ?? [], character.spells, abilities.effects));
   const spellRiders = $derived(casting.current ? spellRiderSources(casting.current.state, libs.spellIndex, form.attackRiderSpells) : []);
   const derivedDefenses = $derived(characterDefenses(owned.current ?? [], effectiveProficiencyBonus(form), wornItemsIn(libs.itemIndex, form.inventory)));
-  const attackNotes = $derived(attackFootnoteLines(owned.current ?? [], spellRiders));
+  const attackNotes = $derived(attackFootnoteLines(wornItemsIn(libs.itemIndex, form.inventory), owned.current ?? [], spellRiders));
   const riderChoices = $derived(casting.current ? spellRiderOptions(casting.current.state, libs.spellIndex) : []);
   const spellAttackChoices = $derived(casting.current ? spellAttackOptions(casting.current.state, libs.spellIndex) : []);
   // Scheitert das Laden der Merkmale, rechnen die Angriffe ohne sie, statt den Draft nie zu füllen.

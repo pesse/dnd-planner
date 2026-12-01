@@ -10,7 +10,7 @@ import { classProgressionSchema, type ClassFeature } from '../../src/lib/schemas
 import { featureChoiceGrantSchema } from '../../src/lib/schemas/featureChoice';
 import type { CharacterFeatureEntry, OptionPick } from '../../src/lib/schemas/characterSchema';
 import {
-  poolAllowanceFor, poolPicks, toggleOptionPick, unmetPrerequisite, type OptionPoolOffer,
+  poolAllowanceFor, poolPickLines, poolPicks, toggleOptionPick, unmetPrerequisite, type OptionPoolOffer,
 } from '../../src/lib/services/declaration/optionPool';
 import {
   optionPicksFix, type LegacyLinkLibraries, type LegacyLinkTarget,
@@ -209,5 +209,31 @@ describe('Altbestand: Ledger-Antwort in den Pool heben', () => {
     const { target, fix } = setup([feat]);
     expect(fix).toBeUndefined();
     expect(target.features).toEqual([feat]);
+  });
+});
+
+describe('Anzeige der Pool-Wahl (Bogen und Druck)', () => {
+  const offer: OptionPoolOffer = {
+    featureKey: 'test_pool', titleDe: 'Metamagie', className: 'Zauberer', allowance: 3, level: 5,
+    options: grant({ options: [
+      { value: 'Twinned Spell', labelDe: 'Doppelter Zauber', helpDe: 'Ein [Ziel](rule:target) mehr' },
+      { value: 'Quickened Spell', labelDe: 'Beschleunigter Zauber' },
+    ] }).options,
+    desc: '', descDe: '',
+  };
+
+  it('zeigt nur die Wahl dieses Pools, mit Regeltext als Klartext und den freien Plätzen', () => {
+    const picks: OptionPick[] = [
+      { sourceKey: 'test_pool', value: 'Twinned Spell', valueDe: '' },
+      { sourceKey: 'test_pool', value: 'Quickened Spell', valueDe: 'Beschleunigt' },
+      { sourceKey: 'other_pool', value: 'Agonizing Blast', valueDe: 'Qualvoller Strahl' },
+    ];
+    expect(poolPickLines(picks, offer)).toEqual({
+      lines: [
+        { labelDe: 'Doppelter Zauber', helpDe: 'Ein Ziel mehr' },
+        { labelDe: 'Beschleunigt', helpDe: '' },
+      ],
+      open: 1,
+    });
   });
 });

@@ -8,6 +8,7 @@ import type { OptionPick } from '../../schemas/characterSchema';
 import type { ClassFeature, ClassProgression } from '../../schemas/classProgression';
 import { featuresUpTo, columnValueIn, levelTables, getProgressionByKey } from '../classProgression';
 import { declaredChoicesOfKind, type DeclaredChoiceRef, type DeclaredChoiceSource } from './source';
+import { linkLabels } from '../../utils/text';
 
 /** Ohne Optionen gibt es nichts anzubieten — die Deklaration ist dann unvollständig. */
 export const isOptionPoolRef = (r: DeclaredChoiceRef): boolean =>
@@ -109,6 +110,23 @@ export function chosenPoolOption(f: DeclaredChoiceSource, value: string): Choice
 
 export const poolPicks = (picks: readonly OptionPick[], featureKey: string): OptionPick[] =>
   picks.filter((p) => p.sourceKey === featureKey);
+
+export interface PoolPickLine {
+  labelDe: string;
+  /** Klartext — Regel-Links stehen nur als ihr Text. */
+  helpDe: string;
+}
+
+/** Die Wahl eines Pools, wie Bogen und Druck sie zeigen; `open` = noch freie Plätze. */
+export function poolPickLines(picks: readonly OptionPick[], offer: OptionPoolOffer): { lines: PoolPickLine[]; open: number } {
+  const picked = poolPicks(picks, offer.featureKey);
+  const byValue = new Map(offer.options.map((o) => [o.value, o]));
+  const lines = picked.map((p) => {
+    const opt = byValue.get(p.value);
+    return { labelDe: p.valueDe || opt?.labelDe || p.value, helpDe: linkLabels(opt?.helpDe ?? '').trim() };
+  });
+  return { lines, open: Math.max(0, offer.allowance - picked.length) };
+}
 
 /**
  * Warum die Option nicht wählbar ist, deutsch fürs Anzeigen — `null` = erfüllt. Eine schon

@@ -10,6 +10,7 @@ import { effectiveProficiencyBonus } from './classProgression';
 import { createArmorClassTip } from './armorClassTip.svelte';
 import { createSavingThrows } from './savingThrows.svelte';
 import { createOwnedGrantFeatures } from './ownedGrantFeatures.svelte';
+import { createClassSheetExtras } from './classSheetExtras.svelte';
 import { attackFootnoteLines, declaredAttackEffects } from './attackEffects';
 import { spellAttackSourceOf, spellRiderSources } from './spellAttacks';
 import { totalLevel } from '../schemas/classLevelText';
@@ -76,8 +77,9 @@ export function createCharacterSheetModel(read: () => Character | null, libs: Re
       : [];
   });
   const spellRiders = $derived(spellcasting ? spellRiderSources(spellcasting.state, libs.spellIndex, read()?.attackRiderSpells ?? []) : []);
-  const attackNotes = $derived(attackFootnoteLines(owned.current ?? [], spellRiders));
+  const attackNotes = $derived(attackFootnoteLines(wornItemsIn(libs.itemIndex, read()?.inventory ?? []), owned.current ?? [], spellRiders));
   const checks = $derived(checkSources(owned.current ?? []));
+  const classExtras = createClassSheetExtras(() => read());
   const movement = $derived(owned.current ? characterMovement(owned.current, declaredSpeed(owned.current)?.feet ?? null) : []);
   const saving = createSavingThrows(() => read(), () => libs, () => abilities.resolved, () => owned.current);
   const attackCtx = $derived.by<AttackCalcContext | null>(() => {
@@ -124,6 +126,8 @@ export function createCharacterSheetModel(read: () => Character | null, libs: Re
     get defenses() { return defenses; },
     get attackNotes() { return attackNotes; },
     get checks() { return checks; },
+    get classValues() { return classExtras.values; },
+    get pools() { return classExtras.pools; },
     get movement() { return movement; },
     get saves() { return saving.saves; },
     get auras() { return saving.auras; },

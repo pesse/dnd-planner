@@ -50,6 +50,14 @@ describe('characterAuras', () => {
   it('CHA-Mod unter +1 zählt als +1', () => {
     expect(characterAuras([AURA_OF_PROTECTION], { mods: mods({ cha: -1 }), profBonus: 2 })[0].saveBonus).toBe(1);
   });
+
+  it('zeigt eine Wirkung mit Regel-Link als Klartext', () => {
+    const warding = feature('homebrew_warding', 'Schutzaura', {
+      aura: [{ aura: 'homebrew_warding', effectDe: 'Verbündete sind gegen [Bezauberung](rule:charmed) geschützt' }],
+    });
+    const [aura] = characterAuras([warding], { mods: mods({}), profBonus: 2 });
+    expect(auraLinesDe(aura)).toEqual(['Verbündete sind gegen Bezauberung geschützt (Schutzaura)']);
+  });
 });
 
 describe('savingThrowDerivations', () => {
@@ -109,7 +117,7 @@ describe('savingThrowNotes', () => {
       savingThrow: [{ kind: 'situational', value: { abilityMod: 'Wisdom', min: 0 }, condition: 'in Wild Shape', conditionDe: 'in Tiergestalt', abilities: ['con'] }],
     });
     const poison = (key: string, abilities: string[]) => feature(key, key, {
-      savingThrow: [{ kind: 'advantage', condition: 'poisoned', conditionDe: 'gegen Gift', abilities }],
+      savingThrow: [{ kind: 'advantage', condition: 'poisoned', conditionDe: 'gegen [Gift](rule:poisoned)', abilities }],
     });
     const notes = savingThrowNotes(savingThrowSources([], [moon, poison('a', ['con']), poison('b', ['dex'])], []), mods({ wis: 4 }), 2);
     expect(notes).toEqual([

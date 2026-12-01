@@ -10,8 +10,8 @@ import { loadSpellcasting, type LoadedSpellcasting } from '$lib/services/spellca
 import { groupedSpellcasting, type GroupedSpellcasting } from '$lib/services/spellcasting/grouped';
 import { masteryOffer, type MasteryOffer } from '$lib/services/weaponMastery';
 import { optionPoolOffers, type OptionPoolOffer } from '$lib/services/declaration/optionPool';
-import { effectiveProficiencyBonus, getProgressionByKey, levelColumns, levelTables } from '$lib/services/classProgression';
-import { valueTracks, type ValueTrack } from '$lib/domain/classResources';
+import { effectiveProficiencyBonus } from '$lib/services/classProgression';
+import { loadClassValues, type ClassValues } from '$lib/services/classValues';
 import { resolveResources, type ResolvedResource } from '$lib/services/resources/resolve';
 import { computeAttackBonus, computeAttackDamage } from '$lib/services/attackCalc';
 import {
@@ -54,12 +54,6 @@ export interface PrintAttack {
   effects: AttackFootnote[];
 }
 
-/** Ein Werte-Block trägt seine Klasse, weil zwei Klassen gleichnamige Spalten führen. */
-export interface ClassValues {
-  className: string;
-  tracks: ValueTrack[];
-}
-
 export interface CharacterPrintData {
   character: Character;
   /** Wirksame Attributswerte, samt Gegenständen; `character.abilities` ist der Grundwert. */
@@ -78,7 +72,6 @@ export interface CharacterPrintData {
   acSituational: string[];
   initiativeAdvantage: boolean;
   deathSaveAdvantage: boolean;
-  /** Leer ohne erweiterten Bereich. */
   attackNotes: AttackFootnote[];
   /** Bogen-Schlüssel der Fertigkeiten mit Vorteil ohne Bedingung. */
   skillAdvantage: string[];
@@ -155,21 +148,6 @@ function printAttacks(
   });
 }
 
-async function classValues(c: Character): Promise<ClassValues[]> {
-  const out: ClassValues[] = [];
-  for (const cls of c.classes ?? []) {
-    if (!cls.sourceKey) continue;
-    const prog = await getProgressionByKey(cls.sourceKey).catch(() => null);
-    if (!prog) continue;
-    const sub = cls.subclassKey ? await getProgressionByKey(cls.subclassKey).catch(() => null) : null;
-    // Späterer Eintrag gewinnt, die Kette steht spezifisch zuerst — deshalb rückwärts.
-    const columns = Object.assign({}, ...levelTables(prog, sub).reverse().map((p) => levelColumns(p, cls.level)));
-    const tracks = valueTracks(columns);
-    if (tracks.length) out.push({ className: cls.name || prog.nameDe || prog.name, tracks });
-  }
-  return out;
-}
-
 export async function loadCharacterPrintData(input: PrintDataInput): Promise<CharacterPrintData> {
   const c = input.character;
   const loadedP = input.loaded ? Promise.resolve(input.loaded) : safe(loadSpellcasting(c), null);
@@ -184,7 +162,7 @@ export async function loadCharacterPrintData(input: PrintDataInput): Promise<Cha
     riders,
     safe(masteryOffer(c), { allowance: 0, className: '', meleeOnly: false, weapons: [] } as MasteryOffer),
     safe(optionPoolOffers(c), [] as OptionPoolOffer[]),
-    safe(classValues(c), [] as ClassValues[]),
+    safe(loadClassValues(c), [] as ClassValues[]),
     safe(cardItemInfos(c), [] as CardItem[]),
     safe(loadWornAbilityEffects(c.inventory ?? []), [] as WornAbilityEffect[]),
     safe(riders.then((r) => loadDeclaredAttackEffects(c, r)), undefined),
@@ -218,7 +196,7 @@ export async function loadCharacterPrintData(input: PrintDataInput): Promise<Cha
     character: shown,
     initiativeAdvantage: fallbacks.initiativeAdvantage.length > 0,
     deathSaveAdvantage: deathSaveAdvantage(saveSources).length > 0,
-    attackNotes: attackFootnoteLines(saveInputs.features, spellRiders),
+    attackNotes: attackFootnoteLines(saveInputs.worn, saveInputs.features, spellRiders),
     skillAdvantage: SKILL_DEFS
       .filter((def) => skillCheckEffects(def, checks, { mods, profBonus: effectiveProficiencyBonus(c) }).advantage)
       .map((def) => def.key),

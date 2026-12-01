@@ -7,7 +7,7 @@ import type { WeaponMastery } from '$lib/schemas/vocabulary';
 import { masteryLabel, masteryRuleDe } from '$lib/itemLabels';
 import { coversWeapon, weaponNameSet } from '$lib/services/weaponProficiency';
 import { formatKg, formatTotalWeight, lineWeightKg } from '$lib/utils/inventoryWeight';
-import { poolPicks } from '$lib/services/declaration/optionPool';
+import { poolPickLines } from '$lib/services/declaration/optionPool';
 import { auraLinesDe } from '$lib/services/auras';
 import { defenseWhenDe } from '$lib/services/defenses';
 import { ftToM } from '$lib/itemFormat';
@@ -61,19 +61,13 @@ export function renderDefenses(d: CharacterPrintData): string {
 
 export function renderOptionPools(d: CharacterPrintData, cls = ''): string {
   return d.pools.map((offer) => {
-    const picked = poolPicks(d.character.optionPicks ?? [], offer.featureKey);
-    const byValue = new Map(offer.options.map((o) => [o.value, o]));
-    const lines = picked.map((p) => {
-      const opt = byValue.get(p.value);
-      const help = opt?.helpDe ?? '';
-      return `<div class="pick"><span class="pick-name">${esc(p.valueDe || opt?.labelDe || p.value)}</span>` +
-        (help ? `<div class="pick-help">${esc(help)}</div>` : '') + '</div>';
-    }).join('');
-    const open = Math.max(0, offer.allowance - picked.length);
+    const { lines, open } = poolPickLines(d.character.optionPicks ?? [], offer);
+    const body = lines.map((l) => `<div class="pick"><span class="pick-name">${esc(l.labelDe)}</span>` +
+      (l.helpDe ? `<div class="pick-help">${esc(l.helpDe)}</div>` : '') + '</div>').join('');
     const rest = open ? `<div class="res-label">Offen</div>${writeLines(open)}` : '';
     // Eine einzelne Wahl ließe die zweite Spalte leer.
-    const wide = picked.length + (open ? 1 : 0) > 1 ? ' cols' : '';
-    return block(offer.titleDe, lines + rest, { cls: cls + wide, hint: `max. ${offer.allowance}` });
+    const wide = lines.length + (open ? 1 : 0) > 1 ? ' cols' : '';
+    return block(offer.titleDe, body + rest, { cls: cls + wide, hint: `max. ${offer.allowance}` });
   }).join('');
 }
 

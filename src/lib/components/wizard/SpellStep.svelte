@@ -9,6 +9,7 @@
   import type { SpellInfo } from '../../spellLibrary';
   import SpellPickField from '../SpellPickField.svelte';
   import { textTip } from '../textTip.svelte';
+  import { linkLabels } from '../../utils/text';
 
   let { w, library, v }: {
     w: CharacterWizard;
@@ -110,7 +111,7 @@
   <div class="field">
     <span>
       {choice.featureDe || choice.feature}: {choice.questionDe || choice.question}
-      {#if choice.helpDe}<span class="info" title={choice.helpDe}>ⓘ</span>{/if}
+      {#if choice.helpDe}<span class="info" title={linkLabels(choice.helpDe)}>ⓘ</span>{/if}
     </span>
     <SpellPickField
       title={choice.feature}
