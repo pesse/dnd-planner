@@ -2,11 +2,13 @@
   /** Eine Option einer Zweigwahl; eingeklappt eine Zeile mit allem, was sie bewirkt. */
   import { featureGrantSchema } from '$lib/schemas/grants';
   import type { CastingGrant } from '$lib/schemas/casting';
+  import type { CastingOps } from './DeclarationEditForm.svelte';
   import { optionPrerequisiteSchema, type ChoiceOption } from '$lib/schemas/featureChoice';
   import { isEmptyFeatureGrant } from '$lib/services/declaration/grants';
-  import { optionChips, prerequisiteText, quotasForPick, quotaText } from '$lib/services/declarationSummary';
+  import { optionChips, prerequisiteText, quotasForPick } from '$lib/services/declarationSummary';
   import { confirmAction } from '$lib/stores/confirmDialog';
   import FeatureGrantEditForm from './FeatureGrantEditForm.svelte';
+  import OptionQuotaEditForm from './OptionQuotaEditForm.svelte';
   import JsonFieldEditor from './ui/JsonFieldEditor.svelte';
   import SummaryChips from './ui/SummaryChips.svelte';
 
@@ -22,6 +24,8 @@
     ontoggle,
     onmove,
     onremove,
+    onrename,
+    castingOps,
   }: {
     option: ChoiceOption;
     index: number;
@@ -35,7 +39,18 @@
     ontoggle: () => void;
     onmove: (delta: number) => void;
     onremove: () => void;
+    /** Der Wert ist der Schlüssel von `when.pick` und `prerequisite.options` — beide ziehen mit. */
+    onrename: (from: string, to: string) => void;
+    castingOps: CastingOps | undefined;
   } = $props();
+
+  let valueBeforeEdit = '';
+
+  function onValueInput() {
+    onrename(valueBeforeEdit, option.value);
+    valueBeforeEdit = option.value;
+    onchange();
+  }
 
   /** Richtwert: die Zeile landet so auf dem Charakterbogen. */
   const HELP_MAX = 60;
@@ -90,7 +105,8 @@
     </button>
     <span class="opt-idx">{index + 1}</span>
     {#if open}
-      <input class="ef opt-value" bind:value={option.value} oninput={mark} placeholder="Wert (EN), z.B. Warden" />
+      <input class="ef opt-value" bind:value={option.value} onfocus={() => (valueBeforeEdit = option.value)}
+        oninput={onValueInput} placeholder="Wert (EN), z.B. Warden" />
       <input class="ef opt-label" bind:value={option.labelDe} oninput={mark} placeholder="Anzeige (DE), Zitat" />
     {:else}
       <button type="button" class="opt-head" onclick={ontoggle}>
@@ -140,17 +156,20 @@
     {/each}
     <button class="add-spell" onclick={addSpellRow}>+ Zauber je Stufe</button>
 
-    {#each quotas as q}
-      <div class="ro-line">
-        <span class="ro-label">Zauberwirken</span> {quotaText(q)}
-        <span class="ro-hint">— steht am Merkmal unter „Zauberwirken"</span>
-      </div>
-    {/each}
+    {#if castingOps}
+      {#each quotas as q (q.id)}
+        <OptionQuotaEditForm quota={q} onupdate={(next) => castingOps.update(q.id, next)} onremove={() => castingOps.remove(q.id)} />
+      {/each}
+      <button class="add-spell" onclick={() => castingOps.add(option.value)} disabled={!option.value}
+      title={option.value ? 'Zauber, den diese Option zu wirken erlaubt (mit Wirkweg)' : 'Erst den Wert (EN) eintragen'}>
+      + Zauberwirken für diese Option
+      </button>
+    {/if}
 
     <label class="chk" class:off={!option.grants}>
       <input type="checkbox" checked={!!option.grants} onchange={toggleGrants} />
       Gewährt Mechanik
-      {#if option.grants && isEmptyFeatureGrant(option.grants)}
+      {#if option.grants && isEmptyFeatureGrant(option.grants) && !quotas.length && !option.spells.length}
         <span class="warn">— noch nichts eingetragen</span>
       {/if}
     </label>
@@ -208,7 +227,6 @@
 
   .ro-line { font-size: 0.78rem; color: var(--ink-soft); }
   .ro-label { font-weight: 600; }
-  .ro-hint { font-size: 0.7rem; color: var(--ink-muted); font-style: italic; }
 
   .chk {
     display: inline-flex; align-items: center; gap: 0.25rem;
@@ -229,5 +247,6 @@
     border-radius: 4px; color: var(--ink-soft); cursor: pointer;
     font-family: inherit; font-size: 0.72rem; padding: 0.2rem 0.55rem; margin-top: 0.15rem;
   }
-  .add-spell:hover { border-color: var(--mef-accent, var(--arcane)); color: var(--mef-accent, var(--arcane)); }
+  .add-spell:disabled { opacity: 0.5; cursor: default; }
+  .add-spell:hover:not(:disabled) { border-color: var(--mef-accent, var(--arcane)); color: var(--mef-accent, var(--arcane)); }
 </style>

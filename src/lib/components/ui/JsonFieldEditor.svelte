@@ -3,17 +3,20 @@
    * Roh-JSON eines Deklarationsteils, für den es (noch) kein Formular gibt. Übernommen wird
    * nur, was das Schema annimmt — ein halber Tippstand zerstört so nie die gespeicherte Mechanik.
    */
+  import { onMount, untrack } from 'svelte';
   import type { ZodType } from 'zod';
 
   let {
     label,
     value,
     schema,
+    startOpen = false,
     onapply,
   }: {
     label: string;
     value: unknown;
     schema: ZodType<T>;
+    startOpen?: boolean;
     onapply: (parsed: T) => void;
   } = $props();
 
@@ -21,13 +24,19 @@
   let text = $state('');
   let errors = $state<string[]>([]);
 
-  function toggle(e: Event) {
-    open = (e.currentTarget as HTMLDetailsElement).open;
-    if (open) {
+  onMount(() => {
+    if (startOpen) open = true;
+  });
+
+  // Nur beim Öffnen aus `value` befüllen: ein Neuschreiben bei jeder übernommenen Eingabe
+  // setzte den Cursor zurück und formatierte unter dem Tippen um.
+  $effect(() => {
+    if (!open) return;
+    untrack(() => {
       text = JSON.stringify(value, null, 2);
       errors = [];
-    }
-  }
+    });
+  });
 
   function oninput() {
     let raw: unknown;
@@ -49,7 +58,7 @@
   const rows = $derived(Math.min(24, Math.max(4, text.split('\n').length)));
 </script>
 
-<details class="json" ontoggle={toggle}>
+<details class="json" bind:open>
   <summary>{label}</summary>
   {#if open}
     <textarea class="ef code" {rows} spellcheck="false" bind:value={text} {oninput}></textarea>

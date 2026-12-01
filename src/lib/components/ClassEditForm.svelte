@@ -10,6 +10,7 @@
   import OriginalText from './ui/OriginalText.svelte';
   import LibraryFormHeader from './ui/LibraryFormHeader.svelte';
   import FeatureRow from './ui/FeatureRow.svelte';
+  import MasterDetail from './ui/MasterDetail.svelte';
   import SummaryChips from './ui/SummaryChips.svelte';
   import { declarationChips } from '$lib/services/declarationSummary';
 
@@ -37,9 +38,12 @@
 
   function mark() { onchange(); }
 
+  let selected = $state(0);
+
   function addFeature() {
     const feat: ClassFeature = { key: '', name: '', gainedAt: [], desc: '' };
     klass.features = [...klass.features, feat];
+    selected = klass.features.length - 1;
     onchange();
   }
 
@@ -119,28 +123,35 @@
     Bibliothek bzw. Deklaration statt aus der KI-Deutung der Beschreibung. Ohne Deklaration
     bleibt das Merkmal in der KI-Kette; das ist der Fallback, kein Fehler.
   {/snippet}
-  {#each klass.features as feature, i}
-    <FeatureRow bind:nameDe={feature.nameDe} bind:name={feature.name}
-      namePlaceholder="Merkmal (DE)" removeTitle="Merkmal entfernen"
-      onchange={mark} onremove={() => removeFeature(i)}>
-      {#snippet trail()}
-        <input
-          class="ef feat-levels"
-          value={feature.gainedAt.join(', ')}
-          oninput={(e) => setGainedAt(feature, (e.target as HTMLInputElement).value)}
-          placeholder="Stufen"
-          title="Stufen, z.B. 1, 4, 8"
-        />
-      {/snippet}
-      {#snippet summary()}<SummaryChips chips={declarationChips(feature)} />{/snippet}
-      <DeclarationEditForm bind:feature={klass.features[i]} carrier="class" {onchange} />
-      <textarea class="ef feat-desc" rows={3} bind:value={feature.descDe} oninput={mark} placeholder="Beschreibung (DE)"></textarea>
-      <OriginalText>
-        <textarea class="ef orig-text" rows={3} bind:value={feature.desc} oninput={mark} placeholder="Beschreibung (EN)"></textarea>
-      </OriginalText>
-    </FeatureRow>
-  {/each}
-  <button class="add-feat" onclick={addFeature}>+ Merkmal</button>
+  <MasterDetail items={klass.features} bind:selected addLabel="+ Merkmal" onadd={addFeature}>
+    {#snippet item(feature)}
+      <span class="li-head">
+        <span class="li-name">{feature.nameDe || feature.name || 'Neues Merkmal'}</span>
+        <span class="li-levels">{feature.gainedAt.join(', ')}</span>
+      </span>
+      <SummaryChips chips={declarationChips(feature)} limit={2} />
+    {/snippet}
+    {#snippet detail(feature, i)}
+      <FeatureRow bind:nameDe={feature.nameDe} bind:name={feature.name}
+        namePlaceholder="Merkmal (DE)" removeTitle="Merkmal entfernen"
+        onchange={mark} onremove={() => removeFeature(i)}>
+        {#snippet trail()}
+          <input
+            class="ef feat-levels"
+            value={feature.gainedAt.join(', ')}
+            oninput={(e) => setGainedAt(feature, (e.target as HTMLInputElement).value)}
+            placeholder="Stufen"
+            title="Stufen, z.B. 1, 4, 8"
+          />
+        {/snippet}
+        <DeclarationEditForm bind:feature={klass.features[i]} carrier="class" {onchange} />
+        <textarea class="ef feat-desc" rows={6} bind:value={feature.descDe} oninput={mark} placeholder="Beschreibung (DE)"></textarea>
+        <OriginalText>
+          <textarea class="ef orig-text" rows={3} bind:value={feature.desc} oninput={mark} placeholder="Beschreibung (EN)"></textarea>
+        </OriginalText>
+      </FeatureRow>
+    {/snippet}
+  </MasterDetail>
 </FormSection>
 
 <style>
@@ -152,6 +163,10 @@
     font-size: 0.8rem; color: var(--ink-soft); margin-top: 0.5rem;
   }
   .equip { width: 100%; resize: vertical; line-height: 1.5; font-size: 0.85rem; }
+
+  .li-head { display: flex; align-items: baseline; gap: 0.4rem; min-width: 0; }
+  .li-name { font-weight: 600; font-size: 0.85rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .li-levels { margin-left: auto; font-size: 0.72rem; color: var(--ink-muted); white-space: nowrap; }
 
   .feat-levels { width: 80px; text-align: center; font-size: 0.8rem; }
 

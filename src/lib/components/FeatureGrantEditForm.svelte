@@ -1,19 +1,20 @@
 <script lang="ts">
   /**
-   * Editor der unbedingten Mechanik einer Deklaration; die Übungen übernimmt
-   * `ProficiencyGrantEditForm`, es ist dieselbe Form wie an Klasse und Hintergrund.
+   * Editor der unbedingten Mechanik einer Deklaration: nur die belegten Effekte, weitere über
+   * „+ Effekt". Die Übungen übernimmt `ProficiencyGrantEditForm`, dieselbe Form wie an Klasse
+   * und Hintergrund.
    *
    * „Gewährt überhaupt etwas?" gehört NICHT hierher — das ist die Unterscheidung zwischen
    * fehlendem Feld („nie angesehen") und `{}` („geprüft"), die nur der Aufrufer treffen
    * kann. Diese Komponente bekommt immer ein vorhandenes Objekt.
    */
+  import { SvelteSet } from 'svelte/reactivity';
+  import type { ZodType } from 'zod';
   import { MONSTER_SIZES, MONSTER_SIZE_KEYS, type MonsterSize } from '$lib/schemas/vocabulary';
   import { ABILITY_LABEL_BY_NAME, ABILITY_NAMES, type AbilityName } from '$lib/schemas/abilities';
-  import { type FeatureGrant } from '$lib/schemas/grants';
+  import { featureGrantSchema, type FeatureGrant } from '$lib/schemas/grants';
   import { characterPropertyLabelDe } from '$lib/services/characterProperties';
-  import { featureGrantSchema } from '$lib/schemas/grants';
-  import { filledGrantFields } from '$lib/services/declaration/grants';
-  import { GRANT_FIELD_DE } from '$lib/services/declarationSummary';
+  import { EFFECT_GROUPS, clearGroup, filledGroups, type EffectGroup, type GroupId } from './featureGrant/effectGroups';
   import ProficiencyGrantEditForm from './ProficiencyGrantEditForm.svelte';
   import JsonFieldEditor from './ui/JsonFieldEditor.svelte';
 
@@ -27,29 +28,32 @@
     onchange?: () => void;
   } = $props();
 
-  function mark() {
+  const mark = () => onchange();
+
+  /** Hinzugefügt, aber noch leer — bliebe sonst nach dem ersten Klick unsichtbar. */
+  const added = new SvelteSet<GroupId>();
+  const visible = $derived.by(() => {
+    const filled = filledGroups(grant);
+    return EFFECT_GROUPS.filter((g) => filled.has(g.id) || added.has(g.id));
+  });
+  const addable = $derived(EFFECT_GROUPS.filter((g) => !visible.includes(g)));
+
+  function addGroup(e: Event) {
+    const select = e.target as HTMLSelectElement;
+    if (select.value) added.add(select.value as GroupId);
+    select.value = '';
+  }
+
+  function removeGroup(group: EffectGroup) {
+    clearGroup(grant, group);
+    added.delete(group.id);
     onchange();
   }
 
-  /** Über `keyof FeatureGrant` total: ein neues Feld ohne Formular landet im JSON-Block statt im Nichts. */
-  const HAS_FORM: { [K in keyof FeatureGrant]-?: boolean } = {
-    proficiencies: true, abilities: true, extraCantrips: true, extraPreparedCount: true,
-    perLevel: true, hpMaxBonus: true, halfProficiencySkills: true, properties: true,
-    languages: false, armorClass: false, attack: false, savingThrow: false, aura: false,
-    defenses: false, speeds: false, senses: false, initiative: false, checks: false,
-    criticalHit: false, attunementLimit: false,
-  };
-  const JSON_FIELDS = (Object.keys(HAS_FORM) as (keyof FeatureGrant)[]).filter((k) => !HAS_FORM[k]);
-  const jsonSchema = featureGrantSchema.pick(
-    Object.fromEntries(JSON_FIELDS.map((k) => [k, true])) as { [K in keyof FeatureGrant]?: true },
-  );
+  const fieldSchema = (group: EffectGroup) => featureGrantSchema.shape[group.fields[0]] as unknown as ZodType<unknown>;
 
-  const jsonFilled = $derived(filledGrantFields(grant).filter((k) => !HAS_FORM[k]));
-  // Nur belegte Felder: die übrigen füllt das Schema beim Übernehmen mit ihrer Vorgabe.
-  const jsonValue = $derived(Object.fromEntries(jsonFilled.map((k) => [k, grant[k]])));
-
-  function applyJson(parsed: Partial<FeatureGrant>) {
-    for (const k of JSON_FIELDS) (grant as Record<string, unknown>)[k] = parsed[k];
+  function applyField(group: EffectGroup, value: unknown) {
+    (grant as Record<string, unknown>)[group.fields[0]] = value;
     onchange();
   }
 
@@ -60,9 +64,23 @@
     onchange();
   }
 
+  const positiveOrUndefined = (value: string, min: number): number | undefined => {
+    const n = parseInt(value, 10);
+    return Number.isFinite(n) && n >= min ? n : undefined;
+  };
+
   function setSpeed(value: string) {
-    const feet = parseInt(value, 10);
-    grant.properties.speedFeet = Number.isFinite(feet) && feet > 0 ? feet : undefined;
+    grant.properties.speedFeet = positiveOrUndefined(value, 1);
+    onchange();
+  }
+
+  function setCritical(value: string) {
+    grant.criticalHit = positiveOrUndefined(value, 2);
+    onchange();
+  }
+
+  function setAttunement(value: string) {
+    grant.attunementLimit = positiveOrUndefined(value, 4);
     onchange();
   }
 
@@ -85,91 +103,129 @@
     grant.abilities = grant.abilities.map((a) => ({ ...a, max }));
     onchange();
   }
+
+  // DEUTSCH: Sprachen haben kein Vokabular, der Wert steht so auf dem Bogen.
+  let languagesText = $state(grant.languages.join('; '));
+
+  function onLanguagesInput() {
+    grant.languages = languagesText.split(';').map((s) => s.trim()).filter(Boolean);
+    onchange();
+  }
 </script>
 
 <div class="grant-block">
-  <div class="num-row">
-    <label class="lbl-inline" title="Zusätzlich FREI wählbare Zaubertricks">Zaubertricks +
-      <input class="ef num" type="number" min="0" bind:value={grant.extraCantrips} oninput={mark} />
-    </label>
-    <label class="lbl-inline" title="Zusätzlich vorbereitbare Zauber über die Stufentabelle hinaus">Vorbereitet +
-      <input class="ef num" type="number" min="0" bind:value={grant.extraPreparedCount} oninput={mark} />
-    </label>
-    <label class="lbl-inline" title="Zunahme des TP-Maximums JE Charakterstufe (Zwergische Zähigkeit +1, Zäh +2)">TP je Stufe +
-      <input class="ef num" type="number" min="0" bind:value={grant.perLevel.hpMax} oninput={mark} />
-    </label>
-    <label class="lbl-inline" title="Fester Zuschlag zum TP-Maximum, einmal statt je Stufe (Gabe der Standhaftigkeit +40)">TP +
-      <input class="ef num" type="number" min="0" bind:value={grant.hpMaxBonus} oninput={mark} />
-    </label>
-    <label class="lbl-inline" title="Halber Übungsbonus auf Fertigkeitswürfe ohne Übung">
-      <input type="checkbox" bind:checked={grant.halfProficiencySkills} onchange={mark} /> Alleskönner
-    </label>
-  </div>
+  {#each visible as group (group.id)}
+    <div class="effect">
+      <div class="effect-head">
+        <span class="effect-title">{group.label}</span>
+        <button type="button" class="effect-del" onclick={() => removeGroup(group)} title="Effekt entfernen">×</button>
+      </div>
 
-  <div class="sub-title">Grundeigenschaften</div>
-  <div class="num-row">
-    <label class="lbl-inline" title="Größenkategorie, die dieses Merkmal FESTLEGT. Zur Wahl gestellt wird sie über „Gewährt Wahl“ → Grundeigenschaft.">
-      {characterPropertyLabelDe('size')}
-      <select class="ef sel" value={grant.properties.size ?? ''} onchange={(e) => setSize((e.target as HTMLSelectElement).value)}>
-        <option value="">—</option>
-        {#each MONSTER_SIZE_KEYS as size}
-          <option value={size}>{MONSTER_SIZES[size]}</option>
-        {/each}
-      </select>
-    </label>
-    <label class="lbl-inline" title="Grundbewegungsrate in Fuß (Regeltext-Einheit); der Bogen zeigt Meter.">
-      {characterPropertyLabelDe('speedFeet')} (ft)
-      <input
-        class="ef num" type="number" min="0" step="5"
-        value={grant.properties.speedFeet ?? ''}
-        oninput={(e) => setSpeed((e.target as HTMLInputElement).value)}
-      />
-    </label>
-  </div>
+      {#if group.json}
+        <JsonFieldEditor label="JSON ({group.fields[0]})" value={grant[group.fields[0]]}
+          schema={fieldSchema(group)} startOpen onapply={(v) => applyField(group, v)} />
+      {:else if group.id === 'proficiencies'}
+        <ProficiencyGrantEditForm bind:grant={grant.proficiencies} {scope} {onchange} />
+      {:else if group.id === 'languages'}
+        <input class="ef" bind:value={languagesText} oninput={onLanguagesInput} placeholder="Deutsch, Semikolon-getrennt — z.B. Druidisch; Elfisch" />
+      {:else if group.id === 'abilities'}
+        <div class="num-row">
+          {#each ABILITY_NAMES as ability}
+            <label class="lbl-inline">{ABILITY_LABEL_BY_NAME[ability]} +
+              <input class="ef num" type="number" min="0" value={amountOf(ability)}
+                oninput={(e) => setAmount(ability, (e.target as HTMLInputElement).value)} />
+            </label>
+          {/each}
+          <label class="lbl-inline" title="Obergrenze aus dem Regeltext; Epische Segen nennen 30.">Höchstens
+            <input class="ef num" type="number" min="1" value={abilityMax}
+              oninput={(e) => setAbilityMax((e.target as HTMLInputElement).value)} />
+          </label>
+        </div>
+      {:else if group.id === 'spells'}
+        <div class="num-row">
+          <label class="lbl-inline" title="Zusätzlich FREI wählbare Zaubertricks">Zaubertricks +
+            <input class="ef num" type="number" min="0" bind:value={grant.extraCantrips} oninput={mark} />
+          </label>
+          <label class="lbl-inline" title="Zusätzlich vorbereitbare Zauber über die Stufentabelle hinaus">Vorbereitet +
+            <input class="ef num" type="number" min="0" bind:value={grant.extraPreparedCount} oninput={mark} />
+          </label>
+        </div>
+      {:else if group.id === 'hp'}
+        <div class="num-row">
+          <label class="lbl-inline" title="Zunahme des TP-Maximums JE Charakterstufe (Zwergische Zähigkeit +1, Zäh +2)">TP je Stufe +
+            <input class="ef num" type="number" min="0" bind:value={grant.perLevel.hpMax} oninput={mark} />
+          </label>
+          <label class="lbl-inline" title="Fester Zuschlag zum TP-Maximum, einmal statt je Stufe (Gabe der Standhaftigkeit +40)">TP +
+            <input class="ef num" type="number" min="0" bind:value={grant.hpMaxBonus} oninput={mark} />
+          </label>
+        </div>
+      {:else if group.id === 'halfProficiencySkills'}
+        <label class="lbl-inline">
+          <input type="checkbox" bind:checked={grant.halfProficiencySkills} onchange={mark} />
+          Halber Übungsbonus auf Fertigkeitswürfe ohne Übung
+        </label>
+      {:else if group.id === 'properties'}
+        <div class="num-row">
+          <label class="lbl-inline" title="Größenkategorie, die dieses Merkmal FESTLEGT. Zur Wahl gestellt wird sie über „Gewährt Wahl“ → Grundeigenschaft.">
+            {characterPropertyLabelDe('size')}
+            <select class="ef sel" value={grant.properties.size ?? ''} onchange={(e) => setSize((e.target as HTMLSelectElement).value)}>
+              <option value="">—</option>
+              {#each MONSTER_SIZE_KEYS as size}
+                <option value={size}>{MONSTER_SIZES[size]}</option>
+              {/each}
+            </select>
+          </label>
+          <label class="lbl-inline" title="Grundbewegungsrate in Fuß (Regeltext-Einheit); der Bogen zeigt Meter.">
+            {characterPropertyLabelDe('speedFeet')} (ft)
+            <input class="ef num" type="number" min="0" step="5" value={grant.properties.speedFeet ?? ''}
+              oninput={(e) => setSpeed((e.target as HTMLInputElement).value)} />
+          </label>
+        </div>
+      {:else if group.id === 'criticalHit'}
+        <label class="lbl-inline" title="Kleinster W20-Wurf, der kritisch trifft (Verbesserter kritischer Treffer: 19)">Kritisch ab
+          <input class="ef num" type="number" min="2" max="19" value={grant.criticalHit ?? ''}
+            oninput={(e) => setCritical((e.target as HTMLInputElement).value)} />
+        </label>
+      {:else if group.id === 'attunementLimit'}
+        <label class="lbl-inline" title="Wie viele magische Gegenstände zugleich eingestimmt sein dürfen, statt drei">Einstimmungen
+          <input class="ef num" type="number" min="4" value={grant.attunementLimit ?? ''}
+            oninput={(e) => setAttunement((e.target as HTMLInputElement).value)} />
+        </label>
+      {/if}
+    </div>
+  {/each}
 
-  <div class="sub-title">Attributserhöhung</div>
-  <div class="num-row">
-    {#each ABILITY_NAMES as ability}
-      <label class="lbl-inline">{ABILITY_LABEL_BY_NAME[ability]} +
-        <input
-          class="ef num" type="number" min="0"
-          value={amountOf(ability)}
-          oninput={(e) => setAmount(ability, (e.target as HTMLInputElement).value)}
-        />
-      </label>
-    {/each}
-    <label class="lbl-inline" title="Obergrenze aus dem Regeltext; Epische Segen nennen 30.">Höchstens
-      <input
-        class="ef num" type="number" min="1"
-        value={abilityMax}
-        oninput={(e) => setAbilityMax((e.target as HTMLInputElement).value)}
-      />
-    </label>
-  </div>
-
-  <div class="sub-title">Übungen</div>
-  <ProficiencyGrantEditForm bind:grant={grant.proficiencies} {scope} {onchange} />
-
-  <div class="sub-title">Weitere Effekte</div>
-  <div class="more">
-    {#if jsonFilled.length}
-      {jsonFilled.map((k) => GRANT_FIELD_DE[k]).join(' · ')}
-    {:else}
-      <span class="none">keine — Schlüssel: {JSON_FIELDS.join(', ')}</span>
-    {/if}
-  </div>
-  <JsonFieldEditor label="Weitere Effekte als JSON bearbeiten" value={jsonValue} schema={jsonSchema} onapply={applyJson} />
+  {#if addable.length}
+    <select class="ef add-effect" onchange={addGroup}>
+      <option value="">+ Effekt hinzufügen …</option>
+      {#each addable as group}
+        <option value={group.id}>{group.label}{group.json ? ' (JSON)' : ''}</option>
+      {/each}
+    </select>
+  {/if}
 </div>
 
 <style>
   .num { width: 56px; text-align: center; }
-  .more { font-size: 0.8rem; color: var(--green); }
-  .none { color: var(--ink-muted); font-style: italic; font-size: 0.75rem; }
 
-  .grant-block { display: flex; flex-direction: column; gap: 0.3rem; }
+  .grant-block { display: flex; flex-direction: column; gap: 0.35rem; }
   .num-row { display: flex; flex-wrap: wrap; gap: 0.7rem; }
-  .sub-title {
-    font-size: 0.78rem; font-weight: 700; color: var(--ink-soft);
-    text-transform: uppercase; letter-spacing: 0.04em; margin-top: 0.45rem;
+
+  .effect {
+    border: 1px solid var(--surface); border-radius: 4px;
+    padding: 0.3rem 0.5rem 0.45rem; background: var(--bg-raised);
+    display: flex; flex-direction: column; gap: 0.25rem;
   }
+  .effect-head { display: flex; align-items: center; }
+  .effect-title {
+    font-size: 0.75rem; font-weight: 700; color: var(--ink-soft);
+    text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .effect-del {
+    margin-left: auto; background: none; border: none; cursor: pointer;
+    color: var(--ink-muted); font-size: 1rem; line-height: 1;
+  }
+  .effect-del:hover { color: var(--danger); }
+
+  .add-effect { align-self: flex-start; width: auto; font-size: 0.78rem; cursor: pointer; color: var(--ink-soft); }
 </style>

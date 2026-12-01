@@ -1,9 +1,17 @@
 <script module lang="ts">
   import { type FeatureChoiceGrant } from '$lib/schemas/featureChoice';
   import { type FeatureGrant, type SpellGrant } from '$lib/schemas/grants';
-  import { type CastingGrant } from '$lib/schemas/casting';
+  import { type CastingGrant, type Quota } from '$lib/schemas/casting';
   import { type ResourceGrant } from '$lib/schemas/resource';
   export { kindOptions, type DeclarationCarrier } from './FeatureChoiceEditForm.svelte';
+
+  /** Änderungen am Zauberwirken, die von einer Option ausgehen; geschrieben wird nur hier. */
+  export interface CastingOps {
+    add(pick: string): void;
+    remove(id: string): void;
+    rename(from: string, to: string): void;
+    update(id: string, next: Quota): void;
+  }
 
   export interface DeclarationTarget {
     grants?: FeatureGrant;
@@ -27,7 +35,7 @@
    * LISTE die geprüfte Form.
    */
   import { featureGrantSchema, spellGrantSchema } from '$lib/schemas/grants';
-  import { castingGrantSchema } from '$lib/schemas/casting';
+  import { castingGrantSchema, quotaSchema } from '$lib/schemas/casting';
   import { resourceGrantSchema } from '$lib/schemas/resource';
   import { isEmptyFeatureGrant } from '$lib/services/declaration/grants';
   import { castingChips, resourceChips } from '$lib/services/declarationSummary';
@@ -112,6 +120,29 @@
     feature.aiInterpretsRest = on || undefined;
     onchange();
   };
+  const castingOps: CastingOps = {
+    add(pick) {
+      const c = (feature.grantsCasting ??= castingGrantSchema.parse({}));
+      const base = `pick-${pick.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+      let id = base;
+      for (let n = 2; c.quotas.some((q) => q.id === id); n++) id = `${base}-${n}`;
+      c.quotas = [...c.quotas, quotaSchema.parse({ id, when: { pick }, pool: { names: [] }, cast: [{ kind: 'at-will' }] })];
+      onchange();
+    },
+    remove(id) {
+      if (!feature.grantsCasting) return;
+      feature.grantsCasting.quotas = feature.grantsCasting.quotas.filter((q) => q.id !== id);
+      onchange();
+    },
+    rename(from, to) {
+      for (const q of feature.grantsCasting?.quotas ?? []) if (q.when?.pick === from) q.when.pick = to;
+    },
+    update(id, next) {
+      if (!feature.grantsCasting) return;
+      feature.grantsCasting.quotas = feature.grantsCasting.quotas.map((q) => (q.id === id ? next : q));
+      onchange();
+    },
+  };
   function applyCasting(c: CastingGrant) {
     feature.grantsCasting = c;
     onchange();
@@ -139,6 +170,7 @@
         bind:grant={feature.grantsChoice[i]}
         {carrier}
         casting={feature.grantsCasting}
+        {castingOps}
         {scope}
         {onchange}
         onremove={() => removeChoice(i)}

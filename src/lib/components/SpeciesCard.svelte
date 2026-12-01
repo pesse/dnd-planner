@@ -7,7 +7,7 @@
   import SpeciesCardView from './libraryView/SpeciesCardView.svelte';
   import EntryArtTab from './libraryView/EntryArtTab.svelte';
   import EntryArtStage from './libraryView/EntryArtStage.svelte';
-  import CardEditWrap from './ui/CardEditWrap.svelte';
+  import CardEditWrap, { WIDE_TAB } from './ui/CardEditWrap.svelte';
   import CardTools from './ui/CardTools.svelte';
   import TranslateModal from './TranslateModal.svelte';
   import { translateRule } from '$lib/services/aiActions/translateAction';
@@ -68,7 +68,7 @@
     onsavejson={(json) => ed.saveJson(json)}
     getJson={() => draft ? JSON.stringify(draft, null, 2) : ed.lastSavedContent}
     extraTabs={[{ id: 'images', label: 'Bilder' }]}
-    style="--ep-accent: var(--green)"
+    style="--ep-accent: var(--green){ed.tab === 'bearbeiten' ? WIDE_TAB : ''}"
   >
     {#snippet karte()}
       <EntryArtStage kind="species" entryKey={draft!.key ?? ''}>
@@ -78,7 +78,7 @@
 
     {#snippet bearbeiten()}
       {#if ed.draft}
-        <CardEditWrap accent="var(--green)">
+        <CardEditWrap accent="var(--green)" wide>
           {#if coverage.total}<DeclarationBadge badge={declBadge} hint />{/if}
           <SpeciesEditForm bind:species={ed.draft} />
         </CardEditWrap>

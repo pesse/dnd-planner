@@ -6,6 +6,7 @@
   import OriginalText from './ui/OriginalText.svelte';
   import LibraryFormHeader from './ui/LibraryFormHeader.svelte';
   import FeatureRow from './ui/FeatureRow.svelte';
+  import MasterDetail from './ui/MasterDetail.svelte';
   import SummaryChips from './ui/SummaryChips.svelte';
   import { declarationChips } from '$lib/services/declarationSummary';
 
@@ -19,9 +20,12 @@
 
   function mark() { onchange(); }
 
+  let selected = $state(0);
+
   function addTrait() {
     const trait: Trait = { key: '', name: '', desc: '' };
     species.traits = [...species.traits, trait];
+    selected = species.traits.length - 1;
     onchange();
   }
 
@@ -54,34 +58,43 @@
 
 <!-- Merkmale -->
 <FormSection title="Merkmale">
-  {#each species.traits as trait, i}
-    <FeatureRow bind:nameDe={trait.nameDe} bind:name={trait.name}
-      namePlaceholder="Merkmal (DE)" removeTitle="Merkmal entfernen"
-      onchange={mark} onremove={() => removeTrait(i)}>
-      {#snippet trail()}
-        <input
-          class="ef feat-levels"
-          type="number" min="1" max="20"
-          value={trait.gainedAt ?? ''}
-          oninput={(e) => setGainedAt(trait, (e.target as HTMLInputElement).value)}
-          placeholder="ab Stufe"
-          title="Charakterstufe, ab der das Merkmal gilt — leer = ab Stufe 1"
-        />
-      {/snippet}
-      {#snippet summary()}<SummaryChips chips={declarationChips(trait)} />{/snippet}
-      <textarea class="ef feat-desc" rows={3} bind:value={trait.descDe} oninput={mark} placeholder="Beschreibung (DE)"></textarea>
-      {#if trait.desc}
-        <OriginalText text={trait.desc} />
-      {/if}
-      <!-- Die drei Deklarationen. Ohne Deklaration bleibt das Merkmal in der KI-Kette —
-           das ist der Fallback, kein Fehler. -->
-      <DeclarationEditForm bind:feature={species.traits[i]} scope="skills" {onchange} />
-    </FeatureRow>
-  {/each}
-  <button class="add-feat" onclick={addTrait}>+ Merkmal</button>
+  <MasterDetail items={species.traits} bind:selected addLabel="+ Merkmal" onadd={addTrait}>
+    {#snippet item(trait)}
+      <span class="li-head">
+        <span class="li-name">{trait.nameDe || trait.name || 'Neues Merkmal'}</span>
+        {#if trait.gainedAt}<span class="li-levels">ab {trait.gainedAt}</span>{/if}
+      </span>
+      <SummaryChips chips={declarationChips(trait)} limit={2} />
+    {/snippet}
+    {#snippet detail(trait, i)}
+      <FeatureRow bind:nameDe={trait.nameDe} bind:name={trait.name}
+        namePlaceholder="Merkmal (DE)" removeTitle="Merkmal entfernen"
+        onchange={mark} onremove={() => removeTrait(i)}>
+        {#snippet trail()}
+          <input
+            class="ef feat-levels"
+            type="number" min="1" max="20"
+            value={trait.gainedAt ?? ''}
+            oninput={(e) => setGainedAt(trait, (e.target as HTMLInputElement).value)}
+            placeholder="ab Stufe"
+            title="Charakterstufe, ab der das Merkmal gilt — leer = ab Stufe 1"
+          />
+        {/snippet}
+        <!-- Ohne Deklaration bleibt das Merkmal in der KI-Kette — das ist der Fallback, kein Fehler. -->
+        <DeclarationEditForm bind:feature={species.traits[i]} scope="skills" {onchange} />
+        <textarea class="ef feat-desc" rows={6} bind:value={trait.descDe} oninput={mark} placeholder="Beschreibung (DE)"></textarea>
+        {#if trait.desc}
+          <OriginalText text={trait.desc} />
+        {/if}
+      </FeatureRow>
+    {/snippet}
+  </MasterDetail>
 </FormSection>
 
 <style>
   .med { width: 130px; }
+  .li-head { display: flex; align-items: baseline; gap: 0.4rem; min-width: 0; }
+  .li-name { font-weight: 600; font-size: 0.85rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .li-levels { margin-left: auto; font-size: 0.72rem; color: var(--ink-muted); white-space: nowrap; }
   .feat-levels { width: 80px; text-align: center; font-size: 0.8rem; }
 </style>

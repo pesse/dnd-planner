@@ -32,6 +32,7 @@
   /** EINE Wahl eines Merkmals; die Liste darüber führt `DeclarationEditForm`. */
   import { ABILITY_LABEL_BY_NAME, ABILITY_NAMES, type AbilityName } from '$lib/schemas/abilities';
   import type { CastingGrant } from '$lib/schemas/casting';
+  import type { CastingOps } from './DeclarationEditForm.svelte';
   import CharacterPropertyEditForm from './CharacterPropertyEditForm.svelte';
   import ChoiceOptionEditForm from './ChoiceOptionEditForm.svelte';
   import SpellAccessEditForm from './SpellAccessEditForm.svelte';
@@ -40,12 +41,14 @@
     grant = $bindable<FeatureChoiceGrant>(),
     carrier = 'feature',
     casting,
+    castingOps,
     scope = 'full',
     onchange = () => void 0,
     onremove,
   }: {
     grant: FeatureChoiceGrant;
     casting?: CastingGrant;
+    castingOps?: CastingOps;
     carrier?: DeclarationCarrier;
     scope?: 'full' | 'skills';
     onchange?: () => void;
@@ -193,7 +196,7 @@
   </div>
 
   {#if kind === 'optionList' || kind === 'optionPool'}
-    <ChoiceOptionEditForm bind:options={grant.options} pool={kind === 'optionPool'} {casting} {scope} {onchange} />
+    <ChoiceOptionEditForm bind:options={grant.options} pool={kind === 'optionPool'} {casting} {castingOps} {scope} {onchange} />
   {/if}
 
   {#if kind === 'spellAccess'}

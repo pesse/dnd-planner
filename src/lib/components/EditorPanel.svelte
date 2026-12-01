@@ -172,7 +172,7 @@
     display: flex;
     align-items: center;
     width: 100%;
-    max-width: 560px;
+    max-width: var(--ep-width, 560px);
     border-bottom: 1px solid var(--surface);
     margin-bottom: 0.25rem;
   }
@@ -211,7 +211,7 @@
     border-radius: 4px;
     padding: 0.4rem 0.75rem;
     width: 100%;
-    max-width: 560px;
+    max-width: var(--ep-width, 560px);
   }
 
   .save-error { flex: 1; color: var(--danger); font-size: 0.8rem; }

@@ -11,6 +11,7 @@
    */
   import { SvelteSet } from 'svelte/reactivity';
   import type { CastingGrant } from '$lib/schemas/casting';
+  import type { CastingOps } from './DeclarationEditForm.svelte';
   import { type ChoiceOption } from '$lib/schemas/featureChoice';
   import ChoiceOptionRow from './ChoiceOptionRow.svelte';
 
@@ -18,6 +19,7 @@
     options = $bindable<ChoiceOption[]>(),
     pool = false,
     casting,
+    castingOps,
     scope = 'full',
     onchange = () => void 0,
   }: {
@@ -26,6 +28,7 @@
     pool?: boolean;
     /** Das Zauberwirken des Merkmals; seine `when.pick`-Kontingente gehören zu den Optionen. */
     casting?: CastingGrant;
+    castingOps?: CastingOps;
     scope?: 'full' | 'skills';
     onchange?: () => void;
   } = $props();
@@ -58,6 +61,15 @@
     opened.delete(options[i]);
     options = options.filter((_, idx) => idx !== i);
     onchange();
+  }
+
+  function renamePick(from: string, to: string) {
+    if (!from || from === to) return;
+    castingOps?.rename(from, to);
+    for (const o of options) {
+      const pre = o.prerequisite;
+      if (pre?.options?.includes(from)) pre.options = pre.options.map((x) => (x === from ? to : x));
+    }
   }
 
   function moveOption(i: number, delta: number) {
@@ -105,6 +117,8 @@
       ontoggle={() => toggle(option)}
       onmove={(d) => moveOption(i, d)}
       onremove={() => removeOption(i)}
+      onrename={renamePick}
+      {castingOps}
     />
   {/each}
 

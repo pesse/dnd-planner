@@ -7,7 +7,7 @@
   import ClassCardView from './libraryView/ClassCardView.svelte';
   import EntryArtTab from './libraryView/EntryArtTab.svelte';
   import EntryArtStage from './libraryView/EntryArtStage.svelte';
-  import CardEditWrap from './ui/CardEditWrap.svelte';
+  import CardEditWrap, { WIDE_TAB } from './ui/CardEditWrap.svelte';
   import CardTools from './ui/CardTools.svelte';
   import TranslateModal from './TranslateModal.svelte';
   import { translateRule } from '$lib/services/aiActions/translateAction';
@@ -68,7 +68,7 @@
     onsavejson={(json) => ed.saveJson(json)}
     getJson={() => draft ? JSON.stringify(draft, null, 2) : ed.lastSavedContent}
     extraTabs={[{ id: 'images', label: 'Bilder' }]}
-    style="--ep-accent: var(--copper)"
+    style="--ep-accent: var(--copper){ed.tab === 'bearbeiten' ? WIDE_TAB : ''}"
   >
     {#snippet karte()}
       <EntryArtStage kind={draft!.subclassOf ? 'subclass' : 'class'} entryKey={draft!.key} parentKey={draft!.subclassOf}>
@@ -78,7 +78,7 @@
 
     {#snippet bearbeiten()}
       {#if ed.draft}
-        <CardEditWrap accent="var(--copper)">
+        <CardEditWrap accent="var(--copper)" wide>
           {#if coverage.total}<DeclarationBadge badge={declBadge} hint />{/if}
           <ClassEditForm bind:klass={ed.draft} />
         </CardEditWrap>
