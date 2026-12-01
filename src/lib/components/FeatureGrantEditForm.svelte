@@ -136,7 +136,7 @@
       </div>
 
       {#if group.json}
-        <SchemaField schema={fieldSchema(group)} value={grant[group.fields[0]]} onchange={(v) => applyField(group, v)} />
+        <SchemaField schema={fieldSchema(group)} title={group.label} value={grant[group.fields[0]]} onchange={(v) => applyField(group, v)} />
       {:else if group.id === 'proficiencies'}
         <ProficiencyGrantEditForm bind:grant={grant.proficiencies} {scope} {onchange} />
       {:else if group.id === 'languages'}

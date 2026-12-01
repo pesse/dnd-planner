@@ -112,7 +112,10 @@ export function runStartupTasks(): () => void {
   // Bilder kommen auch ohne Bibliotheks-Update neu in den Vault, etwa beim Entwickeln.
   onIdle(() => void announceFixedImageMarks());
 
+  // Der Toast zeigt nur die Meldung; ohne Stack im Log ist ein Fehler aus dem Feld nicht zu orten.
+  const logStack = (err: unknown) => { if (err instanceof Error && err.stack) appLog('error', err.stack); };
   function onError(e: ErrorEvent) {
+    logStack(e.error);
     pushError(e.message || String(e));
   }
   function onUnhandled(e: PromiseRejectionEvent) {
@@ -121,6 +124,7 @@ export function runStartupTasks(): () => void {
       e.preventDefault();
       return;
     }
+    logStack(e.reason);
     pushError(msg);
   }
 

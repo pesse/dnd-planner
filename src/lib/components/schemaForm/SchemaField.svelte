@@ -7,7 +7,7 @@
   import Self from './SchemaField.svelte';
   import { initialValue, nodeOf, switchVariant, unwrap, variantIndex } from './introspect';
   import Modal from '../ui/Modal.svelte';
-  import { RECORD_KEYS, fieldLabel, summaryOf, valueLabel, variantLabel } from './labels';
+  import { MULTILINE, RECORD_KEYS, fieldLabel, summaryOf, valueLabel, variantLabel } from './labels';
 
   let {
     schema,
@@ -16,6 +16,7 @@
     name = '',
     hide = [],
     popups = true,
+    title = '',
   }: {
     schema: ZodType;
     value: unknown;
@@ -26,6 +27,8 @@
     hide?: string[];
     /** Listeneinträge mit eigenen Feldern als Zeile, bearbeitet im Dialog; im Dialog selbst aus. */
     popups?: boolean;
+    /** Name der Liste, wenn der Aufrufer die Überschrift selbst zeichnet (Effektgruppen). */
+    title?: string;
   } = $props();
 
   let editing = $state<number | null>(null);
@@ -33,6 +36,7 @@
   const u = $derived(unwrap(schema));
   const node = $derived(nodeOf(u.inner));
   const label = $derived(name ? fieldLabel(name) : '');
+  const listLabel = $derived(label || title);
   const compound = $derived(['object', 'array', 'record'].includes(node.kind) ||
     (node.kind === 'union' && !!node.discriminator));
   const obj = $derived((value ?? {}) as Record<string, unknown>);
@@ -92,10 +96,24 @@
     onchange(next.length > 1 ? next : next.length ? next[0] : u.optional ? undefined : value);
   };
   const variant = $derived(node.kind === 'union' ? variantIndex(node.options, value, node.discriminator) : 0);
+  /** Trägt die Variante nur ein Feld, nennt schon die Auswahl darüber seinen Namen. */
+  const soleField = $derived.by((): [string, ZodType] | null => {
+    if (node.kind !== 'union' || node.discriminator || !node.options[variant]) return null;
+    const v = nodeOf(unwrap(node.options[variant]).inner);
+    return v.kind === 'object' && v.fields.length === 1 ? v.fields[0] : null;
+  });
+  function itemTitle(i: number): string {
+    const n = list.length > 1 ? ` ${i + 1}` : '';
+    const item = itemNode?.kind === 'union' ? itemNode : null;
+    const kind = item ? `: ${variantLabel(item.options[variantIndex(item.options, list[i], item.discriminator)], item.discriminator)}` : '';
+    return `${listLabel || 'Eintrag'}${n}${kind}`;
+  }
 </script>
 
 {#snippet scalar()}
-  {#if node.kind === 'string'}
+  {#if node.kind === 'string' && MULTILINE.has(name)}
+    <textarea class="ef multi" rows="1" value={(value as string) ?? ''} oninput={readText}></textarea>
+  {:else if node.kind === 'string'}
     <input class="ef" value={(value as string) ?? ''} oninput={readText} />
   {:else if node.kind === 'number'}
     <input class="ef num" type="number" min={node.min} max={node.max} value={value ?? ''} oninput={readNumber} />
@@ -130,6 +148,12 @@
           onchange={(e) => togglePicked(v, (e.target as HTMLInputElement).checked)} />{valueLabel(v)}</label>
       {/each}
     </div>
+  {:else if node.kind === 'union' && node.discriminator && node.options[variant]}
+    <div class="sf-row"><span class="sf-label">Art</span><span class="sf-ctl">{@render variantSelect()}</span></div>
+    <Self schema={node.options[variant]} {value} {onchange} {popups} hide={[node.discriminator]} />
+  {:else if soleField}
+    {@render variantSelect()}
+    <Self schema={soleField[1]} value={obj[soleField[0]]} onchange={(v) => setField(soleField[0], v)} {popups} />
   {:else if node.kind === 'union' && node.options[variant]}
     {@render variantSelect()}
     <Self schema={node.options[variant]} {value} {onchange} {popups} hide={node.discriminator ? [node.discriminator] : []} />
@@ -160,10 +184,10 @@
     <button type="button" class="sf-add" onclick={() => {
       onchange([...list, initialValue(node.item)]);
       if (boxed && popups) editing = list.length;
-    }}>+ {label || 'hinzufügen'}</button>
+    }}>+ {listLabel || 'hinzufügen'}</button>
     {#if editing !== null && list[editing] !== undefined}
       {@const i = editing}
-      <Modal title={`${label || 'Eintrag'} ${i + 1}`} draggable={false} width="min(720px, 94vw)" onclose={() => (editing = null)}>
+      <Modal title={itemTitle(i)} draggable={false} width="min(720px, 94vw)" onclose={() => (editing = null)}>
         <Self schema={node.item} value={list[i]} onchange={(v) => setItem(i, v)} popups={false} />
         <div class="sf-done"><button type="button" class="sf-add" onclick={() => (editing = null)}>Fertig</button></div>
       </Modal>
@@ -231,6 +255,7 @@
   .sf-obj { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; flex: 1; }
   .sf-row { display: grid; grid-template-columns: 11rem 1fr; align-items: start; gap: 0.5rem; font-size: 0.78rem; }
   .sf-label { color: var(--ink-soft); padding-top: 0.2rem; }
+  .sf-obj > :global(.sf-add), .sf-obj > :global(.sf-check) { margin-left: 11.5rem; }
   .sf-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; min-width: 0; }
   .sf-ctl > :global(.ef:not(.num):not(.variant)) { flex: 1; min-width: 8rem; }
   .sf-ctl > :global(.sf-group), .sf-ctl > :global(.sf-checks) { flex-basis: 100%; }
@@ -245,6 +270,7 @@
   .num { width: 4.5rem; }
   .key { width: 10rem; flex: 0 0 auto; }
   .variant { width: auto; }
+  .multi { resize: vertical; field-sizing: content; min-height: 1.6em; font: inherit; }
   .sf-summary {
     flex: 1; min-width: 0; display: flex; align-items: center; gap: 0.4rem; text-align: left;
     background: var(--surface); border: 1px solid var(--border); border-radius: 4px; cursor: pointer;

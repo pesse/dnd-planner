@@ -201,6 +201,9 @@ const VALUE: Record<string, string> = {
   ...PROPERTY_LABELS,
 };
 
+/** Freitexte, die selten in eine Zeile passen. */
+export const MULTILINE = new Set(['condition', 'conditionDe', 'effect', 'effectDe', 'noteDe', 'whenDe']);
+
 export const fieldLabel = (key: string): string => FIELD[key] ?? key;
 
 export function valueLabel(value: unknown): string {
