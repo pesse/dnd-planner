@@ -18,6 +18,7 @@ function monsterRow(slug: string, path: string, m: Monster, art: Set<string>): C
     altName: m.name_en,
     group: m.type,
     icon: monsterArtUrl(m),
+    thumb: monsterArtUrl(m, 'thumb'),
     art: presentEntryArt('monster', monsterArtSlug(m), [], art),
     iconColor: 'var(--red)',
     cells: {

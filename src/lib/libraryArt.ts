@@ -12,16 +12,26 @@ import { TRAP_ICON_URL } from './conditionIcon';
  * (`srd-2024_fireball` → `fireball`). Ob es das Bild gibt, entscheidet erst das `<img>` —
  * nicht jeder Eintrag hat eins.
  */
-const artUrl = (kind: string, slug: string): string | null => (slug ? artFileUrl(`${kind}/${slug}`) : null);
+const artUrl = (kind: string, slug: string, size: ArtSize = 'full'): string | null =>
+  slug ? artFileUrl(artName(`${kind}/${slug}`, size)) : null;
 
-export const spellArtUrl = (spell: Spell): string | null =>
-  artUrl('spells', keySlug(spellKeyOf(spell as unknown as Record<string, unknown>)));
+/**
+ * `thumb` ist die 96-px-Fassung unter `art/thumbs/` für Listen: das volle Bild hat 512 px, und
+ * tausend davon zu dekodieren lässt einen Katalog auf schwachen Rechnern ruckeln.
+ */
+export type ArtSize = 'full' | 'thumb';
 
-export const spellInfoArtUrl = (spell: SpellInfo): string | null => artUrl('spells', keySlug(spell.key));
+const artName = (name: string, size: ArtSize): string => (size === 'thumb' ? `thumbs/${name}` : name);
+
+export const spellArtUrl = (spell: Spell, size?: ArtSize): string | null =>
+  artUrl('spells', keySlug(spellKeyOf(spell as unknown as Record<string, unknown>)), size);
+
+export const spellInfoArtUrl = (spell: SpellInfo, size?: ArtSize): string | null =>
+  artUrl('spells', keySlug(spell.key), size);
 
 /** `key` am Bibliothekstalent, `sourceKey` am Eintrag aus `featsLibrary`. */
-export const featArtUrl = (feat: { key?: string; sourceKey?: string }): string | null =>
-  artUrl('feats', keySlug(feat.sourceKey || feat.key));
+export const featArtUrl = (feat: { key?: string; sourceKey?: string }, size?: ArtSize): string | null =>
+  artUrl('feats', keySlug(feat.sourceKey || feat.key), size);
 
 const UMLAUTS: Record<string, string> = { ä: 'ae', ö: 'oe', ü: 'ue', ß: 'ss' };
 
@@ -31,7 +41,8 @@ export const monsterArtSlug = (monster: Monster): string =>
     ? keySlug(monster.key)
     : slugAscii(monster.name.toLowerCase().replace(/[äöüß]/g, (c) => UMLAUTS[c]));
 
-export const monsterArtUrl = (monster: Monster): string | null => artUrl('monsters', monsterArtSlug(monster));
+export const monsterArtUrl = (monster: Monster, size?: ArtSize): string | null =>
+  artUrl('monsters', monsterArtSlug(monster), size);
 
 /**
  * Eigene Gegenstände leihen sich ihren Namen oft von einer SRD-Waffe (`homebrew-sam_warhammer`);
@@ -40,21 +51,23 @@ export const monsterArtUrl = (monster: Monster): string | null => artUrl('monste
 export const itemArtUrl = (item: Item): string | null =>
   itemKeyArtUrl(item.artKey || itemKeyOf(item as unknown as Record<string, unknown>));
 
-export const itemInfoArtUrl = (item: ItemInfo): string | null => {
+export const itemInfoArtUrl = (item: ItemInfo, size?: ArtSize): string | null => {
   const key = item.artKey || item.key;
-  return key ? itemKeyArtUrl(key) : null;
+  return key ? itemKeyArtUrl(key, size) : null;
 };
 
-const itemKeyArtUrl = (key: string): string | null =>
-  artUrl('items', key.startsWith('srd-2024_') ? keySlug(key) : key);
+const itemKeyArtUrl = (key: string, size?: ArtSize): string | null =>
+  artUrl('items', key.startsWith('srd-2024_') ? keySlug(key) : key, size);
 
 /**
  * Eine ausgelöste Falle zeigt `<slug>-triggered`; fehlt ein Bild, tritt das nächstallgemeinere
  * ein, zuletzt das Fangeisen — die Karte braucht immer ein Token-Bild.
  */
-export function trapArtUrl(key: string | undefined, available: Set<string>, triggered = false): string {
+export function trapArtUrl(key: string | undefined, available: Set<string>, triggered = false, size: ArtSize = 'full'): string {
   const slug = keySlug(key);
   const names = triggered ? [`traps/${slug}-triggered`, `traps/${slug}`] : [`traps/${slug}`];
   const hit = slug ? names.find((n) => available.has(n)) : undefined;
-  return hit ? artFileUrl(hit) : TRAP_ICON_URL;
+  if (!hit) return TRAP_ICON_URL;
+  const thumb = artName(hit, size);
+  return artFileUrl(available.has(thumb) ? thumb : hit);
 }

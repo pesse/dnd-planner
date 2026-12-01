@@ -47,6 +47,7 @@ export const trapCatalog: CatalogSpec = {
       altName: t.name,
       group: t.severity,
       icon: trapArtUrl(t.key, art),
+      thumb: trapArtUrl(t.key, art, false, 'thumb'),
       iconColor: 'var(--danger)',
       cells: {
         levels: { text: t.levels, sort: parseInt(t.levels) || 0 },

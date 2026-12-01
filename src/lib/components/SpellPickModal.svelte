@@ -10,6 +10,7 @@
   import type { SpellSchool } from '../schemas/vocabulary';
   import { NO_KNOWN_SPELLS, type KnownSpells } from '../services/spellcasting/known';
   import { spellInfoArtUrl } from '../libraryArt';
+  import ThumbImg from './ui/ThumbImg.svelte';
   import SpellTooltip from './SpellTooltip.svelte';
   import { createSpellHover, GRANTED_NOTE } from './spellHover.svelte';
 
@@ -136,7 +137,7 @@
 {#snippet icon(s: SpellInfo | undefined)}
   {@const src = s ? spellInfoArtUrl(s) : null}
   {#if s && src && !failedIcons[s.path]}
-    <img class="chip-icon" {src} alt="" loading="lazy" onerror={() => (failedIcons[s.path] = true)} />
+    <ThumbImg class="chip-icon" thumb={spellInfoArtUrl(s, 'thumb')} full={src} onfail={() => (failedIcons[s.path] = true)} />
   {/if}
 {/snippet}
 
@@ -289,9 +290,9 @@
     background: none; border: none; cursor: pointer; font: inherit; font-size: 0.82rem;
     color: var(--ink-soft); padding: 0.25rem 0.65rem;
   }
-  .chip-main:has(.chip-icon) { padding-left: 0.2rem; }
-  .chip-icon { width: 1.25rem; height: 1.25rem; margin: -0.15rem 0; flex: none; }
-  .chip.known .chip-icon { filter: grayscale(1); }
+  .chip-main:has(:global(.chip-icon)) { padding-left: 0.2rem; }
+  .dialog :global(.chip-icon) { width: 1.25rem; height: 1.25rem; margin: -0.15rem 0; flex: none; }
+  .chip.known :global(.chip-icon) { filter: grayscale(1); }
   .chip-main.blocked { cursor: not-allowed; opacity: 0.4; }
   .chip.granted .chip-main { color: var(--ink-soft); opacity: 0.85; cursor: help; }
   .chip.sel.unprepared { opacity: 0.72; }

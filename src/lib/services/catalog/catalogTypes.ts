@@ -42,6 +42,8 @@ export interface CatalogRow {
   altName?: string;
   group: string;
   icon: string | null;
+  /** Kleine Fassung von `icon` für die Tabelle (`ArtSize`). */
+  thumb?: string | null;
   iconColor: string;
   /** Stimmungsbilder oder Porträt; die Galerie zieht sie `icon` vor, das erste füllt die Kachel. */
   art?: string[];

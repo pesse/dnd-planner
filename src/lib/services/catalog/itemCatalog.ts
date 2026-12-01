@@ -125,6 +125,7 @@ export const itemCatalog: CatalogSpec = {
         altName: item.name,
         group: dir,
         icon: itemInfoArtUrl(item),
+        thumb: itemInfoArtUrl(item, 'thumb'),
         iconColor: rarityColor(item.rarity),
         cells: itemCells(item),
         facets: {

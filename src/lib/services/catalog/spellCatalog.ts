@@ -147,6 +147,7 @@ function spellCatalog(axis: Axis): CatalogSpec {
         altName: s.spell.name_en,
         group: group(s).id,
         icon: spellArtUrl(s.spell),
+        thumb: spellArtUrl(s.spell, 'thumb'),
         iconColor: schoolDirColor(s.dir),
         cells: spellCells(s),
         facets: {

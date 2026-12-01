@@ -52,6 +52,7 @@ export const featCatalog: CatalogSpec = {
         altName: f.name,
         group: f.category ?? 'General',
         icon: featArtUrl(f),
+        thumb: featArtUrl(f, 'thumb'),
         iconColor: 'var(--arcane)',
         cells: {
           level: level ? { text: String(level), sort: level } : { text: '', sort: 0 },

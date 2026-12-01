@@ -30,6 +30,7 @@ Die App findet ein Icon über den Bibliotheks-Key ohne Quellpräfix (`srd-2024_f
    ```
    Zum Schluss wandelt `sharp/icon.mjs` jedes Bild nach `vault/art/<serie>/` und schiebt die Roh-PNGs in `design/art/<serie>`. Das Protokoll mit Verbrauch und Kontingent je Paket steht in `icons/out/<serie>/run.log`.
 4. **Prüfen**: `node sharp/iconsheet.mjs <blatt.png> design/art/<serie>` legt ein Übersichtsblatt auf dunklem Grund an und meldet Bilder mit deckendem Rand. Bei diesen hat Codex den Hintergrund nicht freigestellt. Verworfene Bilder einzeln löschen, ebenso ihr `.avif`, und den Worker erneut starten.
+5. **Vorschaubilder**: `node design/art-pipeline/sharp/thumbs.mjs vault` schreibt zu jedem Icon die 96-px-Fassung nach `vault/art/thumbs/<serie>/`, die Katalogtabellen und Wahllisten laden. Es erneuert nur, was fehlt oder älter als sein Icon ist, und löscht verwaiste. Gilt auch nach jeder Korrektur eines Icons.
 
 **Gegenstände mit Varianten** (`+1 Langschwert`, `Flammenzunge …`, `Gürtel der Riesenstärke (…)`) malt Codex nicht neu. Er bearbeitet das Bild des Grundgegenstands: gleiche Form, gleicher Ausschnitt, nur der Effekt kommt dazu. Dafür bekommt der Auftrag Gruppen aus Wurzel und Varianten, die Wurzel als `-i`, und eine Effektzeile je Familie. Der Abschnitt dazu ersetzt im Auftrag die Überschrift `Items:`:
 
