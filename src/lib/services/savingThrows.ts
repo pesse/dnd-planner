@@ -77,6 +77,27 @@ function noteOf(labelDe: string, e: SavingThrowEffect, mods: AbilityScores, prof
   return null;
 }
 
+export interface SavingThrowNote {
+  /** Leer = alle. */
+  abilities: AbilityKey[];
+  text: string;
+}
+
+/** Die Hinweise ohne Herkunft, je Wortlaut einmal — für den Druck, wo nur Wert und Lage zählen. */
+export function savingThrowNotes(sources: readonly SavingThrowSource[], mods: AbilityScores, profBonus: number): SavingThrowNote[] {
+  const out: SavingThrowNote[] = [];
+  for (const { effect: e } of sources) {
+    if (e.kind === 'bonus' || isDeathSave(e)) continue;
+    const when = e.kind === 'situational' ? situationalLabelDe(e) : e.conditionDe?.trim() || e.condition?.trim() || '';
+    const text = e.kind === 'situational' ? `${sign(resolveSaveBonus(e.value, mods, profBonus))} ${when}` : `Vorteil${when ? ` ${when}` : ''}`;
+    const same = out.find((n) => n.text === text);
+    if (!same) out.push({ abilities: [...e.abilities], text });
+    else if (!same.abilities.length || !e.abilities.length) same.abilities = [];
+    else same.abilities = ABILITY_KEYS.filter((k) => same.abilities.includes(k) || e.abilities.includes(k));
+  }
+  return out;
+}
+
 function derivation(
   key: AbilityKey,
   input: { mods: AbilityScores; profBonus: number; proficient: boolean; sources: readonly SavingThrowSource[] },

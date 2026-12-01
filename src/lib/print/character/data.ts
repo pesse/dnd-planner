@@ -27,7 +27,7 @@ import { characterDefenses, type CharacterDefense } from '$lib/services/defenses
 import { characterMovement, type MovementLine } from '$lib/services/movement';
 import { declaredSpeed } from '$lib/services/characterProperties';
 import {
-  deathSaveAdvantage, loadSavingThrowInputs, savingThrowDerivations, savingThrowSources, type SavingThrowDerivation,
+  deathSaveAdvantage, loadSavingThrowInputs, savingThrowDerivations, savingThrowNotes, savingThrowSources, type SavingThrowDerivation, type SavingThrowNote,
 } from '$lib/services/savingThrows';
 import { effectiveScores, loadWornAbilityEffects, type WornAbilityEffect } from '$lib/services/effectiveAbilities';
 import { combatFallbacksFrom, withCombatFallbacks } from '$lib/services/combatFallbacks';
@@ -71,6 +71,7 @@ export interface CharacterPrintData {
   freetext: string;
   attacks: PrintAttack[];
   saves: Record<AbilityKey, SavingThrowDerivation>;
+  saveNotes: SavingThrowNote[];
   initiativeAdvantage: boolean;
   deathSaveAdvantage: boolean;
   /** Leer ohne erweiterten Bereich. */
@@ -223,6 +224,7 @@ export async function loadCharacterPrintData(input: PrintDataInput): Promise<Cha
       ? { spellOf: spellAttackSourceOf(spellIndex), characterLevel: totalLevel(c.classes ?? []) || 1 }
       : undefined, input.masteryOf),
     saves,
+    saveNotes: savingThrowNotes(saveSources, mods, effectiveProficiencyBonus(c)),
     auras,
     defenses: characterDefenses(saveInputs.features, effectiveProficiencyBonus(c), saveInputs.worn, c.manualDefenses),
     movement: characterMovement(saveInputs.features, declaredSpeed(saveInputs.features)?.feet ?? null),

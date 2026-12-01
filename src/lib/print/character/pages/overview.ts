@@ -96,15 +96,10 @@ const savesBox = (d: CharacterPrintData): string => {
   return frame('Rettungswürfe', lines(rows) + saveNotes(d));
 };
 
-/** Ein Hinweis, der an mehreren Rettungswürfen hängt, steht einmal mit allen Kürzeln. */
-const saveNotes = (d: CharacterPrintData): string => {
-  const byNote = new Map<string, string[]>();
-  for (const k of ABILITY_KEYS)
-    for (const n of d.saves[k].notes) byNote.set(n, [...(byNote.get(n) ?? []), ABILITY_ABBR_DE[k]]);
-  return [...byNote].map(([note, abbrs]) =>
-    `<div class="o-savenote"><b>${abbrs.length === ABILITY_KEYS.length ? 'Alle' : esc(abbrs.join(', '))}</b> ` +
-    `${esc(linkLabels(note))}</div>`).join('');
-};
+const saveNotes = (d: CharacterPrintData): string =>
+  d.saveNotes.map((n) =>
+    `<div class="o-savenote"><b>${n.abilities.length ? esc(n.abilities.map((k) => ABILITY_ABBR_DE[k]).join(', ')) : 'Alle'}</b> ` +
+    `${esc(linkLabels(n.text))}</div>`).join('');
 
 const skillsBox = (d: CharacterPrintData): string => {
   const c = d.character;

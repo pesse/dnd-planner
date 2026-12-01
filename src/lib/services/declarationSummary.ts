@@ -8,6 +8,7 @@ import type { FeatureGrant } from '../schemas/grants';
 import type { ResourceGrant, ResourceRecharge } from '../schemas/resource';
 import type { DeclarationFields } from './declaredFeature';
 import { filledGrantFields } from './declaration/grants';
+import { FEAT_CATEGORY_DE } from '../schemas/vocabulary';
 
 export type ChipTone = 'choice' | 'mech' | 'cast' | 'resource' | 'note' | 'open';
 
@@ -156,7 +157,7 @@ export function prerequisiteText(p: OptionPrerequisite | undefined): string {
 }
 
 function choiceChip(c: FeatureChoiceGrant): SummaryChip {
-  const label = c.kind === 'featCategory' && c.featCategory ? c.featCategory : CHOICE_KIND_DE[c.kind];
+  const label = c.kind === 'featCategory' && c.featCategory ? FEAT_CATEGORY_DE[c.featCategory] : CHOICE_KIND_DE[c.kind];
   const n = c.kind === 'optionList' || c.kind === 'optionPool' ? ` (${c.options.length} Optionen)` : '';
   return { text: `Wahl: ${label}${n}`, tone: 'choice' };
 }

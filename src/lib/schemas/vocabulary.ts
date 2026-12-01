@@ -41,6 +41,14 @@ export type WeaponProperty = (typeof WEAPON_PROPERTIES)[number];
 export const FEAT_CATEGORIES = ['Origin', 'General', 'Fighting Style', 'Epic Boon'] as const;
 export type FeatCategory = (typeof FEAT_CATEGORIES)[number];
 
+/** Die Kategorienamen des deutschen SRD 5.2. */
+export const FEAT_CATEGORY_DE: Record<FeatCategory, string> = {
+  Origin: 'Herkunft',
+  General: 'Allgemein',
+  'Fighting Style': 'Kampfstil',
+  'Epic Boon': 'Epische Gabe',
+};
+
 /**
  * EIN Größen-Vokabular für Monster UND Charaktere; der Name ist historisch. Liegt hier
  * statt in `types.ts`, weil zwei Schemas darauf `z.enum` bauen und der Import ein Zyklus

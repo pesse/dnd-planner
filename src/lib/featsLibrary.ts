@@ -10,13 +10,7 @@ import { parseDeclaration, type DeclarationFields } from './services/declaredFea
 
 export const FEATS_PATH = './vault/feats';
 
-/** Die Kategorienamen des deutschen SRD 5.2. */
-export const FEAT_CATEGORY_DE: Record<FeatCategory, string> = {
-  Origin: 'Herkunft',
-  General: 'Allgemein',
-  'Fighting Style': 'Kampfstil',
-  'Epic Boon': 'Epische Gabe',
-};
+export { FEAT_CATEGORY_DE } from './schemas/vocabulary';
 
 export interface FeatEntry extends DeclarationFields {
   name: string;

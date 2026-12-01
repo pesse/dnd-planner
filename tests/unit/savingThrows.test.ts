@@ -4,7 +4,7 @@
  *   npm run test -- savingThrows
  */
 import { describe, expect, it } from 'vitest';
-import { savingThrowDerivations, savingThrowSources, type SavingThrowFeature } from '../../src/lib/services/savingThrows';
+import { savingThrowDerivations, savingThrowNotes, savingThrowSources, type SavingThrowFeature } from '../../src/lib/services/savingThrows';
 import { auraLinesDe, characterAuras } from '../../src/lib/services/auras';
 import type { ItemInfo } from '../../src/lib/itemLibrary';
 import type { WornItem } from '../../src/lib/services/wornItems';
@@ -100,5 +100,21 @@ describe('savingThrowDerivations', () => {
       idle: [{ item: CLOAK.item, reason: 'unattuned' }],
     });
     expect(saves.dex.notes).toEqual(['Mantel des Schutzes: nicht eingestimmt']);
+  });
+});
+
+describe('savingThrowNotes', () => {
+  it('nennt Wert und Lage ohne Herkunft und fasst gleichen Wortlaut zusammen', () => {
+    const moon = feature('x_moon', 'Verbesserte Tiergestalten', {
+      savingThrow: [{ kind: 'situational', value: { abilityMod: 'Wisdom', min: 0 }, condition: 'in Wild Shape', conditionDe: 'in Tiergestalt', abilities: ['con'] }],
+    });
+    const poison = (key: string, abilities: string[]) => feature(key, key, {
+      savingThrow: [{ kind: 'advantage', condition: 'poisoned', conditionDe: 'gegen Gift', abilities }],
+    });
+    const notes = savingThrowNotes(savingThrowSources([], [moon, poison('a', ['con']), poison('b', ['dex'])], []), mods({ wis: 4 }), 2);
+    expect(notes).toEqual([
+      { abilities: ['con'], text: '+4 in Tiergestalt' },
+      { abilities: ['dex', 'con'], text: 'Vorteil gegen Gift' },
+    ]);
   });
 });

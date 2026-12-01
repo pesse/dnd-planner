@@ -4,11 +4,12 @@
 
   export type DeclarationCarrier = 'class' | 'feature';
 
-  /** `fightingStyle` ist in Wahrheit `featCategory: 'Fighting Style'`. */
+  /** `fightingStyle` und `feat` sind beide `featCategory` — der Kampfstil hat seinen eigenen Picker. */
   const KIND_UI: Record<FeatureChoiceKind, { value: string; de: string }> = Object.fromEntries(
     FEATURE_CHOICE_KINDS.map((k) => [k, { value: k, de: CHOICE_KIND_DE[k] }]),
   ) as Record<FeatureChoiceKind, { value: string; de: string }>;
   KIND_UI.featCategory = { value: 'fightingStyle', de: 'Kampfstil' };
+  const FEAT_UI = { value: 'feat', de: 'Talent aus Kategorie' };
 
   /**
    * Aus der SENKE des `kind` abgeleitet, nicht je Artefakt gepflegt: nur was die Klassen-
@@ -18,7 +19,7 @@
   export function kindOptions(carrier: DeclarationCarrier): { value: string; de: string }[] {
     return FEATURE_CHOICE_KINDS.filter(
       (k) => carrier === 'class' || !CLASS_TABLE_CHOICE_KINDS.includes(k),
-    ).map((k) => KIND_UI[k]);
+    ).flatMap((k) => (k === 'featCategory' ? [KIND_UI[k], FEAT_UI] : [KIND_UI[k]]));
   }
 
   export const DEFAULT_CHOICE_KIND = 'optionList';
@@ -36,6 +37,7 @@
   import CharacterPropertyEditForm from './CharacterPropertyEditForm.svelte';
   import ChoiceOptionEditForm from './ChoiceOptionEditForm.svelte';
   import SpellAccessEditForm from './SpellAccessEditForm.svelte';
+  import FeatCategoryEditForm from './FeatCategoryEditForm.svelte';
 
   let {
     grant = $bindable<FeatureChoiceGrant>(),
@@ -66,7 +68,7 @@
 
   /** 'other' = hand-editiert, das Roh-JSON bleibt autoritativ. */
   let kind = $derived.by(() => {
-    if (grant.kind === 'featCategory' && grant.featCategory !== 'Fighting Style') return 'other';
+    if (grant.kind === 'featCategory' && grant.featCategory !== 'Fighting Style') return 'feat';
     const value = KIND_UI[grant.kind].value;
     return kinds.some((k) => k.value === value) ? value : 'other';
   });
@@ -82,6 +84,7 @@
     // Redaktionsarbeit löschen.
     if (value === 'fightingStyle')
       grant = newChoice({ kind: 'featCategory', featCategory: 'Fighting Style', count: prev.count });
+    else if (value === 'feat') grant = newChoice({ kind: 'featCategory', featCategory: 'General', count: prev.count });
     else if (value === 'optionList') grant = newChoice({ kind: 'optionList', options: prev.options });
     else if (value === 'optionPool')
       grant = newChoice({ kind: 'optionPool', options: prev.options, count: prev.count, column: prev.column });
@@ -132,6 +135,9 @@
         <input type="checkbox" checked={grant.swap === 'level-up-one'} onchange={(e) => setSwap((e.target as HTMLInputElement).checked)} />
         tauschbar je Klassenstufe
       </label>
+    {/if}
+    {#if kind === 'feat'}
+      <FeatCategoryEditForm bind:grant {onchange} />
     {/if}
     {#if grant.when}
       <span class="note">Nur wenn {Object.entries(grant.when).map(([k, v]) => `${k} = ${v}`).join(', ')} (im JSON)</span>
