@@ -69,7 +69,7 @@ const FIELD: Record<string, string> = {
   fixedAttack: 'fester Angriffsbonus',
   quotas: 'Kontingente',
   patches: 'Änderungen an fremden Kontingenten',
-  swap: 'Tauschen',
+  swap: 'Tausch gewählter Zauber',
   spells: 'Zauber',
   cantrips: 'Zaubertricks',
   blocks: 'Sperren',
@@ -275,6 +275,8 @@ export function summaryOf(schema: ZodType, value: unknown, maxFields = 4): strin
     if (parts.length >= maxFields) break;
     const lit = nodeOf(unwrap(s).inner);
     if (lit.kind === 'literal') { parts.push(valueLabel(obj[k] ?? lit.value)); continue; }
+    const w = unwrap(s);
+    if (w.hasDefault && JSON.stringify(obj[k]) === JSON.stringify(w.defaultValue)) continue;
     const text = scalarText(s, obj[k]);
     if (!text) continue;
     parts.push(k === 'id' ? text : `${fieldLabel(k)} ${text}`);

@@ -78,6 +78,19 @@
   const checkValues = $derived(
     node.kind !== 'array' ? null : itemNode?.kind === 'enum' ? itemNode.values : smallRange(node.item),
   );
+  /** `E | E[]` (Tauschtakte): eine Häkchenreihe, ein Haken speichert den Einzelwert. */
+  const oneOrMany = $derived.by(() => {
+    if (node.kind !== 'union' || node.options.length !== 2) return null;
+    const [one, many] = node.options.map((o) => nodeOf(unwrap(o).inner));
+    if (one.kind !== 'enum' || many.kind !== 'array') return null;
+    const item = nodeOf(unwrap(many.item).inner);
+    return item.kind === 'enum' && item.values.join() === one.values.join() ? one.values : null;
+  });
+  const picked = $derived(value === undefined ? [] : Array.isArray(value) ? value : [value]);
+  const togglePicked = (v: string, on: boolean) => {
+    const next = on ? [...picked, v] : picked.filter((x) => x !== v);
+    onchange(next.length > 1 ? next : next.length ? next[0] : u.optional ? undefined : value);
+  };
   const variant = $derived(node.kind === 'union' ? variantIndex(node.options, value, node.discriminator) : 0);
 </script>
 
@@ -108,6 +121,13 @@
     <div class="sf-obj">
       {#each node.fields.filter(([k]) => !hide.includes(k)) as [k, s] (k)}
         <Self schema={s} value={obj[k]} name={k} onchange={(v) => setField(k, v)} {popups} />
+      {/each}
+    </div>
+  {:else if oneOrMany}
+    <div class="sf-checks">
+      {#each oneOrMany as v}
+        <label class="sf-check"><input type="checkbox" checked={picked.includes(v)}
+          onchange={(e) => togglePicked(v, (e.target as HTMLInputElement).checked)} />{valueLabel(v)}</label>
       {/each}
     </div>
   {:else if node.kind === 'union' && node.options[variant]}
