@@ -28,6 +28,7 @@ const emptyData = (over: Partial<CharacterPrintData> = {}): CharacterPrintData =
   defenses: [],
   initiativeAdvantage: false,
   deathSaveAdvantage: false,
+  acForms: [],
   saveNotes: [],
   attackNotes: [],
   skillAdvantage: [],

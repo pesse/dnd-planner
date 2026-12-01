@@ -87,6 +87,15 @@
             "value": -9007199254740991,
             "condition": "string",
             "conditionDe": "string"
+          },
+          {
+            "kind": "form",
+            "base": 10,
+            "abilities": [
+              "str"
+            ],
+            "condition": "string",
+            "conditionDe": "string"
           }
         ],
         "attack": [
@@ -408,6 +417,15 @@
                   {
                     "kind": "situational",
                     "value": -9007199254740991,
+                    "condition": "string",
+                    "conditionDe": "string"
+                  },
+                  {
+                    "kind": "form",
+                    "base": 10,
+                    "abilities": [
+                      "str"
+                    ],
                     "condition": "string",
                     "conditionDe": "string"
                   }

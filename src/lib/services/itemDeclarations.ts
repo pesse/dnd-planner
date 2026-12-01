@@ -65,6 +65,8 @@ export function armorClassEffectText(e: ArmorClassEffect): string {
       !e.shield && '(nur ohne Schild)',
     );
   if (e.kind === 'situational') return `${sign(e.value)} ${situationalLabelDe(e)}`;
+  if (e.kind === 'form')
+    return `RK ${[String(e.base), ...e.abilities.map((k) => `${ABILITY_ABBR_DE[k]}-Mod`)].join(' + ')} ${situationalLabelDe(e)}`;
   return join(sign(e.value), paren(CONDITION_DE[e.when]));
 }
 

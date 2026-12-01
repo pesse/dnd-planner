@@ -28,5 +28,14 @@ export const armorClassEffectSchema = z.discriminatedUnion('kind', [
   z
     .object({ kind: z.literal('situational'), ...situationalBonusSchema.shape })
     .describe('Zuschlag nur in einer Lage (Pfeilfangschild +2 gegen Fernkampfangriffe).'),
+  z
+    .object({
+      kind: z.literal('form'),
+      base: z.number().int().default(10),
+      abilities: z.array(z.enum(ABILITY_KEYS)).describe('Deren Mods kommen zur Basis ("wis").'),
+      condition: situationalBonusSchema.shape.condition,
+      conditionDe: situationalBonusSchema.shape.conditionDe,
+    })
+    .describe('Eigene RK in einer Lage, die die App nicht kennt; zählt nie, steht als Hinweis (Tiergestalt des Mondzirkels: 13 + WEI).'),
 ]);
 export type ArmorClassEffect = z.infer<typeof armorClassEffectSchema>;

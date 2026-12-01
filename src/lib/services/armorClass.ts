@@ -16,6 +16,7 @@ import type { IdleItem, WornItem } from './wornItems';
 type Unarmored = Extract<ArmorClassEffect, { kind: 'unarmored' }>;
 type Bonus = Extract<ArmorClassEffect, { kind: 'bonus' }>;
 type Situational = Extract<ArmorClassEffect, { kind: 'situational' }>;
+type Form = Extract<ArmorClassEffect, { kind: 'form' }>;
 
 export interface ArmorClassSource {
   labelDe: string;
@@ -100,7 +101,7 @@ function armorRows(item: ItemInfo, dexMod: number): DerivationRow[] {
 
 const rowSum = (rows: readonly DerivationRow[]): number => rows.reduce((n, r) => n + r.value, 0);
 
-const formulaValue = (f: Unarmored, mods: AbilityScores): number =>
+const formulaValue = (f: Pick<Unarmored, 'base' | 'abilities'>, mods: AbilityScores): number =>
   f.base + f.abilities.reduce((n, k) => n + mods[k], 0);
 
 const formulaRows = (labelDe: string, f: Unarmored, mods: AbilityScores): DerivationRow[] => [
@@ -147,6 +148,25 @@ function baseRows(
   return rows;
 }
 
+export interface ArmorClassForm {
+  value: number;
+  /** „in Tiergestalt" */
+  whenDe: string;
+  /** „13 + WEI" */
+  formulaDe: string;
+}
+
+/** Die RK in Lagen, die die App nicht kennt — für Tooltip und Druck. */
+export function armorClassForms(sources: readonly ArmorClassSource[], mods: AbilityScores): ArmorClassForm[] {
+  return sources
+    .filter((s): s is { labelDe: string; effect: Form } => s.effect.kind === 'form')
+    .map(({ effect: f }) => ({
+      value: formulaValue(f, mods),
+      whenDe: situationalLabelDe(f),
+      formulaDe: [String(f.base), ...f.abilities.map((k) => ABILITY_ABBR_DE[k])].join(' + '),
+    }));
+}
+
 export function armorClassDerivation(input: {
   ac: string;
   worn: readonly WornItem[];
@@ -183,6 +203,8 @@ export function armorClassDerivation(input: {
     if (own) own.notes.push(line);
     else notes.push(`${b.labelDe} ${line}`);
   }
+
+  for (const f of armorClassForms(sources, input.mods)) notes.push(`${f.whenDe}: ${f.value} (${f.formulaDe})`);
 
   rows.push(...adjustmentRows(input.adjustments));
 

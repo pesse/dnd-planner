@@ -7,13 +7,14 @@
   let { effect = $bindable() }: { effect: ArmorClassEffect } = $props();
 
   const KINDS: Record<ArmorClassEffect['kind'], string> = {
-    bonus: 'Zuschlag', unarmored: 'Basis ohne Rüstung', situational: 'Zuschlag in einer Lage',
+    bonus: 'Zuschlag', unarmored: 'Basis ohne Rüstung', situational: 'Zuschlag in einer Lage', form: 'eigene RK in einer Lage',
   };
 
   function setKind(kind: ArmorClassEffect['kind']) {
     const value = 'value' in effect ? effect.value : 1;
     effect = armorClassEffectSchema.parse(
       kind === 'unarmored' ? { kind, abilities: ['dex'] }
+      : kind === 'form' ? { kind, abilities: [], condition: '' }
       : kind === 'situational' ? { kind, value, condition: '' }
       : { kind, value },
     );
@@ -33,6 +34,10 @@
     <input class="edit-input num" type="number" bind:value={effect.base} title="Basis" />
     <AbilityChecks bind:selected={effect.abilities} hint="Mods dazu" />
     <label class="edit-check"><input type="checkbox" bind:checked={effect.shield} /> mit Schild</label>
+  {:else if effect.kind === 'form'}
+    <input class="edit-input num" type="number" bind:value={effect.base} title="Basis" />
+    <AbilityChecks bind:selected={effect.abilities} hint="Mods dazu" />
+    <ConditionFields bind:target={effect} />
   {:else}
     <input class="edit-input num" type="number" bind:value={effect.value} />
     <ConditionFields bind:target={effect} />

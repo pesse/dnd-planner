@@ -3,6 +3,7 @@
  * darunter ist synchron, damit ein Häkchen im Vorschau-Dialog kein Nachladen auslöst. Einzige
  * Ausnahme sind die Volltext-Karten: die messen im DOM und kommen erst beim Anhaken dazu.
  */
+import { armorClassForms, armorClassSources, type ArmorClassForm } from '$lib/services/armorClass';
 import type { Character } from '$lib/schemas/characterSchema';
 import { resolveCharacterFeatures, type ResolvedCharacterFeatures } from '$lib/services/characterFeatures';
 import { loadSpellcasting, type LoadedSpellcasting } from '$lib/services/spellcasting/project';
@@ -72,6 +73,7 @@ export interface CharacterPrintData {
   attacks: PrintAttack[];
   saves: Record<AbilityKey, SavingThrowDerivation>;
   saveNotes: SavingThrowNote[];
+  acForms: ArmorClassForm[];
   initiativeAdvantage: boolean;
   deathSaveAdvantage: boolean;
   /** Leer ohne erweiterten Bereich. */
@@ -225,6 +227,7 @@ export async function loadCharacterPrintData(input: PrintDataInput): Promise<Cha
       : undefined, input.masteryOf),
     saves,
     saveNotes: savingThrowNotes(saveSources, mods, effectiveProficiencyBonus(c)),
+    acForms: armorClassForms(armorClassSources(saveInputs.worn, saveInputs.features), mods),
     auras,
     defenses: characterDefenses(saveInputs.features, effectiveProficiencyBonus(c), saveInputs.worn, c.manualDefenses),
     movement: characterMovement(saveInputs.features, declaredSpeed(saveInputs.features)?.feet ?? null),

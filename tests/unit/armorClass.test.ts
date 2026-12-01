@@ -55,6 +55,16 @@ const text = (html: string): string[] =>
     .map((m) => (m[1] ?? m[2]).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
 
 describe('armorClassDerivation', () => {
+  it('eine eigene RK in einer Lage zählt nicht, steht aber als Hinweis', () => {
+    const moon: ArmorClassFeature = {
+      key: 'x_circle-forms', name: 'Tiergestalten des Zirkels',
+      grants: grants([{ kind: 'form', base: 13, abilities: ['wis'], condition: 'in Wild Shape', conditionDe: 'in Tiergestalt' }]),
+    };
+    const d = armorClassDerivation({ ac: '', worn: [], features: [moon], mods: mods({ dex: 1, wis: 4 }) });
+    expect(d.total).toBe(11);
+    expect(d.notes).toEqual(['in Tiergestalt: 17 (13 + WEI)']);
+  });
+
   it('Rüstung mit GES-Grenze: der Überschuss steht als Erläuterung', () => {
     const d = armorClassDerivation({ ac: '17', worn: [HALF_PLATE], features: [], mods: mods({ dex: 4 }) });
     expect(rows(d)).toEqual([['Plattenharnisch', 15], ['GES', 2]]);

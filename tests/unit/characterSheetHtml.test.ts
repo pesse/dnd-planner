@@ -27,6 +27,7 @@ const dataFor = (character: CharacterPrintData['character']): CharacterPrintData
   defenses: [],
   initiativeAdvantage: false,
   deathSaveAdvantage: false,
+  acForms: [],
   saveNotes: [],
   attackNotes: [],
   skillAdvantage: [],
