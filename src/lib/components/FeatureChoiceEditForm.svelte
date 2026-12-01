@@ -38,6 +38,7 @@
   import ChoiceOptionEditForm from './ChoiceOptionEditForm.svelte';
   import SpellAccessEditForm from './SpellAccessEditForm.svelte';
   import FeatCategoryEditForm from './FeatCategoryEditForm.svelte';
+  import SchemaField from './schemaForm/SchemaField.svelte';
 
   let {
     grant = $bindable<FeatureChoiceGrant>(),
@@ -146,9 +147,6 @@
     {#if kind === 'feat'}
       <FeatCategoryEditForm bind:grant {onchange} />
     {/if}
-    {#if grant.when}
-      <span class="note">Nur wenn {Object.entries(grant.when).map(([k, v]) => `${k} = ${v}`).join(', ')} (im JSON)</span>
-    {/if}
     {#if kind === 'expertise'}
       <span class="lbl">Fertigkeiten
         <input class="ef num" type="number" min="1" bind:value={grant.count} oninput={mark} />
@@ -207,6 +205,11 @@
     {/if}
     <button type="button" class="rm" onclick={onremove} title="Diese Wahl entfernen">×</button>
   </div>
+
+  {#if kind === 'feat' || kind === 'fightingStyle'}
+    <SchemaField schema={featureChoiceGrantSchema.shape.when} name="when" value={grant.when}
+      onchange={(v) => { grant.when = v as FeatureChoiceGrant['when']; onchange(); }} />
+  {/if}
 
   {#if kind === 'optionList' || kind === 'optionPool'}
     <ChoiceOptionEditForm bind:options={grant.options} pool={kind === 'optionPool'} {casting} {castingOps} {scope} {onchange} />

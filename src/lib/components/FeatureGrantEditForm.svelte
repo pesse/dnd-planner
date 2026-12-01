@@ -212,7 +212,7 @@
     <select class="ef add-effect" onchange={addGroup}>
       <option value="">+ Effekt hinzufügen …</option>
       {#each addable as group}
-        <option value={group.id}>{group.label}{group.json ? ' (JSON)' : ''}</option>
+        <option value={group.id}>{group.label}</option>
       {/each}
     </select>
   {/if}

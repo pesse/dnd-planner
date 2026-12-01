@@ -7,7 +7,7 @@ import { filledGrantFields } from '$lib/services/declaration/grants';
 
 export type GrantField = keyof FeatureGrant;
 
-/** Gruppen mit eigenem Formular; alle übrigen Felder sind je eine JSON-Gruppe. */
+/** Gruppen mit eigenem Formular; alle übrigen Felder bekommen das Schema-Formular. */
 const FORM_GROUPS = ['proficiencies', 'languages', 'abilities', 'spells', 'hp', 'halfProficiencySkills', 'properties', 'criticalHit', 'attunementLimit'] as const;
 type FormGroup = (typeof FORM_GROUPS)[number];
 type JsonField = Exclude<GrantField, FormGroup | 'extraCantrips' | 'extraPreparedCount' | 'perLevel' | 'hpMaxBonus'>;
@@ -40,7 +40,7 @@ export interface EffectGroup {
   id: GroupId;
   label: string;
   fields: GrantField[];
-  /** Ohne Formular: bearbeitet als Zod-geprüftes JSON. */
+  /** Ohne eigenes Formular: das Formular leitet `SchemaField` aus dem Zod-Schema ab. */
   json: boolean;
 }
 
