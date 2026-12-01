@@ -3,6 +3,7 @@
  * (`tip-row`, `tip-total`, …) stylt `components/character/sheet.css`.
  */
 import { sign } from '../utils/num';
+import { linkLabels } from '../utils/text';
 import { effectiveProficiencyBonus } from './classProgression';
 import { esc } from '../print/character/html';
 import { mod } from '../domain/skills';
@@ -26,7 +27,7 @@ function total(val: string | number, label = ''): string {
   return `<span class="tip-row tip-total"><span class="tip-lbl">${label}</span><span class="tip-val">${v}</span></span>`;
 }
 function step(label: string): string { return `<span class="tip-step">${label}</span>`; }
-const steps = (notes: readonly string[]): string => notes.map((n) => step(esc(n))).join('');
+const steps = (notes: readonly string[]): string => notes.map((n) => step(esc(linkLabels(n)))).join('');
 
 /** `storedMod` ist der Mod aus der Datei; weicht er ab, ist sie noch mit dem Grundwert gespeichert. */
 export function attrModTip(abbrDe: string, r: AbilityResolution, storedMod?: number): string {

@@ -82,6 +82,7 @@ export const OVERVIEW_CSS = `
 /* Mittelspalte: die Fertigkeiten auf grauem Grund */
 .o-mid { grid-area: mid; display: flex; flex-direction: column; gap: 1.6mm; }
 .o-lines { display: flex; flex-direction: column; }
+.o-savenote { font-size: 6.2pt; line-height: 1.2; margin-top: 0.8mm; }
 .o-line { display: grid; grid-template-columns: 3.6mm 9mm 1fr; gap: 0 1.4mm;
           align-items: center; padding: 0.28mm 0; }
 .o-val { background: var(--fill); border-radius: 0.8mm; text-align: center; font-weight: 700;

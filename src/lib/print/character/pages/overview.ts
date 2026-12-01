@@ -11,6 +11,7 @@ import { SKILL_DEFS } from '$lib/domain/skills';
 import { PROFICIENCY_FLAGS, proficiencyLabel } from '$lib/domain/proficiencies';
 import { formatClassLevel, formatSpecies } from '$lib/schemas/classLevelText';
 import { sign } from '$lib/utils/num';
+import { linkLabels } from '$lib/utils/text';
 import { effectiveProficiencyBonus } from '$lib/services/classProgression';
 import { attackFootnoteHtml, attackOriginIcon, attackOriginLegend } from '$lib/services/attackOrigin';
 import type { AttackFootnote } from '$lib/services/attackEffects';
@@ -92,7 +93,17 @@ const savesBox = (d: CharacterPrintData): string => {
       `<span class="o-val">${sign(d.saves[k].total)}</span>` +
       `<span class="o-lbl">${esc(ABILITY_LABEL[k])}</span></div>`;
   }).join('');
-  return frame('Rettungswürfe', lines(rows));
+  return frame('Rettungswürfe', lines(rows) + saveNotes(d));
+};
+
+/** Ein Hinweis, der an mehreren Rettungswürfen hängt, steht einmal mit allen Kürzeln. */
+const saveNotes = (d: CharacterPrintData): string => {
+  const byNote = new Map<string, string[]>();
+  for (const k of ABILITY_KEYS)
+    for (const n of d.saves[k].notes) byNote.set(n, [...(byNote.get(n) ?? []), ABILITY_ABBR_DE[k]]);
+  return [...byNote].map(([note, abbrs]) =>
+    `<div class="o-savenote"><b>${abbrs.length === ABILITY_KEYS.length ? 'Alle' : esc(abbrs.join(', '))}</b> ` +
+    `${esc(linkLabels(note))}</div>`).join('');
 };
 
 const skillsBox = (d: CharacterPrintData): string => {

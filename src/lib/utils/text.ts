@@ -52,3 +52,6 @@ export function keySlug(key: string | undefined | null): string {
 export function featureIdOf(f: { key?: string; name: string }): string {
   return f.key || normName(f.name);
 }
+
+/** `[Vergiftet](rule:…)` → `Vergiftet`, für Stellen, die keine Links darstellen. */
+export const linkLabels = (s: string): string => s.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1');

@@ -78,6 +78,8 @@
   font-size: 0.75rem;
   font-weight: 400;
   white-space: nowrap;
+  width: max-content;
+  max-width: min(24rem, 80vw);
   color: var(--ink-soft);
   z-index: 50;
   pointer-events: none;
@@ -144,4 +146,5 @@
   color: var(--ink-muted);
   font-size: 0.72rem;
   padding-left: 0.15rem;
+  white-space: normal;
 }
