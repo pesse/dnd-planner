@@ -12,6 +12,7 @@
     onadd,
     item,
     detail,
+    sortBy,
   }: {
     items: T[];
     selected?: number;
@@ -19,22 +20,30 @@
     onadd: () => void;
     item: Snippet<[T, number]>;
     detail: Snippet<[T, number]>;
+    /** Nur die Anzeige: die gespeicherte Reihenfolge und `selected` bleiben Indizes in `items`. */
+    sortBy?: (item: T) => number;
   } = $props();
 
   const current = $derived(Math.min(selected, items.length - 1));
+  const order = $derived.by(() => {
+    const idx = items.map((_, i) => i);
+    return sortBy ? idx.sort((a, b) => sortBy(items[a]) - sortBy(items[b]) || a - b) : idx;
+  });
 
   function onkeydown(e: KeyboardEvent) {
     const delta = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
     if (!delta) return;
     e.preventDefault();
-    selected = Math.max(0, Math.min(items.length - 1, current + delta));
-    (e.currentTarget as HTMLElement).querySelectorAll<HTMLButtonElement>('.md-item')[selected]?.focus();
+    const pos = Math.max(0, Math.min(order.length - 1, order.indexOf(current) + delta));
+    selected = order[pos];
+    (e.currentTarget as HTMLElement).querySelectorAll<HTMLButtonElement>('.md-item')[pos]?.focus();
   }
 </script>
 
 <div class="md">
   <div class="md-list" role="listbox" tabindex="-1" {onkeydown}>
-    {#each items as entry, i}
+    {#each order as i (i)}
+      {@const entry = items[i]}
       <button type="button" class="md-item" class:active={i === current} role="option" aria-selected={i === current}
         onclick={() => (selected = i)}>
         {@render item(entry, i)}

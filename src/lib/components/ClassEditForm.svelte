@@ -1,7 +1,8 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
+  import { onMount, untrack } from 'svelte';
   import type { ClassProgression, ClassFeature } from '$lib/types';
   import { featureChoiceGrantSchema, type FeatureChoiceGrant } from '$lib/schemas/featureChoice';
+  import { isEmptyProficiencyGrant } from '$lib/schemas/grants';
   import { getClasses, classDisplayName, type ClassInfo } from '$lib/classLibrary';
   import ProficiencyGrantEditForm from './ProficiencyGrantEditForm.svelte';
   import SkillGrantEditForm from './SkillGrantEditForm.svelte';
@@ -38,7 +39,16 @@
 
   function mark() { onchange(); }
 
+  const firstLevel = (f: ClassFeature) => Math.min(...f.gainedAt, 99);
   let selected = $state(0);
+
+  // Nur der Anfangszustand: tippt man hinein, klappt der Abschnitt nicht unter der Hand zu.
+  const coreEmpty = untrack(() =>
+    isEmptyProficiencyGrant(klass.proficiencyGrant) && !klass.startingEquipment?.trim() && !klass.startingEquipmentDe?.trim());
+  const multiclassEmpty = untrack(() => {
+    const g = klass.skillGrantMulticlass;
+    return !g || (!g.fixed.length && !g.choose && !g.from.length);
+  });
 
   function addFeature() {
     const feat: ClassFeature = { key: '', name: '', gainedAt: [], desc: '' };
@@ -92,7 +102,7 @@
 </LibraryFormHeader>
 
 <!-- Kerntabelle: Übungen (englische Werte, deutsche Beschriftung) -->
-<FormSection title="Kerntabelle">
+<FormSection title="Kerntabelle" collapsed={coreEmpty}>
   <ProficiencyGrantEditForm bind:grant={klass.proficiencyGrant} {onchange} />
 
   <!-- Englisch ist der Prompt-Input des Wizards, Deutsch nur Anzeige (darf leer bleiben). -->
@@ -108,7 +118,7 @@
 </FormSection>
 
 <!-- Mehrklassen-Zeile: steht nicht in Open5e, wird hier gepflegt -->
-<FormSection title="Bei Klassenkombination">
+<FormSection title="Bei Klassenkombination" collapsed={multiclassEmpty}>
   {#snippet hint()}
     Fertigkeiten, die diese Klasse gewährt, wenn sie als ZWEITE Klasse dazukommt.
     Im SRD 5.2 nur Barde, Schurke und Waldläufer — alle übrigen gewähren keine.
@@ -123,7 +133,7 @@
     Bibliothek bzw. Deklaration statt aus der KI-Deutung der Beschreibung. Ohne Deklaration
     bleibt das Merkmal in der KI-Kette; das ist der Fallback, kein Fehler.
   {/snippet}
-  <MasterDetail items={klass.features} bind:selected addLabel="+ Merkmal" onadd={addFeature}>
+  <MasterDetail items={klass.features} bind:selected sortBy={firstLevel} addLabel="+ Merkmal" onadd={addFeature}>
     {#snippet item(feature)}
       <span class="li-head">
         <span class="li-name">{feature.nameDe || feature.name || 'Neues Merkmal'}</span>

@@ -40,7 +40,7 @@
   import { isEmptyFeatureGrant } from '$lib/services/declaration/grants';
   import { castingChips, resourceChips } from '$lib/services/declarationSummary';
   import { confirmAction } from '$lib/stores/confirmDialog';
-  import JsonFieldEditor from './ui/JsonFieldEditor.svelte';
+  import SchemaField from './schemaForm/SchemaField.svelte';
   import SummaryChips from './ui/SummaryChips.svelte';
   import FeatureChoiceEditForm, { DEFAULT_CHOICE_KIND, newChoice, type DeclarationCarrier } from './FeatureChoiceEditForm.svelte';
   import FeatureGrantEditForm from './FeatureGrantEditForm.svelte';
@@ -143,8 +143,13 @@
       onchange();
     },
   };
-  function applyCasting(c: CastingGrant) {
-    feature.grantsCasting = c;
+  // Kontingente einer Option bearbeitet die Option selbst; hier stünden sie doppelt.
+  const isOptionQuota = (q: CastingGrant['quotas'][number]) => !!q.when?.pick;
+  const ownCasting = (c: CastingGrant): CastingGrant => ({ ...c, quotas: c.quotas.filter((q) => !isOptionQuota(q)) });
+  function applyCasting(v: unknown) {
+    const next = v as CastingGrant;
+    const optionQuotas = feature.grantsCasting?.quotas.filter(isOptionQuota) ?? [];
+    feature.grantsCasting = { ...next, quotas: [...next.quotas, ...optionQuotas] };
     onchange();
   }
   function applyResource(r: ResourceGrant) {
@@ -213,8 +218,7 @@
     {#if feature.grantsCasting}<SummaryChips chips={castingChips(feature.grantsCasting)} />{/if}
   </div>
   {#if feature.grantsCasting}
-    <JsonFieldEditor label="Zauberwirken als JSON bearbeiten" value={feature.grantsCasting}
-      schema={castingGrantSchema} onapply={applyCasting} />
+    <div class="sub"><SchemaField schema={castingGrantSchema} value={ownCasting(feature.grantsCasting)} onchange={applyCasting} /></div>
   {/if}
 
   <div class="row">
@@ -225,8 +229,7 @@
     {#if feature.grantsResource}<SummaryChips chips={resourceChips(feature.grantsResource)} />{/if}
   </div>
   {#if feature.grantsResource}
-    <JsonFieldEditor label="Vorräte als JSON bearbeiten" value={feature.grantsResource}
-      schema={resourceGrantSchema} onapply={applyResource} />
+    <div class="sub"><SchemaField schema={resourceGrantSchema} value={feature.grantsResource} onchange={(v) => applyResource(v as ResourceGrant)} /></div>
   {/if}
 
   <label class="lbl" class:off={!feature.aiInterpretsRest}
@@ -245,6 +248,7 @@
   }
   .lbl.off { opacity: 0.6; }
   .row :global(.chips) { flex: 1; }
+  .sub { padding-left: 1.4rem; }
   .note { font-size: 0.75rem; color: var(--ink-soft); font-style: italic; }
   .add {
     border: 1px solid var(--border); border-radius: 4px; background: none; cursor: pointer;

@@ -3,13 +3,12 @@
   import { featureGrantSchema } from '$lib/schemas/grants';
   import type { CastingGrant } from '$lib/schemas/casting';
   import type { CastingOps } from './DeclarationEditForm.svelte';
-  import { optionPrerequisiteSchema, type ChoiceOption } from '$lib/schemas/featureChoice';
+  import { type ChoiceOption } from '$lib/schemas/featureChoice';
   import { isEmptyFeatureGrant } from '$lib/services/declaration/grants';
   import { optionChips, prerequisiteText, quotasForPick } from '$lib/services/declarationSummary';
   import { confirmAction } from '$lib/stores/confirmDialog';
   import FeatureGrantEditForm from './FeatureGrantEditForm.svelte';
   import OptionQuotaEditForm from './OptionQuotaEditForm.svelte';
-  import JsonFieldEditor from './ui/JsonFieldEditor.svelte';
   import SummaryChips from './ui/SummaryChips.svelte';
 
   let {
@@ -26,6 +25,7 @@
     onremove,
     onrename,
     castingOps,
+    siblings = [],
   }: {
     option: ChoiceOption;
     index: number;
@@ -42,6 +42,8 @@
     /** Der Wert ist der Schlüssel von `when.pick` und `prerequisite.options` — beide ziehen mit. */
     onrename: (from: string, to: string) => void;
     castingOps: CastingOps | undefined;
+    /** Werte der übrigen Optionen derselben Wahl — mögliche Voraussetzungen. */
+    siblings?: { value: string; label: string }[];
   } = $props();
 
   let valueBeforeEdit = '';
@@ -92,9 +94,17 @@
     onchange();
   }
 
-  function setPrerequisite(p: ChoiceOption['prerequisite'] | null) {
-    option.prerequisite = p ?? undefined;
+  // Stufe 1 ohne Pflicht-Optionen ist dasselbe wie keine Voraussetzung — dann fehlt das Feld.
+  function setPrerequisite(level: number, options: string[]) {
+    option.prerequisite = level > 1 || options.length ? { level, options } : undefined;
     onchange();
+  }
+  const siblingLabel = (value: string) => siblings.find((s) => s.value === value)?.label || value;
+  const setPrereqLevel = (level: number) =>
+    setPrerequisite(Number.isFinite(level) ? Math.min(20, Math.max(1, level)) : 1, option.prerequisite?.options ?? []);
+  function togglePrereqOption(value: string, on: boolean) {
+    const current = option.prerequisite?.options ?? [];
+    setPrerequisite(option.prerequisite?.level ?? 1, on ? [...current, value] : current.filter((x) => x !== value));
   }
 </script>
 
@@ -132,15 +142,24 @@
     </label>
 
     {#if pool}
-      <div class="ro-line">
-        <span class="ro-label">Voraussetzung</span> {prereq || 'keine'}
+      <div class="prereq">
+        <label class="lbl-inline">Voraussetzung: ab Stufe
+          <input class="ef num" type="number" min="1" max="20" value={option.prerequisite?.level ?? 1}
+            oninput={(e) => setPrereqLevel((e.target as HTMLInputElement).valueAsNumber)} />
+        </label>
+        {#if siblings.length}
+          <span class="prereq-opts">
+            <span class="ro-label">erfordert</span>
+            {#each option.prerequisite?.options ?? [] as s}
+              <span class="req">{siblingLabel(s)}<button type="button" onclick={() => togglePrereqOption(s, false)} title="Entfernen">×</button></span>
+            {/each}
+            <select class="ef req-add" value="" onchange={(e) => { const sel = e.target as HTMLSelectElement; if (sel.value) togglePrereqOption(sel.value, true); sel.value = ''; }}>
+              <option value="">+ Option …</option>
+              {#each siblings.filter((s) => !option.prerequisite?.options.includes(s.value)) as s}<option value={s.value}>{s.label || s.value}</option>{/each}
+            </select>
+          </span>
+        {/if}
       </div>
-      <JsonFieldEditor
-        label="Voraussetzung als JSON bearbeiten"
-        value={option.prerequisite ?? null}
-        schema={optionPrerequisiteSchema.nullable()}
-        onapply={setPrerequisite}
-      />
     {/if}
 
     <!-- Benannte Zauber DIESER Option (Elfenabstammung 1/3/5). Nicht `grantsSpells`: das
@@ -225,7 +244,11 @@
   .count { font-size: 0.68rem; color: var(--ink-muted); }
   .count.over { color: var(--danger); }
 
-  .ro-line { font-size: 0.78rem; color: var(--ink-soft); }
+  .prereq { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.8rem; font-size: 0.78rem; }
+  .prereq-opts { display: flex; flex-wrap: wrap; align-items: center; gap: 0.15rem 0.6rem; }
+  .req { display: inline-flex; align-items: center; gap: 0.15rem; padding: 0 0.1rem 0 0.4rem; border: 1px solid var(--border); border-radius: 3px; font-size: 0.75rem; }
+  .req button { background: none; border: none; cursor: pointer; color: var(--ink-muted); }
+  .req-add { width: auto; font-size: 0.75rem; }
   .ro-label { font-weight: 600; }
 
   .chk {

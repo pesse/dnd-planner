@@ -16,7 +16,8 @@
   import { characterPropertyLabelDe } from '$lib/services/characterProperties';
   import { EFFECT_GROUPS, clearGroup, filledGroups, type EffectGroup, type GroupId } from './featureGrant/effectGroups';
   import ProficiencyGrantEditForm from './ProficiencyGrantEditForm.svelte';
-  import JsonFieldEditor from './ui/JsonFieldEditor.svelte';
+  import SchemaField from './schemaForm/SchemaField.svelte';
+  import { initialValue, nodeOf, unwrap } from './schemaForm/introspect';
 
   let {
     grant = $bindable<FeatureGrant>(),
@@ -40,7 +41,11 @@
 
   function addGroup(e: Event) {
     const select = e.target as HTMLSelectElement;
-    if (select.value) added.add(select.value as GroupId);
+    const group = EFFECT_GROUPS.find((g) => g.id === select.value);
+    if (group) {
+      added.add(group.id);
+      if (group.json) startJsonGroup(group);
+    }
     select.value = '';
   }
 
@@ -51,6 +56,15 @@
   }
 
   const fieldSchema = (group: EffectGroup) => featureGrantSchema.shape[group.fields[0]] as unknown as ZodType<unknown>;
+
+  /** Ein neuer Listen-Effekt beginnt mit einem Eintrag, sonst stünde nur „+ hinzufügen" da. */
+  function startJsonGroup(group: EffectGroup) {
+    const field = group.fields[0];
+    const node = nodeOf(unwrap(fieldSchema(group)).inner);
+    const current = (grant as Record<string, unknown>)[field];
+    if (node.kind === 'array' && !(current as unknown[] | undefined)?.length) applyField(group, [initialValue(node.item)]);
+    else if (node.kind === 'object' && current === undefined) applyField(group, initialValue(fieldSchema(group)));
+  }
 
   function applyField(group: EffectGroup, value: unknown) {
     (grant as Record<string, unknown>)[group.fields[0]] = value;
@@ -122,8 +136,7 @@
       </div>
 
       {#if group.json}
-        <JsonFieldEditor label="JSON ({group.fields[0]})" value={grant[group.fields[0]]}
-          schema={fieldSchema(group)} startOpen onapply={(v) => applyField(group, v)} />
+        <SchemaField schema={fieldSchema(group)} value={grant[group.fields[0]]} onchange={(v) => applyField(group, v)} />
       {:else if group.id === 'proficiencies'}
         <ProficiencyGrantEditForm bind:grant={grant.proficiencies} {scope} {onchange} />
       {:else if group.id === 'languages'}

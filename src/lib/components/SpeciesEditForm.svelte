@@ -20,6 +20,7 @@
 
   function mark() { onchange(); }
 
+  const firstLevel = (t: Trait) => t.gainedAt ?? 1;
   let selected = $state(0);
 
   function addTrait() {
@@ -58,7 +59,7 @@
 
 <!-- Merkmale -->
 <FormSection title="Merkmale">
-  <MasterDetail items={species.traits} bind:selected addLabel="+ Merkmal" onadd={addTrait}>
+  <MasterDetail items={species.traits} bind:selected sortBy={firstLevel} addLabel="+ Merkmal" onadd={addTrait}>
     {#snippet item(trait)}
       <span class="li-head">
         <span class="li-name">{trait.nameDe || trait.name || 'Neues Merkmal'}</span>

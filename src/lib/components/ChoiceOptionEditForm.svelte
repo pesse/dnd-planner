@@ -119,6 +119,7 @@
       onremove={() => removeOption(i)}
       onrename={renamePick}
       {castingOps}
+      siblings={pool ? options.filter((o) => o !== option && o.value).map((o) => ({ value: o.value, label: o.labelDe })) : []}
     />
   {/each}
 
