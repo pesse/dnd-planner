@@ -110,7 +110,7 @@ export function createLevelUpRun(ctx: { character: Character }) {
   function advCtx(): AdvanceCtx {
     return {
       delta: st.delta!,
-      featsToPick: st.delta ? countFeatsToPick(st.delta, st.answers, slotTotal(st.featSlots)) : 0,
+      featsToPick: st.delta ? countFeatsToPick(st.delta, slotTotal(st.featSlots)) : 0,
       styleWork: (st.styleOffer?.allowance ?? 0) + (st.styleOffer?.swaps ?? 0),
       // Die Pools zählen mit: sie stellen keine Frage, aber ohne sie hielte die Maschine
       // nicht an und der Picker käme nie auf den Schirm.
@@ -217,7 +217,7 @@ export function createLevelUpRun(ctx: { character: Character }) {
 
   function onEnterCheckpoint(step: StepId) {
     if (step === 'feat-choice') {
-      st.featsToPick = countFeatsToPick(st.delta!, st.answers, slotTotal(st.featSlots));
+      st.featsToPick = countFeatsToPick(st.delta!, slotTotal(st.featSlots));
       st.chosenFeats = [];
       getFeats().then((f) => { st.featLib = f; });
     }

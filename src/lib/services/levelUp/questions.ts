@@ -7,13 +7,11 @@ import { FIGHTING_STYLE_CATEGORY } from '../fightingStyle';
 import { choiceGrants } from '../declaration/source';
 import { skillLabelDe, abilityLabelDe } from '../proficiencyGrants';
 import { withoutDeclaredChoiceFeatures, type DeclaredChoiceSource } from '../declaration/optionList';
-import { ABILITY_KEYS, ABILITY_LABEL } from '../../schemas/abilities';
 import type { FeatureRider, LevelUpQuestion } from '../../schemas/levelUp';
 import { optionLabel, type AnalysisChoice } from '../analysis/types';
 import type { SpellGrantSource } from '../grantedSpells';
 import { withoutSpellGrantFeatures } from '../grantedSpells';
 import { learnInfo } from './spells';
-import { ASI_ABILITY_MAX, ASI_FEAT_VALUE, asiQuestionId, readAsiPick } from './asi';
 
 const opt = (value: string, label: string) => ({ value, label });
 const baseQuestion = (q: Partial<LevelUpQuestion> & { id: string; type: LevelUpQuestion['type']; prompt: string }): LevelUpQuestion => ({
@@ -40,15 +38,6 @@ export function buildDecisions(
       prompt: delta.levelsGained > 1 ? `Trefferwürfel auswürfeln (${delta.levelsGained}×W${delta.hitDie})` : `Trefferwürfel auswürfeln (W${delta.hitDie})`,
       required: false,
       dieSides: delta.hitDie, rollCount: delta.levelsGained,
-    }));
-  }
-
-  for (let i = 1; i <= delta.asiCount; i++) {
-    qs.push(baseQuestion({
-      id: asiQuestionId(i), type: 'ability-boost',
-      prompt: delta.asiCount > 1 ? `Attributsverbesserung ${i}` : 'Attributsverbesserung',
-      help: `Höchstens ${ASI_ABILITY_MAX} je Attribut.`,
-      options: [opt(ASI_FEAT_VALUE, 'Talent'), ...ABILITY_KEYS.map((k) => opt(k, ABILITY_LABEL[k]))],
     }));
   }
 
@@ -113,9 +102,9 @@ export function buildFeatureChoices(choices: AnalysisChoice[]): LevelUpQuestion[
 }
 
 /**
- * Eine Talentkategorie außer Kampfstil (Epische Gabe) ist eine freie Talentwahl wie die der
- * Attributswerterhöhung — der Regeltext erlaubt „or another feat of your choice". Der Kampfstil
- * hat seinen eigenen Picker.
+ * Eine Talentkategorie außer Kampfstil (Attributswerterhöhung, Epische Gabe) ist eine freie
+ * Talentwahl — der Regeltext erlaubt „or another feat of your choice". Der Kampfstil hat seinen
+ * eigenen Picker.
  */
 function featCategoryPicks(delta: LevelUpDelta): number {
   let n = 0;
@@ -128,8 +117,6 @@ function featCategoryPicks(delta: LevelUpDelta): number {
 }
 
 /** `conditional`: bedingte Talentwahlen, die erst dieser Aufstieg freischaltet (`featUnlocks`). */
-export function countFeatsToPick(delta: LevelUpDelta, answers: Record<string, string | string[]>, conditional = 0): number {
-  let n = featCategoryPicks(delta) + conditional;
-  for (let i = 1; i <= delta.asiCount; i++) if (readAsiPick(answers[asiQuestionId(i)])?.kind === 'feat') n++;
-  return n;
+export function countFeatsToPick(delta: LevelUpDelta, conditional = 0): number {
+  return featCategoryPicks(delta) + conditional;
 }

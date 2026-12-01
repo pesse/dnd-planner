@@ -80,7 +80,7 @@ const savesOf = (abilities: readonly AbilityKey[]): string =>
 
 export function savingThrowEffectText(e: SavingThrowEffect): string {
   if (e.kind === 'bonus') return `${saveValueText(e.value)} ${savesOf(e.abilities)}`;
-  if (e.kind === 'situational') return `${sign(e.value)} ${savesOf(e.abilities)} ${situationalLabelDe(e)}`;
+  if (e.kind === 'situational') return `${saveValueText(e.value)} ${savesOf(e.abilities)} ${situationalLabelDe(e)}`;
   const target = e.deathSave ? 'auf Todesrettungswürfe' : savesOf(e.abilities);
   return join(`Vorteil ${target}`, e.conditionDe?.trim() || e.condition);
 }

@@ -68,8 +68,8 @@ const applies = (e: SavingThrowEffect, key: AbilityKey): boolean =>
 export const deathSaveAdvantage = (sources: readonly SavingThrowSource[]): string[] =>
   sources.filter((s) => isDeathSave(s.effect)).map((s) => s.labelDe);
 
-function noteOf(labelDe: string, e: SavingThrowEffect): string | null {
-  if (e.kind === 'situational') return `${labelDe} ${sign(e.value)}: ${situationalLabelDe(e)}`;
+function noteOf(labelDe: string, e: SavingThrowEffect, mods: AbilityScores, profBonus: number): string | null {
+  if (e.kind === 'situational') return `${labelDe} ${sign(resolveSaveBonus(e.value, mods, profBonus))}: ${situationalLabelDe(e)}`;
   if (e.kind === 'advantage') {
     const when = e.conditionDe?.trim() || e.condition?.trim();
     return `Vorteil (${labelDe})${when ? `: ${when}` : ''}`;
@@ -88,7 +88,7 @@ function derivation(
     if (!applies(effect, key)) continue;
     if (effect.kind === 'bonus')
       rows.push({ labelDe, value: resolveSaveBonus(effect.value, input.mods, input.profBonus), notes: [] });
-    else notes.push(noteOf(labelDe, effect)!);
+    else notes.push(noteOf(labelDe, effect, input.mods, input.profBonus)!);
   }
   return { rows, total: rows.reduce((n, r) => n + r.value, 0), notes };
 }

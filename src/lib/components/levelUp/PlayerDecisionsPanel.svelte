@@ -1,7 +1,6 @@
 <script lang="ts">
   import './levelUp.css';
   import SpellPickField from '../SpellPickField.svelte';
-  import AbilityBoostField from './AbilityBoostField.svelte';
   import HpDecision from './HpDecision.svelte';
   import type { LevelUpAssistantUi } from './assistantState.svelte';
 
@@ -20,8 +19,6 @@
       {#if q.help}<p class="hint">{q.help}</p>{/if}
       {#if q.id === 'hp_method'}
         <HpDecision {ui} method={q} roll={hpRoll} />
-      {:else if q.type === 'ability-boost'}
-        <AbilityBoostField {ui} {q} />
       {:else if q.type === 'choice'}
         <div class="chips" role="radiogroup" aria-label={q.prompt}>
           {#each q.options as opt}

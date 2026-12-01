@@ -9,7 +9,7 @@ import { toLlmJsonSchema } from './llmJson';
 import { ABILITY_KEYS, ABILITY_NAMES, abilityModsSchema } from './abilities';
 import { ARMOR_TRAININGS, MONSTER_SIZE_KEYS, SKILL_NAMES, SPELL_SCHOOL_KEYS, WEAPON_CATEGORIES } from './vocabulary';
 
-export const QUESTION_TYPES = ['choice', 'multiselect', 'number', 'text', 'spell-picker', 'hp-roll', 'ability-boost'] as const;
+export const QUESTION_TYPES = ['choice', 'multiselect', 'number', 'text', 'spell-picker', 'hp-roll'] as const;
 export type QuestionType = (typeof QUESTION_TYPES)[number];
 
 const questionOptionSchema = z.object({

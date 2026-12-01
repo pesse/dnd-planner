@@ -65,19 +65,10 @@ export interface LevelUpDelta {
   featuresGained: ClassFeature[];
   subclassFeaturesGained: ClassFeature[];
   triggersSubclassChoice: boolean;
-  triggersASI: boolean;
-  asiCount: number; // Anzahl ASI-Stufen in der Spanne (Mehrfach-Aufstieg)
   subclassOptions: SubclassOption[];
   isNewClass: boolean; // true = neue Klasse (Multiclassing ab Stufe 1)
   isHomebrew: boolean;
   atLevelCap: boolean;
-}
-
-const ASI_HINTS = ['ability score', 'asi', 'attributswert'];
-
-function matches(f: ClassFeature, hints: string[]): boolean {
-  const s = `${f.name} ${f.featureType ?? ''}`.toLowerCase();
-  return hints.some((h) => s.includes(h));
 }
 
 /**
@@ -92,7 +83,6 @@ export function isFlowOwnedChoiceFeature(f: ClassFeature): boolean {
   return (
     isFlowOwnedDeclaration(f) ||
     f.grantsSubclass === true ||
-    matches(f, ASI_HINTS) ||
     isWeaponMasteryFeature(f) ||
     isSpellcastingFeature(f)
   );
@@ -167,7 +157,7 @@ function homebrewDelta(span: LevelSpan): LevelUpDelta {
     cantripTarget: null, spellTarget: null,
     masteryFrom: 0, masteryTo: 0,
     featuresGained: [], subclassFeaturesGained: [], subclassOptions: [],
-    triggersSubclassChoice: false, triggersASI: false, asiCount: 0,
+    triggersSubclassChoice: false,
     isNewClass: span.isNewClass,
     isHomebrew: true,
     atLevelCap: span.atLevelCap,
@@ -228,12 +218,8 @@ function masteryDelta(prog: ClassProgression, span: LevelSpan): Pick<LevelUpDelt
   };
 }
 
-function featureDelta(prog: ClassProgression, span: LevelSpan): Pick<LevelUpDelta, 'featuresGained' | 'triggersASI' | 'asiCount'> {
-  const featuresGained = featuresBetween(prog, span.fromLevel, span.toLevel);
-  const asiCount = prog.features
-    .filter((f) => matches(f, ASI_HINTS))
-    .reduce((n, f) => n + f.gainedAt.filter((l) => l > span.fromLevel && l <= span.toLevel).length, 0);
-  return { featuresGained, triggersASI: featuresGained.some((f) => matches(f, ASI_HINTS)), asiCount };
+function featureDelta(prog: ClassProgression, span: LevelSpan): Pick<LevelUpDelta, 'featuresGained'> {
+  return { featuresGained: featuresBetween(prog, span.fromLevel, span.toLevel) };
 }
 
 type SubclassDelta = Pick<LevelUpDelta, 'subclassFeaturesGained' | 'subclassOptions' | 'triggersSubclassChoice'>;

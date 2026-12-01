@@ -19,7 +19,7 @@ const AMULET: WornAbilityEffect[] = [{ itemId: 'srd-2024_amulet-of-health', labe
 
 /** Paladin 2 → 3, KON 13: Bölgörs Stand (10 + 7 gewürfelt + 2×1 KON = 19). */
 const delta = (over: Partial<LevelUpDelta> = {}): LevelUpDelta =>
-  ({ hitDie: 10, fromLevel: 2, toLevel: 3, levelsGained: 1, newTotalLevel: 3, asiCount: 0, ...over } as LevelUpDelta);
+  ({ hitDie: 10, fromLevel: 2, toLevel: 3, levelsGained: 1, newTotalLevel: 3, ...over } as LevelUpDelta);
 
 const params = (over: Partial<HitPointParams> = {}): HitPointParams => ({
   delta: delta(),

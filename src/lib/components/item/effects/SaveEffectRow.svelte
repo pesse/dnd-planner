@@ -12,7 +12,7 @@
   };
 
   // Übungsbonus und Attributsmodifikator tragen Merkmale, kein Gegenstand der Bibliothek.
-  const editable = $derived(effect.kind !== 'bonus' || typeof effect.value === 'number');
+  const editable = $derived(effect.kind === 'advantage' || typeof effect.value === 'number');
 
   function setKind(kind: SavingThrowEffect['kind']) {
     const value = 'value' in effect && typeof effect.value === 'number' ? effect.value : 1;

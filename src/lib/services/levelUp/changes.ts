@@ -25,7 +25,6 @@ import type { Change, FeatureRider, LevelUpQuestion, RiderProficiencies } from '
 import type { AnalysisChoice, GainedFeature } from '../analysis/types';
 import type { SpellGrantSource } from '../grantedSpells';
 import { answerLabels, answerValues, recordsChoice } from './answers';
-import { ASI_ABILITY_MAX, asiIncrements, asiQuestionId } from './asi';
 import type { StepId } from './steps';
 import type { LevelUpStyleOffer } from './featUnlocks';
 import { declaredSpellChanges, learnInfo, type DeclaredSpells, type ValidatedRiders } from './spells';
@@ -49,16 +48,6 @@ export const STEP_ORDER = [
   'ongoing-effects', 'class-features',
 ] as const;
 export type BuilderStep = (typeof STEP_ORDER)[number];
-
-type AbilityMap = Record<AbilityKey, number>;
-const zeroAbil = (): AbilityMap => ({ str: 0, dex: 0, con: 0, int: 0, wis: 0, cha: 0 });
-
-function abilityFromAnswers(delta: LevelUpDelta, answers: Record<string, string | string[]>): AbilityMap {
-  const abil = zeroAbil();
-  for (let i = 1; i <= delta.asiCount; i++)
-    for (const inc of asiIncrements(answers[asiQuestionId(i)])) abil[inc.ability] += inc.value;
-  return abil;
-}
 
 export function baseDeltaChanges(delta: LevelUpDelta, hitDice: string, pins: ReadonlySet<string> = new Set()): Change[] {
   const step: BuilderStep = 'base-delta';
@@ -163,19 +152,14 @@ export function riderGrantChanges(
 
 export interface DecisionChangesParams {
   delta: LevelUpDelta;
-  answers: Record<string, string | string[]>;
   pickedCantrips: { key: string; name: string }[];
   pickedLearned: { key: string; name: string; level: number }[];
 }
 
 export function decisionChanges(p: DecisionChangesParams): Change[] {
   const step: BuilderStep = 'assemble-decisions';
-  const { delta, answers } = p;
+  const { delta } = p;
   const out: Change[] = [];
-
-  const abil = abilityFromAnswers(delta, answers);
-  for (const k of ABILITY_KEYS) if (abil[k])
-    out.push({ target: 'ability', ability: k, value: abil[k], max: ASI_ABILITY_MAX, step, source: 'asi', label: `${ABILITY_LABEL[k]} ${abil[k] > 0 ? '+' : ''}${abil[k]}` });
 
   const cantripTarget = delta.cantripTarget ?? {};
   for (const s of p.pickedCantrips)

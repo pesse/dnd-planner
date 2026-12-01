@@ -128,7 +128,7 @@ export function buildDoc(p: DocInput): LevelUpDoc {
     ...declaredSpellChanges(p.charLevelSpells, 'ongoing-effects'),
     ...riderChanges(p.validatedBase, 'feature-effects'),
     ...declaredGrantChanges(p.grantSources, { step: 'feature-effects', source: 'class-feature' }),
-    ...decisionChanges({ delta: p.delta, answers: p.answers, pickedCantrips: p.pickedCantrips, pickedLearned: p.pickedLearned }),
+    ...decisionChanges({ delta: p.delta, pickedCantrips: p.pickedCantrips, pickedLearned: p.pickedLearned }),
     ...featureChoiceChanges(p.baseChoiceQs, p.answers, gainedAtByKey, p.delta.toLevel, 'assemble-decisions', nameOf),
     // Grundeigenschaften: der einzige Wahl-Typ ohne Rider, also braucht er hier seine eigene
     // Zeile. Beide Checkpoints in einem Aufruf — die Antwort-id trennt sie ohnehin.

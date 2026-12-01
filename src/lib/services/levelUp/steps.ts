@@ -57,7 +57,7 @@ export const isCheckpoint = (s: StepId): boolean => STEP_META[s].kind === 'check
 
 export interface AdvanceCtx {
   delta: LevelUpDelta;
-  featsToPick: number;  // countFeatsToPick(delta, answers, conditional)
+  featsToPick: number;  // countFeatsToPick(delta, conditional)
   styleWork: number;    // neue plus tauschbare Kampfstile
   baseChoices: number;  // deklarierte Wahlen der Klassen- und Subklassen-Merkmale
   featChoices: number;  // deklarierte Wahlen der gewählten Talente

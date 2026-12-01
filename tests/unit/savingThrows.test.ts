@@ -82,6 +82,18 @@ describe('savingThrowDerivations', () => {
     expect(saves.con.total).toBe(0);
   });
 
+  it('rechnet einen Attributsmodifikator in einer Lage aus, zählt ihn aber nicht', () => {
+    const moon = feature('x_improved-circle-forms', 'Verbesserte Tiergestalten', {
+      savingThrow: [{ kind: 'situational', value: { abilityMod: 'Wisdom', min: 0 }, condition: 'in Wild Shape form', conditionDe: 'in Tiergestalt', abilities: ['con'] }],
+    });
+    const saves = savingThrowDerivations({
+      mods: mods({ wis: 3 }), profBonus: 2, saveProfs: noProfs,
+      sources: savingThrowSources([], [moon], []),
+    });
+    expect(saves.con.notes).toEqual(['Verbesserte Tiergestalten +3: in Tiergestalt']);
+    expect(saves.con.total).toBe(0);
+  });
+
   it('ein Gegenstand, der nicht wirkt, steht als Hinweis', () => {
     const saves = savingThrowDerivations({
       mods: mods({}), profBonus: 2, saveProfs: noProfs, sources: [],

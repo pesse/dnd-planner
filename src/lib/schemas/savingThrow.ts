@@ -24,8 +24,8 @@ export const savingThrowEffectSchema = z.discriminatedUnion('kind', [
     .object({ kind: z.literal('bonus'), value: saveBonusValueSchema, ...abilities })
     .describe('Zuschlag, der immer zählt (Ring des Schutzes +1 auf alle Rettungswürfe).'),
   z
-    .object({ kind: z.literal('situational'), ...situationalBonusSchema.shape, ...abilities })
-    .describe('Zuschlag nur in einer Lage, die die App nicht kennt.'),
+    .object({ kind: z.literal('situational'), ...situationalBonusSchema.shape, value: saveBonusValueSchema, ...abilities })
+    .describe('Zuschlag nur in einer Lage, die die App nicht kennt (Erhöhte Zähigkeit: WEI-Mod auf KON in Tiergestalt).'),
   z
     .object({
       kind: z.literal('advantage'),
