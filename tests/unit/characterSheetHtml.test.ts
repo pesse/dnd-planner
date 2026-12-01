@@ -282,9 +282,10 @@ describe('HTML-Charakterbogen', () => {
       expect(html, label).not.toContain(`>${label}<`);
     }
     // Was sich im Spiel ändert, steht auch leer — der Kasten ist dann die Schreibfläche.
-    for (const label of ['Rüstungsklasse', 'Initiative', 'Bewegungsrate']) {
+    for (const label of ['Initiative', 'Bewegungsrate']) {
       expect(html, label).toContain(`>${label}<`);
     }
+    expect(html).toContain('class="o-disc o-shield"');
     // Was im Spiel abgestrichen wird, bleibt: die Trefferpunkt-Fläche und die Todesretter.
     expect(html).toContain('>Aktuelle Trefferpunkte<');
     expect(html).toContain('>Rettungswürfe gegen Tod<');

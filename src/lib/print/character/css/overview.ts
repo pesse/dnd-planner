@@ -118,7 +118,7 @@ export const OVERVIEW_CSS = `
 .o-vitals { display: grid; grid-template-columns: 1fr 45mm; gap: 1.6mm;
             background: var(--panel); border-radius: 3mm; padding: 1.6mm; }
 .o-hpcol, .o-savecol { display: flex; flex-direction: column; gap: 1.6mm; }
-/* Feste Breite im Kopfband: der Schild trägt die längere Beschriftung. */
+/* Feste Breite im Kopfband: der Schild trägt die Zeile der Sonder-RK („17 in Tiergestalt“). */
 .o-discs { display: flex; gap: 1.6mm; min-height: 19mm; }
 .o-discs > .o-disc { flex: 0 0 22mm; }
 .o-discs > .o-shield { flex: 0 0 26mm; max-width: 26mm; }
@@ -130,8 +130,6 @@ export const OVERVIEW_CSS = `
             position: relative; padding: 2.2mm 1mm 5mm;
             background: var(--rule); clip-path: var(--shield);
             max-width: 32mm; margin: 0 auto; width: 100%; }
-.o-shield .tcap { display: block; margin: 0; padding-top: 0.4mm;
-                  letter-spacing: 0.01em; line-height: 1.05; hyphens: auto; }
 .o-shield::before { content: ''; position: absolute; inset: 0.45mm; background: var(--paper);
                     clip-path: var(--shield); }
 .o-shield > * { position: relative; }

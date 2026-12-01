@@ -39,13 +39,11 @@ const pill = (label: string, value: string, cls = ''): string =>
  */
 const vitalDiscs = (d: CharacterPrintData): string => {
   const c = d.character;
-  const disc = (caption: string, value: string, cls = '', extra = ''): string =>
-    `<div class="o-disc ${cls}"><span class="o-disc-val">${value}</span>${extra}` +
-    `<span class="tcap">${esc(caption)}</span></div>`;
   const forms = d.acForms.map((f) => `<span class="o-disc-alt">${f.value} ${esc(f.whenDe)}</span>`).join('');
-
-  return `<div class="o-discs">${disc('Rüstungsklasse', esc(c.ac), 'o-shield', forms)}` +
-    `${disc('Bewegungsrate', esc(c.speed))}</div>`;
+  // Der Schild beschriftet sich selbst durch seine Form.
+  const shield = `<div class="o-disc o-shield" title="Rüstungsklasse"><span class="o-disc-val">${esc(c.ac)}</span>${forms}</div>`;
+  const speed = `<div class="o-disc"><span class="o-disc-val">${esc(c.speed)}</span><span class="tcap">Bewegungsrate</span></div>`;
+  return `<div class="o-discs">${shield}${speed}</div>`;
 };
 
 const identity = (d: CharacterPrintData): string => {
