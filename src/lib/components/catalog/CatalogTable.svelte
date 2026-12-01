@@ -1,12 +1,15 @@
 <script lang="ts">
+  import { tick, untrack } from 'svelte';
   import { activeFile } from '../../stores/campaign';
   import { historyScroll } from '../../utils/historyScroll';
   import type { CatalogColumn, CatalogRow, CatalogSpec } from '../../services/catalog/catalogTypes';
   import type { FileEntry } from '../../types';
   import GallerySpotlight from './GallerySpotlight.svelte';
+  import ThumbImg from '../ui/ThumbImg.svelte';
   import TextTooltip from '../TextTooltip.svelte';
   import { createHoverTip } from '../../utils/hoverTip.svelte';
   import { CatalogSpotlight, catalogImages } from './catalogSpotlight.svelte';
+  import { RowWindow } from '../../utils/rowWindow.svelte';
 
   let { spec, rows, columnIds, showGroup, groupLabel, activeSort, sortAsc, loading, entryOf, onsort, onopen, inPage = true, openLabel, count, ondecrement, onhover, note }: {
     spec: CatalogSpec;
@@ -36,30 +39,68 @@
   const tip = createHoverTip<string>();
   const spot = new CatalogSpotlight(() => rows, (row) => onopen(row), false);
   const scrollMemory = (node: HTMLElement) => (inPage ? historyScroll(node) : undefined);
+
+  const win = new RowWindow();
+  let tbody = $state<HTMLElement>();
+  let thead = $state<HTMLElement>();
+  const visible = $derived(rows.slice(win.start, win.end));
+  $effect(() => {
+    const n = rows.length;
+    untrack(() => win.setCount(n));
+  });
+  $effect(() => {
+    const i = spot.index;
+    if (i >= 0) untrack(() => win.reveal(i));
+  });
+  $effect(() => {
+    void visible;
+    void tick().then(() => {
+      win.measure(tbody ?? null);
+      holdWidths();
+    });
+  });
+
+  // Die Spaltenbreite folgt dem Inhalt der gerade gezeigten Zeilen; ohne Untergrenze springen die
+  // Spalten beim Scrollen. Breiter werden dürfen sie, schmaler erst bei einem neuen Spaltensatz.
+  let widths: Record<string, number> = {};
+  let widthsFor = '';
+  function holdWidths() {
+    if (widthsFor !== columnIds.join()) {
+      widths = {};
+      widthsFor = columnIds.join();
+      thead?.querySelectorAll<HTMLElement>('th[data-col]').forEach((th) => (th.style.minWidth = ''));
+    }
+    thead?.querySelectorAll<HTMLElement>('th[data-col]').forEach((th) => {
+      const col = th.dataset.col!;
+      const w = th.getBoundingClientRect().width;
+      if (w > (widths[col] ?? 0)) th.style.minWidth = `${(widths[col] = w)}px`;
+    });
+  }
 </script>
 
 <svelte:window onkeydown={spot.onkeydown} />
 
 {#snippet sortHead(label: string, col: string, def: CatalogColumn = {} as CatalogColumn)}
-  <th class:numeric={def.numeric} class:center={def.center} aria-sort={activeSort === col ? (sortAsc ? 'ascending' : 'descending') : 'none'}>
+  <th data-col={col === 'name' ? undefined : col} class:numeric={def.numeric} class:center={def.center} aria-sort={activeSort === col ? (sortAsc ? 'ascending' : 'descending') : 'none'}>
     <button type="button" title={def.title} onclick={() => onsort(col)}>
       {label}<span class="sort-mark">{activeSort === col ? (sortAsc ? '▲' : '▼') : ''}</span>
     </button>
   </th>
 {/snippet}
 
-<div class="table-wrap" use:scrollMemory>
+<div class="table-wrap" use:scrollMemory use:win.attach>
   <table>
-    <thead>
+    <thead bind:this={thead}>
       <tr>
         {#if !spec.textOnly}<th class="icon-col"></th>{/if}
         {@render sortHead('Name', 'name')}
         {#each columnIds as id}{@render sortHead(spec.columns[id].label, id, spec.columns[id])}{/each}
       </tr>
     </thead>
-    <tbody>
-      {#each rows as row (row.path)}
-        <tr class:active={inPage && $activeFile?.path === row.path} class:chosen={!!count?.(row)} onclick={() => onopen(row)}
+    <tbody bind:this={tbody}>
+      {#if win.topSpace}<tr class="spacer" style:height="{win.topSpace}px"></tr>{/if}
+      {#each visible as row (row.path)}
+        <tr data-row class:active={inPage && $activeFile?.path === row.path} class:chosen={!!count?.(row)} onclick={() => onopen(row)}
           onmouseenter={(e) => tip.show(e, row.tip ?? null)}
           onmousemove={(e) => tip.move(e)}
           onmouseleave={() => tip.hide()}
@@ -76,7 +117,7 @@
                 onmousemove={(e) => onhover(e, row)}
                 onmouseleave={(e) => onhover(e, null)}
               >
-                <img src={row.icon} alt="" loading="lazy" onerror={() => row.icon && (failed[row.icon] = true)} />
+                <ThumbImg thumb={row.thumb} full={row.icon} onfail={() => row.icon && (failed[row.icon] = true)} />
               </span>
             {:else if row.icon && !failed[row.icon]}
               <button
@@ -89,7 +130,7 @@
                 bind:this={spot.anchors[row.path]}
                 onclick={(e) => { e.stopPropagation(); spot.show(row, e.currentTarget); }}
               >
-                <img src={row.icon} alt="" loading="lazy" onerror={() => row.icon && (failed[row.icon] = true)} />
+                <ThumbImg thumb={row.thumb} full={row.icon} onfail={() => row.icon && (failed[row.icon] = true)} />
               </button>
             {/if}
           </td>
@@ -118,11 +159,11 @@
             </td>
           {/each}
         </tr>
-      {:else}
-        {#if !loading}
-          <tr><td class="empty" colspan={columnIds.length + (spec.textOnly ? 1 : 2)}>Keine Treffer</td></tr>
-        {/if}
       {/each}
+      {#if win.bottomSpace}<tr class="spacer" style:height="{win.bottomSpace}px"></tr>{/if}
+      {#if !rows.length && !loading}
+        <tr><td class="empty" colspan={columnIds.length + (spec.textOnly ? 1 : 2)}>Keine Treffer</td></tr>
+      {/if}
     </tbody>
   </table>
 </div>
@@ -221,8 +262,9 @@
     line-height: 1.25rem;
   }
 
-  tbody tr { cursor: pointer; }
-  tbody tr:hover { background: var(--bg-raised); }
+  tbody tr[data-row] { cursor: pointer; }
+  tr.spacer { pointer-events: none; }
+  tbody tr[data-row]:hover { background: var(--bg-raised); }
   tbody tr.active { background: var(--surface); }
   tbody tr.chosen { background: color-mix(in srgb, var(--red) 7%, transparent); }
   tbody tr.chosen:hover { background: color-mix(in srgb, var(--red) 12%, transparent); }
@@ -275,9 +317,9 @@
   }
   .icon.selected { visibility: hidden; }
   .icon.hover-tip { cursor: inherit; }
-  .icon img { display: block; width: 100%; height: 100%; }
+  .icon :global(img) { display: block; width: 100%; height: 100%; }
   .icon.portrait { height: 40px; filter: none; }
-  .icon.portrait img {
+  .icon.portrait :global(img) {
     object-fit: cover;
     border-radius: 4px;
     border: 1px solid var(--ic);
