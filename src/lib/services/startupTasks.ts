@@ -108,7 +108,7 @@ export function runStartupTasks(): () => void {
   // Bibliotheken und Regel-Suchindex im Leerlauf vorwärmen. Nicht per `setTimeout(0)`: der
   // Index über 810 Regel-Chunks lief genau dann, wenn die Oberfläche bedienbar werden soll.
   prefetchLibraries();
-  onIdle(() => getRulesIndex());
+  onIdle(() => void getRulesIndex());
   // Bilder kommen auch ohne Bibliotheks-Update neu in den Vault, etwa beim Entwickeln.
   onIdle(() => void announceFixedImageMarks());
 

@@ -4,7 +4,6 @@
  * SRD-Prosa, gebündelt in `src/lib/data/` und offline erzeugt von `scripts/srd/`.
  */
 import MiniSearch from 'minisearch';
-import chunkData from '$lib/data/rules-chunks.json';
 import { getRules, ruleDisplayName, type RuleInfo } from '$lib/rulesLibrary';
 
 interface Chunk {
@@ -14,8 +13,6 @@ interface Chunk {
   page: number;
   text: string;
 }
-
-const CHUNKS = chunkData as Chunk[];
 
 /** Faltung für Lookup-Keys UND MiniSearch-Terme — beide müssen dieselbe Form sehen. */
 const fold = (s: string): string =>
@@ -93,11 +90,15 @@ export async function lookupRule(term: string): Promise<RuleLookup> {
   return { found: false, suggestions };
 }
 
-let index: MiniSearch<Chunk> | null = null;
+let index: Promise<MiniSearch<Chunk>> | null = null;
 
-/** Baut den Volltext-Index über die Regel-Chunks beim ersten Zugriff und cached ihn. */
-export function getRulesIndex(): MiniSearch<Chunk> {
-  if (index) return index;
+/** Baut den Volltext-Index beim ersten Zugriff; die 540 KB Chunks gehören nicht ins Start-Bundle. */
+export function getRulesIndex(): Promise<MiniSearch<Chunk>> {
+  return (index ??= buildIndex());
+}
+
+async function buildIndex(): Promise<MiniSearch<Chunk>> {
+  const { default: chunks } = await import('$lib/data/rules-chunks.json');
   const ms = new MiniSearch<Chunk>({
     fields: ['heading', 'section', 'text'],
     storeFields: ['section', 'heading', 'page', 'text'],
@@ -105,8 +106,7 @@ export function getRulesIndex(): MiniSearch<Chunk> {
     processTerm: (t) => (t.length > 1 ? fold(t) : null),
     searchOptions: { prefix: true, fuzzy: 0.2, boost: { heading: 2, section: 1.5 } },
   });
-  ms.addAll(CHUNKS);
-  index = ms;
+  ms.addAll(chunks as Chunk[]);
   return ms;
 }
 
@@ -117,9 +117,9 @@ export interface RuleSearchResult {
   text: string;
 }
 
-export function searchRules(query: string, k = 5): RuleSearchResult[] {
+export async function searchRules(query: string, k = 5): Promise<RuleSearchResult[]> {
   if (!query.trim()) return [];
-  return getRulesIndex()
+  return (await getRulesIndex())
     .search(query)
     .slice(0, k)
     .map((r) => ({

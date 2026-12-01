@@ -67,7 +67,7 @@ export async function executeRulesTool(name: string, args: Record<string, unknow
     }
     case 'search_rules': {
       const k = Number(args.k);
-      const results = searchRules(String(args.query ?? ''), Number.isFinite(k) && k > 0 ? k : 5);
+      const results = await searchRules(String(args.query ?? ''), Number.isFinite(k) && k > 0 ? k : 5);
       return JSON.stringify({ query: String(args.query ?? ''), results, source: 'DE SRD 5.2.1' });
     }
     default:
