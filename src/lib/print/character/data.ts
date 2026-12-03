@@ -12,7 +12,7 @@ import { masteryOffer, type MasteryOffer } from '$lib/services/weaponMastery';
 import { optionPoolOffers, type OptionPoolOffer } from '$lib/domain/declaration/optionPool';
 import { effectiveProficiencyBonus } from '$lib/domain/core/classProgression';
 import { loadClassValues, type ClassValues } from '$lib/services/classValues';
-import { resolveResources } from '$lib/services/resources/resolve';
+import { resolveResources } from '$lib/domain/resources/resolve';
 import { computeAttackBonus, computeAttackDamage } from '$lib/services/attackCalc';
 import {
   attackCountOf,

@@ -13,7 +13,7 @@ import { DAMAGE_TYPE_LABELS, PROPERTY_LABELS, damageTypeShort } from '$lib/libra
 import { formatDamageDice } from '$lib/utils/dice';
 import { sign } from '$lib/utils/num';
 import { CONDITION_DE } from './armorClass';
-import { RECHARGE_DE } from './resources/project';
+import { RECHARGE_DE } from '../domain/resources/project';
 
 /** Volle Datei und Bibliotheks-Index (`ItemInfo`) tragen dieselben Felder. */
 export type DeclaringItem = Pick<

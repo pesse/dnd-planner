@@ -12,7 +12,7 @@ import { getClasses, classDisplayName } from '$lib/libraries/classLibrary';
 import { isWeaponMasteryFeature, masteryAllowanceFor } from './weaponMastery';
 import { swapCadences } from '../schemas/casting';
 import { isSpellcastingFeature } from '../domain/declaration/casting';
-import { slotLevels } from './resources/slots';
+import { slotLevels } from '../domain/resources/slots';
 import { classCastingOffer, emptyClassCastingOffer, type ClassCastingOffer } from './spellcasting/classOffer';
 import { isFlowOwnedDeclaration } from '../domain/declaration/optionList';
 

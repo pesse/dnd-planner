@@ -7,14 +7,15 @@ import type { CharacterSpellcasting } from '$lib/schemas/spellcasting';
 import { getSpellLibrary, resolveSpell } from '$lib/libraries/spellLibrary';
 import { sign } from '$lib/utils/num';
 import { effectiveProficiencyBonus } from '../../domain/core/classProgression';
-import { spellPools } from '../resources/project';
-import { applyManualSlots, findResource, resolveResources } from '../resources/resolve';
+import { spellPools } from '../../domain/resources/project';
+import { applyManualSlots, findResource, resolveResources } from '../../domain/resources/resolve';
 import { legacySpellcasting } from './legacy';
 import { resolveCasting } from './resolve';
 import type { ResolvedPool } from './quota';
 import { originCountsClassLevel, type CastingSource } from './source';
 import { spellcastingState, type SpellcastingState } from './state';
 import type { ProjectionLookup, LegacySheetInput, SheetSourceRow } from './projectionInput';
+import { loadRulesContext } from '$lib/libraries/loadRulesContext';
 
 export interface SheetSpell {
   /** Leer nur bei Altbestand ohne Bibliotheks-Treffer. */
@@ -211,7 +212,7 @@ export async function loadSpellcasting(
   const classNames = new Map(resolution.classes.map((k) => [k.prog.key, k.prog.nameDe || k.prog.name]));
   for (const cls of c.classes ?? []) if (cls.sourceKey && cls.name.trim()) classNames.set(cls.sourceKey, cls.name.trim());
 
-  const resources = await resolveResources(c);
+  const resources = resolveResources(c, await loadRulesContext());
   const { pools } = resources;
   const lookup: ProjectionLookup = {
     spell: (key) => byKey.get(key),

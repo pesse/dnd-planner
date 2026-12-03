@@ -13,7 +13,7 @@ import {
   combineSlots,
   slotLevels,
   type SlotFeeder,
-} from '../../src/lib/services/resources/slots';
+} from '../../src/lib/domain/resources/slots';
 
 /** Die zwei Schreibweisen, die der Vault deklariert. */
 const GRADES: SlotSource = { columns: ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th'] };

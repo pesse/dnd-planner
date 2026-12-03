@@ -4,9 +4,10 @@
  *   npm run test -- resourceAdjustments
  */
 import { describe, expect, it } from 'vitest';
+import { loadRulesContext } from '../../src/lib/libraries/loadRulesContext';
 import { characterSchema, type Character } from '../../src/lib/schemas/characterSchema';
 import type { ResourceAdjustment } from '../../src/lib/schemas/resource';
-import { refOf, resolveResources, type ResolvedResource } from '../../src/lib/services/resources/resolve';
+import { refOf, resolveResources, type ResolvedResource } from '../../src/lib/domain/resources/resolve';
 
 const RAGE = 'srd-2024_barbarian_rage';
 const isRage = (p: ResolvedResource) => p.featureKey === RAGE;
@@ -20,7 +21,7 @@ const character = (sourceKey: string, resourceAdjustments: ResourceAdjustment[] 
   });
 
 const pool = async (c: Character, pick: (p: ResolvedResource) => boolean) =>
-  (await resolveResources(c)).pools.find(pick);
+  (resolveResources(c, await loadRulesContext())).pools.find(pick);
 
 describe('Vorrats-Anpassungen', () => {
   it('addiert und zieht ab, nie unter null, und nennt den Anlass', async () => {
@@ -49,7 +50,7 @@ describe('Vorrats-Anpassungen', () => {
 
   it('übergeht ein Ziel, das es nicht gibt', async () => {
     const target = { feature: 'gibt-es-nicht', pool: 'x', shared: '' };
-    const { pools } = await resolveResources(character('srd-2024_barbarian', [{ target, amount: 3, reason: '' }]));
+    const { pools } = resolveResources(character('srd-2024_barbarian', [{ target, amount: 3, reason: '' }]), await loadRulesContext());
 
     expect(pools.find(isRage)?.max[0]).toBe(3);
   });

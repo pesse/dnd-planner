@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { abilityRecordOf } from '../../src/lib/schemas/abilities';
 import { amountSchema, type Amount } from '../../src/lib/schemas/amount';
-import { resolveAmount, type AmountContext } from '../../src/lib/services/resources/amount';
+import { resolveAmount, type AmountContext } from '../../src/lib/domain/resources/amount';
 
 const ctx = (over: Partial<AmountContext> = {}): AmountContext => ({
   level: 5,

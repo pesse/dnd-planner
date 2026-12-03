@@ -5,6 +5,7 @@
  *   npm run test -- resourceDeclarations
  */
 import { describe, expect, it } from 'vitest';
+import { loadRulesContext } from '../../src/lib/libraries/loadRulesContext';
 import { getClasses } from '../../src/lib/libraries/classLibrary';
 import { getFeats } from '../../src/lib/libraries/featsLibrary';
 import { CLASS_RESOURCE_COLUMNS } from '../../src/lib/domain/classResources';
@@ -12,8 +13,8 @@ import type { ClassProgression } from '../../src/lib/schemas/classProgression';
 import type { ResourceGrant } from '../../src/lib/schemas/resource';
 import { levelTables } from '../../src/lib/domain/core/classProgression';
 import { getProgressionByKey } from '../../src/lib/libraries/classLibrary';
-import { resolveResources } from '../../src/lib/services/resources/resolve';
-import { resourceViews } from '../../src/lib/services/resources/project';
+import { resolveResources } from '../../src/lib/domain/resources/resolve';
+import { resourceViews } from '../../src/lib/domain/resources/project';
 import { getSpeciesByKey, getSpeciesList } from '../../src/lib/libraries/speciesLibrary';
 import { libraryKey } from '../support/libraryKey';
 import { testCharacter } from '../support/testCharacter';
@@ -143,7 +144,7 @@ describe('Stufentabelle einer Subklasse', () => {
 
   it('speist den Vorrat ihres eigenen Merkmals', async () => {
     for (const [level, max] of [[3, 4], [6, 4], [7, 5], [14, 5], [15, 6], [20, 6]]) {
-      const { pools, issues } = await resolveResources(fighter(level));
+      const { pools, issues } = resolveResources(fighter(level), await loadRulesContext());
       const dice = pools.find((p) => p.featureKey.endsWith('_combat-superiority'));
       expect([level, dice?.max[0], dice?.recharge], `Stufe ${level}`).toEqual([level, max, 'short-rest']);
       expect(issues, `Stufe ${level}`).toEqual([]);
@@ -151,7 +152,7 @@ describe('Stufentabelle einer Subklasse', () => {
   });
 
   it('lässt die geerbten Spalten der Grundklasse stehen', async () => {
-    const { pools } = await resolveResources(fighter(7));
+    const { pools } = resolveResources(fighter(7), await loadRulesContext());
     const secondWind = pools.find((p) => p.featureKey.endsWith('_second-wind'));
     expect(secondWind?.max[0]).toBe(3);
   });
@@ -170,7 +171,7 @@ const CASTERS: [name: string, who: string, standard: number[]][] = [
 describe('abgeleitete Zauberplätze', () => {
   it('stehen im Vorrat `standard`, wie die Klassentabelle sie führt', async () => {
     for (const [name, who, standard] of CASTERS) {
-      const { pools, issues } = await resolveResources(testCharacter(name));
+      const { pools, issues } = resolveResources(testCharacter(name), await loadRulesContext());
       const slots = pools.find((p) => p.shared === 'standard');
       expect(slots?.max, `${name} (${who})`).toEqual(Array.from({ length: 9 }, (_, i) => standard[i] ?? 0));
       expect(issues, name).toEqual([]);
@@ -183,7 +184,7 @@ describe('redigierte Vorräte', () => {
   const probe = (sourceKey: string, level: number, subclassKey?: string) =>
     ({ classes: [{ sourceKey, subclassKey, level }] }) as Parameters<typeof resolveResources>[0];
   const pool = async (c: Parameters<typeof resolveResources>[0], suffix: string) => {
-    const { pools, issues } = await resolveResources(c);
+    const { pools, issues } = resolveResources(c, await loadRulesContext());
     expect(issues, suffix).toEqual([]);
     return pools.find((p) => p.featureKey.endsWith(suffix));
   };

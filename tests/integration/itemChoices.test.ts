@@ -5,11 +5,12 @@
  *   npm run test -- itemChoices
  */
 import { describe, expect, it } from 'vitest';
+import { loadRulesContext } from '../../src/lib/libraries/loadRulesContext';
 import type { Character, CharacterInventoryEntry } from '../../src/lib/schemas/characterSchema';
 import { getAllItemsByDir } from '../../src/lib/libraries/itemLibrary';
 import { buildItemIndex } from '../../src/lib/domain/items';
 import { characterDefenses } from '../../src/lib/services/defenses';
-import { resolveResources } from '../../src/lib/services/resources/resolve';
+import { resolveResources } from '../../src/lib/domain/resources/resolve';
 import { loadSpellcasting } from '../../src/lib/services/spellcasting/project';
 import { wornItemsIn } from '../../src/lib/domain/core/wornItems';
 import { testCharacter } from '../support/testCharacter';
@@ -49,7 +50,7 @@ describe('Ausgewürfelte Ladungen', () => {
   const stealer = (rolled?: Record<string, number>): CharacterInventoryEntry =>
     ({ name: 'Dieb der Neun Leben', sourceKey: STEALER, count: '1', weight: '', equipped: true, attuned: true, rolled });
   const maxOf = async (line: CharacterInventoryEntry) =>
-    (await resolveResources(withLine(line))).pools.find((p) => p.featureKey === STEALER)?.max[0];
+    (resolveResources(withLine(line), await loadRulesContext())).pools.find((p) => p.featureKey === STEALER)?.max[0];
 
   it('zählt bis zum Wurf mit dem höchsten Ergebnis, danach mit dem gewürfelten', async () => {
     expect(await maxOf(stealer())).toBe(9);

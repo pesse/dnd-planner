@@ -6,7 +6,7 @@ import type { GroupedSpellcasting } from '$lib/services/spellcasting/grouped';
 import type { MasteryOffer } from '$lib/services/weaponMastery';
 import type { OptionPoolOffer } from '$lib/domain/declaration/optionPool';
 import type { ClassValues } from '$lib/services/classValues';
-import type { ResolvedResource } from '$lib/services/resources/resolve';
+import type { ResolvedResource } from '$lib/domain/resources/resolve';
 import type { AttackFootnote } from '$lib/services/attackEffects';
 import type { CheckNote } from '$lib/services/abilityChecks';
 import type { AbilityKey, AbilityScores } from '$lib/schemas/abilities';

@@ -8,8 +8,9 @@ import type { AbilityName } from '$lib/schemas/abilities';
 import type { ClassProgression } from '$lib/schemas/classProgression';
 import { classQuotaRoles, NO_SCALE, quotaContext, quotaViews, sourceTables, type QuotaView } from './quota';
 import { resolveCasting } from './resolve';
-import { slotLookup } from '../resources/project';
-import { resolveResources } from '../resources/resolve';
+import { slotLookup } from '../../domain/resources/project';
+import { resolveResources } from '../../domain/resources/resolve';
+import { loadRulesContext } from '$lib/libraries/loadRulesContext';
 
 /**
  * Das Zauberattribut der Klasse steht in ihrer Deklaration (`grantsCasting.ability.fixed`) —
@@ -51,11 +52,12 @@ export async function classCastingOffer(input: {
     level: input.level,
     ...(input.subclassKey ? { subclassKey: input.subclassKey, subclassName: input.subclassName } : {}),
   }];
-  const [spellLib, resolution, resources] = await Promise.all([
+  const [spellLib, resolution, rules] = await Promise.all([
     getSpellLibrary(),
     resolveCasting({ classes }),
-    resolveResources({ classes }),
+    loadRulesContext(),
   ]);
+  const resources = resolveResources({ classes }, rules);
 
   const prog = resolution.classes.find((c) => c.prog.key === input.classKey)?.prog ?? null;
   const slotsOf = slotLookup(resources.pools);

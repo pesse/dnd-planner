@@ -4,7 +4,7 @@ import type { SenseEffect, SenseKind, SpeedEffect, SpeedMode } from '../schemas/
 import { SENSE_KINDS, SPEED_MODES } from '../schemas/movement';
 import { ftToMVal } from '../utils/units';
 import { featureIdOf } from '../utils/text';
-import { levelStep } from './resources/amount';
+import { levelStep } from '../domain/resources/amount';
 import { MOVEMENT_LABELS, SENSE_LABELS } from './monsterFormat';
 import { situationalLabelDe } from '../schemas/situationalBonus';
 

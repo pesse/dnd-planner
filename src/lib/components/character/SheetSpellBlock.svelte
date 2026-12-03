@@ -12,7 +12,7 @@
   import { createSpellHover, loadSpellCached } from '../ui/spellHover.svelte';
   import { CLASS_NAME_DE_BY_SLUG } from '../../domain/core/classProgression';
   import { ABILITY_LABEL_BY_NAME } from '../../schemas/abilities';
-  import { resourceViews } from '../../services/resources/project';
+  import { resourceViews } from '../../domain/resources/project';
   import ResourcePoolCards from './ResourcePoolCards.svelte';
   import { groupedSpellcasting } from '../../services/spellcasting/grouped';
   import { castTimeOf } from '../../services/spellcasting/spellTraits';

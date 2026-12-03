@@ -8,7 +8,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { characterSchema, type Character } from '../../src/lib/schemas/characterSchema';
-import { sharedSlots } from '../../src/lib/services/resources/project';
+import { sharedSlots } from '../../src/lib/domain/resources/project';
 import { resolveCasting } from '../../src/lib/services/spellcasting/resolve';
 import { loadSpellcasting } from '../../src/lib/services/spellcasting/project';
 import { groupedSpellcasting } from '../../src/lib/services/spellcasting/grouped';

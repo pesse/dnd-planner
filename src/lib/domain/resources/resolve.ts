@@ -7,21 +7,22 @@ import type { CharacterInventoryEntry } from '$lib/schemas/characterSchema';
 import type {
   ResourceAdjustment, ResourceDie, ResourcePool, ResourceRecharge, ResourceRef, ResourceRestore, ResourceShape,
 } from '$lib/schemas/resource';
-import { columnValueIn, levelTables, proficiencyBonus } from '../../domain/core/classProgression';
-import { branchMatch, branchOf, branchValues, type BranchState } from '../../domain/declaration/branch';
+import { columnValueIn, levelTables, proficiencyBonus } from '../core/classProgression';
+import { branchMatch, branchOf, branchValues, type BranchState } from '../declaration/branch';
 import {
   declarationIssue,
   walkCarriers,
   type Carrier,
   type CarrierClass,
   type CarrierIssueKind,
+  type CarrierContext,
   type CarrierOrigin,
   type DeclarationIssue,
-} from '../../domain/declaration/carriers';
-import type { DeclaringCharacter } from '../../domain/declaration/declaringCharacter';
-import { itemCarriers } from '../../domain/declaration/itemCarriers';
-import { loadRulesContext } from '$lib/libraries/loadRulesContext';
+} from '../declaration/carriers';
+import type { DeclaringCharacter } from '../declaration/declaringCharacter';
+import { itemCarriers } from '../declaration/itemCarriers';
 import { levelStep, resolveAmount, type AmountContext } from './amount';
+import type { RulesContext } from '../rulesContext';
 import { combineSlots, NINE, SLOT_POOL, type SlotFeeder } from './slots';
 
 export type ResourceIssueKind =
@@ -289,8 +290,9 @@ function reportCastResources(carriers: ResourceCarrier[], pools: ResolvedResourc
   }
 }
 
-export async function resolveResources(c: ResourceCharacter): Promise<ResourceResolution> {
-  const rules = await loadRulesContext();
+export type ResourceContext = CarrierContext & Pick<RulesContext, 'items'>;
+
+export function resolveResources(c: ResourceCharacter, rules: ResourceContext): ResourceResolution {
   const walk = walkCarriers(c, rules);
   const carriers: ResourceCarrier[] = [...walk.carriers, ...itemCarriers(c.inventory ?? [], rules.items)];
   const issues: ResourceIssue[] = [...walk.issues];

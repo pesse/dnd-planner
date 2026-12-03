@@ -5,6 +5,7 @@
  *   npm run test -- castingSources
  */
 import { describe, expect, it } from 'vitest';
+import { loadRulesContext } from '../../src/lib/libraries/loadRulesContext';
 import type { CharacterFeatureEntry } from '../../src/lib/schemas/characterSchema';
 import { NO_SCALE, quotaContext, quotaViews, sourceTables, type QuotaView } from '../../src/lib/services/spellcasting/quota';
 import {
@@ -12,8 +13,8 @@ import {
   type CastingCharacter,
   type CastingResolution,
 } from '../../src/lib/services/spellcasting/resolve';
-import { slotLookup } from '../../src/lib/services/resources/project';
-import { resolveResources } from '../../src/lib/services/resources/resolve';
+import { slotLookup } from '../../src/lib/domain/resources/project';
+import { resolveResources } from '../../src/lib/domain/resources/resolve';
 import { getSpellLibrary, resolveSpell } from '../../src/lib/libraries/spellLibrary';
 
 /** Sources + Pools + Quotas zusammensetzen wird `state.ts` (Stufe 2 des Plans). */
@@ -24,7 +25,7 @@ async function resolveViews(c: CastingCharacter): Promise<{
   const res = await resolveCasting(c);
   const lib = await getSpellLibrary();
   const spellKey = (name: string): string | undefined => resolveSpell(lib, name)?.key;
-  const { pools } = await resolveResources(c);
+  const { pools } = resolveResources(c, await loadRulesContext());
   const slotsOf = slotLookup(pools);
   const views = new Map(
     res.sources.map((s) => [
@@ -155,7 +156,7 @@ describe('Zauberquellen der Klassen', () => {
   ] as const) {
     it(`gibt ${sub} auf Stufe 7 Plätze und Kontingent aus der Subklassentabelle`, async () => {
       const c = asClass(cls, 7, sub);
-      const { pools } = await resolveResources(c);
+      const { pools } = resolveResources(c, await loadRulesContext());
       expect(pools.find((p) => p.kind === 'slots')?.max.slice(0, 3)).toEqual([4, 2, 0]);
       const { res, views } = await resolveViews(c);
       const own = views.get(res.sources.find((s) => s.origin === 'subclass')!.id);

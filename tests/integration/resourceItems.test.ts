@@ -5,8 +5,9 @@
  *   npm run test -- resourceItems
  */
 import { describe, expect, it } from 'vitest';
+import { loadRulesContext } from '../../src/lib/libraries/loadRulesContext';
 import { characterSchema, type Character } from '../../src/lib/schemas/characterSchema';
-import { resolveResources } from '../../src/lib/services/resources/resolve';
+import { resolveResources } from '../../src/lib/domain/resources/resolve';
 
 const CLOAK = 'Umhang der Wut';
 
@@ -18,7 +19,7 @@ const barbarian = (inventory: Character['inventory']): Character =>
   });
 
 const rageMax = async (c: Character): Promise<number> => {
-  const { pools } = await resolveResources(c);
+  const { pools } = resolveResources(c, await loadRulesContext());
   return pools.find((p) => p.featureKey === 'srd-2024_barbarian_rage')?.max[0] ?? 0;
 };
 
@@ -34,8 +35,9 @@ describe('Vorräte aus dem Inventar', () => {
   });
 
   it('nennt den Gegenstand als Herkunft des Zuschlags', async () => {
-    const { pools } = await resolveResources(
+    const { pools } = resolveResources(
       barbarian([{ name: CLOAK, count: '1', weight: '', equipped: true, attuned: true }]),
+      await loadRulesContext(),
     );
     const rage = pools.find((p) => p.featureKey === 'srd-2024_barbarian_rage');
 

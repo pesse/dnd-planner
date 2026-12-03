@@ -4,7 +4,7 @@
  * stehen zusammen. Die Kästen nehmen die ganze Breite und spalten sich innen, damit die Grade
  * beieinander bleiben.
  */
-import { resourceViews } from '$lib/services/resources/project';
+import { resourceViews } from '$lib/domain/resources/project';
 import type { CastOption } from '$lib/schemas/casting';
 import type { GroupedSpell, SpellQuotaGroup, SpellSourceGroup } from '$lib/services/spellcasting/grouped';
 import { sign } from '$lib/utils/num';

@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
-  import type { ResourceView } from '../../services/resources/project';
+  import type { ResourceView } from '../../domain/resources/project';
 
   let { resources, children }: {
     resources: ResourceView[];

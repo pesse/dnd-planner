@@ -6,9 +6,10 @@
  */
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { loadRulesContext } from '../../src/lib/libraries/loadRulesContext';
 import { characterSpellcastingSchema, type CharacterSpellcasting } from '../../src/lib/schemas/spellcasting';
-import { sharedSlots } from '../../src/lib/services/resources/project';
-import { resolveResources } from '../../src/lib/services/resources/resolve';
+import { sharedSlots } from '../../src/lib/domain/resources/project';
+import { resolveResources } from '../../src/lib/domain/resources/resolve';
 import { resolveCasting, type CastingCharacter } from '../../src/lib/services/spellcasting/resolve';
 import { openPicks, spellcastingState, type SourceState, type SpellcastingState } from '../../src/lib/services/spellcasting/state';
 import { getSpellLibrary, resolveSpell } from '../../src/lib/libraries/spellLibrary';
@@ -31,7 +32,7 @@ async function state(c: CastingCharacter, index: number): Promise<SpellcastingSt
     stored: stored(index),
     profBonus: 3,
     mods: { ...NO_MODS },
-    resources: await resolveResources(c),
+    resources: resolveResources(c, await loadRulesContext()),
     spellKey: (name) => resolveSpell(lib, name)?.key,
   });
 }

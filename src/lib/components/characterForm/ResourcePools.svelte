@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { resourceViews } from '../../services/resources/project';
-  import { findResource, refOf, type ResolvedResource } from '../../services/resources/resolve';
+  import { resourceViews } from '../../domain/resources/project';
+  import { findResource, refOf, type ResolvedResource } from '../../domain/resources/resolve';
   import type { ResourceAdjustment } from '../../schemas/resource';
   import { groupedSpellcasting } from '../../services/spellcasting/grouped';
   import type { LoadedSpellcasting } from '../../services/spellcasting/project';

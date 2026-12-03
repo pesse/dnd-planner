@@ -12,7 +12,7 @@ import { buildItemIndex, displayName, matchItem, type ItemIndex, type ItemInfo }
 import { featureIdOf, normName } from '../utils/text';
 import { DAMAGE_TYPE_LABELS, PROPERTY_LABELS, WEAPON_RANGE_LABELS } from '../libraries/itemLabels';
 import { formatDamageDice } from '../utils/dice';
-import { levelStep } from './resources/amount';
+import { levelStep } from '../domain/resources/amount';
 import { sign } from '../utils/num';
 import type { Attack, Character, CharacterInventoryEntry } from '../schemas/characterSchema';
 import { wornItemsIn, type WornItem } from '../domain/core/wornItems';
