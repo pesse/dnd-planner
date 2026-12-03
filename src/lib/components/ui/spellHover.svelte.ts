@@ -1,4 +1,5 @@
-import { loadSpellByPath, type SpellInfo } from '../../libraries/spellLibrary';
+import { loadSpellByPath } from '../../libraries/spellLibrary';
+import { type SpellInfo } from '../../domain/spells';
 import { createHoverTip } from '../../utils/hoverTip.svelte';
 import type { Spell } from '../../schemas/types';
 

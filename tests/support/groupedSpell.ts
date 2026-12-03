@@ -1,4 +1,4 @@
-import type { GroupedSpell } from '$lib/services/spellcasting/grouped';
+import type { GroupedSpell } from '$lib/domain/spellcasting/grouped';
 
 /** Ein Zauber der Bogen-Sicht ohne Konzentration, Wirkzeit-Art und Komponenten. */
 export const groupedSpell = (

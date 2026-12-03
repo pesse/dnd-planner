@@ -4,6 +4,7 @@
  *
  *   npm run test -- choiceConditions
  */
+import { loadRulesContext } from '../../src/lib/libraries/loadRulesContext';
 import { describe, expect, it } from 'vitest';
 import { characterSchema, type OptionPick } from '../../src/lib/schemas/characterSchema';
 import { featuresUpTo } from '../../src/lib/domain/core/classProgression';
@@ -11,8 +12,8 @@ import { getProgressionByKey } from '../../src/lib/libraries/classLibrary';
 import { featUnlocks, type UnlockState } from '../../src/lib/services/levelUp/featUnlocks';
 import { getFeats } from '../../src/lib/libraries/featsLibrary';
 import { featCategoryOptions, pickableFeats } from '../../src/lib/services/fightingStyle';
-import { activeQuotas } from '../../src/lib/services/spellcasting/quota';
-import { resolveCasting } from '../../src/lib/services/spellcasting/resolve';
+import { activeQuotas } from '../../src/lib/domain/spellcasting/quota';
+import { resolveCasting } from '../../src/lib/domain/spellcasting/resolve';
 import { vaultFeatures } from '../support/vaultFeatures';
 
 const WARLOCK = 'srd-2024_warlock';
@@ -34,7 +35,7 @@ const warlock = (level: number, picks: string[]) =>
   });
 
 async function invocationQuotas(level: number, picks: string[]) {
-  const source = (await resolveCasting(warlock(level, picks))).sources.find((s) => s.featureKey === INVOCATIONS);
+  const source = resolveCasting(warlock(level, picks), await loadRulesContext()).sources.find((s) => s.featureKey === INVOCATIONS);
   return source ? activeQuotas(source) : [];
 }
 

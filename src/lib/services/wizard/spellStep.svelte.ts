@@ -6,10 +6,10 @@ import type { FeatureRider } from '$lib/schemas/levelUp';
 import type { CharacterWizard } from './characterWizard.svelte';
 import { spellStepDone, spellStepRows, type SpellStepRow } from './spellRows';
 import { validateRiderSpells } from '../levelUp/spells';
-import { groupedSpellcasting, type GroupedSpellcasting } from '../spellcasting/grouped';
+import { groupedSpellcasting, type GroupedSpellcasting } from '../../domain/spellcasting/grouped';
 import type { FormCasting } from '../characterFormCasting.svelte';
 import type { AnalysisChoice } from '../../domain/core/analysisTypes';
-import type { SpellInfo } from '../../libraries/spellLibrary';
+import type { SpellInfo } from '../../domain/spells';
 
 /**
  * Was kein Kontingent zählt: die Deklaration eines Merkmals gewinnt (`optionListRider`

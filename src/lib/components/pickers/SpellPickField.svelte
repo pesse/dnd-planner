@@ -3,9 +3,9 @@
    * Kompakte Formularzeile; die eigentliche Wahl passiert im `SpellPickModal`, damit
    * Schritt und Fragebogen kurz bleiben statt je Kontingent eine offene Suchliste zu tragen.
    */
-  import { spellInfoByKey, type SpellInfo } from '../../libraries/spellLibrary';
+  import { spellInfoByKey, type SpellInfo } from '../../domain/spells';
   import type { SpellSchool } from '../../schemas/vocabulary';
-  import { NO_KNOWN_SPELLS, type KnownSpells } from '../../services/spellcasting/known';
+  import { NO_KNOWN_SPELLS, type KnownSpells } from '../../domain/spellcasting/known';
   import SpellTooltip from '../tooltips/SpellTooltip.svelte';
   import Markdown from '../ui/Markdown.svelte';
   import SpellPickModal from './SpellPickModal.svelte';

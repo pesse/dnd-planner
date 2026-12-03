@@ -6,7 +6,7 @@
  */
 import { resourceViews } from '$lib/domain/resources/project';
 import type { CastOption } from '$lib/schemas/casting';
-import type { GroupedSpell, SpellQuotaGroup, SpellSourceGroup } from '$lib/services/spellcasting/grouped';
+import type { GroupedSpell, SpellQuotaGroup, SpellSourceGroup } from '$lib/domain/spellcasting/grouped';
 import { sign } from '$lib/utils/num';
 import type { CharacterPrintData } from './types';
 import { block, checkbox, slotCircles, tickBoxes } from './html';

@@ -8,8 +8,8 @@
 import { describe, expect, it } from 'vitest';
 import { characterSchema, type Character } from '../../src/lib/schemas/characterSchema';
 import { testCharacter } from '../support/testCharacter';
-import { groupedSpellcasting, type SpellQuotaGroup, type SpellSourceGroup } from '../../src/lib/services/spellcasting/grouped';
-import { loadSpellcasting } from '../../src/lib/services/spellcasting/project';
+import { groupedSpellcasting, type SpellQuotaGroup, type SpellSourceGroup } from '../../src/lib/domain/spellcasting/grouped';
+import { loadSpellcasting } from '../../src/lib/services/loadSpellcasting';
 
 
 const sourcesFor = async (c: Character): Promise<SpellSourceGroup[]> => {

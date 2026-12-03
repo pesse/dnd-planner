@@ -10,7 +10,7 @@ import { upgradeCharacter } from '../../src/lib/schemas/characterUpgrades';
 import { testCharacter } from '../support/testCharacter';
 import { spellsFix, type LegacyFix, type LegacyLinkLibraries, type LegacyLinkTarget } from '../../src/lib/services/characterLegacyLinks';
 import { formDraftPatch, initialFormCarry, initialFormFields } from '../../src/lib/services/characterFormFields';
-import { loadSheetSpellcasting, loadSpellcasting } from '../../src/lib/services/spellcasting/project';
+import { loadSheetSpellcasting, loadSpellcasting } from '../../src/lib/services/loadSpellcasting';
 import { LEGACY_CHARACTERS } from '../fixtures/legacyCharacterFiles';
 
 const legacy = (name: string): Character =>

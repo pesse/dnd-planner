@@ -13,7 +13,7 @@ import { weaponsFix, type LegacyLinkLibraries, type LegacyLinkTarget } from '../
 import { applyChanges, changesWouldAlter } from '../../src/lib/services/applyChanges';
 import { characterSchema, emptyProficiencies } from '../../src/lib/schemas/characterSchema';
 import type { Change } from '../../src/lib/schemas/levelUp';
-import { emptySpellcasting } from '../../src/lib/services/spellcasting/write';
+import { emptySpellcasting } from '../../src/lib/domain/spellcasting/write';
 import { buildItemIndex, matchWeaponName, type ItemInfo } from '../../src/lib/domain/items';
 
 const shortsword: ItemInfo = {

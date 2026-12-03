@@ -7,15 +7,8 @@
 import { describe, expect, it } from 'vitest';
 import { characterSchema, type Character } from '../../src/lib/schemas/characterSchema';
 import { testCharacter } from '../support/testCharacter';
-import {
-  contextLines,
-  loadSheetSpellcasting,
-  loadSpellcasting,
-  openSpellChoices,
-  sheetSpellcasting,
-  type SheetLevel,
-  type SheetSpellcasting,
-} from '../../src/lib/services/spellcasting/project';
+import { contextLines, openSpellChoices, sheetSpellcasting, type SheetLevel, type SheetSpellcasting } from '../../src/lib/domain/spellcasting/project';
+import { loadSheetSpellcasting, loadSpellcasting } from '../../src/lib/services/loadSpellcasting';
 import { effectiveProficiencyBonus } from '../../src/lib/domain/core/classProgression';
 
 

@@ -5,11 +5,11 @@ import { abilityRecordOf, type AbilityKey } from '$lib/schemas/abilities';
 import type { ClassProgression } from '$lib/schemas/classProgression';
 import type { CastableIn, ComponentWaiver } from '$lib/schemas/casting';
 import type { SpellSchool } from '$lib/schemas/vocabulary';
-import { resolveAmount, type AmountContext } from '../../domain/resources/amount';
-import { columnValueIn, levelTables } from '../../domain/core/classProgression';
-import { descTableSection, parseSpellGrantRows } from '../../domain/core/grantedSpells';
-import { slotLevels } from '../../domain/resources/slots';
-import { branchMatch } from '../../domain/declaration/branch';
+import { resolveAmount, type AmountContext } from '../resources/amount';
+import { columnValueIn, levelTables } from '../core/classProgression';
+import { descTableSection, parseSpellGrantRows } from '../core/grantedSpells';
+import { slotLevels } from '../resources/slots';
+import { branchMatch } from '../declaration/branch';
 import {
   castingIssue,
   quotaSwap,

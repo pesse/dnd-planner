@@ -3,14 +3,14 @@
  * offenen (nicht fest gewährten) Quotas ihrer Klassen-/Subklassen-Quellen. Fest gewährte
  * Quotas (Domänenzauber etc.) brauchen keinen Picker: sie entstehen beim Laden von selbst.
  */
-import { getSpellLibrary, resolveSpell } from '$lib/libraries/spellLibrary';
+import { resolveSpell } from '$lib/domain/spells';
 import type { AbilityName } from '$lib/schemas/abilities';
 import type { ClassProgression } from '$lib/schemas/classProgression';
 import { classQuotaRoles, NO_SCALE, quotaContext, quotaViews, sourceTables, type QuotaView } from './quota';
 import { resolveCasting } from './resolve';
-import { slotLookup } from '../../domain/resources/project';
-import { resolveResources } from '../../domain/resources/resolve';
-import { loadRulesContext } from '$lib/libraries/loadRulesContext';
+import { slotLookup } from '../resources/project';
+import { resolveResources } from '../resources/resolve';
+import type { RulesContext } from '$lib/domain/rulesContext';
 
 /**
  * Das Zauberattribut der Klasse steht in ihrer Deklaration (`grantsCasting.ability.fixed`) —
@@ -37,13 +37,13 @@ export const emptyClassCastingOffer = (klasseName: string): ClassCastingOffer =>
   isCaster: false, klasseName, spellClass: '', cantrips: null, spells: null, prepared: null,
 });
 
-export async function classCastingOffer(input: {
+export function classCastingOffer(input: {
   classKey: string;
   klasseName: string;
   subclassKey?: string;
   subclassName?: string;
   level: number;
-}): Promise<ClassCastingOffer> {
+}, rules: RulesContext): ClassCastingOffer {
   if (!input.classKey) return emptyClassCastingOffer(input.klasseName);
 
   const classes = [{
@@ -52,16 +52,12 @@ export async function classCastingOffer(input: {
     level: input.level,
     ...(input.subclassKey ? { subclassKey: input.subclassKey, subclassName: input.subclassName } : {}),
   }];
-  const [spellLib, resolution, rules] = await Promise.all([
-    getSpellLibrary(),
-    resolveCasting({ classes }),
-    loadRulesContext(),
-  ]);
+  const resolution = resolveCasting({ classes }, rules);
   const resources = resolveResources({ classes }, rules);
 
   const prog = resolution.classes.find((c) => c.prog.key === input.classKey)?.prog ?? null;
   const slotsOf = slotLookup(resources.pools);
-  const spellKey = (name: string): string | undefined => resolveSpell(spellLib, name, input.klasseName)?.key;
+  const spellKey = (name: string): string | undefined => resolveSpell(rules.spells, name, input.klasseName)?.key;
 
   const views = resolution.sources
     .filter((s) => s.origin === 'class' || s.origin === 'subclass')

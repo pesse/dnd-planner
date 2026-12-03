@@ -4,18 +4,18 @@
 import { type AbilityName, abilityKeyOf, ABILITY_LABEL } from '$lib/schemas/abilities';
 import type { Character } from '$lib/schemas/characterSchema';
 import type { CharacterSpellcasting } from '$lib/schemas/spellcasting';
-import { getSpellLibrary, resolveSpell } from '$lib/libraries/spellLibrary';
+import { resolveSpell } from '$lib/domain/spells';
 import { sign } from '$lib/utils/num';
-import { effectiveProficiencyBonus } from '../../domain/core/classProgression';
-import { spellPools } from '../../domain/resources/project';
-import { applyManualSlots, findResource, resolveResources } from '../../domain/resources/resolve';
+import { effectiveProficiencyBonus } from '../core/classProgression';
+import { spellPools } from '../resources/project';
+import { applyManualSlots, findResource, resolveResources } from '../resources/resolve';
 import { legacySpellcasting } from './legacy';
 import { resolveCasting } from './resolve';
 import type { ResolvedPool } from './quota';
 import { originCountsClassLevel, type CastingSource } from './source';
 import { spellcastingState, type SpellcastingState } from './state';
 import type { ProjectionLookup, LegacySheetInput, SheetSourceRow } from './projectionInput';
-import { loadRulesContext } from '$lib/libraries/loadRulesContext';
+import type { RulesContext } from '$lib/domain/rulesContext';
 
 export interface SheetSpell {
   /** Leer nur bei Altbestand ohne Bibliotheks-Treffer. */
@@ -202,17 +202,18 @@ export interface LoadedSpellcasting {
   legacy: LegacySheetInput;
 }
 
-export async function loadSpellcasting(
+export function spellcastingOf(
   c: Character,
+  rules: RulesContext,
   stored?: CharacterSpellcasting,
-): Promise<LoadedSpellcasting> {
-  const library = await getSpellLibrary();
+): LoadedSpellcasting {
+  const library = rules.spells;
   const byKey = new Map(library.filter((s) => s.key).map((s) => [s.key as string, s]));
-  const resolution = await resolveCasting(c);
+  const resolution = resolveCasting(c, rules);
   const classNames = new Map(resolution.classes.map((k) => [k.prog.key, k.prog.nameDe || k.prog.name]));
   for (const cls of c.classes ?? []) if (cls.sourceKey && cls.name.trim()) classNames.set(cls.sourceKey, cls.name.trim());
 
-  const resources = resolveResources(c, await loadRulesContext());
+  const resources = resolveResources(c, rules);
   const { pools } = resources;
   const lookup: ProjectionLookup = {
     spell: (key) => byKey.get(key),
@@ -240,7 +241,3 @@ export async function loadSpellcasting(
   return { state, lookup, legacy: legacy.sheet };
 }
 
-export async function loadSheetSpellcasting(c: Character): Promise<SheetSpellcasting> {
-  const { state, lookup, legacy } = await loadSpellcasting(c);
-  return sheetSpellcasting(state, lookup, legacy);
-}

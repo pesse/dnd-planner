@@ -2,7 +2,8 @@
 import type { Character } from '$lib/schemas/characterSchema';
 import type { Fact, FactGroup } from '$lib/services/factList';
 import { getBackgroundByKey } from '$lib/libraries/backgroundsLibrary';
-import { getSpellLibrary, spellInfoByKey } from '$lib/libraries/spellLibrary';
+import { getSpellLibrary } from '$lib/libraries/spellLibrary';
+import { spellInfoByKey } from '$lib/domain/spells';
 import { resolveCharacterFeatures, type ResolvedFeatureGroup } from '../characterFeatures';
 import { featInstances } from '../../domain/declaration/featInstances';
 import { ownedGrantFeatures } from '../hitPoints';

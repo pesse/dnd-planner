@@ -19,16 +19,16 @@ import { hpDiceTotalOf, plausibleDiceTotal, type HpBasis } from './hitPoints';
 import { poolPicks, type OptionPoolOffer } from '../domain/declaration/optionPool';
 import { buildAttackFromWeapon, type WeaponAttackContext } from './attackCalc';
 import { staleMagicBonus } from './attackEffects';
-import type { LoadedSpellcasting } from './spellcasting/project';
+import type { LoadedSpellcasting } from '../domain/spellcasting/project';
 import { buildAttackFromSpell, spellAttackOptions } from './spellAttacks';
-import type { SpellIndex } from '$lib/libraries/spellLibrary';
+import type { SpellIndex } from '$lib/domain/spells';
 import {
   applyFlatSpellPlan,
   hasFlatSpellContent,
   planFlatSpellMigration,
   planIsEmpty,
   reduceFlatSpells,
-} from './spellcasting/migrate';
+} from '../domain/spellcasting/migrate';
 import { type Attack, type Character, type CharacterClass, type CharacterFeatureEntry, type CharacterSpecies, type CharacterBackground, type CharacterSpells, type OptionPick, type ProficiencyFlags } from '$lib/schemas/characterSchema';
 
 type InventoryLine = Character['inventory'][number];

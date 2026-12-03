@@ -5,9 +5,9 @@
  *   npm run test -- castingIssues
  */
 import { describe, expect, it } from 'vitest';
-import { groupedIssue } from '../../src/lib/services/spellcasting/grouped';
-import { castingIssue, type CastingIssueKind } from '../../src/lib/services/spellcasting/source';
-import type { ProjectionLookup } from '../../src/lib/services/spellcasting/projectionInput';
+import { groupedIssue } from '../../src/lib/domain/spellcasting/grouped';
+import { castingIssue, type CastingIssueKind } from '../../src/lib/domain/spellcasting/source';
+import type { ProjectionLookup } from '../../src/lib/domain/spellcasting/projectionInput';
 
 const KINDS: CastingIssueKind[] = [
   'unlinkedClass',

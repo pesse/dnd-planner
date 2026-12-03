@@ -9,8 +9,9 @@ import { characterSchema, type Character } from '../../src/lib/schemas/character
 import { testCharacter } from '../support/testCharacter';
 import { applyChanges } from '../../src/lib/services/applyChanges';
 import { formDraftPatch, initialFormCarry, initialFormFields } from '../../src/lib/services/characterFormFields';
-import { loadSheetSpellcasting, loadSpellcasting, openSpellChoices } from '../../src/lib/services/spellcasting/project';
-import { addExtra, cloneSpellcasting, pickedKeys, setPicks } from '../../src/lib/services/spellcasting/write';
+import { openSpellChoices } from '../../src/lib/domain/spellcasting/project';
+import { loadSheetSpellcasting, loadSpellcasting } from '../../src/lib/services/loadSpellcasting';
+import { addExtra, cloneSpellcasting, pickedKeys, setPicks } from '../../src/lib/domain/spellcasting/write';
 
 
 const blank = (): Character => characterSchema.parse({ name: 'Prüfling' });

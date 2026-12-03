@@ -1,5 +1,5 @@
 /** Eingänge der Bogen-Projektion: Bibliotheks-Lookup und der Beitrag des Altbestands. */
-import type { SpellInfo } from '$lib/libraries/spellLibrary';
+import type { SpellInfo } from '$lib/domain/spells';
 import type { ResourceRef } from '$lib/schemas/resource';
 
 export interface ProjectionLookup {
@@ -33,7 +33,7 @@ export interface LooseSpell {
   prepared: boolean;
 }
 
-/** Was `services/spellcasting/legacy.ts` bis Stufe 4 beisteuert. */
+/** Was `domain/spellcasting/legacy.ts` bis Stufe 4 beisteuert. */
 export interface LegacySheetInput {
   /** Greift nur, wenn keine aufgelöste Quelle ein Attribut trägt. */
   row: SheetSourceRow | null;

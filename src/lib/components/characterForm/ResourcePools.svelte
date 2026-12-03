@@ -2,9 +2,9 @@
   import { resourceViews } from '../../domain/resources/project';
   import { findResource, refOf, type ResolvedResource } from '../../domain/resources/resolve';
   import type { ResourceAdjustment } from '../../schemas/resource';
-  import { groupedSpellcasting } from '../../services/spellcasting/grouped';
-  import type { LoadedSpellcasting } from '../../services/spellcasting/project';
-  import { setSlotTotals } from '../../services/spellcasting/write';
+  import { groupedSpellcasting } from '../../domain/spellcasting/grouped';
+  import type { LoadedSpellcasting } from '../../domain/spellcasting/project';
+  import { setSlotTotals } from '../../domain/spellcasting/write';
   import type { CharacterFormFields } from '../../services/characterFormFields';
   import ResourcePoolCards from '../character/ResourcePoolCards.svelte';
   import './form.css';

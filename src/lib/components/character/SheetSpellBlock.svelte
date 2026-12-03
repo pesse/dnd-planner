@@ -1,22 +1,23 @@
 <script lang="ts">
   /**
    * Zauberwirken auf der Karte — dieselbe Gruppierung wie im Editor
-   * (`services/spellcasting/grouped.ts`): je Quelle ihre Kontingente, dann Plätze und Bestand.
+   * (`domain/spellcasting/grouped.ts`): je Quelle ihre Kontingente, dann Plätze und Bestand.
    * Read-only, aber mit den Zauber-Verknüpfungen und dem Kartendruck.
    */
   import './sheet.css';
   import { sign } from '../../utils/num';
   import { navigateTo } from '../../app/navigation';
-  import { matchSpell, SCHOOL_COLORS, type SpellIndex, type SpellInfo } from '../../libraries/spellLibrary';
+  import { SCHOOL_COLORS } from '../../libraries/spellLibrary';
+import { matchSpell, type SpellIndex, type SpellInfo } from '../../domain/spells';
   import { prepareMultiSpellPrint } from '../../print/printSpell';
   import { createSpellHover, loadSpellCached } from '../ui/spellHover.svelte';
   import { CLASS_NAME_DE_BY_SLUG } from '../../domain/core/classProgression';
   import { ABILITY_LABEL_BY_NAME } from '../../schemas/abilities';
   import { resourceViews } from '../../domain/resources/project';
   import ResourcePoolCards from './ResourcePoolCards.svelte';
-  import { groupedSpellcasting } from '../../services/spellcasting/grouped';
-  import { castTimeOf } from '../../services/spellcasting/spellTraits';
-  import type { LoadedSpellcasting } from '../../services/spellcasting/project';
+  import { groupedSpellcasting } from '../../domain/spellcasting/grouped';
+  import { castTimeOf } from '../../domain/spellcasting/spellTraits';
+  import type { LoadedSpellcasting } from '../../domain/spellcasting/project';
   import SpellTooltip from '../tooltips/SpellTooltip.svelte';
   import type { Spell } from '../../schemas/types';
 

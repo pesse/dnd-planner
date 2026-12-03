@@ -3,7 +3,8 @@
 
 import { navigateTo } from './navigation';
 import { characterLabel, readCharacterName } from '../services/characterDirectory';
-import { getSpellLibrary, spellInfoByKey } from '../libraries/spellLibrary';
+import { getSpellLibrary } from '../libraries/spellLibrary';
+import { spellInfoByKey } from '../domain/spells';
 import { getRuleByKey } from '../libraries/rulesLibrary';
 import type { FileEntry } from '../schemas/types';
 

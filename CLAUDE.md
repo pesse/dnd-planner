@@ -161,7 +161,7 @@ no app change; labels go through `sourceLabel` there, never a table of their own
 - **No hand-enumerated field list** next to `APPLY`, `PROFICIENCY_DEFS`, `riderGrantChanges` or
   `proficiencyGrantChanges` — they are typed as total, so a missing sink is a compile error.
 - **Weapon mastery and spell selection are not AI paths.** Options come from the library, counts
-  from the quotas a feature declares (`services/spellcasting/`).
+  from the quotas a feature declares (`domain/spellcasting/`).
 
 ## Character files are versioned
 

@@ -31,9 +31,9 @@ import {
 } from '../../domain/declaration/optionList';
 import { declaredGrantRiders } from '../../domain/declaration/grants';
 import { declarationGapLines, type GapCandidate } from '../declarationGap';
-import { spellAccessNoteLines, withoutSpellAccessFeatures } from '../spellcasting/access';
+import { spellAccessNoteLines, withoutSpellAccessFeatures } from '../../domain/spellcasting/access';
 import type { FeatureRider, LevelUpQuestion } from '../../schemas/levelUp';
-import { spellInfoByKey, type SpellInfo } from '../../libraries/spellLibrary';
+import { spellInfoByKey, type SpellInfo } from '../../domain/spells';
 import { totalLevel } from '../../schemas/classLevelText';
 import type { Character } from '../../schemas/characterSchema';
 import type { LevelUpChoices } from './choices.svelte';

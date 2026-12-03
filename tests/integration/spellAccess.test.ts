@@ -16,7 +16,7 @@ import {
   spellListChoiceId,
   withoutSpellAccessFeatures,
   type SpellAccessGrant,
-} from '../../src/lib/services/spellcasting/access';
+} from '../../src/lib/domain/spellcasting/access';
 import {
   GNOME_SORCERER_BASICS,
   MAGIC_INITIATE_CANTRIPS,

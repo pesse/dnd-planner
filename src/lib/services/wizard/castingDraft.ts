@@ -10,7 +10,7 @@ import type { CharacterSpellcasting } from '$lib/schemas/spellcasting';
 import { mod } from '$lib/schemas/abilities';
 import { choiceLabelsDe, type AnalysisChoice } from '../../domain/core/analysisTypes';
 import type { DeclaredAnswer } from '../../domain/core/declaredChoice';
-import { cloneSpellcasting } from '../spellcasting/write';
+import { cloneSpellcasting } from '../../domain/spellcasting/write';
 import type { GrantInput } from '../../domain/core/proficiencyGrants';
 import { applyAsi, type AsiAllocation } from './backgroundAsi';
 import { ABILITY_KEYS, type AbilityScores } from './pointBuy';

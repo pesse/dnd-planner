@@ -5,7 +5,7 @@
  */
 import type { Character } from '../schemas/characterSchema';
 import { characterSummary, type SummarySectionId, type SummaryValue } from './characterSummary';
-import type { SheetSpellcasting } from './spellcasting/project';
+import type { SheetSpellcasting } from '../domain/spellcasting/project';
 
 export interface ProtocolGroup {
   heading: string;
@@ -51,7 +51,7 @@ function summaryLine(id: SummarySectionId, v: SummaryValue): string {
 
 /**
  * Die Zauber-Zeilen kommen als Projektion herein: Kontingente und Plätze sind abgeleitet
- * (`services/spellcasting/project.ts`) und am gespeicherten Charakter nicht ablesbar.
+ * (`domain/spellcasting/project.ts`) und am gespeicherten Charakter nicht ablesbar.
  */
 export function buildCharacterProtocol(
   c: Character,

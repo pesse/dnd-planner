@@ -4,11 +4,12 @@
  *
  *   npm run test -- fightingStyleBranch
  */
+import { loadRulesContext } from '../../src/lib/libraries/loadRulesContext';
 import { describe, expect, it } from 'vitest';
 import { characterSchema, type Character } from '../../src/lib/schemas/characterSchema';
 import { fightingStyleOffer } from '../../src/lib/services/fightingStyle';
-import { resolveCasting } from '../../src/lib/services/spellcasting/resolve';
-import { activeQuotas } from '../../src/lib/services/spellcasting/quota';
+import { resolveCasting } from '../../src/lib/domain/spellcasting/resolve';
+import { activeQuotas } from '../../src/lib/domain/spellcasting/quota';
 
 const PALADIN = 'srd-2024_paladin';
 const RANGER = 'srd-2024_ranger';
@@ -26,7 +27,7 @@ const styleAllowance = async (c: Character) =>
   (await fightingStyleOffer({ classes: c.classes, features: c.features, optionPicks: c.optionPicks })).allowance;
 
 const branchQuotas = async (c: Character, classKey: string) => {
-  const source = (await resolveCasting(c)).sources.find((s) => s.featureKey === `${classKey}_fighting-style`);
+  const source = resolveCasting(c, await loadRulesContext()).sources.find((s) => s.featureKey === `${classKey}_fighting-style`);
   return source ? activeQuotas(source).map((q) => q.id) : [];
 };
 
@@ -46,7 +47,7 @@ describe('Kampfstil-Zweig', () => {
   it('gibt dem Gesegneten Krieger zwei Kleriker-Zaubertricks mit Charisma', async () => {
     const c = warrior(PALADIN, 'Blessed Warrior');
     expect(await styleAllowance(c)).toBe(0);
-    const source = (await resolveCasting(c)).sources.find((s) => s.featureKey === `${PALADIN}_fighting-style`)!;
+    const source = resolveCasting(c, await loadRulesContext()).sources.find((s) => s.featureKey === `${PALADIN}_fighting-style`)!;
     const [quota] = activeQuotas(source);
     expect(quota.pool.lists).toEqual(['cleric']);
     expect(quota.count).toMatchObject({ base: 2 });
@@ -56,7 +57,7 @@ describe('Kampfstil-Zweig', () => {
   it('gibt dem Druidischen Krieger Druiden-Zaubertricks mit Weisheit', async () => {
     const c = warrior(RANGER, 'Druidic Warrior');
     expect(await styleAllowance(c)).toBe(0);
-    const source = (await resolveCasting(c)).sources.find((s) => s.featureKey === `${RANGER}_fighting-style`)!;
+    const source = resolveCasting(c, await loadRulesContext()).sources.find((s) => s.featureKey === `${RANGER}_fighting-style`)!;
     expect(activeQuotas(source).map((q) => q.pool.lists)).toEqual([['druid']]);
     expect(source.ability?.fixed).toBe('Wisdom');
   });

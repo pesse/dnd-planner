@@ -21,7 +21,7 @@ import { createRunSteps } from './runSteps';
 import { emptyRiders, emptyRunState, isPausedAt, stepOf, type LevelUpRunState } from './runState';
 import { withoutSpellGrantFeatures } from '../../domain/core/grantedSpells';
 import { withoutDeclaredChoiceFeatures } from '../../domain/declaration/optionList';
-import { spellAccessGrantOf, type SpellAccessGrant } from '../spellcasting/access';
+import { spellAccessGrantOf, type SpellAccessGrant } from '../../domain/spellcasting/access';
 import { isSpellAccessFeature } from '../../domain/declaration/casting';
 import { nextFeatSourceId } from '../../domain/declaration/featInstances';
 import type { LevelUpDoc } from '../../schemas/levelUp';

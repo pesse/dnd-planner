@@ -10,7 +10,7 @@ import { type CharacterPrintData } from '../../print/character/pages/types';
   import { SHEET_PAGES, defaultSelection, sheetSections } from '../../print/character/sections';
   import { loadSpellCardPages } from '../../print/character/pages/spellCards';
   import { loadItemCardPages } from '../../print/character/pages/itemCards';
-  import { loadSpellcasting } from '../../services/spellcasting/project';
+  import { loadSpellcasting } from '../../services/loadSpellcasting';
   import Modal from '../ui/Modal.svelte';
   import PrintPreview from '../print/PrintPreview.svelte';
 

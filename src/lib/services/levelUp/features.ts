@@ -8,7 +8,7 @@ import { quotaBranches, withoutDeclaredChoiceFeatures, type DeclaredChoiceSource
 import { isSpellAccessFeature } from '../../domain/declaration/casting';
 import { declarationOf, type DeclarationFields } from '../../domain/declaredFeature';
 import { withoutSpellGrantFeatures, type SpellGrantSource } from '../../domain/core/grantedSpells';
-import { spellAccessGrantOf, type SpellAccessGrant } from '../spellcasting/access';
+import { spellAccessGrantOf, type SpellAccessGrant } from '../../domain/spellcasting/access';
 import type { ClassFeature } from '../../schemas/classProgression';
 import type { CharacterSpecies } from '../../schemas/characterSchema';
 import type { Trait } from '../../schemas/species';

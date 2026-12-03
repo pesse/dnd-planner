@@ -3,6 +3,7 @@
  * nie Absolutwerte — nur additiv angewandt bleiben item-gewährte Slots erhalten. Ohne
  * Progression (Homebrew, Netzfehler) degradiert er auf `isHomebrew`, und die KI fragt alles ab.
  */
+import { loadRulesContext } from '$lib/libraries/loadRulesContext';
 import type { Character } from '../schemas/characterSchema';
 import { totalLevel } from '../schemas/classLevelText';
 import type { ClassFeature, ClassProgression } from '../schemas/classProgression';
@@ -13,7 +14,7 @@ import { isWeaponMasteryFeature, masteryAllowanceFor } from './weaponMastery';
 import { swapCadences } from '../schemas/casting';
 import { isSpellcastingFeature } from '../domain/declaration/casting';
 import { slotLevels } from '../domain/resources/slots';
-import { classCastingOffer, emptyClassCastingOffer, type ClassCastingOffer } from './spellcasting/classOffer';
+import { classCastingOffer, emptyClassCastingOffer, type ClassCastingOffer } from '../domain/spellcasting/classOffer';
 import { isFlowOwnedDeclaration } from '../domain/declaration/optionList';
 
 export interface SubclassOption {
@@ -174,14 +175,15 @@ async function spellcastingDelta(prog: ClassProgression, span: LevelSpan): Promi
   const slotsFrom = fromLevel <= 0 ? Array<number>(9).fill(0) : spellSlotsAt(prog, fromLevel);
   const slotsTo = spellSlotsAt(prog, toLevel);
 
-  const at = (level: number): Promise<ClassCastingOffer> =>
+  const rules = await loadRulesContext();
+  const at = (level: number): ClassCastingOffer =>
     level <= 0
-      ? Promise.resolve(emptyClassCastingOffer(span.klasseName))
+      ? emptyClassCastingOffer(span.klasseName)
       : classCastingOffer({
           classKey: span.sourceKey, klasseName: span.klasseName, level,
           ...(span.subclassKey ? { subclassKey: span.subclassKey, subclassName: span.subclassName } : {}),
-        });
-  const [from, to] = await Promise.all([at(fromLevel), at(toLevel)]);
+        }, rules);
+  const [from, to] = [at(fromLevel), at(toLevel)];
 
   // „known" heißt hier: die Auswahl bleibt zwischen Ruhen bestehen (Zauberbuch, feste Liste),
   // nicht die Klassentabellen-Spaltenüberschrift — `long-rest-all` (Kleriker/Druide) ist die

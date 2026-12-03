@@ -2,9 +2,9 @@
  * Was der Charakter beim Aufstieg schon beherrscht: der gespeicherte Bestand plus die Zauber,
  * die dieser Lauf gerade an einer ANDEREN Frage wählt.
  */
-import { groupedSpellcasting } from '../spellcasting/grouped';
-import { loadSpellcasting } from '../spellcasting/project';
-import { knownSpellGroups, knownSpells, type KnownSpellGroup, type KnownSpells } from '../spellcasting/known';
+import { groupedSpellcasting } from '../../domain/spellcasting/grouped';
+import { loadSpellcasting } from '../loadSpellcasting';
+import { knownSpellGroups, knownSpells, type KnownSpellGroup, type KnownSpells } from '../../domain/spellcasting/known';
 import type { Character } from '../../schemas/characterSchema';
 import type { LevelUpQuestion } from '../../schemas/levelUp';
 

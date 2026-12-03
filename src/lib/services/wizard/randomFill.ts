@@ -19,13 +19,14 @@ import { pickOne, preferring, randomChoiceAnswer, rankSkills, shuffled, topUp, t
 import { PRESENTATIONS } from '$lib/schemas/characterSchema';
 import { SKILL_NAMES } from '$lib/schemas/vocabulary';
 import { getToolChoices } from '$lib/libraries/itemLibrary';
-import { getSpellLibrary, type SpellInfo } from '$lib/libraries/spellLibrary';
+import { getSpellLibrary } from '$lib/libraries/spellLibrary';
+import { type SpellInfo } from '$lib/domain/spells';
 import { masteryName } from '../weaponMastery';
-import { loadSpellcasting } from '../spellcasting/project';
-import { groupedSpellcasting } from '../spellcasting/grouped';
-import { pickedKeys, setPicks } from '../spellcasting/write';
+import { loadSpellcasting } from '../loadSpellcasting';
+import { groupedSpellcasting } from '../../domain/spellcasting/grouped';
+import { pickedKeys, setPicks } from '../../domain/spellcasting/write';
 import { isLanguageChoice } from '../../domain/declaration/languages';
-import { pickerKnown, pickLevels, pickLibrary, spellCandidates } from '../spellcasting/picker';
+import { pickerKnown, pickLevels, pickLibrary, spellCandidates } from '../../domain/spellcasting/picker';
 
 /** Je Grundwahl ein Nachladen; mehr Runden braucht keine Kette aus Wahl → neuer Wahl. */
 const MAX_ROUNDS = 4;

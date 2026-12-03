@@ -2,7 +2,7 @@
  * Zaubernamen aus Ridern und Deklarationen gegen die lokale Bibliothek auflösen,
  * kanonisieren, nach Grad trennen. Ein Name ohne Treffer wird `flagged`, nie übernommen.
  */
-import { resolveSpell, type SpellInfo } from '../../libraries/spellLibrary';
+import { resolveSpell, type SpellInfo } from '../../domain/spells';
 import type { Change, FeatureRider } from '../../schemas/levelUp';
 import type { LevelUpDelta } from '../levelUp';
 import {

@@ -302,7 +302,7 @@ export const characterSchema = z.object({
   totalWeight: z.string().default(''),
   spellcasting: characterSpellcastingSchema.default(emptyCharacterSpellcasting),
   /**
-   * ALTFELD: nur noch Eingang. `services/spellcasting/legacy.ts` baut daraus beim Laden die
+   * ALTFELD: nur noch Eingang. `domain/spellcasting/legacy.ts` baut daraus beim Laden die
    * neue Form, und der nächste Speichervorgang lässt es fallen — nichts liest es sonst.
    */
   spells: characterSpellsSchema.optional(),

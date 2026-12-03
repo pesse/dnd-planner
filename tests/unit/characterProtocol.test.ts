@@ -7,7 +7,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { buildCharacterProtocol } from '../../src/lib/services/characterProtocol';
-import type { SheetSpellcasting } from '../../src/lib/services/spellcasting/project';
+import type { SheetSpellcasting } from '../../src/lib/domain/spellcasting/project';
 import {
   allProficienciesCharacter,
   allProficienciesDecisions,

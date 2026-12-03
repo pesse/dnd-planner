@@ -5,8 +5,8 @@
  */
 import type { AbilityBinding, Quota, SwapRule } from '$lib/schemas/casting';
 export type { AbilityBinding, CastOption, Quota, SpellPool, SwapRule } from '$lib/schemas/casting';
-import type { DeclarationIssue } from '../../domain/declaration/carriers';
-import { declarationIssue, originCountsClassLevel, type CarrierOrigin } from '../../domain/declaration/carriers';
+import type { DeclarationIssue } from '../declaration/carriers';
+import { declarationIssue, originCountsClassLevel, type CarrierOrigin } from '../declaration/carriers';
 
 /** Bestimmt die Bezugsstufe und später die Bogen-Zeile. */
 export type CastingOrigin = CarrierOrigin;

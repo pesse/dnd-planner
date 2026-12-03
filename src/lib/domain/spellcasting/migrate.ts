@@ -5,10 +5,10 @@
  */
 import type { CharacterSpells } from '$lib/schemas/characterSchema';
 import type { CharacterSpellcasting } from '$lib/schemas/spellcasting';
-import type { SpellInfo } from '$lib/libraries/spellLibrary';
+import type { SpellInfo } from '$lib/domain/spells';
 import type { LooseSpell, ProjectionLookup } from './projectionInput';
 import { poolQuotas, type QuotaState, type SourceState, type SpellcastingState } from './state';
-import { SLOT_POOL } from '../../domain/resources/slots';
+import { SLOT_POOL } from '../resources/slots';
 import { addExtra, setPicks, setSlotTotals } from './write';
 
 /**

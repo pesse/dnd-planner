@@ -8,7 +8,7 @@ import { wizardDeclaredChoices } from '../../src/lib/services/wizard/wizardChoic
 import { buildWizardCharacter } from '../../src/lib/services/wizard/assembleCharacter';
 import type { CharacterWizard } from '../../src/lib/services/wizard/characterWizard.svelte';
 import { pointBuyStart } from '../../src/lib/services/wizard/pointBuy';
-import { emptySpellcasting } from '../../src/lib/services/spellcasting/write';
+import { emptySpellcasting } from '../../src/lib/domain/spellcasting/write';
 
 const DIVINE_ORDER = 'srd-2024_cleric_divine-order';
 const BASICS = {

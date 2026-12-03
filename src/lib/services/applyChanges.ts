@@ -15,7 +15,7 @@ import { mod } from '../schemas/abilities';
 import { markProficiency, markSavingThrow } from '../domain/core/proficiencyGrants';
 import { addIndividualWeapon } from './weaponProficiency';
 import { int } from '$lib/utils/num';
-import { addExtra, addPick } from './spellcasting/write';
+import { addExtra, addPick } from '../domain/spellcasting/write';
 import { cappedScore } from '../domain/declaration/abilityIncrease';
 import { effectiveScore, type WornAbilityEffect } from './effectiveAbilities';
 import { createFeaturePins } from './featurePins';

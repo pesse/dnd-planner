@@ -2,8 +2,8 @@
  * Die Zauberkarten des Bogens. Sie messen ihre Textmenge im DOM aus (`print/printSpell.ts`),
  * entstehen deshalb hier beim Laden des Bündels und nicht in den reinen Sektions-Bauern.
  */
-import type { GroupedSpellcasting } from '$lib/services/spellcasting/grouped';
-import type { ProjectionLookup } from '$lib/services/spellcasting/projectionInput';
+import type { GroupedSpellcasting } from '$lib/domain/spellcasting/grouped';
+import type { ProjectionLookup } from '$lib/domain/spellcasting/projectionInput';
 import { loadSpellByPath } from '$lib/libraries/spellLibrary';
 import type { Spell } from '$lib/schemas/types';
 import { spellCardPages } from '$lib/print/printSpell';

@@ -30,7 +30,7 @@ import { traitSchema, migrateSpeciesLegacy } from '../../src/lib/schemas/species
 import { featSchema, migrateFeatLegacy } from '../../src/lib/schemas/feat';
 import { CLASS_TABLE_CHOICE_KINDS, featureChoiceGrantSchema } from '../../src/lib/schemas/featureChoice';
 import { castingGrantSchema } from '../../src/lib/schemas/casting';
-import { spellAccessGrantOf } from '../../src/lib/services/spellcasting/access';
+import { spellAccessGrantOf } from '../../src/lib/domain/spellcasting/access';
 import { optionActivatesQuota, optionListRider, optionSpellNames, unredactedChoiceFeatures, withoutDeclaredChoiceFeatures } from '../../src/lib/domain/declaration/optionList';
 import { getSpeciesByKey, getSpeciesList } from '../../src/lib/libraries/speciesLibrary';
 import { getFeats } from '../../src/lib/libraries/featsLibrary';

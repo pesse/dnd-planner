@@ -8,7 +8,8 @@ import { sheetSkillProficiencies } from '$lib/domain/declaration/skillProficienc
 import { changesWouldAlter, type ApplyContext } from '$lib/services/applyChanges';
 import type { CoverageBadge } from '$lib/services/declarationCoverage';
 import type { LedgerRow } from '$lib/services/featurePanel/featureLedger';
-import { getSpellLibrary, type SpellInfo } from '$lib/libraries/spellLibrary';
+import { getSpellLibrary } from '$lib/libraries/spellLibrary';
+import { type SpellInfo } from '$lib/domain/spells';
 import { getItemsByDir } from '$lib/libraries/itemLibrary';
 import type { ToolItem } from '$lib/domain/declaration/toolProficiency';
 import { classifyChange, type DiffDir } from '$lib/utils/diffHighlight';

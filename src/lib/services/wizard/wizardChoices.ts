@@ -5,7 +5,7 @@
 import {
   spellAccessChoices, spellAccessGrantOf, spellAccessPartChoice, spellAccessParts, spellListChoiceId,
   type SpellAccessGrant,
-} from '../spellcasting/access';
+} from '../../domain/spellcasting/access';
 import { isSpellAccessFeature } from '../../domain/declaration/casting';
 import { expertiseChoices, expertiseRiders } from '../../domain/declaration/expertise';
 import { skillProficiencyChoices, skillProficiencyRiders } from '../../domain/declaration/skillProficiency';

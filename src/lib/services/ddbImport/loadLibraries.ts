@@ -1,6 +1,7 @@
 import { getAllItemsByDir } from '$lib/libraries/itemLibrary';
 import { buildItemIndex } from '$lib/domain/items';
-import { getSpellLibrary, buildSpellIndex } from '$lib/libraries/spellLibrary';
+import { getSpellLibrary } from '$lib/libraries/spellLibrary';
+import { buildSpellIndex } from '$lib/domain/spells';
 import { getClasses } from '$lib/libraries/classLibrary';
 import { getSpeciesByKey, getSpeciesList } from '$lib/libraries/speciesLibrary';
 import { getBackgroundByKey, getBackgroundsList } from '$lib/libraries/backgroundsLibrary';

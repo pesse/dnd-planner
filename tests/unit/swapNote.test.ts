@@ -5,8 +5,8 @@
  */
 import { describe, expect, it } from 'vitest';
 import type { SwapRule } from '../../src/lib/schemas/casting';
-import { swapNote } from '../../src/lib/services/spellcasting/grouped';
-import type { QuotaState } from '../../src/lib/services/spellcasting/state';
+import { swapNote } from '../../src/lib/domain/spellcasting/grouped';
+import type { QuotaState } from '../../src/lib/domain/spellcasting/state';
 
 const quota = (levels: number[], swap: SwapRule) => ({ view: { levels, swap } }) as unknown as QuotaState;
 

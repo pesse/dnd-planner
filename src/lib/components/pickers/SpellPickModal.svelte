@@ -5,10 +5,11 @@
    * schreiben live durch: Schließen heißt „fertig", es gibt kein Abbrechen.
    */
   import { onMount } from 'svelte';
-  import { searchSpells, SCHOOL_COLORS, type SpellInfo } from '../../libraries/spellLibrary';
-  import { spellCandidates } from '../../services/spellcasting/picker';
+  import { SCHOOL_COLORS } from '../../libraries/spellLibrary';
+import { searchSpells, type SpellInfo } from '../../domain/spells';
+  import { spellCandidates } from '../../domain/spellcasting/picker';
   import type { SpellSchool } from '../../schemas/vocabulary';
-  import { NO_KNOWN_SPELLS, type KnownSpells } from '../../services/spellcasting/known';
+  import { NO_KNOWN_SPELLS, type KnownSpells } from '../../domain/spellcasting/known';
   import { spellInfoArtUrl } from '../../libraries/libraryArt';
   import ThumbImg from '../ui/ThumbImg.svelte';
   import SpellTooltip from '../tooltips/SpellTooltip.svelte';

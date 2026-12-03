@@ -10,10 +10,10 @@
 import { describe, expect, it } from 'vitest';
 import { getProgressionByKey } from '../../src/lib/libraries/classLibrary';
 import { getSpellLibrary } from '../../src/lib/libraries/spellLibrary';
-import { spellAccessChoices, spellAccessGrantOf } from '../../src/lib/services/spellcasting/access';
+import { spellAccessChoices, spellAccessGrantOf } from '../../src/lib/domain/spellcasting/access';
 import { buildFeatureChoices } from '../../src/lib/services/levelUp/questions';
-import { pickLibrary } from '../../src/lib/services/spellcasting/picker';
-import type { SpellQuotaGroup } from '../../src/lib/services/spellcasting/grouped';
+import { pickLibrary } from '../../src/lib/domain/spellcasting/picker';
+import type { SpellQuotaGroup } from '../../src/lib/domain/spellcasting/grouped';
 
 const EVOKER_KEY = 'srd-2024_evoker';
 const SAVANT_KEY = 'srd-2024_wizard_evoker_evocation-savant';

@@ -4,7 +4,8 @@
  */
 import { getAllItemsByDir } from '../libraries/itemLibrary';
 import { buildItemIndex, type ItemInfo } from '../domain/items';
-import { getSpellLibrary, buildSpellIndex, type SpellInfo } from '../libraries/spellLibrary';
+import { getSpellLibrary } from '../libraries/spellLibrary';
+import { buildSpellIndex, type SpellInfo } from '../domain/spells';
 import { getClasses, type ClassInfo } from '../libraries/classLibrary';
 import { getSpeciesList, type SpeciesInfo } from '../libraries/speciesLibrary';
 import { getBackgroundsList, type BackgroundInfo } from '../libraries/backgroundsLibrary';

@@ -21,7 +21,7 @@ import type { CharacterSpellcasting } from '../schemas/spellcasting';
 import type { ResourceAdjustment } from '../schemas/resource';
 import type { ManualDefense } from '../schemas/defense';
 import { COMBAT_STATS, emptyCombatAdjustments, type CombatAdjustments } from '../schemas/combatAdjustment';
-import { cloneSpellcasting, emptySpellcasting, pruneSpellcasting } from './spellcasting/write';
+import { cloneSpellcasting, emptySpellcasting, pruneSpellcasting } from '../domain/spellcasting/write';
 
 type InventoryLine = Character['inventory'][number];
 type Currency = Character['currency'];

@@ -6,12 +6,13 @@
  *
  *   npm run test -- castingCleric
  */
+import { loadRulesContext } from '../../src/lib/libraries/loadRulesContext';
 import { describe, expect, it } from 'vitest';
 import { characterSchema, type Character } from '../../src/lib/schemas/characterSchema';
 import { sharedSlots } from '../../src/lib/domain/resources/project';
-import { resolveCasting } from '../../src/lib/services/spellcasting/resolve';
-import { loadSpellcasting } from '../../src/lib/services/spellcasting/project';
-import { groupedSpellcasting } from '../../src/lib/services/spellcasting/grouped';
+import { resolveCasting } from '../../src/lib/domain/spellcasting/resolve';
+import { loadSpellcasting } from '../../src/lib/services/loadSpellcasting';
+import { groupedSpellcasting } from '../../src/lib/domain/spellcasting/grouped';
 import { effectiveProficiencyBonus } from '../../src/lib/domain/core/classProgression';
 
 const CLERIC = 'srd-2024_cleric';
@@ -51,11 +52,11 @@ const cleric = ({ level = 1, subclass = false, divineOrder = '' }: ClericOptions
     proficiencyBonus: 2,
   });
 
-const sourceIds = (c: Character) => resolveCasting(c).then((r) => r.sources.map((s) => s.id));
+const sourceIds = async (c: Character) => resolveCasting(c, await loadRulesContext()).sources.map((s) => s.id);
 
 describe('Kleriker-Zauberquellen', () => {
   it('führt das Klassen-Zauberwirken ab Stufe 1', async () => {
-    const resolution = await resolveCasting(cleric());
+    const resolution = resolveCasting(cleric(), await loadRulesContext());
     expect(resolution.sources.map((s) => s.id)).toContain(`${CLERIC}_spellcasting`);
     expect(resolution.issues).toEqual([]);
   });
@@ -94,13 +95,13 @@ describe('Kleriker-Zauberquellen', () => {
   });
 
   it.each([1, 3, 5])('löst Stufe %i ohne Deklarationsfehler auf', async (level) => {
-    const resolution = await resolveCasting(cleric({ level }));
+    const resolution = resolveCasting(cleric({ level }), await loadRulesContext());
     expect(resolution.issues).toEqual([]);
     expect(resolution.sources.length).toBeGreaterThan(0);
   });
 
   it.each([3, 5])('löst Stufe %i mit Domäne des Lebens auf', async (level) => {
-    const resolution = await resolveCasting(cleric({ level, subclass: true }));
+    const resolution = resolveCasting(cleric({ level, subclass: true }), await loadRulesContext());
     expect(resolution.issues).toEqual([]);
     // Die Domänen-Zauber kommen aus der Tabelle im `desc` — der Pfad, den nur der Kleriker geht.
     const domain = resolution.sources.find((s) => s.origin === 'subclass');

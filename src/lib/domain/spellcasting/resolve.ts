@@ -3,7 +3,7 @@
  * → `CastingSource[]`; Deklarationsfehler des Vaults kommen als `issues` zurück.
  */
 import type { CharacterInventoryEntry } from '$lib/schemas/characterSchema';
-import { resolveClass } from '$lib/libraries/spellLibrary';
+import { resolveClass } from '$lib/domain/spells';
 import type { AbilityBinding, CastingBlock, CastingGrant, QuotaPatch, QuotaRef } from '$lib/schemas/casting';
 import {
   NO_ANSWERS,
@@ -12,12 +12,13 @@ import {
   type Carrier,
   type CarrierClass,
   type SourceAnswers,
-} from '../../domain/declaration/carriers';
-import type { DeclaringCharacter } from '../../domain/declaration/declaringCharacter';
-import { itemCarriers } from '../../domain/declaration/itemCarriers';
-import { loadRulesContext } from '$lib/libraries/loadRulesContext';
-import { pickAnswer } from '../../domain/declaration/ledgerAnswers';
-import { branchOf, branchValues } from '../../domain/declaration/branch';
+} from '../declaration/carriers';
+import type { DeclaringCharacter } from '../declaration/declaringCharacter';
+import { itemCarriers } from '../declaration/itemCarriers';
+import type { CarrierContext } from '../declaration/carriers';
+import type { RulesContext } from '$lib/domain/rulesContext';
+import { pickAnswer } from '../declaration/ledgerAnswers';
+import { branchOf, branchValues } from '../declaration/branch';
 import { castingIssue, type CastingIssue, type CastingOrigin, type CastingSource, type Quota } from './source';
 
 export interface CastingCharacter extends DeclaringCharacter {
@@ -200,8 +201,9 @@ function reportUndeclared(classes: CarrierClass[], sources: CastingSource[], iss
   }
 }
 
-export async function resolveCasting(c: CastingCharacter): Promise<CastingResolution> {
-  const rules = await loadRulesContext();
+export type CastingContext = CarrierContext & Pick<RulesContext, 'items'>;
+
+export function resolveCasting(c: CastingCharacter, rules: CastingContext): CastingResolution {
   const walk = walkCarriers(c, rules);
   const issues: CastingIssue[] = [...walk.issues];
   const sources: CastingSource[] = [];

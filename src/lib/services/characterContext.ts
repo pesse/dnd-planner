@@ -16,7 +16,8 @@ import {
   type ResolvedFeatureGroup,
   type ResolvedFeature,
 } from './characterFeatures';
-import { contextLines, loadSheetSpellcasting } from './spellcasting/project';
+import { contextLines } from '../domain/spellcasting/project';
+import { loadSheetSpellcasting } from './loadSpellcasting';
 import { loadCombatFallbacks, withCombatFallbacks } from './combatFallbacks';
 
 export type CharacterContextLevel = 'minimum' | 'character' | 'full';

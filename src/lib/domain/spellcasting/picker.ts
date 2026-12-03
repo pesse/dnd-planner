@@ -2,7 +2,7 @@
  * Was ein Zauber-Picker über EIN Kontingent wissen muss. Editor und Wizard fragen hier —
  * zwei Fassungen böten im selben Kontingent verschiedene Zauber an.
  */
-import { resolveClass, type SpellInfo } from '$lib/libraries/spellLibrary';
+import { resolveClass, type SpellInfo } from '$lib/domain/spells';
 import type { SpellSchool } from '$lib/schemas/vocabulary';
 import type { GroupedSpellcasting, SpellQuotaGroup } from './grouped';
 import { knownSpellGroups, knownSpells, quotaGroupId, type KnownSpells } from './known';

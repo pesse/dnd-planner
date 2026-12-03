@@ -8,6 +8,7 @@ import type { Species } from '../schemas/species';
 import type { Background } from '../schemas/background';
 import type { FeatEntry } from './feats';
 import type { ItemIndex } from './items';
+import type { SpellInfo } from './spells';
 
 export interface RulesContext {
   /** Klassen und Subklassen nach Key. */
@@ -16,6 +17,7 @@ export interface RulesContext {
   backgrounds: ReadonlyMap<string, Background>;
   feats: readonly FeatEntry[];
   items: ItemIndex;
+  spells: readonly SpellInfo[];
 }
 
 export const classOf = (ctx: Pick<RulesContext, 'classes'>, key: string | undefined): ClassProgression | null =>

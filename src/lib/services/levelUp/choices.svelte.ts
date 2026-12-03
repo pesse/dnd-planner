@@ -16,7 +16,7 @@ import { abilityIncreaseChoices } from '../../domain/declaration/abilityIncrease
 import { isOptionListFeature, optionListChoices } from '../../domain/declaration/optionList';
 import { characterPropertyChoices } from '../../domain/core/characterProperties';
 import { sheetSkillProficiencies } from '../../domain/declaration/skillProficiency';
-import { spellAccessChoices, spellListChoiceId, type SpellAccessGrant } from '../spellcasting/access';
+import { spellAccessChoices, spellListChoiceId, type SpellAccessGrant } from '../../domain/spellcasting/access';
 import type { AnalysisChoice, GainedFeature } from '../../domain/core/analysisTypes';
 import type { LevelUpDelta } from '../levelUp';
 import type { Character } from '../../schemas/characterSchema';

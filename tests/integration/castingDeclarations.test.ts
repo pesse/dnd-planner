@@ -26,7 +26,8 @@ import {
 import { parseSpellGrantRows } from '../../src/lib/domain/core/grantedSpells';
 import { isFlowOwnedChoiceFeature } from '../../src/lib/services/levelUp';
 import { getSpeciesByKey, getSpeciesList } from '../../src/lib/libraries/speciesLibrary';
-import { getSpellLibrary, resolveSpell } from '../../src/lib/libraries/spellLibrary';
+import { getSpellLibrary } from '../../src/lib/libraries/spellLibrary';
+import { resolveSpell } from '../../src/lib/domain/spells';
 import { libraryKey } from '../support/libraryKey';
 
 /** Stand der Inventur (Plan Stufe 1). */

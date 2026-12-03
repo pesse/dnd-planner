@@ -4,12 +4,12 @@
  *   npm run test -- knownSpells
  */
 import { describe, expect, it } from 'vitest';
-import type { GroupedSpellcasting } from '../../src/lib/services/spellcasting/grouped';
+import type { GroupedSpellcasting } from '../../src/lib/domain/spellcasting/grouped';
 import {
   knownSpellGroups,
   knownSpells,
   quotaGroupId,
-} from '../../src/lib/services/spellcasting/known';
+} from '../../src/lib/domain/spellcasting/known';
 import { groupedSpell } from '../support/groupedSpell';
 
 const spell = (key: string) => groupedSpell({ key, label: key, level: 0 });

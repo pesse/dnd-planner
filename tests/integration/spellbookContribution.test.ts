@@ -10,10 +10,10 @@
 import { describe, expect, it } from 'vitest';
 import { characterSchema, type Character } from '../../src/lib/schemas/characterSchema';
 import { getSpellLibrary } from '../../src/lib/libraries/spellLibrary';
-import { groupedSpellcasting, type SpellQuotaGroup } from '../../src/lib/services/spellcasting/grouped';
-import { pickerKnown, pickLibrary } from '../../src/lib/services/spellcasting/picker';
-import { loadSpellcasting } from '../../src/lib/services/spellcasting/project';
-import { setPicks } from '../../src/lib/services/spellcasting/write';
+import { groupedSpellcasting, type SpellQuotaGroup } from '../../src/lib/domain/spellcasting/grouped';
+import { pickerKnown, pickLibrary } from '../../src/lib/domain/spellcasting/picker';
+import { loadSpellcasting } from '../../src/lib/services/loadSpellcasting';
+import { setPicks } from '../../src/lib/domain/spellcasting/write';
 
 const WIZARD = 'srd-2024_wizard_spellcasting';
 const SAVANT = 'srd-2024_wizard_evoker_evocation-savant';

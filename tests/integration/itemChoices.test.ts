@@ -11,7 +11,7 @@ import { getAllItemsByDir } from '../../src/lib/libraries/itemLibrary';
 import { buildItemIndex } from '../../src/lib/domain/items';
 import { characterDefenses } from '../../src/lib/services/defenses';
 import { resolveResources } from '../../src/lib/domain/resources/resolve';
-import { loadSpellcasting } from '../../src/lib/services/spellcasting/project';
+import { loadSpellcasting } from '../../src/lib/services/loadSpellcasting';
 import { wornItemsIn } from '../../src/lib/domain/core/wornItems';
 import { testCharacter } from '../support/testCharacter';
 

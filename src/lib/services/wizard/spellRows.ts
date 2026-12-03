@@ -3,7 +3,7 @@
  * der Editor zeigt (`spellcasting/grouped.ts`), nur flach und mit einem Feld je Zeile.
  */
 import { CLASS_NAME_DE_BY_SLUG } from '../../domain/core/classProgression';
-import type { GroupedSpell, GroupedSpellcasting, SpellQuotaGroup, SpellSourceGroup } from '../spellcasting/grouped';
+import type { GroupedSpell, GroupedSpellcasting, SpellQuotaGroup, SpellSourceGroup } from '../../domain/spellcasting/grouped';
 
 export interface SpellStepRow {
   /** Kontingent, in das die Zeile schreibt. */

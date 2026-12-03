@@ -4,8 +4,9 @@
  * jeder Eingabe her.
  */
 import type { Character, CharacterFeatureEntry, CharacterSpells } from '../schemas/characterSchema';
-import { loadSpellcasting, type LoadedSpellcasting } from './spellcasting/project';
-import { cloneSpellcasting } from './spellcasting/write';
+import { type LoadedSpellcasting } from '../domain/spellcasting/project';
+import { loadSpellcasting } from './loadSpellcasting';
+import { cloneSpellcasting } from '../domain/spellcasting/write';
 import { abilityMods, type CharacterFormFields } from './characterFormFields';
 import type { WornAbilityEffect } from './effectiveAbilities';
 

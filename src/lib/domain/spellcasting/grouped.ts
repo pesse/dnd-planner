@@ -14,7 +14,7 @@ import {
 } from '$lib/schemas/casting';
 import type { ResourceRef } from '$lib/schemas/resource';
 import type { SpellSchool } from '$lib/schemas/vocabulary';
-import type { ResolvedResource } from '../../domain/resources/resolve';
+import type { ResolvedResource } from '../resources/resolve';
 import { sourceLabel } from './project';
 import type { ProjectionLookup } from './projectionInput';
 import type { BlockedState } from './resolve';

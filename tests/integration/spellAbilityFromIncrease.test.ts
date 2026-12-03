@@ -14,7 +14,7 @@ import {
   spellAccessNoteLines,
   spellAccessParts,
   type SpellAccessGrant,
-} from '../../src/lib/services/spellcasting/access';
+} from '../../src/lib/domain/spellcasting/access';
 
 const FEY_TOUCHED_KEY = 'phb-2024_fey-touched';
 

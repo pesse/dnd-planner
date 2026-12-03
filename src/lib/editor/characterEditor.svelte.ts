@@ -8,7 +8,7 @@ import { parseCharacter } from '../schemas/schemaValidation';
 import { pendingCharacterUpgrade, type PendingCharacterUpgrade } from '../schemas/characterUpgrades';
 import { invalidateVault } from '../stores/campaign';
 import { matchWeaponName, type ItemIndex } from '../domain/items';
-import { matchSpell, type SpellIndex } from '../libraries/spellLibrary';
+import { matchSpell, type SpellIndex } from '../domain/spells';
 import { type ApplyContext } from '../services/applyChanges';
 import { characterWithChanges } from '../services/characterWithChanges';
 import { wornAbilityEffects } from '../services/effectiveAbilities';

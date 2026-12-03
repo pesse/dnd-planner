@@ -10,9 +10,10 @@ import { loadRulesContext } from '../../src/lib/libraries/loadRulesContext';
 import { characterSpellcastingSchema, type CharacterSpellcasting } from '../../src/lib/schemas/spellcasting';
 import { sharedSlots } from '../../src/lib/domain/resources/project';
 import { resolveResources } from '../../src/lib/domain/resources/resolve';
-import { resolveCasting, type CastingCharacter } from '../../src/lib/services/spellcasting/resolve';
-import { openPicks, spellcastingState, type SourceState, type SpellcastingState } from '../../src/lib/services/spellcasting/state';
-import { getSpellLibrary, resolveSpell } from '../../src/lib/libraries/spellLibrary';
+import { resolveCasting, type CastingCharacter } from '../../src/lib/domain/spellcasting/resolve';
+import { openPicks, spellcastingState, type SourceState, type SpellcastingState } from '../../src/lib/domain/spellcasting/state';
+import { getSpellLibrary } from '../../src/lib/libraries/spellLibrary';
+import { resolveSpell } from '../../src/lib/domain/spells';
 
 interface ExampleFile {
   exampleCharacters: { spellcasting: unknown }[];
@@ -28,7 +29,7 @@ const NO_MODS = { str: 0, dex: 0, con: 0, int: 0, wis: 0, cha: 3 } as const;
 async function state(c: CastingCharacter, index: number): Promise<SpellcastingState> {
   const lib = await getSpellLibrary();
   return spellcastingState({
-    resolution: await resolveCasting(c),
+    resolution: resolveCasting(c, await loadRulesContext()),
     stored: stored(index),
     profBonus: 3,
     mods: { ...NO_MODS },

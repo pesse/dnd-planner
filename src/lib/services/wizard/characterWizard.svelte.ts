@@ -4,8 +4,8 @@
  */
 import { type AnalysisChoice } from '../../domain/core/analysisTypes';
 import type { DeclaredAnswer } from '../../domain/core/declaredChoice';
-import type { SpellAccessGrant } from '../spellcasting/access';
-import { emptySpellcasting } from '../spellcasting/write';
+import type { SpellAccessGrant } from '../../domain/spellcasting/access';
+import { emptySpellcasting } from '../../domain/spellcasting/write';
 import type { CharacterSpellcasting } from '$lib/schemas/spellcasting';
 import type { OptionPick, Presentation } from '$lib/schemas/characterSchema';
 import { buildFeaturePrep, type FeatOwner, type FeaturePrep } from './featurePrep';
@@ -26,7 +26,7 @@ import type { AsiAllocation } from './backgroundAsi';
 import { collectGrants, type CollectedGrants, type OpenChoice } from '../../domain/core/proficiencyGrants';
 import { loadRulesContext } from '$lib/libraries/loadRulesContext';
 import { SKILL_NAMES } from '$lib/schemas/vocabulary';
-import { spellInfoByKey, type SpellInfo } from '$lib/libraries/spellLibrary';
+import { spellInfoByKey, type SpellInfo } from '$lib/domain/spells';
 import { traitFeatPicks, wizardGrantInput } from './castingDraft';
 import { Keyed } from './keyed.svelte';
 

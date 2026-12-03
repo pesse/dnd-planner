@@ -5,7 +5,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { componentWaiverSchema } from '../../src/lib/schemas/casting';
-import { castTimeOf, costlyMaterial } from '../../src/lib/services/spellcasting/spellTraits';
+import { castTimeOf, costlyMaterial } from '../../src/lib/domain/spellcasting/spellTraits';
 import { waiverNote } from '../../src/lib/print/character/pages/spellMarks';
 import { groupedSpell } from '../support/groupedSpell';
 

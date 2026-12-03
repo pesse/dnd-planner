@@ -3,8 +3,8 @@
  */
 import { abilityKeyOf, type AbilityKey, type AbilityName } from '$lib/schemas/abilities';
 import type { CharacterSpellcasting } from '$lib/schemas/spellcasting';
-import type { ResolvedResource, ResourceIssue, ResourceResolution } from '../../domain/resources/resolve';
-import { slotLookup } from '../../domain/resources/project';
+import type { ResolvedResource, ResourceIssue, ResourceResolution } from '../resources/resolve';
+import { slotLookup } from '../resources/project';
 import { castUses, quotaContext, quotaViews, sourceTables, type QuotaView } from './quota';
 import type { BlockedState, CastingResolution } from './resolve';
 import type { CastingIssue, CastingSource } from './source';

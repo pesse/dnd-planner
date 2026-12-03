@@ -15,7 +15,7 @@ import type { Background } from '$lib/schemas/background';
 import { getFeats } from '$lib/libraries/featsLibrary';
 import { featDesc, featDisplayName, type FeatEntry } from '$lib/domain/feats';
 import { isFlowOwnedChoiceFeature } from '../levelUp';
-import { spellAccessGrantOf, type SpellAccessGrant } from '../spellcasting/access';
+import { spellAccessGrantOf, type SpellAccessGrant } from '../../domain/spellcasting/access';
 import { isSpellAccessFeature } from '../../domain/declaration/casting';
 import { grantedInstanceId } from '../../domain/declaration/featInstances';
 import { sizeChoiceOf } from '../speciesSize';
@@ -24,7 +24,7 @@ import type { FeatureClassContext, GainedFeature } from '../../domain/core/analy
 import type { SummaryFeature } from '../aiActions/fieldSummaryAction';
 import { declarationOf, declaredFeatures, ownsSheetLine, type DeclaredFeature } from '../../domain/declaredFeature';
 import { ABILITY_LABEL_BY_NAME } from '$lib/schemas/abilities';
-import { classCastingAbility } from '../spellcasting/classOffer';
+import { classCastingAbility } from '../../domain/spellcasting/classOffer';
 
 export interface FeatureBasics {
   species: { sourceKey: string; name: string };

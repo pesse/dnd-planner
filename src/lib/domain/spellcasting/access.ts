@@ -6,17 +6,17 @@
 import { ABILITY_LABEL, ABILITY_LABEL_BY_NAME, abilityKeyOf, type AbilityKey, type AbilityName } from '$lib/schemas/abilities';
 import type { AbilityBinding, CastingGrant } from '$lib/schemas/casting';
 import { SPELL_SCHOOLS, type SpellSchool } from '$lib/schemas/vocabulary';
-import { resolveClass } from '$lib/libraries/spellLibrary';
-import { CLASS_NAME_DE_BY_SLUG } from '../../domain/core/classProgression';
+import { resolveClass } from '$lib/domain/spells';
+import { CLASS_NAME_DE_BY_SLUG } from '../core/classProgression';
 import { castingSourceOf } from './resolve';
-import { NO_ANSWERS } from '../../domain/declaration/carriers';
+import { NO_ANSWERS } from '../declaration/carriers';
 import { NO_SCALE, NO_SLOTS, quotaContext, quotaViews } from './quota';
 import { spellAttackBonus, spellSaveDC } from './state';
-import { ledgerAnswers, pickAnswer, type LedgerAnswerEntry } from '../../domain/declaration/ledgerAnswers';
-import { declaredChoice } from '../../domain/core/declaredChoice';
-import { abilityIncreaseChoiceId, abilityIncreaseRefs } from '../../domain/declaration/abilityIncrease';
-import type { AnalysisChoice } from '../../domain/core/analysisTypes';
-import type { DeclaredChoiceSource } from '../../domain/declaration/optionList';
+import { ledgerAnswers, pickAnswer, type LedgerAnswerEntry } from '../declaration/ledgerAnswers';
+import { declaredChoice } from '../core/declaredChoice';
+import { abilityIncreaseChoiceId, abilityIncreaseRefs } from '../declaration/abilityIncrease';
+import type { AnalysisChoice } from '../core/analysisTypes';
+import type { DeclaredChoiceSource } from '../declaration/optionList';
 
 export type SpellAccessSource = DeclaredChoiceSource & { grantsCasting?: CastingGrant };
 

@@ -7,10 +7,10 @@
   import { ABILITY_ABBR_DE, ABILITY_KEYS, type AbilityKey } from '../../schemas/abilities';
   import { attrModTip, skillTip } from '../../services/characterSheetTips';
   import type { ItemIndex } from '../../domain/items';
-  import type { SpellIndex } from '../../libraries/spellLibrary';
+  import type { SpellIndex } from '../../domain/spells';
   import type { WeaponMastery } from '../../schemas/vocabulary';
   import type { Character } from '../../schemas/characterSchema';
-  import type { LoadedSpellcasting } from '../../services/spellcasting/project';
+  import type { LoadedSpellcasting } from '../../domain/spellcasting/project';
   import type { AbilityResolution } from '../../services/effectiveAbilities';
   import type { AttackCalcContext } from '../../services/attackContext';
   import type { SavingThrowDerivation } from '../../services/savingThrows';

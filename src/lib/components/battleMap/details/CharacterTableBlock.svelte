@@ -5,7 +5,7 @@
   import { ABILITY_ABBR_DE, ABILITY_KEYS } from '../../../schemas/abilities';
   import { SKILL_DEFS } from '../../../schemas/skills';
   import { computeAttackBonus, computeAttackDamage } from '../../../services/attackCalc';
-  import { groupedSpellcasting } from '../../../services/spellcasting/grouped';
+  import { groupedSpellcasting } from '../../../domain/spellcasting/grouped';
   import { rollNow } from '../../../services/battleMap/diceTray.svelte';
   import { sign } from '../../../utils/num';
 

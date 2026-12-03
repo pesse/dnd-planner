@@ -9,9 +9,9 @@
 import { describe, expect, it } from 'vitest';
 import { getProgressionByKey } from '../../src/lib/libraries/classLibrary';
 import { optionListChoice, optionListRefs } from '../../src/lib/domain/declaration/optionList';
-import { groupedSpellcasting } from '../../src/lib/services/spellcasting/grouped';
-import { loadSpellcasting } from '../../src/lib/services/spellcasting/project';
-import { emptySpellcasting, setPicks } from '../../src/lib/services/spellcasting/write';
+import { groupedSpellcasting } from '../../src/lib/domain/spellcasting/grouped';
+import { loadSpellcasting } from '../../src/lib/services/loadSpellcasting';
+import { emptySpellcasting, setPicks } from '../../src/lib/domain/spellcasting/write';
 import { wizardCastingInput, type WizardCastingSource } from '../../src/lib/services/wizard/castingDraft';
 import { spellStepDone, spellStepRows, type SpellStepRow } from '../../src/lib/services/wizard/spellRows';
 import { pointBuyStart } from '../../src/lib/services/wizard/pointBuy';

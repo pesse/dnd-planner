@@ -3,10 +3,10 @@
   import type { CharacterWizard } from '../../services/wizard/characterWizard.svelte';
   import type { SpellStepValues } from '../../services/wizard/spellStep.svelte';
   import type { SpellStepRow } from '../../services/wizard/spellRows';
-  import { knownSpellGroups, knownSpells, NO_KNOWN_SPELLS } from '../../services/spellcasting/known';
-  import { pickerKnown, pickLevels, pickLibrary } from '../../services/spellcasting/picker';
-  import { pickedKeys, setExtra, setPicks } from '../../services/spellcasting/write';
-  import type { SpellInfo } from '../../libraries/spellLibrary';
+  import { knownSpellGroups, knownSpells, NO_KNOWN_SPELLS } from '../../domain/spellcasting/known';
+  import { pickerKnown, pickLevels, pickLibrary } from '../../domain/spellcasting/picker';
+  import { pickedKeys, setExtra, setPicks } from '../../domain/spellcasting/write';
+  import type { SpellInfo } from '../../domain/spells';
   import SpellPickField from '../pickers/SpellPickField.svelte';
   import { textTip } from '../ui/textTip.svelte';
   import { linkLabels } from '../../utils/text';

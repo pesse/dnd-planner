@@ -2,7 +2,7 @@
 import type { ArmorClassForm } from '$lib/services/armorClass';
 import type { Character } from '$lib/schemas/characterSchema';
 import type { ResolvedCharacterFeatures } from '$lib/services/characterFeatures';
-import type { GroupedSpellcasting } from '$lib/services/spellcasting/grouped';
+import type { GroupedSpellcasting } from '$lib/domain/spellcasting/grouped';
 import type { MasteryOffer } from '$lib/services/weaponMastery';
 import type { OptionPoolOffer } from '$lib/domain/declaration/optionPool';
 import type { ClassValues } from '$lib/services/classValues';

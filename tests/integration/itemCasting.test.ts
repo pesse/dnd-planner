@@ -5,7 +5,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import type { Character } from '../../src/lib/schemas/characterSchema';
-import { loadSpellcasting } from '../../src/lib/services/spellcasting/project';
+import { loadSpellcasting } from '../../src/lib/services/loadSpellcasting';
 import { testCharacter } from '../support/testCharacter';
 
 const STAFF = 'srd-2024_staff-of-the-woodlands';

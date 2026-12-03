@@ -16,14 +16,15 @@ import { effectiveProficiencyBonus, spellSlotsAt } from '../../domain/core/class
 import { getProgressionByKey } from '../../libraries/classLibrary';
 import { loadRulesContext } from '../../libraries/loadRulesContext';
 import type { ClassProgression } from '$lib/schemas/classProgression';
-import { getSpellLibrary, resolveSpell } from '$lib/libraries/spellLibrary';
+import { getSpellLibrary } from '$lib/libraries/spellLibrary';
+import { resolveSpell } from '$lib/domain/spells';
 import { validateRiderSpells } from '../levelUp/spells';
-import { addExtra, cloneSpellcasting, pruneSpellcasting } from '../spellcasting/write';
+import { addExtra, cloneSpellcasting, pruneSpellcasting } from '../../domain/spellcasting/write';
 import { riderGrantChanges } from '../levelUp/changes';
 import { applyChanges } from '../applyChanges';
 import { checkSources, skillValues } from '../abilityChecks';
 import { ownedGrantFeatures } from '../hitPoints';
-import { spellAccessNoteLines } from '../spellcasting/access';
+import { spellAccessNoteLines } from '../../domain/spellcasting/access';
 import { declaredGrantChanges } from '../../domain/declaration/grants';
 import { abilityIncreasesOf, cappedScore } from '../../domain/declaration/abilityIncrease';
 import { optionListNoteLines } from '../../domain/declaration/optionList';

@@ -1,19 +1,20 @@
 <script lang="ts">
   /**
    * Zauberwirken je Quelle: Kontingente mit ihrer Auswahl und quellenloser Bestand. Geschrieben
-   * werden nur Entscheidungen (`services/spellcasting/write.ts`) — SG und Angriffsbonus stehen
+   * werden nur Entscheidungen (`domain/spellcasting/write.ts`) — SG und Angriffsbonus stehen
    * hier read-only. Die Plätze zeigt `ResourcePools`.
    */
   import { navigateTo } from '../../app/navigation';
   import { sign } from '../../utils/num';
   import { ABILITY_LABEL_BY_NAME } from '../../schemas/abilities';
-  import { SCHOOL_COLORS, type SpellInfo } from '../../libraries/spellLibrary';
+  import { SCHOOL_COLORS } from '../../libraries/spellLibrary';
+import { type SpellInfo } from '../../domain/spells';
   import { CLASS_NAME_DE_BY_SLUG } from '../../domain/core/classProgression';
-  import { groupedSpellcasting, type SpellQuotaGroup } from '../../services/spellcasting/grouped';
-  import { NO_KNOWN_SPELLS } from '../../services/spellcasting/known';
-  import { pickerKnown, pickLevels, pickLibrary } from '../../services/spellcasting/picker';
-  import type { LoadedSpellcasting } from '../../services/spellcasting/project';
-  import { addExtra, pickedKeys, removeExtra, setPicks } from '../../services/spellcasting/write';
+  import { groupedSpellcasting, type SpellQuotaGroup } from '../../domain/spellcasting/grouped';
+  import { NO_KNOWN_SPELLS } from '../../domain/spellcasting/known';
+  import { pickerKnown, pickLevels, pickLibrary } from '../../domain/spellcasting/picker';
+  import type { LoadedSpellcasting } from '../../domain/spellcasting/project';
+  import { addExtra, pickedKeys, removeExtra, setPicks } from '../../domain/spellcasting/write';
   import type { CharacterFormFields } from '../../services/characterFormFields';
   import { createSpellHover } from '../ui/spellHover.svelte';
   import SpellTooltip from '../tooltips/SpellTooltip.svelte';

@@ -2,7 +2,7 @@
 import type { AnalysisChoice } from '../../domain/core/analysisTypes';
 import {
   spellAccessFacts, spellAccessParts, spellAccessPartId, type SpellAccessFact, type SpellAccessGrant,
-} from '../spellcasting/access';
+} from '../../domain/spellcasting/access';
 import type { FeatOwner } from './featurePrep';
 
 /** `''` = Schritt „Merkmale". */

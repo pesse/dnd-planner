@@ -7,10 +7,11 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { itemSchema } from '../../src/lib/schemas/item';
-import { buildSpellIndex, getSpellLibrary } from '../../src/lib/libraries/spellLibrary';
+import { getSpellLibrary } from '../../src/lib/libraries/spellLibrary';
+import { buildSpellIndex } from '../../src/lib/domain/spells';
 import { spellAttackSchema } from '../../src/lib/schemas/spellAttack';
 import { attackEffectSchema } from '../../src/lib/schemas/attackEffect';
-import { loadSpellcasting } from '../../src/lib/services/spellcasting/project';
+import { loadSpellcasting } from '../../src/lib/services/loadSpellcasting';
 import {
   buildAttackFromSpell, spellAttackOptions, spellAttackSourceOf, spellRiderOptions, spellRiderSources,
 } from '../../src/lib/services/spellAttacks';

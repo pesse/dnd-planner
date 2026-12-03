@@ -7,22 +7,23 @@
 import { describe, expect, it } from 'vitest';
 import { loadRulesContext } from '../../src/lib/libraries/loadRulesContext';
 import type { CharacterFeatureEntry } from '../../src/lib/schemas/characterSchema';
-import { NO_SCALE, quotaContext, quotaViews, sourceTables, type QuotaView } from '../../src/lib/services/spellcasting/quota';
+import { NO_SCALE, quotaContext, quotaViews, sourceTables, type QuotaView } from '../../src/lib/domain/spellcasting/quota';
 import {
   resolveCasting,
   type CastingCharacter,
   type CastingResolution,
-} from '../../src/lib/services/spellcasting/resolve';
+} from '../../src/lib/domain/spellcasting/resolve';
 import { slotLookup } from '../../src/lib/domain/resources/project';
 import { resolveResources } from '../../src/lib/domain/resources/resolve';
-import { getSpellLibrary, resolveSpell } from '../../src/lib/libraries/spellLibrary';
+import { getSpellLibrary } from '../../src/lib/libraries/spellLibrary';
+import { resolveSpell } from '../../src/lib/domain/spells';
 
 /** Sources + Pools + Quotas zusammensetzen wird `state.ts` (Stufe 2 des Plans). */
 async function resolveViews(c: CastingCharacter): Promise<{
   res: CastingResolution;
   views: Map<string, QuotaView[]>;
 }> {
-  const res = await resolveCasting(c);
+  const res = resolveCasting(c, await loadRulesContext());
   const lib = await getSpellLibrary();
   const spellKey = (name: string): string | undefined => resolveSpell(lib, name)?.key;
   const { pools } = resolveResources(c, await loadRulesContext());

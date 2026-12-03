@@ -11,7 +11,7 @@ import { getFeats } from '$lib/libraries/featsLibrary';
 import { featDesc, featDisplayName, matchFeatEntry } from '$lib/domain/feats';
 import { getBackgroundByKey } from '$lib/libraries/backgroundsLibrary';
 import { BENEFIT_TYPE_LABELS } from '$lib/schemas/background';
-import { spellAccessGrantOf, spellAccessValues, type SpellAccessValues } from './spellcasting/access';
+import { spellAccessGrantOf, spellAccessValues, type SpellAccessValues } from '../domain/spellcasting/access';
 import { characterLevel } from '../domain/declaration/carriers';
 import { featInstances } from '../domain/declaration/featInstances';
 import type { AbilityKey } from '$lib/schemas/abilities';

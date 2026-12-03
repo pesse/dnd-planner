@@ -19,7 +19,7 @@ import {
   spellListChoiceId,
   withoutSpellAccessFeatures,
   anyListBySchool,
-} from '../../src/lib/services/spellcasting/access';
+} from '../../src/lib/domain/spellcasting/access';
 import { buildDoc } from '../../src/lib/services/levelUp/doc';
 import { buildFeatureChoices } from '../../src/lib/services/levelUp/questions';
 import { computeSubclassFeatures, featToGainedFeature, subclassFeaturesForFlow } from '../../src/lib/services/levelUp/features';

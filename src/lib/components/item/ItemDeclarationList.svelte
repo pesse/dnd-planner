@@ -1,7 +1,8 @@
 <script lang="ts">
   /** Die mechanischen Deklarationen eines Gegenstands, auf Karte und im Tooltip. */
   import type { Item } from '$lib/schemas/types';
-  import { getSpellLibrary, resolveSpell, type SpellInfo } from '$lib/libraries/spellLibrary';
+  import { getSpellLibrary } from '$lib/libraries/spellLibrary';
+import { resolveSpell, type SpellInfo } from '$lib/domain/spells';
   import { itemDeclarationLines } from '$lib/services/itemDeclarations';
 
   let { item, variant = 'card' }: { item: Item; variant?: 'card' | 'tooltip' } = $props();

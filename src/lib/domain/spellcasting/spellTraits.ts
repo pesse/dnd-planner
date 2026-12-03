@@ -2,7 +2,7 @@
  * Was am Tisch an einem Zauber zählt und im Index nur als Wortlaut steht: Wirkzeit-Art und ob
  * die Materialkomponente einen Preis nennt oder verbraucht wird.
  */
-import type { SpellInfo } from '$lib/libraries/spellLibrary';
+import type { SpellInfo } from '$lib/domain/spells';
 
 /** Aktion und alles Längere bleibt leer — das ist der Normalfall. */
 export type CastTime = 'bonus' | 'reaction' | '';

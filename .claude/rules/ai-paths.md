@@ -17,7 +17,7 @@ paths:
   model.
 - **Spell selection is not an AI path either.** Counts come from the quotas a feature declares in
   the vault (`grantsCasting.quotas`, schema `schemas/casting.ts`), resolved by
-  `services/spellcasting/{resolve,quota}.ts` — one path for class spellcasting, species traits and
+  `domain/spellcasting/{resolve,quota}.ts` — one path for class spellcasting, species traits and
   feat access alike, so a starting book size or a per-level formula is content, not code. Options
   come from `vault/spells`, filtered by the quota's `pool`. What is persisted is per source and
   quota (`spellcasting.sources[id].picks[quotaId]`, spell **keys**); a pool that *is* the class

@@ -3,9 +3,8 @@
    * Zauberliste eines NPC: aufklappbare Karte je Zauber (Daten aus der Bibliothek,
    * nachgeladen beim ersten Aufklappen) und eine Autocomplete-Zeile zum Anlegen.
    */
-  import {
-    getSpellLibrary, loadSpellByPath, searchSpells, SCHOOL_COLORS, type SpellSuggestion,
-  } from '../../libraries/spellLibrary';
+  import { getSpellLibrary, loadSpellByPath, SCHOOL_COLORS } from '../../libraries/spellLibrary';
+import { searchSpells, type SpellSuggestion } from '../../domain/spells';
   import { spellDesc, spellHigherLevel, spellComponents, spellSchoolLabel } from '../../schemas/types';
   import { createSuggestNav } from '../../utils/suggestNav.svelte';
   import { dropdownPlacement } from '../../utils/dropdownPlacement';

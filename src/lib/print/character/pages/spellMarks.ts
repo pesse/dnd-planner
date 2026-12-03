@@ -3,8 +3,8 @@
  * Ritual, gesperrte Zustände (Tiergestalt, Kampfrausch) und wegfallende Komponenten.
  */
 import type { CastingState, ComponentWaiver } from '$lib/schemas/casting';
-import type { BlockedState } from '$lib/services/spellcasting/resolve';
-import type { GroupedSpell, SpellQuotaGroup } from '$lib/services/spellcasting/grouped';
+import type { BlockedState } from '$lib/domain/spellcasting/resolve';
+import type { GroupedSpell, SpellQuotaGroup } from '$lib/domain/spellcasting/grouped';
 import { esc } from '../../../utils/html';
 
 const STATE_DE: Record<CastingState, string> = { 'wild-shape': 'Tiergestalt', rage: 'Kampfrausch' };

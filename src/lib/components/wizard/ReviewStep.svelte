@@ -5,7 +5,8 @@
   import { buildWizardCharacter } from '../../services/wizard/assembleCharacter';
   import { buildCharacterProtocol } from '../../services/characterProtocol';
   import { choiceLabelsDe } from '../../domain/core/analysisTypes';
-  import { loadSheetSpellcasting, type SheetSpellcasting } from '../../services/spellcasting/project';
+  import { type SheetSpellcasting } from '../../domain/spellcasting/project';
+import { loadSheetSpellcasting } from '../../services/loadSpellcasting';
   import type { Character } from '../../schemas/characterSchema';
   import type { FeatureSource } from '../../domain/declaredFeature';
   import FeatureList, { type FeatureListEntry } from '../libraryView/FeatureList.svelte';

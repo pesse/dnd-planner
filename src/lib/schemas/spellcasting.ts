@@ -1,6 +1,6 @@
 /**
  * Was ein Charakter am Zauberwirken SPEICHERT: je Quelle die Entscheidungen des Spielers.
- * Kontingente, Pools, Plätze und SG entstehen beim Laden (`services/spellcasting/`), und der
+ * Kontingente, Pools, Plätze und SG entstehen beim Laden (`domain/spellcasting/`), und der
  * Verbrauch am Tisch steht auf dem gedruckten Bogen — nicht in der Datei.
  */
 import { z } from 'zod';
