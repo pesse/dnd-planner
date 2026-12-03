@@ -10,11 +10,10 @@ import type { ArmorTraining, SkillName, WeaponCategory } from '$lib/schemas/voca
 import type { ProficiencyGrant, SkillGrant } from '$lib/schemas/grants';
 import { isEmptyProficiencyGrant } from '$lib/schemas/grants';
 import { SKILL_DEFS, skillLabelDe } from '$lib/schemas/skills';
-import { normName } from '$lib/utils/text';
 import type { ProficiencyFlags } from '$lib/schemas/characterSchema';
 import type { Change } from '$lib/schemas/levelUp';
 import { type AbilityKey } from '$lib/schemas/abilities';
-import { featDisplayName, type FeatEntry } from '$lib/domain/feats';
+import { featDisplayName, matchFeatEntry, type FeatEntry } from '$lib/domain/feats';
 import { classOf, type RulesContext } from '$lib/domain/rulesContext';
 
 import { abilityKeyOf, ABILITY_LABEL } from '$lib/schemas/abilities';
@@ -186,23 +185,13 @@ export function proficiencyGrantChanges(
   return out;
 }
 
-function findFeat(lib: readonly FeatEntry[], key: string | undefined, name: string): FeatEntry | undefined {
-  const k = key?.trim();
-  const n = normName(name);
-  return lib.find(
-    (f) =>
-      (k && f.sourceKey === k) ||
-      (n && (featDisplayName(f).toLowerCase() === n || f.name.toLowerCase() === n)),
-  );
-}
-
 /** Das Herkunftstalent hängt am Hintergrund und steht nicht in `features`. */
 function addBackgroundGrants(out: CollectedGrants, key: string, ctx: GrantContext): void {
   const bg = ctx.backgrounds.get(key);
   if (!bg) return;
   addGrant(out, bg.proficiencyGrant, { label: bg.nameDe || bg.name || key, sourceKey: key });
   if (!bg.featKey) return;
-  const originFeat = findFeat(ctx.feats, bg.featKey, '');
+  const originFeat = matchFeatEntry(ctx.feats, { sourceKey: bg.featKey });
   if (originFeat)
     addGrant(out, originFeat.grants?.proficiencies, {
       label: `Herkunftstalent: ${featDisplayName(originFeat)}`,
@@ -252,7 +241,7 @@ function addSpeciesGrants(out: CollectedGrants, keys: (string | undefined)[], ct
  */
 function addFeatGrants(out: CollectedGrants, refs: NonNullable<GrantInput['features']>, featLib: readonly FeatEntry[]): void {
   for (const ref of refs) {
-    const entry = findFeat(featLib, ref.sourceKey, ref.name ?? '');
+    const entry = matchFeatEntry(featLib, ref);
     if (!entry) continue;
     addGrant(out, entry.grants?.proficiencies, {
       label: `Talent: ${featDisplayName(entry)}`,
