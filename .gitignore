@@ -32,3 +32,6 @@ evals/reports/
 
 # Codex-Rohbilder; die App lädt die WebP-Fassungen aus static/art/
 /design/art/
+
+# Enola-Architektur-Snapshots (lokal von den Session-Hooks neu gebaut)
+.enola/
