@@ -12,14 +12,15 @@ import { featDesc, featDisplayName, matchFeatEntry } from '$lib/domain/feats';
 import { getBackgroundByKey } from '$lib/libraries/backgroundsLibrary';
 import { BENEFIT_TYPE_LABELS } from '$lib/schemas/background';
 import { spellAccessGrantOf, spellAccessValues, type SpellAccessValues } from './spellcasting/access';
-import { characterLevel } from './declaration/carriers';
-import { featInstances } from './declaration/featInstances';
+import { characterLevel } from '../domain/declaration/carriers';
+import { featInstances } from '../domain/declaration/featInstances';
 import type { AbilityKey } from '$lib/schemas/abilities';
 import type { CharacterClass, CharacterSpecies, CharacterBackground, CharacterFeatureEntry } from '$lib/schemas/characterSchema';
 import type { FeatureGrant } from '$lib/schemas/grants';
 import type { FeatureChoiceGrant } from '$lib/schemas/featureChoice';
 import type { Trait } from '$lib/schemas/species';
 import { declaredFeatures, type DeclaredFeature, type FeatureSource } from '../domain/declaredFeature';
+import { loadRulesContext } from '$lib/libraries/loadRulesContext';
 
 /** Name und Beschreibung DE-bevorzugt — das ist die Anzeigeform, nicht die KI-Eingabe. */
 export interface ResolvedFeature {
@@ -293,7 +294,7 @@ export async function resolveSpellAccess(c: {
 }): Promise<SpellAccessValues[]> {
   const level = characterLevel(c.classes);
   const out: SpellAccessValues[] = [];
-  for (const inst of await featInstances(c.features, c.backgroundRef)) {
+  for (const inst of featInstances(c.features, c.backgroundRef, await loadRulesContext())) {
     const grant = spellAccessGrantOf(
       {
         key: inst.featureKey,
@@ -433,7 +434,7 @@ export async function declaredFeatFeatures(
   charLevel: number,
 ): Promise<DeclaredSlotSource[]> {
   const out: DeclaredSlotSource[] = [];
-  for (const inst of await featInstances(features, background)) {
+  for (const inst of featInstances(features, background, await loadRulesContext())) {
     const [feature] = declaredFeatures('feat', [{
       key: inst.featureKey,
       name: inst.entry.name,

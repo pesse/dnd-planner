@@ -9,14 +9,14 @@ import { SPELL_SCHOOLS, type SpellSchool } from '$lib/schemas/vocabulary';
 import { resolveClass } from '$lib/libraries/spellLibrary';
 import { CLASS_NAME_DE_BY_SLUG } from '../../domain/core/classProgression';
 import { castingSourceOf } from './resolve';
-import { NO_ANSWERS } from '../declaration/carriers';
+import { NO_ANSWERS } from '../../domain/declaration/carriers';
 import { NO_SCALE, NO_SLOTS, quotaContext, quotaViews } from './quota';
 import { spellAttackBonus, spellSaveDC } from './state';
-import { ledgerAnswers, pickAnswer, type LedgerAnswerEntry } from '../declaration/ledgerAnswers';
+import { ledgerAnswers, pickAnswer, type LedgerAnswerEntry } from '../../domain/declaration/ledgerAnswers';
 import { declaredChoice } from '../../domain/core/declaredChoice';
-import { abilityIncreaseChoiceId, abilityIncreaseRefs } from '../declaration/abilityIncrease';
+import { abilityIncreaseChoiceId, abilityIncreaseRefs } from '../../domain/declaration/abilityIncrease';
 import type { AnalysisChoice } from '../../domain/core/analysisTypes';
-import type { DeclaredChoiceSource } from '../declaration/optionList';
+import type { DeclaredChoiceSource } from '../../domain/declaration/optionList';
 
 export type SpellAccessSource = DeclaredChoiceSource & { grantsCasting?: CastingGrant };
 

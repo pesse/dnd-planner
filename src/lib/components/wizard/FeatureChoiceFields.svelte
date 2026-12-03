@@ -5,7 +5,7 @@
   import TooltipSelect, { type TooltipOption } from '../ui/TooltipSelect.svelte';
   import { textTip } from '../ui/textTip.svelte';
   import LanguagePicker from '../pickers/LanguagePicker.svelte';
-  import { isLanguageChoice } from '../../services/declaration/languages';
+  import { isLanguageChoice } from '../../domain/declaration/languages';
 
   /** `withFeature`: neben dem Talent, um das es geht, wäre sein Name nur Wiederholung. */
   let { w, choices, withFeature = true }: { w: CharacterWizard; choices: AnalysisChoice[]; withFeature?: boolean } = $props();

@@ -4,8 +4,8 @@
  */
 import { getProgressionByKey } from '../../libraries/classLibrary';
 import { isFlowOwnedChoiceFeature, type LevelUpDelta } from '../levelUp';
-import { quotaBranches, withoutDeclaredChoiceFeatures, type DeclaredChoiceSource } from '../declaration/optionList';
-import { isSpellAccessFeature } from '../declaration/casting';
+import { quotaBranches, withoutDeclaredChoiceFeatures, type DeclaredChoiceSource } from '../../domain/declaration/optionList';
+import { isSpellAccessFeature } from '../../domain/declaration/casting';
 import { declarationOf, type DeclarationFields } from '../../domain/declaredFeature';
 import { withoutSpellGrantFeatures, type SpellGrantSource } from '../../domain/core/grantedSpells';
 import { spellAccessGrantOf, type SpellAccessGrant } from '../spellcasting/access';

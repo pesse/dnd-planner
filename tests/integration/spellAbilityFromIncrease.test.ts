@@ -6,7 +6,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { getFeats } from '../../src/lib/libraries/featsLibrary';
-import { abilityIncreaseChoiceId, abilityIncreaseRefs } from '../../src/lib/services/declaration/abilityIncrease';
+import { abilityIncreaseChoiceId, abilityIncreaseRefs } from '../../src/lib/domain/declaration/abilityIncrease';
 import {
   answeredAbility,
   spellAccessFacts,

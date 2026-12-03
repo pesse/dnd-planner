@@ -3,10 +3,10 @@
  * `upsertStep` ersetzt damit bei einem erneuten Lauf nur die eigenen Einträge.
  */
 import { isFlowOwnedChoiceFeature, type LevelUpDelta } from '../levelUp';
-import { declaredGrantChanges, type DeclaredGrantSource } from '../declaration/grants';
-import { abilityIncreasesOf } from '../declaration/abilityIncrease';
-import { type DeclaredChoiceSource } from '../declaration/optionList';
-import { poolPicks, type OptionPoolOffer } from '../declaration/optionPool';
+import { declaredGrantChanges, type DeclaredGrantSource } from '../../domain/declaration/grants';
+import { abilityIncreasesOf } from '../../domain/declaration/abilityIncrease';
+import { type DeclaredChoiceSource } from '../../domain/declaration/optionList';
+import { poolPicks, type OptionPoolOffer } from '../../domain/declaration/optionPool';
 import { characterPropertyAnswerChanges } from '../../domain/core/characterProperties';
 import {
   skillLabelDe,

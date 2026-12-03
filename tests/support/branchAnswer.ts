@@ -1,5 +1,5 @@
 /** Antwortet nur auf die Zweigwahl EINES Merkmals — der Fragebogen fragt über die Frage-id. */
-import { optionChoiceId, optionListRefs } from '../../src/lib/services/declaration/optionList';
+import { optionChoiceId, optionListRefs } from '../../src/lib/domain/declaration/optionList';
 import type { DeclaredChoiceSource } from '../../src/lib/domain/core/declaredChoiceSource';
 
 export function branchAnswerOf(

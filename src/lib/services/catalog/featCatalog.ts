@@ -3,7 +3,7 @@ import { featDisplayName, featPrereq, type FeatEntry } from '../../domain/feats'
 import { featArtUrl } from '../../libraries/libraryArt';
 import { FEAT_CATEGORIES } from '../../schemas/vocabulary';
 import { ABILITY_ABBR_DE, ABILITY_KEYS, ABILITY_NAMES, abilityKeyOf, type AbilityKey } from '../../schemas/abilities';
-import { abilityIncreaseOptions } from '../declaration/abilityIncrease';
+import { abilityIncreaseOptions } from '../../domain/declaration/abilityIncrease';
 import { featPrereqLevel } from '../featPrerequisites';
 import { sourceFacet, SOURCE_FACET, type CatalogCell, type CatalogSpec } from './catalogTypes';
 

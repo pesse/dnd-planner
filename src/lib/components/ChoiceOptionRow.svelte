@@ -4,7 +4,7 @@
   import type { CastingGrant } from '$lib/schemas/casting';
   import type { CastingOps } from './castingOps';
   import { type ChoiceOption } from '$lib/schemas/featureChoice';
-  import { isEmptyFeatureGrant } from '$lib/services/declaration/grants';
+  import { isEmptyFeatureGrant } from '$lib/domain/declaration/grants';
   import { optionChips, prerequisiteText, quotasForPick } from '$lib/services/declarationSummary';
   import { confirmAction } from '$lib/platform/confirmDialog';
   import FeatureGrantEditForm from './FeatureGrantEditForm.svelte';

@@ -2,8 +2,9 @@
  * Die Options-Pools EINES Aufstiegs. Dieselben Angebote wie am Bogen, nur auf zwei Stufen
  * gelesen: gezeigt wird, was diese Spanne wachsen lässt oder offen gelassen hat.
  */
-import { optionPoolOffers, poolPicks, type OptionPoolOffer } from '../declaration/optionPool';
+import { optionPoolOffers, poolPicks, type OptionPoolOffer } from '../../domain/declaration/optionPool';
 import type { OptionPick } from '../../schemas/characterSchema';
+import { loadRulesContext } from '$lib/libraries/loadRulesContext';
 
 export interface PoolClass {
   sourceKey: string;
@@ -23,8 +24,10 @@ export async function levelUpPools(
   toLevel: number,
 ): Promise<OptionPoolOffer[]> {
   if (!cls.sourceKey) return [];
-  const at = (level: number) => optionPoolOffers({ classes: [{ ...cls, level }] });
-  const [before, after] = await Promise.all([fromLevel >= 1 ? at(fromLevel) : [], at(toLevel)]);
+  const rules = await loadRulesContext();
+  const at = (level: number) => optionPoolOffers({ classes: [{ ...cls, level }] }, rules);
+  const before = fromLevel >= 1 ? at(fromLevel) : [];
+  const after = at(toLevel);
   const was = new Map(before.map((o) => [o.featureKey, o.allowance]));
   return after.filter(
     (o) => o.allowance > (was.get(o.featureKey) ?? 0) || poolPicks(picks, o.featureKey).length < o.allowance,

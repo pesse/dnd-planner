@@ -7,11 +7,11 @@
 import { describe, expect, it } from 'vitest';
 import { getProgressionByKey } from '../../src/lib/libraries/classLibrary';
 import { declaredFeatures } from '../../src/lib/domain/declaredFeature';
-import { declaredGrantRiders } from '../../src/lib/services/declaration/grants';
+import { declaredGrantRiders } from '../../src/lib/domain/declaration/grants';
 import { riderGrantChanges } from '../../src/lib/services/levelUp/changes';
 import {
   savingThrowProficiencyChoices, savingThrowProficiencyRiders, sheetSaveProficiencies,
-} from '../../src/lib/services/declaration/savingThrowProficiency';
+} from '../../src/lib/domain/declaration/savingThrowProficiency';
 
 const IRON_MIND_ID = 'saveprof_phb-2024-ranger-gloom-stalker-iron-mind';
 

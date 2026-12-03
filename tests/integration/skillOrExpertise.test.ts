@@ -9,7 +9,7 @@ import { characterSchema, type Character } from '../../src/lib/schemas/character
 import { getFeats } from '../../src/lib/libraries/featsLibrary';
 import { applyChanges } from '../../src/lib/services/applyChanges';
 import { skillSheetKey } from '../../src/lib/schemas/skills';
-import { optionListRefs, optionListRider } from '../../src/lib/services/declaration/optionList';
+import { optionListRefs, optionListRider } from '../../src/lib/domain/declaration/optionList';
 import { riderGrantChanges } from '../../src/lib/services/levelUp/changes';
 
 const KEEN_MIND = 'phb-2024_keen-mind';

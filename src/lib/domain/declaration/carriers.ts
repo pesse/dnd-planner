@@ -12,12 +12,11 @@ import type {
 } from '$lib/schemas/characterSchema';
 import type { ClassProgression } from '$lib/schemas/classProgression';
 import type { ResourceGrant } from '$lib/schemas/resource';
-import { getSpeciesByKey } from '$lib/libraries/speciesLibrary';
-import { featuresUpTo } from '../../domain/core/classProgression';
-import { getProgressionByKey } from '../../libraries/classLibrary';
-import { traitsUpTo } from '../../domain/core/traitLevel';
-import type { FeatureSource } from '../../domain/declaredFeature';
-import { featInstances, instanceIdOf } from './featInstances';
+import { featuresUpTo } from '../core/classProgression';
+import { classOf, type RulesContext } from '../rulesContext';
+import { traitsUpTo } from '../core/traitLevel';
+import type { FeatureSource } from '../declaredFeature';
+import { featInstances, instanceIdOf, type FeatContext } from './featInstances';
 import { ledgerAnswers } from './ledgerAnswers';
 import { poolPicks } from './optionPool';
 import type { DeclaringCharacter } from './declaringCharacter';
@@ -167,20 +166,14 @@ function collect(
   }
 }
 
-async function classCarriers(
+function classCarriers(
   classes: CharacterClass[],
+  ctx: Pick<RulesContext, 'classes'>,
   answersOf: AnswersOf,
   used: Set<string>,
   into: Carrier[],
   issues: DeclarationIssue<CarrierIssueKind>[],
-): Promise<CarrierClass[]> {
-  // Erst alle Progressionen anstoßen, dann der Reihe nach einsammeln: die Reihenfolge von
-  // `collect` bestimmt die Träger-IDs, das Laden darf trotzdem nebenläufig laufen.
-  await Promise.all(
-    classes.flatMap((c) => [c.sourceKey, c.subclassKey].filter((k): k is string => !!k))
-      .map((k) => getProgressionByKey(k)),
-  );
-
+): CarrierClass[] {
   const out: CarrierClass[] = [];
   for (const cls of classes) {
     if (!cls.sourceKey) {
@@ -188,12 +181,12 @@ async function classCarriers(
       continue;
     }
     const level = cls.level || 1;
-    const prog = await getProgressionByKey(cls.sourceKey);
+    const prog = classOf(ctx, cls.sourceKey);
     if (!prog) {
       issues.push(declarationIssue('unknownClassKey', '', cls.sourceKey));
       continue;
     }
-    const sub = cls.subclassKey ? await getProgressionByKey(cls.subclassKey) : null;
+    const sub = classOf(ctx, cls.subclassKey);
     if (cls.subclassKey && !sub) issues.push(declarationIssue('unknownClassKey', '', cls.subclassKey));
 
     // Drittel-Zauberwirker deklarieren an der Subklasse; die Stufentabelle bleibt die der Grundklasse.
@@ -207,15 +200,16 @@ async function classCarriers(
   return out;
 }
 
-async function speciesCarriers(
+function speciesCarriers(
   species: CharacterSpecies | undefined,
+  ctx: Pick<RulesContext, 'species'>,
   level: number,
   answersOf: AnswersOf,
   used: Set<string>,
   into: Carrier[],
-): Promise<void> {
+): void {
   const keys = [species?.sourceKey, species?.subspeciesKey].filter((k): k is string => !!k?.trim());
-  for (const spec of await Promise.all(keys.map(getSpeciesByKey))) {
+  for (const spec of keys.map((k) => ctx.species.get(k))) {
     if (!spec) continue;
     // Trait-`gainedAt` ist ein Skalar (Charakterstufe), der Träger führt eine Liste.
     const traits = traitsUpTo(spec.traits, level).map((t) => ({ ...t, gainedAt: t.gainedAt ? [t.gainedAt] : undefined }));
@@ -223,15 +217,16 @@ async function speciesCarriers(
   }
 }
 
-async function featCarriers(
+function featCarriers(
   features: CharacterFeatureEntry[] | undefined,
   background: CharacterBackground | undefined,
+  ctx: FeatContext,
   level: number,
   answersOf: AnswersOf,
   used: Set<string>,
   into: Carrier[],
-): Promise<void> {
-  for (const inst of await featInstances(features, background)) {
+): void {
+  for (const inst of featInstances(features, background, ctx)) {
     if (!declares(inst.entry)) continue;
     const answers = answersOf(inst.featureKey, inst.gainedAt);
     into.push(
@@ -250,25 +245,30 @@ async function featCarriers(
   }
 }
 
-const walks = new WeakMap<DeclaringCharacter, Promise<CarrierWalk>>();
+export type CarrierContext = Pick<RulesContext, 'classes' | 'species' | 'backgrounds' | 'feats'>;
+
+const walks = new WeakMap<CarrierContext, WeakMap<DeclaringCharacter, CarrierWalk>>();
 
 /**
- * Schlüssel ist die Objektidentität: ein Entwurf ist nach jeder Änderung ein neues Objekt, also
- * kann kein veralteter Treffer entstehen und es braucht keine Invalidierung. Ohne den Memo läuft
- * der Walk sechsmal je Charakter-Öffnen.
+ * Schlüssel ist die Objektidentität von Kontext und Charakter: ein Entwurf ist nach jeder
+ * Änderung ein neues Objekt, ein neu geladener Kontext ebenso, also kann kein veralteter
+ * Treffer entstehen und es braucht keine Invalidierung. Ohne den Memo läuft der Walk sechsmal
+ * je Charakter-Öffnen.
  *
  * `resolveCasting` und `resolveResources` kopieren `carriers`/`issues`, bevor sie sie anfassen —
  * wer das Ergebnis mutiert, braucht hier eine Kopie.
  */
-export function walkCarriers(c: DeclaringCharacter): Promise<CarrierWalk> {
-  const hit = walks.get(c);
+export function walkCarriers(c: DeclaringCharacter, ctx: CarrierContext): CarrierWalk {
+  let byCharacter = walks.get(ctx);
+  if (!byCharacter) walks.set(ctx, (byCharacter = new WeakMap()));
+  const hit = byCharacter.get(c);
   if (hit) return hit;
-  const walk = runWalk(c);
-  walks.set(c, walk);
+  const walk = runWalk(c, ctx);
+  byCharacter.set(c, walk);
   return walk;
 }
 
-async function runWalk(c: DeclaringCharacter): Promise<CarrierWalk> {
+function runWalk(c: DeclaringCharacter, ctx: CarrierContext): CarrierWalk {
   const level = characterLevel(c.classes);
   const ledger = c.features ?? [];
   const answersOf: AnswersOf = (key, gainedAt) => ({
@@ -280,9 +280,9 @@ async function runWalk(c: DeclaringCharacter): Promise<CarrierWalk> {
   const carriers: Carrier[] = [];
   const issues: DeclarationIssue<CarrierIssueKind>[] = [];
 
-  const classes = await classCarriers(c.classes ?? [], answersOf, used, carriers, issues);
-  await speciesCarriers(c.species, level, answersOf, used, carriers);
-  await featCarriers(c.features, c.backgroundRef, level, answersOf, used, carriers);
+  const classes = classCarriers(c.classes ?? [], ctx, answersOf, used, carriers, issues);
+  speciesCarriers(c.species, ctx, level, answersOf, used, carriers);
+  featCarriers(c.features, c.backgroundRef, ctx, level, answersOf, used, carriers);
 
   return { carriers, classes, issues, characterLevel: level };
 }

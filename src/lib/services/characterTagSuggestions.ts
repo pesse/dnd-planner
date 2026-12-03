@@ -1,7 +1,7 @@
 /** Vorschläge für die Sprachen- und Werkzeug-Chips im Charakter-Editor. Freitext bleibt erlaubt. */
 import { COMMON_LANGUAGE, RARE_LANGUAGES, STANDARD_LANGUAGES } from '../domain/core/languages';
 import { toolsOfCategory, type ItemInfo } from '../domain/items';
-import { toolLabel } from './declaration/toolProficiency';
+import { toolLabel } from '../domain/declaration/toolProficiency';
 
 export interface TagSuggestion {
   value: string;

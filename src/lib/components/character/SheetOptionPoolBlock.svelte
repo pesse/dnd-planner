@@ -1,7 +1,7 @@
 <script lang="ts">
   import './sheet.css';
   import type { OptionPick } from '../../schemas/characterSchema';
-  import { poolPickLines, type OptionPoolOffer } from '../../services/declaration/optionPool';
+  import { poolPickLines, type OptionPoolOffer } from '../../domain/declaration/optionPool';
 
   let { offer, picks }: { offer: OptionPoolOffer; picks: readonly OptionPick[] } = $props();
   const shown = $derived(poolPickLines(picks, offer));

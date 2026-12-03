@@ -31,7 +31,7 @@
   import { featureGrantSchema, spellGrantSchema } from '$lib/schemas/grants';
   import { castingGrantSchema, quotaSchema } from '$lib/schemas/casting';
   import { resourceGrantSchema } from '$lib/schemas/resource';
-  import { isEmptyFeatureGrant } from '$lib/services/declaration/grants';
+  import { isEmptyFeatureGrant } from '$lib/domain/declaration/grants';
   import { castingChips, resourceChips } from '$lib/services/declarationSummary';
   import { confirmAction } from '$lib/platform/confirmDialog';
   import SchemaField from './schemaForm/SchemaField.svelte';

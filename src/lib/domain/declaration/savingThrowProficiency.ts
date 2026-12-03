@@ -3,16 +3,16 @@
  * wird gegen den Übungsstand VOR dem Merkmal — danach trägt der Bogen die Übung des festen
  * Grants, und die Bedingung wäre immer erfüllt.
  */
-import type { AnalysisChoice } from '../../domain/core/analysisTypes';
+import type { AnalysisChoice } from '../core/analysisTypes';
 import type { FeatureRider } from '../../schemas/levelUp';
 import { ABILITY_KEYS, ABILITY_LABEL_BY_NAME, ABILITY_NAMES, type AbilityName } from '../../schemas/abilities';
 import type { Character } from '../../schemas/characterSchema';
-import { declaredChoice } from '../../domain/core/declaredChoice';
+import { declaredChoice } from '../core/declaredChoice';
 import { emptyRider } from './rider';
 import {
   choiceIdSuffix, declaredChoicesOfKind, featureIdPart, splitChoiceAnswer,
   type DeclaredChoiceRef, type DeclaredChoiceSource,
-} from '../../domain/core/declaredChoiceSource';
+} from '../core/declaredChoiceSource';
 
 export const isSavingThrowProficiencyRef = (r: DeclaredChoiceRef): boolean => r.grant.kind === 'savingThrowProficiency';
 

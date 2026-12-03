@@ -5,7 +5,7 @@ import type { Species } from '$lib/schemas/species';
 import type { ClassProgression } from '$lib/schemas/classProgression';
 import { normName } from '$lib/utils/text';
 import type { DeclaredChoiceSource } from '../../domain/core/declaredChoiceSource';
-import { optionListChoice, optionListRefs } from '../declaration/optionList';
+import { optionListChoice, optionListRefs } from '../../domain/declaration/optionList';
 
 interface ChoiceLibraries {
   speciesByKey: (key: string) => Promise<Species | null>;

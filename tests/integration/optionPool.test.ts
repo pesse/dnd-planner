@@ -6,10 +6,11 @@
  *   npm run test -- optionPool
  */
 import { describe, expect, it } from 'vitest';
+import { loadRulesContext } from '../../src/lib/libraries/loadRulesContext';
 import { collectChoiceSlots } from '../../src/lib/services/featurePanel/characterChoices';
 import { getProgressionByKey } from '../../src/lib/libraries/classLibrary';
-import { withoutDeclaredChoiceFeatures } from '../../src/lib/services/declaration/optionList';
-import { optionPoolOffers, unmetPrerequisite } from '../../src/lib/services/declaration/optionPool';
+import { withoutDeclaredChoiceFeatures } from '../../src/lib/domain/declaration/optionList';
+import { optionPoolOffers, unmetPrerequisite } from '../../src/lib/domain/declaration/optionPool';
 
 const SORCERER_KEY = 'srd-2024_sorcerer';
 const METAMAGIC_KEY = 'srd-2024_sorcerer_metamagic';
@@ -21,7 +22,7 @@ const sorcerer = (level: number) => ({
 });
 
 const metamagicOffer = async (level: number) =>
-  (await optionPoolOffers(sorcerer(level))).find((o) => o.featureKey === METAMAGIC_KEY);
+  optionPoolOffers(sorcerer(level), await loadRulesContext()).find((o) => o.featureKey === METAMAGIC_KEY);
 
 describe('Metamagie als deklarierter Options-Pool', () => {
   it('bietet erst ab Zaubererstufe 2 an und wächst auf 4 und 6', async () => {
@@ -50,7 +51,7 @@ describe('Metamagie als deklarierter Options-Pool', () => {
 
 describe('Schauerliche Anrufungen als deklarierter Options-Pool', () => {
   const invocationOffer = async (level: number) =>
-    (await optionPoolOffers({ classes: [{ sourceKey: WARLOCK_KEY, name: 'Hexenmeister', level }] })).find(
+    optionPoolOffers({ classes: [{ sourceKey: WARLOCK_KEY, name: 'Hexenmeister', level }] }, await loadRulesContext()).find(
       (o) => o.featureKey === INVOCATIONS_KEY,
     );
 
@@ -102,7 +103,7 @@ describe('Beute des Jägers und Defensive Taktiken als Options-Pools', () => {
   });
 
   const offerAt = async (level: number, key: string) =>
-    (await optionPoolOffers(hunter(level))).find((o) => o.featureKey === key);
+    optionPoolOffers(hunter(level), await loadRulesContext()).find((o) => o.featureKey === key);
 
   it('bietet je eine Option ab der Vergabe-Stufe an', async () => {
     const prey = await Promise.all([2, 3, 20].map(async (l) => (await offerAt(l, PREY_KEY))?.allowance ?? 0));

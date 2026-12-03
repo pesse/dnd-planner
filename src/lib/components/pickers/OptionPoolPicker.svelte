@@ -6,7 +6,7 @@
    * diesen Pool macht `poolPicks`, damit es nur einen Schreibweg gibt.
    */
   import type { OptionPick } from '../../schemas/characterSchema';
-  import { poolPicks, toggleOptionPick, unmetPrerequisite, type OptionPoolOffer } from '../../services/declaration/optionPool';
+  import { poolPicks, toggleOptionPick, unmetPrerequisite, type OptionPoolOffer } from '../../domain/declaration/optionPool';
   import { createHoverTip } from '../../utils/hoverTip.svelte';
   import TextTooltip from '../ui/TextTooltip.svelte';
   import type { DiffDir } from '../../utils/diffHighlight';

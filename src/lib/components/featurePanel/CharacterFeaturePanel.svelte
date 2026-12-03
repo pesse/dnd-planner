@@ -14,7 +14,7 @@
     type ResolvedFeatureGroup,
   } from '../../services/characterFeatures';
   import { createFeatureLedger, featLinkRows } from '../../services/featurePanel/featureLedger';
-  import { characterLevel } from '../../services/declaration/carriers';
+  import { characterLevel } from '../../domain/declaration/carriers';
   import { createFeaturePins } from '../../services/featurePins';
   import type { CoverageBadge } from '../../services/declarationCoverage';
   import { createCollapsibleSections } from '../../utils/collapsibleSections.svelte';

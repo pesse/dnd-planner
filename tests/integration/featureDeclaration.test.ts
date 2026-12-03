@@ -14,12 +14,12 @@ import { getClasses } from '../../src/lib/libraries/classLibrary';
 import { libraryKey } from '../support/libraryKey';
 import { getProgressionByKey } from '../../src/lib/libraries/classLibrary';
 import type { ClassFeature } from '../../src/lib/schemas/classProgression';
-import { chosenOption, declaredChoiceRefs, isOptionListFeature, optionChoiceId, optionListChoice, optionListChoices, optionListNoteLines, optionListRefs, optionListRiders } from '../../src/lib/services/declaration/optionList';
-import { expertiseChoice, expertiseChoiceId, expertiseChoices, expertiseRefs, expertiseRider, isExpertiseFeature } from '../../src/lib/services/declaration/expertise';
+import { chosenOption, declaredChoiceRefs, isOptionListFeature, optionChoiceId, optionListChoice, optionListChoices, optionListNoteLines, optionListRefs, optionListRiders } from '../../src/lib/domain/declaration/optionList';
+import { expertiseChoice, expertiseChoiceId, expertiseChoices, expertiseRefs, expertiseRider, isExpertiseFeature } from '../../src/lib/domain/declaration/expertise';
 import {
   isSkillProficiencyFeature, skillProficiencyChoice, skillProficiencyRefs, skillProficiencyRiders,
-} from '../../src/lib/services/declaration/skillProficiency';
-import { isLanguagesFeature, languageChoices, languageRiders } from '../../src/lib/services/declaration/languages';
+} from '../../src/lib/domain/declaration/skillProficiency';
+import { isLanguagesFeature, languageChoices, languageRiders } from '../../src/lib/domain/declaration/languages';
 import { SKILL_NAMES } from '../../src/lib/schemas/vocabulary';
 import { buildFeatureChoices } from '../../src/lib/services/levelUp/questions';
 import type { DeclaredChoiceSource } from '../../src/lib/domain/core/declaredChoiceSource';
@@ -31,11 +31,11 @@ import { featSchema, migrateFeatLegacy } from '../../src/lib/schemas/feat';
 import { CLASS_TABLE_CHOICE_KINDS, featureChoiceGrantSchema } from '../../src/lib/schemas/featureChoice';
 import { castingGrantSchema } from '../../src/lib/schemas/casting';
 import { spellAccessGrantOf } from '../../src/lib/services/spellcasting/access';
-import { optionActivatesQuota, optionListRider, optionSpellNames, unredactedChoiceFeatures, withoutDeclaredChoiceFeatures } from '../../src/lib/services/declaration/optionList';
+import { optionActivatesQuota, optionListRider, optionSpellNames, unredactedChoiceFeatures, withoutDeclaredChoiceFeatures } from '../../src/lib/domain/declaration/optionList';
 import { getSpeciesByKey, getSpeciesList } from '../../src/lib/libraries/speciesLibrary';
 import { getFeats } from '../../src/lib/libraries/featsLibrary';
 import { declaredFeatures as tagged, type DeclaredFeature } from '../../src/lib/domain/declaredFeature';
-import { declaredGrantRiders } from '../../src/lib/services/declaration/grants';
+import { declaredGrantRiders } from '../../src/lib/domain/declaration/grants';
 
 /** Die erste (hier: einzige) Wahl ihrer Art am Merkmal. */
 const optionRef = <T extends DeclaredChoiceSource>(f: T) => optionListRefs(f)[0];

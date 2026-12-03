@@ -7,7 +7,7 @@ import type { ChoiceOption, FeatureChoiceGrant, FeatureChoiceKind, OptionPrerequ
 import type { FeatureGrant } from '../schemas/grants';
 import type { ResourceGrant, ResourceRecharge } from '../schemas/resource';
 import type { DeclarationFields } from '../domain/declaredFeature';
-import { filledGrantFields } from './declaration/grants';
+import { filledGrantFields } from '../domain/declaration/grants';
 import { FEAT_CATEGORY_DE } from '../schemas/vocabulary';
 
 export type ChipTone = 'choice' | 'mech' | 'cast' | 'resource' | 'note' | 'open';

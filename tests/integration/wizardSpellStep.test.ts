@@ -8,7 +8,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { getProgressionByKey } from '../../src/lib/libraries/classLibrary';
-import { optionListChoice, optionListRefs } from '../../src/lib/services/declaration/optionList';
+import { optionListChoice, optionListRefs } from '../../src/lib/domain/declaration/optionList';
 import { groupedSpellcasting } from '../../src/lib/services/spellcasting/grouped';
 import { loadSpellcasting } from '../../src/lib/services/spellcasting/project';
 import { emptySpellcasting, setPicks } from '../../src/lib/services/spellcasting/write';

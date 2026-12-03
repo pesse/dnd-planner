@@ -15,7 +15,7 @@ import { type OriginKind } from '../../services/art/originArt';
   import type { MasteryOffer } from '../../services/weaponMastery';
   import type { FightingStyleOffer } from '../../services/fightingStyle';
   import { traitFeatQuota, type TraitFeatOffer } from '../../services/traitFeat';
-  import type { OptionPoolOffer } from '../../services/declaration/optionPool';
+  import type { OptionPoolOffer } from '../../domain/declaration/optionPool';
   import { wizardFightingStyleOffer, wizardMasteryOffer, wizardOptionPools, wizardTraitFeatOffers } from '../../services/wizard/wizardOffers';
   import { createFormCasting } from '../../services/characterFormCasting.svelte';
   import { wizardCastingInput } from '../../services/wizard/castingDraft';

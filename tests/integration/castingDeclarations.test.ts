@@ -22,7 +22,7 @@ import {
   unredactedChoiceFeatures,
   withoutDeclaredChoiceFeatures,
   type DeclaredChoiceSource,
-} from '../../src/lib/services/declaration/optionList';
+} from '../../src/lib/domain/declaration/optionList';
 import { parseSpellGrantRows } from '../../src/lib/domain/core/grantedSpells';
 import { isFlowOwnedChoiceFeature } from '../../src/lib/services/levelUp';
 import { getSpeciesByKey, getSpeciesList } from '../../src/lib/libraries/speciesLibrary';

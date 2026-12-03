@@ -13,23 +13,23 @@ import { featureChoiceChanges } from './changes';
 import { forClassFeaturesField } from '../../domain/declaredFeature';
 import { featUnlocks } from './featUnlocks';
 import { fightingStyleOptions } from '../fightingStyle';
-import { featInstances } from '../declaration/featInstances';
+import { featInstances } from '../../domain/declaration/featInstances';
 import { featuresUpTo } from '../../domain/core/classProgression';
 import { getProgressionByKey } from '../../libraries/classLibrary';
 import { levelUpPools } from './pools';
 import { getItemsByDir } from '../../libraries/itemLibrary';
 import { sheetNoteLines, fallbackSheetNotes } from './sheetNotes';
-import { expertiseRiders } from '../declaration/expertise';
-import { skillProficiencyRiders } from '../declaration/skillProficiency';
-import { savingThrowProficiencyRiders } from '../declaration/savingThrowProficiency';
-import { languageRiders } from '../declaration/languages';
-import { toolProficiencyRiders } from '../declaration/toolProficiency';
-import { abilityIncreaseRiders } from '../declaration/abilityIncrease';
+import { expertiseRiders } from '../../domain/declaration/expertise';
+import { skillProficiencyRiders } from '../../domain/declaration/skillProficiency';
+import { savingThrowProficiencyRiders } from '../../domain/declaration/savingThrowProficiency';
+import { languageRiders } from '../../domain/declaration/languages';
+import { toolProficiencyRiders } from '../../domain/declaration/toolProficiency';
+import { abilityIncreaseRiders } from '../../domain/declaration/abilityIncrease';
 import {
   optionListNoteLines, optionListRiders, optionSpellNames, unredactedChoiceFeatures,
   withoutDeclaredChoiceFeatures,
-} from '../declaration/optionList';
-import { declaredGrantRiders } from '../declaration/grants';
+} from '../../domain/declaration/optionList';
+import { declaredGrantRiders } from '../../domain/declaration/grants';
 import { declarationGapLines, type GapCandidate } from '../declarationGap';
 import { spellAccessNoteLines, withoutSpellAccessFeatures } from '../spellcasting/access';
 import type { FeatureRider, LevelUpQuestion } from '../../schemas/levelUp';
@@ -38,6 +38,7 @@ import { totalLevel } from '../../schemas/classLevelText';
 import type { Character } from '../../schemas/characterSchema';
 import type { LevelUpChoices } from './choices.svelte';
 import type { LevelUpRunState } from './runState';
+import { loadRulesContext } from '$lib/libraries/loadRulesContext';
 
 export interface RunStepsDeps {
   st: LevelUpRunState;
@@ -152,7 +153,7 @@ export function createRunSteps(ctx: RunStepsDeps) {
       { ledger: [...answered, ...ledger], picks: st.optionPicks },
     );
     st.featSlots = unlocks.conditional;
-    st.ownedFeats = (await featInstances(ctx.character.features, ctx.character.backgroundRef)).map((i) => i.featureKey);
+    st.ownedFeats = featInstances(ctx.character.features, ctx.character.backgroundRef, await loadRulesContext()).map((i) => i.featureKey);
     st.chosenStyles = [];
     st.styleSwaps = [];
     st.styleOffer = null;

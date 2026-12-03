@@ -16,7 +16,7 @@ import { libraryKey } from '../support/libraryKey';
 import { characterSchema } from '../../src/lib/schemas/characterSchema';
 import { applyChanges } from '../../src/lib/services/applyChanges';
 import { declaredFeatures as tagged } from '../../src/lib/domain/declaredFeature';
-import { declaredGrantChanges } from '../../src/lib/services/declaration/grants';
+import { declaredGrantChanges } from '../../src/lib/domain/declaration/grants';
 import { sizeTraitOf } from '../../src/lib/services/speciesSize';
 import { featureChoiceGrantSchema } from '../../src/lib/schemas/featureChoice';
 import {
@@ -30,7 +30,7 @@ import {
   isCharacterPropertyFeature,
   propertyChoiceId,
 } from '../../src/lib/domain/core/characterProperties';
-import { withoutDeclaredChoiceFeatures } from '../../src/lib/services/declaration/optionList';
+import { withoutDeclaredChoiceFeatures } from '../../src/lib/domain/declaration/optionList';
 import { buildFeaturePrep } from '../../src/lib/services/wizard/featurePrep';
 import { GNOME_SORCERER_BASICS } from '../fixtures/gnome-sorcerer-sage';
 import type { Trait } from '../../src/lib/schemas/species';

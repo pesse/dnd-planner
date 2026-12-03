@@ -11,7 +11,7 @@ import { describe, expect, it } from 'vitest';
 import { getClasses } from '../../src/lib/libraries/classLibrary';
 import { getFeats } from '../../src/lib/libraries/featsLibrary';
 import { getProgressionByKey } from '../../src/lib/libraries/classLibrary';
-import { isSpellAccessFeature } from '../../src/lib/services/declaration/casting';
+import { isSpellAccessFeature } from '../../src/lib/domain/declaration/casting';
 import {
   spellAbilityChoiceId,
   spellAccessChoices,

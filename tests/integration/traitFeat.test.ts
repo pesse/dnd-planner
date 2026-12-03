@@ -12,7 +12,7 @@ import { featLinks, wizardGrantInput } from '../../src/lib/services/wizard/casti
 import { collectGrants } from '../../src/lib/domain/core/proficiencyGrants';
 import { loadRulesContext } from '../../src/lib/libraries/loadRulesContext';
 import { featureChoiceGrantSchema } from '../../src/lib/schemas/featureChoice';
-import { featInstances, grantedInstanceId } from '../../src/lib/services/declaration/featInstances';
+import { featInstances, grantedInstanceId } from '../../src/lib/domain/declaration/featInstances';
 import { previewFacts } from '../../src/lib/services/wizard/previewFacts';
 import { characterSchema } from '../../src/lib/schemas/characterSchema';
 
@@ -85,7 +85,7 @@ describe('Talentwahl aus einem Speziesmerkmal', () => {
 
   it('führt das Talent des Hintergrunds und dasselbe aus Vielseitig als zwei Instanzen', async () => {
     const twinDraft = { ...draft, fightingStyles: [], traitFeats: { [VERSATILE]: [MAGIC_INITIATE] } } as typeof draft;
-    const instances = await featInstances(featLinks(twinDraft), { sourceKey: HUMAN_SAGE.background.sourceKey, name: '' } as never);
+    const instances = featInstances(featLinks(twinDraft), { sourceKey: HUMAN_SAGE.background.sourceKey, name: '' } as never, await loadRulesContext());
     const mi = instances.filter((i) => i.featureKey === MAGIC_INITIATE);
     expect(mi.map((i) => i.sourceId)).toEqual([MAGIC_INITIATE, grantedInstanceId(MAGIC_INITIATE, VERSATILE)]);
     expect(mi[0].specialisation, 'nur das des Hintergrunds trägt dessen Vorgabe').not.toBe('');
@@ -101,7 +101,7 @@ describe('Talentwahl aus einem Speziesmerkmal', () => {
 
   it('hält ein von Hand verlinktes Herkunftstalent mit dem des Hintergrunds zusammen', async () => {
     const manual = featLinks({ ...draft, fightingStyles: [MAGIC_INITIATE], traitFeats: {} } as typeof draft);
-    const instances = await featInstances(manual, { sourceKey: HUMAN_SAGE.background.sourceKey, name: '' } as never);
+    const instances = featInstances(manual, { sourceKey: HUMAN_SAGE.background.sourceKey, name: '' } as never, await loadRulesContext());
     expect(instances.filter((i) => i.featureKey === MAGIC_INITIATE)).toHaveLength(1);
   });
 

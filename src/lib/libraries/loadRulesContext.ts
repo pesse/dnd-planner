@@ -1,7 +1,6 @@
 /**
- * Setzt den `RulesContext` aus den memoisierten Bibliotheken zusammen. Kein eigener Cache:
- * jede Teilbibliothek verwirft sich selbst, der nächste Aufruf sieht also immer den
- * aktuellen Stand.
+ * Setzt den `RulesContext` aus den memoisierten Bibliotheken zusammen. Jede Teilbibliothek
+ * verwirft sich selbst; der Kontext ist nur so lange dasselbe Objekt, wie alle Teile es sind.
  */
 import type { RulesContext } from '../domain/rulesContext';
 import { getAllProgressions } from './classLibrary';
@@ -10,6 +9,9 @@ import { getAllBackgrounds } from './backgroundsLibrary';
 import { getFeats } from './featsLibrary';
 import { getItemIndex } from './itemLibrary';
 
+let last: RulesContext | null = null;
+
+/** Gleiche Identität bei gleichen Teilen — daran hängen die Memos des Regelkerns (`walkCarriers`). */
 export async function loadRulesContext(): Promise<RulesContext> {
   const [classes, species, backgrounds, feats, items] = await Promise.all([
     getAllProgressions(),
@@ -18,5 +20,7 @@ export async function loadRulesContext(): Promise<RulesContext> {
     getFeats(),
     getItemIndex(),
   ]);
-  return { classes, species, backgrounds, feats, items };
+  const next = { classes, species, backgrounds, feats, items };
+  if (!last || (Object.keys(next) as (keyof RulesContext)[]).some((k) => last![k] !== next[k])) last = next;
+  return last;
 }

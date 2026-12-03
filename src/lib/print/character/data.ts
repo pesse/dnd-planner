@@ -9,7 +9,7 @@ import { resolveCharacterFeatures, type ResolvedCharacterFeatures } from '$lib/s
 import { loadSpellcasting, type LoadedSpellcasting } from '$lib/services/spellcasting/project';
 import { groupedSpellcasting } from '$lib/services/spellcasting/grouped';
 import { masteryOffer, type MasteryOffer } from '$lib/services/weaponMastery';
-import { optionPoolOffers, type OptionPoolOffer } from '$lib/services/declaration/optionPool';
+import { optionPoolOffers, type OptionPoolOffer } from '$lib/domain/declaration/optionPool';
 import { effectiveProficiencyBonus } from '$lib/domain/core/classProgression';
 import { loadClassValues, type ClassValues } from '$lib/services/classValues';
 import { resolveResources } from '$lib/services/resources/resolve';
@@ -48,6 +48,7 @@ import { spellAttackSourceOf, spellRiderSources } from '$lib/services/spellAttac
 import type { SpellAttackContext } from '$lib/services/attackContext';
 import { totalLevel } from '$lib/schemas/classLevelText';
 import { type PrintAttack } from './pages/types';
+import { loadRulesContext } from '$lib/libraries/loadRulesContext';
 
 export interface PrintDataInput {
   character: Character;
@@ -108,7 +109,7 @@ export async function loadCharacterPrintData(input: PrintDataInput): Promise<Cha
     spellIndexP,
     riders,
     safe(masteryOffer(c), { allowance: 0, className: '', meleeOnly: false, weapons: [] } as MasteryOffer),
-    safe(optionPoolOffers(c), [] as OptionPoolOffer[]),
+    safe(loadRulesContext().then((rules) => optionPoolOffers(c, rules)), [] as OptionPoolOffer[]),
     safe(loadClassValues(c), [] as ClassValues[]),
     safe(cardItemInfos(c), [] as CardItem[]),
     safe(loadWornAbilityEffects(c.inventory ?? []), [] as WornAbilityEffect[]),

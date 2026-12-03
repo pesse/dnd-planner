@@ -1,7 +1,7 @@
 <script lang="ts">
   import './levelUp.css';
   import { hasAnswer } from '$lib/services/levelUp/answers';
-  import { isLanguageChoice } from '$lib/services/declaration/languages';
+  import { isLanguageChoice } from '$lib/domain/declaration/languages';
   import { splitChoiceAnswer } from '$lib/domain/core/declaredChoiceSource';
   import type { LevelUpQuestion } from '$lib/schemas/levelUp';
   import type { LevelUpAssistantUi } from './assistantState.svelte';

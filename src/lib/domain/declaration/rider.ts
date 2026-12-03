@@ -1,6 +1,6 @@
 /** Rider-Gerüst eines deklarierten Merkmals: alles leer bis auf die Identität. */
 import type { FeatureRider } from '../../schemas/levelUp';
-import type { FeatureSource } from '../../domain/declaredFeature';
+import type { FeatureSource } from '../declaredFeature';
 
 export function emptyRider(f: { key?: string; name: string; source?: FeatureSource }): FeatureRider {
   return {

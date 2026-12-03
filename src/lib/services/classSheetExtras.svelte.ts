@@ -1,7 +1,8 @@
 /** Klassenwerte und Options-Pools des Bogens, nachgeladen, sobald sich Klassen oder Stufen ändern. */
 import type { Character } from '../schemas/characterSchema';
 import { loadClassValues, type ClassValues } from './classValues';
-import { optionPoolOffers, type OptionPoolOffer } from './declaration/optionPool';
+import { optionPoolOffers, type OptionPoolOffer } from '../domain/declaration/optionPool';
+import { loadRulesContext } from '$lib/libraries/loadRulesContext';
 
 export function createClassSheetExtras(input: () => Pick<Character, 'classes'> | null) {
   let values = $state<ClassValues[]>([]);
@@ -18,7 +19,8 @@ export function createClassSheetExtras(input: () => Pick<Character, 'classes'> |
     void loadClassValues({ classes: cls })
       .then((v) => { if (!cancelled) values = v; })
       .catch(() => { if (!cancelled) values = []; });
-    void optionPoolOffers({ classes: cls })
+    void loadRulesContext()
+      .then((rules) => optionPoolOffers({ classes: cls }, rules))
       .then((o) => { if (!cancelled) pools = o.filter((p) => p.allowance > 0); })
       .catch(() => { if (!cancelled) pools = []; });
     return () => { cancelled = true; };

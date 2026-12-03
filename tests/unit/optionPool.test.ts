@@ -11,7 +11,7 @@ import { featureChoiceGrantSchema } from '../../src/lib/schemas/featureChoice';
 import type { CharacterFeatureEntry, OptionPick } from '../../src/lib/schemas/characterSchema';
 import {
   poolAllowanceFor, poolPickLines, poolPicks, toggleOptionPick, unmetPrerequisite, type OptionPoolOffer,
-} from '../../src/lib/services/declaration/optionPool';
+} from '../../src/lib/domain/declaration/optionPool';
 import {
   optionPicksFix, type LegacyLinkLibraries, type LegacyLinkTarget,
 } from '../../src/lib/services/characterLegacyLinks';

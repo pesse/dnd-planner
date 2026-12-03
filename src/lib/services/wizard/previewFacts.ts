@@ -4,11 +4,12 @@ import type { Fact, FactGroup } from '$lib/services/factList';
 import { getBackgroundByKey } from '$lib/libraries/backgroundsLibrary';
 import { getSpellLibrary, spellInfoByKey } from '$lib/libraries/spellLibrary';
 import { resolveCharacterFeatures, type ResolvedFeatureGroup } from '../characterFeatures';
-import { featInstances } from '../declaration/featInstances';
+import { featInstances } from '../../domain/declaration/featInstances';
 import { ownedGrantFeatures } from '../hitPoints';
 import { characterMovement } from '../movement';
 import { characterDefenses } from '../defenses';
 import { effectiveProficiencyBonus } from '../../domain/core/classProgression';
+import { loadRulesContext } from '$lib/libraries/loadRulesContext';
 
 const text = (t: string): Fact => ({ kind: 'text', text: t });
 const group = (heading: string, facts: Fact[]): FactGroup[] => (facts.length ? [{ heading, facts }] : []);
@@ -26,10 +27,9 @@ function origin(c: Character): Fact[] {
 }
 
 async function feats(c: Character): Promise<Fact[]> {
-  const [instances, bg] = await Promise.all([
-    featInstances(c.features, c.backgroundRef),
-    c.backgroundRef.sourceKey ? getBackgroundByKey(c.backgroundRef.sourceKey) : null,
-  ]);
+  const rules = await loadRulesContext();
+  const instances = featInstances(c.features, c.backgroundRef, rules);
+  const bg = rules.backgrounds.get(c.backgroundRef.sourceKey ?? '');
   return instances.map((i) => ({
     kind: 'feat',
     prefix: i.featureKey === bg?.featKey && !i.grantedBy ? 'Herkunftstalent: ' : '',

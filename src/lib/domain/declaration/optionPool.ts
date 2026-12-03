@@ -6,9 +6,9 @@
 import type { ChoiceOption } from '../../schemas/featureChoice';
 import type { OptionPick } from '../../schemas/characterSchema';
 import type { ClassFeature, ClassProgression } from '../../schemas/classProgression';
-import { featuresUpTo, columnValueIn, levelTables } from '../../domain/core/classProgression';
-import { getProgressionByKey } from '../../libraries/classLibrary';
-import { declaredChoicesOfKind, type DeclaredChoiceRef, type DeclaredChoiceSource } from '../../domain/core/declaredChoiceSource';
+import { featuresUpTo, columnValueIn, levelTables } from '../core/classProgression';
+import { classOf, type RulesContext } from '../rulesContext';
+import { declaredChoicesOfKind, type DeclaredChoiceRef, type DeclaredChoiceSource } from '../core/declaredChoiceSource';
 import { linkLabels } from '../../utils/text';
 
 /** Ohne Optionen gibt es nichts anzubieten — die Deklaration ist dann unvollständig. */
@@ -82,15 +82,13 @@ function offersOf(tables: ClassProgression[], className: string, level: number):
  * seinem eigenen Merkmal, also bringt eine zweite Klasse ihren eigenen mit. Subklassen
  * inklusive — eine Homebrew-Subklasse darf einen Pool erweitern.
  */
-export async function optionPoolOffers(input: OptionPoolInput): Promise<OptionPoolOffer[]> {
+export function optionPoolOffers(input: OptionPoolInput, ctx: Pick<RulesContext, 'classes'>): OptionPoolOffer[] {
   const classes = input.classes?.filter((c) => c?.sourceKey) ?? [];
   const out: OptionPoolOffer[] = [];
   for (const c of classes) {
     const level = Math.min(20, Math.max(1, c.level ?? 1));
-    const [prog, subProg] = await Promise.all([
-      getProgressionByKey(c.sourceKey!),
-      c.subclassKey ? getProgressionByKey(c.subclassKey) : Promise.resolve(null),
-    ]);
+    const prog = classOf(ctx, c.sourceKey);
+    const subProg = classOf(ctx, c.subclassKey);
     if (!prog) continue;
     const className = c.name?.trim() || prog.nameDe || prog.name;
     out.push(...offersOf(levelTables(prog), className, level));

@@ -9,7 +9,7 @@ import { resolveAmount, type AmountContext } from '../resources/amount';
 import { columnValueIn, levelTables } from '../../domain/core/classProgression';
 import { descTableSection, parseSpellGrantRows } from '../../domain/core/grantedSpells';
 import { slotLevels } from '../resources/slots';
-import { branchMatch } from '../declaration/branch';
+import { branchMatch } from '../../domain/declaration/branch';
 import {
   castingIssue,
   quotaSwap,

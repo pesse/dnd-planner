@@ -2,9 +2,8 @@
  * Talente sind der einzige Träger, den ein Charakter MEHRFACH haben kann — dieses Modul hält die
  * Identität einer Vergabe fest, damit Antwort und Auswahl ihre Instanz wiederfinden.
  */
-import { featSpecialisation, getBackgroundByKey } from '$lib/libraries/backgroundsLibrary';
-import { getFeats } from '$lib/libraries/featsLibrary';
-import { matchFeatEntry, type FeatEntry } from '$lib/domain/feats';
+import { featSpecialisation, matchFeatEntry, type FeatEntry } from '$lib/domain/feats';
+import type { RulesContext } from '$lib/domain/rulesContext';
 import type { CharacterBackground, CharacterFeatureEntry } from '$lib/schemas/characterSchema';
 import type { DeclaringCharacter } from './declaringCharacter';
 
@@ -45,12 +44,15 @@ export interface FeatInstance {
  * Aufsteigend nach Vergabe-Stufe, bei Gleichstand das des Hintergrunds vorn: die erste
  * Instanz behält den blanken Key.
  */
-export async function featInstances(
+export type FeatContext = Pick<RulesContext, 'backgrounds' | 'feats'>;
+
+export function featInstances(
   features: CharacterFeatureEntry[] | undefined,
   background: CharacterBackground | undefined,
-): Promise<FeatInstance[]> {
+  ctx: FeatContext,
+): FeatInstance[] {
   const links = (features ?? []).filter((e) => !e.choice.trim() && (e.sourceKey || e.name.trim()));
-  const bg = background?.sourceKey ? await getBackgroundByKey(background.sourceKey) : null;
+  const bg = (background?.sourceKey && ctx.backgrounds.get(background.sourceKey)) || null;
   const bgKey = bg?.featKey ?? '';
   const specialisation = featSpecialisation(bg);
   // Ein von Hand verlinktes Herkunftstalent IST das des Hintergrunds — ein von einem Merkmal
@@ -63,9 +65,8 @@ export async function featInstances(
   ];
   if (!refs.length) return [];
 
-  const lib = await getFeats();
   const resolved = refs
-    .map((ref) => ({ ref, entry: matchFeatEntry(lib, ref) }))
+    .map((ref) => ({ ref, entry: matchFeatEntry(ctx.feats, ref) }))
     .filter((r): r is { ref: (typeof refs)[number]; entry: FeatEntry } => !!r.entry?.sourceKey)
     .sort((a, b) => a.ref.gainedAt - b.ref.gainedAt || Number(!!a.ref.grantedBy) - Number(!!b.ref.grantedBy));
 
@@ -93,12 +94,13 @@ export async function featInstances(
  * Die Id, die eine JETZT vergebene Instanz bekommt — der Bestand entscheidet, ob sie die
  * erste ist. Der Aufstieg braucht sie, bevor der Charakter das Talent trägt.
  */
-export async function nextFeatSourceId(
+export function nextFeatSourceId(
   c: DeclaringCharacter,
   featureKey: string,
   gainedAt: number,
-): Promise<string> {
-  const instances = await featInstances(c.features, c.backgroundRef);
+  ctx: FeatContext,
+): string {
+  const instances = featInstances(c.features, c.backgroundRef, ctx);
   const earlier = instances.filter((i) => i.featureKey === featureKey).map((i) => i.gainedAt);
   return instanceIdOf(featureKey, gainedAt, Math.min(gainedAt, ...earlier));
 }

@@ -6,8 +6,8 @@
 import type { ClassFeature } from '../../schemas/classProgression';
 import type { OptionPick } from '../../schemas/characterSchema';
 import type { FeatCategory } from '../../schemas/vocabulary';
-import { choiceActive, choiceBranchState } from '../declaration/branch';
-import type { LedgerAnswerEntry } from '../declaration/ledgerAnswers';
+import { choiceActive, choiceBranchState } from '../../domain/declaration/branch';
+import type { LedgerAnswerEntry } from '../../domain/declaration/ledgerAnswers';
 import { choiceGrants } from '../../domain/core/declaredChoiceSource';
 import { FIGHTING_STYLE_CATEGORY, type FightingStyleOption } from '../fightingStyle';
 

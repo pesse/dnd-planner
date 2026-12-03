@@ -19,16 +19,16 @@ import { featSchema } from '../../src/lib/schemas/feat';
 import { applyChanges } from '../../src/lib/services/applyChanges';
 import { buildFeatureChoices } from '../../src/lib/services/levelUp/questions';
 import { declaredFeatures as tagged, type DeclaredFeature } from '../../src/lib/domain/declaredFeature';
-import { declaredGrantRiders } from '../../src/lib/services/declaration/grants';
+import { declaredGrantRiders } from '../../src/lib/domain/declaration/grants';
 import { riderChanges } from '../../src/lib/services/levelUp/changes';
 import {
   isToolProficiencyFeature, toolLabel, toolProficiencyChoices, toolProficiencyRiders,
-} from '../../src/lib/services/declaration/toolProficiency';
+} from '../../src/lib/domain/declaration/toolProficiency';
 import { getItemsByDir } from '../../src/lib/libraries/itemLibrary';
 import {
   abilityIncreaseChoiceId, abilityIncreaseChoices, abilityIncreaseRefs, abilityIncreaseRiders,
   isAbilityIncreaseFeature,
-} from '../../src/lib/services/declaration/abilityIncrease';
+} from '../../src/lib/domain/declaration/abilityIncrease';
 import type { Change, FeatureRider } from '../../src/lib/schemas/levelUp';
 import type { DeclaredChoiceSource } from '../../src/lib/domain/core/declaredChoiceSource';
 

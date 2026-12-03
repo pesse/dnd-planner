@@ -20,7 +20,7 @@
   import type { CombatTips } from '../../services/characterSheetTips';
   import type { AttackFootnote } from '../../services/attackEffects';
   import type { ClassValues } from '../../services/classValues';
-  import type { OptionPoolOffer } from '../../services/declaration/optionPool';
+  import type { OptionPoolOffer } from '../../domain/declaration/optionPool';
   import SheetCombatBlock from './SheetCombatBlock.svelte';
   import SheetProficiencyBlock from './SheetProficiencyBlock.svelte';
   import SheetAuraBlock from './SheetAuraBlock.svelte';

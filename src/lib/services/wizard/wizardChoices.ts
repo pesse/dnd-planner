@@ -6,15 +6,15 @@ import {
   spellAccessChoices, spellAccessGrantOf, spellAccessPartChoice, spellAccessParts, spellListChoiceId,
   type SpellAccessGrant,
 } from '../spellcasting/access';
-import { isSpellAccessFeature } from '../declaration/casting';
-import { expertiseChoices, expertiseRiders } from '../declaration/expertise';
-import { skillProficiencyChoices, skillProficiencyRiders } from '../declaration/skillProficiency';
-import { savingThrowProficiencyChoices, savingThrowProficiencyRiders } from '../declaration/savingThrowProficiency';
-import { languageChoices, languageRiders } from '../declaration/languages';
-import { toolProficiencyChoices, toolProficiencyRiders, type ToolItem } from '../declaration/toolProficiency';
-import { abilityIncreaseChoices, abilityIncreaseRiders } from '../declaration/abilityIncrease';
-import { optionListChoices, optionListRiders } from '../declaration/optionList';
-import { declaredGrantRiders } from '../declaration/grants';
+import { isSpellAccessFeature } from '../../domain/declaration/casting';
+import { expertiseChoices, expertiseRiders } from '../../domain/declaration/expertise';
+import { skillProficiencyChoices, skillProficiencyRiders } from '../../domain/declaration/skillProficiency';
+import { savingThrowProficiencyChoices, savingThrowProficiencyRiders } from '../../domain/declaration/savingThrowProficiency';
+import { languageChoices, languageRiders } from '../../domain/declaration/languages';
+import { toolProficiencyChoices, toolProficiencyRiders, type ToolItem } from '../../domain/declaration/toolProficiency';
+import { abilityIncreaseChoices, abilityIncreaseRiders } from '../../domain/declaration/abilityIncrease';
+import { optionListChoices, optionListRiders } from '../../domain/declaration/optionList';
+import { declaredGrantRiders } from '../../domain/declaration/grants';
 import { characterPropertyChoices } from '../../domain/core/characterProperties';
 import type { AnalysisChoice } from '../../domain/core/analysisTypes';
 import type { DeclaredAnswer } from '../../domain/core/declaredChoice';

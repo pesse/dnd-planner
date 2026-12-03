@@ -3,7 +3,7 @@
  * ein neues Grant-Feld ohne Gruppe ist ein Compile-Fehler statt eines unsichtbaren Felds.
  */
 import { featureGrantSchema, type FeatureGrant } from '$lib/schemas/grants';
-import { filledGrantFields } from '$lib/services/declaration/grants';
+import { filledGrantFields } from '$lib/domain/declaration/grants';
 
 export type GrantField = keyof FeatureGrant;
 

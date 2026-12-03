@@ -16,7 +16,7 @@ import type { CharacterSpellcasting } from '$lib/schemas/spellcasting';
 import type { CombatAdjustments } from '$lib/schemas/combatAdjustment';
 import { addIndividualWeapon } from './weaponProficiency';
 import { hpDiceTotalOf, plausibleDiceTotal, type HpBasis } from './hitPoints';
-import { poolPicks, type OptionPoolOffer } from './declaration/optionPool';
+import { poolPicks, type OptionPoolOffer } from '../domain/declaration/optionPool';
 import { buildAttackFromWeapon, type WeaponAttackContext } from './attackCalc';
 import { staleMagicBonus } from './attackEffects';
 import type { LoadedSpellcasting } from './spellcasting/project';

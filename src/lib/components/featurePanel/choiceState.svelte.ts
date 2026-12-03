@@ -4,13 +4,13 @@
  */
 import type { Character } from '$lib/schemas/characterSchema';
 import { buildCharacterChoices, choiceGrantChanges, openChoiceBadge, type CharacterChoice, type ChoiceFact, type ChoiceGrants, type ChoiceSlot } from '$lib/services/featurePanel/characterChoices';
-import { sheetSkillProficiencies } from '$lib/services/declaration/skillProficiency';
+import { sheetSkillProficiencies } from '$lib/domain/declaration/skillProficiency';
 import { changesWouldAlter, type ApplyContext } from '$lib/services/applyChanges';
 import type { CoverageBadge } from '$lib/services/declarationCoverage';
 import type { LedgerRow } from '$lib/services/featurePanel/featureLedger';
 import { getSpellLibrary, type SpellInfo } from '$lib/libraries/spellLibrary';
 import { getItemsByDir } from '$lib/libraries/itemLibrary';
-import type { ToolItem } from '$lib/services/declaration/toolProficiency';
+import type { ToolItem } from '$lib/domain/declaration/toolProficiency';
 import { classifyChange, type DiffDir } from '$lib/utils/diffHighlight';
 
 /** `i` ist der Index in `ChoiceState.grants` — beide Listen sind index-gleich. */

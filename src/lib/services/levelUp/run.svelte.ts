@@ -20,15 +20,16 @@ import { createLevelUpKnownSpells } from './knownSpells.svelte';
 import { createRunSteps } from './runSteps';
 import { emptyRiders, emptyRunState, isPausedAt, stepOf, type LevelUpRunState } from './runState';
 import { withoutSpellGrantFeatures } from '../../domain/core/grantedSpells';
-import { withoutDeclaredChoiceFeatures } from '../declaration/optionList';
+import { withoutDeclaredChoiceFeatures } from '../../domain/declaration/optionList';
 import { spellAccessGrantOf, type SpellAccessGrant } from '../spellcasting/access';
-import { isSpellAccessFeature } from '../declaration/casting';
-import { nextFeatSourceId } from '../declaration/featInstances';
+import { isSpellAccessFeature } from '../../domain/declaration/casting';
+import { nextFeatSourceId } from '../../domain/declaration/featInstances';
 import type { LevelUpDoc } from '../../schemas/levelUp';
 import { getSpellLibrary } from '../../libraries/spellLibrary';
 import { getFeats } from '../../libraries/featsLibrary';
 import { loadWornAbilityEffects } from '../effectiveAbilities';
 import type { Character } from '../../schemas/characterSchema';
+import { loadRulesContext } from '$lib/libraries/loadRulesContext';
 
 export function createLevelUpRun(ctx: { character: Character }) {
   const st = $state<LevelUpRunState>(emptyRunState());
@@ -192,16 +193,16 @@ export function createLevelUpRun(ctx: { character: Character }) {
         // Deklarierter Zauber-Zugang der Talente: Liste, Attribut und Kontingent stehen im Vault.
         // Die Instanz-Id kommt aus dem BESTAND — ein zweites Eingeweihter der Magie ist eine
         // eigene Quelle, und seine Zauber dürfen nicht in die Kontingente des ersten fallen.
-        st.featAccess = (
-          await Promise.all(
-            st.chosenFeats.filter(isSpellAccessFeature).map(async (f) =>
-              spellAccessGrantOf(f, {
-                gainedAt: f.gainedAt,
-                sourceId: await nextFeatSourceId(ctx.character, f.key, f.gainedAt),
-              }),
-            ),
+        const rules = await loadRulesContext();
+        st.featAccess = st.chosenFeats
+          .filter(isSpellAccessFeature)
+          .map((f) =>
+            spellAccessGrantOf(f, {
+              gainedAt: f.gainedAt,
+              sourceId: nextFeatSourceId(ctx.character, f.key, f.gainedAt, rules),
+            }),
           )
-        ).filter((g): g is SpellAccessGrant => g !== null);
+          .filter((g): g is SpellAccessGrant => g !== null);
         if (st.featAccess.length) pushStep(`${st.featAccess.length} Zauber-Zugang aus der Bibliothek gelesen.`);
         // Beide Talent-Wahl-Arten in einem Griff: der Zauber-Zugang und die übrigen
         // Deklarationen des Talents halten am selben Checkpoint.

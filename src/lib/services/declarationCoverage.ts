@@ -4,7 +4,7 @@
  * gewährt nichts) — `isRedacted` fragt nach der ANWESENHEIT, `hasDeclaredMechanics` nach Inhalt.
  */
 import { GRANT_KEYS, type GrantFields } from '../domain/declaredFeature';
-import { isEmptyFeatureGrant } from './declaration/grants';
+import { isEmptyFeatureGrant } from '../domain/declaration/grants';
 
 /**
  * Der Ausschnitt, den Klassenmerkmal, Speziesmerkmal und Talent teilen — strukturell statt

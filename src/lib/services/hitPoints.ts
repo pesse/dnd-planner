@@ -3,11 +3,11 @@
  * Stufe) × Charakterstufe + feste Zuschläge. Beide Boni je Stufe gelten rückwirkend für alle Stufen.
  */
 import { resolveClassFeatures, resolveFeatLinks, resolveSpeciesTraits, type ResolvedFeature } from './characterFeatures';
-import { chosenOption } from './declaration/optionList';
-import { chosenPoolOption } from './declaration/optionPool';
-import { ledgerAnswers } from './declaration/ledgerAnswers';
+import { chosenOption } from '../domain/declaration/optionList';
+import { chosenPoolOption } from '../domain/declaration/optionPool';
+import { ledgerAnswers } from '../domain/declaration/ledgerAnswers';
 import { getProgressionByKey } from '../libraries/classLibrary';
-import { characterLevel } from './declaration/carriers';
+import { characterLevel } from '../domain/declaration/carriers';
 import { hpFlatSum, hpPerLevelSources, hpPerLevelSum, type PerLevelFeature, type PerLevelSource } from './perLevelEffects';
 import type { Character } from '../schemas/characterSchema';
 import type { ChoiceOption } from '../schemas/featureChoice';

@@ -8,7 +8,7 @@ import { characterSchema } from '../../src/lib/schemas/characterSchema';
 import { applyChanges } from '../../src/lib/services/applyChanges';
 import { getProgressionByKey } from '../../src/lib/libraries/classLibrary';
 import { declaredFeatures as tagged } from '../../src/lib/domain/declaredFeature';
-import { declaredGrantChanges } from '../../src/lib/services/declaration/grants';
+import { declaredGrantChanges } from '../../src/lib/domain/declaration/grants';
 
 describe('Alleskönner', () => {
   it('setzt den Bogenschalter aus der Deklaration des Barden', async () => {

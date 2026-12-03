@@ -6,7 +6,7 @@ import { DAMAGE_TYPE_LABELS } from '../libraries/itemLabels';
 import { displayName, type ItemInfo } from '../domain/items';
 import { featureIdOf } from '../utils/text';
 import type { WornItem } from '../domain/core/wornItems';
-import { branchMatch } from './declaration/branch';
+import { branchMatch } from '../domain/declaration/branch';
 import { situationalLabelDe } from '../schemas/situationalBonus';
 
 export interface DefenseFeature {

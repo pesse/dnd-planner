@@ -4,7 +4,7 @@ import type { Character } from '$lib/schemas/characterSchema';
 import type { ResolvedCharacterFeatures } from '$lib/services/characterFeatures';
 import type { GroupedSpellcasting } from '$lib/services/spellcasting/grouped';
 import type { MasteryOffer } from '$lib/services/weaponMastery';
-import type { OptionPoolOffer } from '$lib/services/declaration/optionPool';
+import type { OptionPoolOffer } from '$lib/domain/declaration/optionPool';
 import type { ClassValues } from '$lib/services/classValues';
 import type { ResolvedResource } from '$lib/services/resources/resolve';
 import type { AttackFootnote } from '$lib/services/attackEffects';

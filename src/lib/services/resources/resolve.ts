@@ -8,7 +8,7 @@ import type {
   ResourceAdjustment, ResourceDie, ResourcePool, ResourceRecharge, ResourceRef, ResourceRestore, ResourceShape,
 } from '$lib/schemas/resource';
 import { columnValueIn, levelTables, proficiencyBonus } from '../../domain/core/classProgression';
-import { branchMatch, branchOf, branchValues, type BranchState } from '../declaration/branch';
+import { branchMatch, branchOf, branchValues, type BranchState } from '../../domain/declaration/branch';
 import {
   declarationIssue,
   walkCarriers,
@@ -17,9 +17,10 @@ import {
   type CarrierIssueKind,
   type CarrierOrigin,
   type DeclarationIssue,
-} from '../declaration/carriers';
-import type { DeclaringCharacter } from '../declaration/declaringCharacter';
-import { itemCarriers } from '../declaration/itemCarriers';
+} from '../../domain/declaration/carriers';
+import type { DeclaringCharacter } from '../../domain/declaration/declaringCharacter';
+import { itemCarriers } from '../../domain/declaration/itemCarriers';
+import { loadRulesContext } from '$lib/libraries/loadRulesContext';
 import { levelStep, resolveAmount, type AmountContext } from './amount';
 import { combineSlots, NINE, SLOT_POOL, type SlotFeeder } from './slots';
 
@@ -289,8 +290,9 @@ function reportCastResources(carriers: ResourceCarrier[], pools: ResolvedResourc
 }
 
 export async function resolveResources(c: ResourceCharacter): Promise<ResourceResolution> {
-  const walk = await walkCarriers(c);
-  const carriers: ResourceCarrier[] = [...walk.carriers, ...(await itemCarriers(c.inventory ?? []))];
+  const rules = await loadRulesContext();
+  const walk = walkCarriers(c, rules);
+  const carriers: ResourceCarrier[] = [...walk.carriers, ...itemCarriers(c.inventory ?? [], rules.items)];
   const issues: ResourceIssue[] = [...walk.issues];
   const classes = new Map(walk.classes.map((k) => [k.prog.key, k]));
   const profBonus = proficiencyBonus(walk.characterLevel);

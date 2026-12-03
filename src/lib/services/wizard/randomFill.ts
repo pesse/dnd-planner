@@ -24,7 +24,7 @@ import { masteryName } from '../weaponMastery';
 import { loadSpellcasting } from '../spellcasting/project';
 import { groupedSpellcasting } from '../spellcasting/grouped';
 import { pickedKeys, setPicks } from '../spellcasting/write';
-import { isLanguageChoice } from '../declaration/languages';
+import { isLanguageChoice } from '../../domain/declaration/languages';
 import { pickerKnown, pickLevels, pickLibrary, spellCandidates } from '../spellcasting/picker';
 
 /** Je Grundwahl ein Nachladen; mehr Runden braucht keine Kette aus Wahl → neuer Wahl. */

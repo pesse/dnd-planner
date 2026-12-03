@@ -17,7 +17,7 @@ import {
   type CharacterChoice, type ChoiceFact, type ChoiceSlot,
 } from '../../src/lib/services/featurePanel/characterChoices';
 import { classFeatureSchema } from '../../src/lib/schemas/classProgression';
-import { declaredChoiceRefs, optionChoiceId } from '../../src/lib/services/declaration/optionList';
+import { declaredChoiceRefs, optionChoiceId } from '../../src/lib/domain/declaration/optionList';
 import { declaredFeatures } from '../../src/lib/domain/declaredFeature';
 
 const MAGIC_INITIATE_KEY = 'srd-2024_magic-initiate';

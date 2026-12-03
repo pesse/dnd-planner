@@ -16,7 +16,7 @@ import { markProficiency, markSavingThrow } from '../domain/core/proficiencyGran
 import { addIndividualWeapon } from './weaponProficiency';
 import { int } from '$lib/utils/num';
 import { addExtra, addPick } from './spellcasting/write';
-import { cappedScore } from './declaration/abilityIncrease';
+import { cappedScore } from '../domain/declaration/abilityIncrease';
 import { effectiveScore, type WornAbilityEffect } from './effectiveAbilities';
 import { createFeaturePins } from './featurePins';
 

@@ -23,7 +23,7 @@ import { featPrereqMet, type FeatPrereqContext } from '$lib/services/featPrerequ
 import { slotTotal, type CategorySlot } from '$lib/services/levelUp/featUnlocks';
 import { type Character } from '$lib/schemas/characterSchema';
 import { type AbilityKey } from '$lib/schemas/abilities';
-import { cappedScore } from '$lib/services/declaration/abilityIncrease';
+import { cappedScore } from '$lib/domain/declaration/abilityIncrease';
 import { SPELL_SCHOOLS } from '$lib/schemas/types';
 
 export const SCHOOL_KEYS = Object.keys(SPELL_SCHOOLS);

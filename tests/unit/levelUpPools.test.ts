@@ -8,7 +8,7 @@
 import { describe, expect, it } from 'vitest';
 import { optionPoolChanges } from '../../src/lib/services/levelUp/changes';
 import { applyChanges } from '../../src/lib/services/applyChanges';
-import type { OptionPoolOffer } from '../../src/lib/services/declaration/optionPool';
+import type { OptionPoolOffer } from '../../src/lib/domain/declaration/optionPool';
 import type { Character, OptionPick } from '../../src/lib/schemas/characterSchema';
 
 const MANEUVERS = 'phb-2024_fighter_battle-master_combat-superiority';

@@ -7,7 +7,7 @@ import type { WeaponMastery } from '$lib/schemas/vocabulary';
 import { masteryLabel, masteryRuleDe } from '$lib/libraries/itemLabels';
 import { coversWeapon, weaponNameSet } from '$lib/services/weaponProficiency';
 import { formatKg, formatTotalWeight, lineWeightKg } from '$lib/utils/inventoryWeight';
-import { poolPickLines } from '$lib/services/declaration/optionPool';
+import { poolPickLines } from '$lib/domain/declaration/optionPool';
 import { auraLinesDe } from '$lib/services/auras';
 import { defenseWhenDe } from '$lib/services/defenses';
 import { ftToM } from '$lib/utils/units';

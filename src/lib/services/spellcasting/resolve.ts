@@ -12,11 +12,12 @@ import {
   type Carrier,
   type CarrierClass,
   type SourceAnswers,
-} from '../declaration/carriers';
-import type { DeclaringCharacter } from '../declaration/declaringCharacter';
-import { itemCarriers } from '../declaration/itemCarriers';
-import { pickAnswer } from '../declaration/ledgerAnswers';
-import { branchOf, branchValues } from '../declaration/branch';
+} from '../../domain/declaration/carriers';
+import type { DeclaringCharacter } from '../../domain/declaration/declaringCharacter';
+import { itemCarriers } from '../../domain/declaration/itemCarriers';
+import { loadRulesContext } from '$lib/libraries/loadRulesContext';
+import { pickAnswer } from '../../domain/declaration/ledgerAnswers';
+import { branchOf, branchValues } from '../../domain/declaration/branch';
 import { castingIssue, type CastingIssue, type CastingOrigin, type CastingSource, type Quota } from './source';
 
 export interface CastingCharacter extends DeclaringCharacter {
@@ -200,13 +201,14 @@ function reportUndeclared(classes: CarrierClass[], sources: CastingSource[], iss
 }
 
 export async function resolveCasting(c: CastingCharacter): Promise<CastingResolution> {
-  const walk = await walkCarriers(c);
+  const rules = await loadRulesContext();
+  const walk = walkCarriers(c, rules);
   const issues: CastingIssue[] = [...walk.issues];
   const sources: CastingSource[] = [];
   const patches: { featureKey: string; patch: QuotaPatch }[] = [];
   const blocks: BlockedState[] = [];
 
-  for (const carrier of [...walk.carriers, ...(await itemCarriers(c.inventory ?? []))]) {
+  for (const carrier of [...walk.carriers, ...itemCarriers(c.inventory ?? [], rules.items)]) {
     if (!carrier.grantsCasting) continue;
     sources.push(toSource(carrier, carrier.grantsCasting));
     for (const patch of carrier.grantsCasting.patches) patches.push({ featureKey: carrier.key, patch });

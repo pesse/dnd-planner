@@ -11,10 +11,10 @@ import { getProgressionByKey } from '../libraries/classLibrary';
 import { getClasses, classDisplayName } from '$lib/libraries/classLibrary';
 import { isWeaponMasteryFeature, masteryAllowanceFor } from './weaponMastery';
 import { swapCadences } from '../schemas/casting';
-import { isSpellcastingFeature } from './declaration/casting';
+import { isSpellcastingFeature } from '../domain/declaration/casting';
 import { slotLevels } from './resources/slots';
 import { classCastingOffer, emptyClassCastingOffer, type ClassCastingOffer } from './spellcasting/classOffer';
-import { isFlowOwnedDeclaration } from './declaration/optionList';
+import { isFlowOwnedDeclaration } from '../domain/declaration/optionList';
 
 export interface SubclassOption {
   key: string;

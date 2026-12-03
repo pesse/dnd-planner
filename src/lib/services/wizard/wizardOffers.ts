@@ -6,10 +6,11 @@
 import { masteryOffer, type MasteryOffer } from '../weaponMastery';
 import { fightingStyleOffer, type FightingStyleOffer } from '../fightingStyle';
 import { loadTraitFeatOffers, type TraitFeatOffer } from '../traitFeat';
-import { optionPoolOffers, type OptionPoolOffer } from '../declaration/optionPool';
+import { optionPoolOffers, type OptionPoolOffer } from '../../domain/declaration/optionPool';
 import type { CollectedGrants } from '../../domain/core/proficiencyGrants';
 import type { CharacterWizard } from './characterWizard.svelte';
 import { featureLedger } from './castingDraft';
+import { loadRulesContext } from '$lib/libraries/loadRulesContext';
 
 const classRef = (w: CharacterWizard) => ({
   sourceKey: w.klass.sourceKey,
@@ -33,8 +34,10 @@ export const wizardFightingStyleOffer = (w: CharacterWizard): Promise<FightingSt
 export const wizardTraitFeatOffers = (w: CharacterWizard): Promise<TraitFeatOffer[]> =>
   loadTraitFeatOffers(w.species.sourceKey, w.background.sourceKey);
 
-export const wizardOptionPools = (w: CharacterWizard): Promise<OptionPoolOffer[]> =>
-  optionPoolOffers({ classes: [classRef(w)] });
+export const wizardOptionPools = async (w: CharacterWizard): Promise<OptionPoolOffer[]> => {
+  const classes = [classRef(w)];
+  return optionPoolOffers({ classes }, await loadRulesContext());
+};
 
 /** Ein Proxy-freier Abzug: das Angebot läuft async weiter, während der Wizard sich ändert. */
 function optionPicksCopy(w: CharacterWizard) {

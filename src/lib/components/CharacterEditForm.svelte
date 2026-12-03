@@ -12,7 +12,7 @@ import { mod } from '../schemas/abilities';
   import { loadRulesContext } from '../libraries/loadRulesContext';
   import { masteryOffer, type MasteryOffer } from '../services/weaponMastery';
   import { attunementLimit } from '../domain/core/wornItems';
-  import { optionPoolOffers, type OptionPoolOffer } from '../services/declaration/optionPool';
+  import { optionPoolOffers, type OptionPoolOffer } from '../domain/declaration/optionPool';
   import { matchItem } from '../domain/items';
   import { abilityMods, attackContext, computeSkills } from '../services/characterFormFields';
   import { createHpBasis } from '../services/hitPointBasis.svelte';
@@ -195,7 +195,8 @@ import { mod } from '../schemas/abilities';
   $effect(() => {
     const input = poolInput;
     let cancelled = false;
-    void optionPoolOffers(input)
+    void loadRulesContext()
+      .then((rules) => optionPoolOffers(input, rules))
       .then((o) => { if (!cancelled) pools = o; })
       .catch(() => { if (!cancelled) pools = []; });
     return () => { cancelled = true; };

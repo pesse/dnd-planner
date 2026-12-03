@@ -6,19 +6,19 @@
  * Anders als jede andere Grant-Art ist das Ziel ADDITIV: die Obergrenze reist deshalb bis zur
  * Senke mit, und die Senke ist beide Male dieselbe Funktion (`abilityIncreasesOf`).
  */
-import type { AnalysisChoice } from '../../domain/core/analysisTypes';
+import type { AnalysisChoice } from '../core/analysisTypes';
 import type { FeatureRider } from '../../schemas/levelUp';
 import type { AbilityGrant } from '../../schemas/grants';
 import {
   ABILITY_KEYS, ABILITY_LABEL_BY_NAME, ABILITY_NAMES, abilityKeyOf, abilityRecordOf,
   type AbilityKey, type AbilityName,
 } from '../../schemas/abilities';
-import { declaredChoice } from '../../domain/core/declaredChoice';
+import { declaredChoice } from '../core/declaredChoice';
 import { emptyRider } from './rider';
 import {
   choiceIdSuffix, declaredChoicesOfKind, featureIdPart, splitChoiceAnswer,
   type DeclaredChoiceRef, type DeclaredChoiceSource,
-} from '../../domain/core/declaredChoiceSource';
+} from '../core/declaredChoiceSource';
 
 export const isAbilityIncreaseRef = (r: DeclaredChoiceRef): boolean => r.grant.kind === 'abilityIncrease';
 
