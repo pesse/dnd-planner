@@ -47,6 +47,10 @@ stop the dev server just to install something.**
 
 Changes under `src-tauri/` need a full Rust recompile; hot-reload covers only the Svelte side.
 
+**Enola's notice that `.claude/settings.json` differs from what `enola install` writes is
+expected** — the hooks are deliberately changed (`.claude/rules/architecture.md`). Do not suggest
+`enola install`; it would overwrite them.
+
 ## Conventions
 
 ### English in the technical layer, German on screen
