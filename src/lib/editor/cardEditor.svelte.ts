@@ -7,15 +7,13 @@ import { onMount } from 'svelte';
 import { get, writable } from 'svelte/store';
 import { invoke } from '@tauri-apps/api/core';
 import { activeFile, setFileContent } from '$lib/stores/campaign';
-import { closeActive, replaceActive } from '$lib/services/navigation';
+import { closeActive, replaceActive } from '$lib/app/navigation';
 import { registerEditorGuard } from '$lib/stores/navigationGuard';
-import { arrivalReader, registerViewState } from '$lib/services/viewState';
+import { arrivalReader, registerViewState, type CardTab } from '$lib/app/viewState';
 import { openSaveAs, type SaveAsBucket } from '$lib/editor/saveAs';
 import { slugKeepUmlauts } from '$lib/utils/text';
-import { pushError } from '$lib/stores/toasts';
-import type { FileEntry } from '$lib/types';
-
-export type CardTab = 'karte' | 'bearbeiten' | 'json' | (string & {});
+import { pushError } from '$lib/platform/toasts';
+import type { FileEntry } from '$lib/schemas/types';
 
 /** Der „Bucket" ist typ-spezifisch: Monster flach, Zauber Schule, Gegenstand Kategorie. */
 export interface LocationConfig<T> {

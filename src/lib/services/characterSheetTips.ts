@@ -5,8 +5,8 @@
 import { sign } from '../utils/num';
 import { linkLabels } from '../utils/text';
 import { effectiveProficiencyBonus } from './classProgression';
-import { esc } from '../print/character/html';
-import { mod } from '../domain/skills';
+import { esc } from '../utils/html';
+import { mod } from '../schemas/abilities';
 import type { AbilityResolution } from './effectiveAbilities';
 import { abilityStepNotes, type HpDerivation } from './hitPointDerivation';
 import type { ArmorClassDerivation } from './armorClass';

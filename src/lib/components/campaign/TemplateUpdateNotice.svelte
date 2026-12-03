@@ -1,8 +1,8 @@
 <script lang="ts">
   /** Meldet beim Öffnen, dass ein Pack die Vorlage dieser Kampagne geändert hat, und baut sie auf Wunsch neu. */
   import { activeCampaign, invalidateVault } from '../../stores/campaign';
-  import { confirmAction } from '../../stores/confirmDialog';
-  import { navigateTo } from '../../services/navigation';
+  import { confirmAction } from '../../platform/confirmDialog';
+  import { navigateTo } from '../../app/navigation';
   import {
     dismissTemplateUpdate, pendingTemplateUpdate, rebuildFromTemplate, type TemplateUpdate,
   } from '../../services/templates/templateUpdate';

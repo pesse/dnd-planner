@@ -1,7 +1,7 @@
 <script lang="ts">
   /** Fertigkeiten: Übung/Expertise als ein Umschalter, ◆-Herkunft und der errechnete Wert; dazu Alleskönner. */
   import { sign } from '../../utils/num';
-  import { SKILL_DEFS } from '../../domain/skills';
+  import { SKILL_DEFS } from '../../schemas/skills';
   import { diffMark, type DiffDir } from '../../utils/diffHighlight';
   import type { Character } from '../../schemas/characterSchema';
   import { ABILITY_ABBR_DE } from '../../schemas/abilities';

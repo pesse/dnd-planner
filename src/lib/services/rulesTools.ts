@@ -5,7 +5,7 @@
  */
 import type { AgentToolset } from './vaultTools';
 import { lookupRule, searchRules } from './rulesReference';
-import { ruleDisplayName, ruleText } from '$lib/rulesLibrary';
+import { ruleDisplayName, ruleText } from '$lib/libraries/rulesLibrary';
 import { sourceLabel } from '$lib/services/sourceRegistry';
 import { toolDefsToAnthropic, toolDefsToOpenAi, type ToolDef } from './toolDef';
 

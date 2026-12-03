@@ -1,5 +1,5 @@
 /** Tabellen-Übersicht einer Bibliothek: Zeilen, Spalten und der Gruppenfilter aus der Seitenleiste. */
-import type { FileEntry } from '../../types';
+import type { FileEntry } from '../../schemas/types';
 import { includingSources, sourceLabel } from '../sourceRegistry';
 
 export const CATALOG_KINDS = [

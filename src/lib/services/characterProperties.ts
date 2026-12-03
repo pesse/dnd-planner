@@ -4,7 +4,7 @@
  * `Change`. `speciesSize.ts` bleibt der Textparser-Fallback für undeklarierte Spezies.
  */
 import { CHARACTER_PROPERTIES, type CharacterProperties, type CharacterPropertyName, type FeatureGrant } from '../schemas/grants';
-import { ftToMVal } from '../itemFormat';
+import { ftToMVal } from '../utils/units';
 import { MONSTER_SIZES, MONSTER_SIZE_KEYS } from '../schemas/vocabulary';
 import { type FeatureChoiceGrant } from '../schemas/featureChoice';
 import type { Change } from '../schemas/levelUp';

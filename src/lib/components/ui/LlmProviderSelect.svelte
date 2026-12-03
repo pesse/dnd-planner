@@ -1,8 +1,8 @@
 <script lang="ts">
   /** Anbieter- und Modellwahl, die direkt in die gespeicherte LLM-Konfiguration schreibt. */
   import { llmConfig, saveConfig, loadApiKeyForProvider } from '../../stores/llm';
-  import { modelsFor, defaultModelFor, defaultBaseUrlFor } from '../../llmModels';
-  import type { LlmProvider } from '../../types';
+  import { modelsFor, defaultModelFor, defaultBaseUrlFor } from '../../services/llm/models';
+  import type { LlmProvider } from '../../schemas/types';
 
   let { accent = 'red' }: { accent?: 'red' | 'arcane' } = $props();
 

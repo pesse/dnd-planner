@@ -6,7 +6,7 @@ import { buildFeatureChoices } from './questions';
 import type { ChosenFeat } from './features';
 import { answerValues, hasAnswer } from './answers';
 import { featureNote, type FeatureNote } from '../featureText';
-import { declaredFeatures, forClassFeaturesField, type DeclaredFeature } from '../declaredFeature';
+import { declaredFeatures, forClassFeaturesField, type DeclaredFeature } from '../../domain/declaredFeature';
 import { expertiseChoices } from '../declaration/expertise';
 import { skillProficiencyChoices } from '../declaration/skillProficiency';
 import { savingThrowProficiencyChoices, sheetSaveProficiencies } from '../declaration/savingThrowProficiency';

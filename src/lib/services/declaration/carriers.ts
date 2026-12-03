@@ -13,10 +13,10 @@ import type {
 } from '$lib/schemas/characterSchema';
 import type { ClassProgression } from '$lib/schemas/classProgression';
 import type { ResourceGrant } from '$lib/schemas/resource';
-import { getSpeciesByKey } from '$lib/speciesLibrary';
+import { getSpeciesByKey } from '$lib/libraries/speciesLibrary';
 import { featuresUpTo, getProgressionByKey } from '../classProgression';
 import { traitsUpTo } from '../traitLevel';
-import type { FeatureSource } from '../declaredFeature';
+import type { FeatureSource } from '../../domain/declaredFeature';
 import { featInstances, instanceIdOf } from './featInstances';
 import { ledgerAnswers } from './ledgerAnswers';
 import { poolPicks } from './optionPool';

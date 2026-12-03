@@ -1,9 +1,9 @@
 import { writable, get } from 'svelte/store';
 import { invoke } from '@tauri-apps/api/core';
 import { listen } from '@tauri-apps/api/event';
-import { isTauri } from '../services/httpFetch';
-import { pushError, pushNotice } from './toasts';
-import { invalidateLibraryCaches } from '../services/library/invalidate';
+import { isTauri } from '../platform/httpFetch';
+import { pushError, pushNotice } from '../platform/toasts';
+import { invalidateLibraryCaches } from './libraryCaches';
 import { announceFixedImageMarks } from './imageMarks';
 
 export type InstallState = 'installed' | 'update' | 'available';

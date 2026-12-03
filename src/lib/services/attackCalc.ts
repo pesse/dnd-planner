@@ -4,13 +4,14 @@
  */
 import { sign } from '../utils/num';
 import { normName } from '../utils/text';
-import { formatDamageDice, ftToMVal } from '../itemFormat';
-import { DAMAGE_TYPE_LABELS, damageTypeShort } from '../itemLabels';
+import { formatDamageDice } from '../utils/dice';
+import { ftToMVal } from '../utils/units';
+import { DAMAGE_TYPE_LABELS, damageTypeShort } from '../libraries/itemLabels';
 import { isProficientWithWeapon, type WeaponProficiencies } from './weaponProficiency';
 import { itemKeyOf } from '../schemas/item';
 import { ABILITY_ABBR_DE, type AbilityScores } from '../schemas/abilities';
 import type { Attack } from '../schemas/characterSchema';
-import type { Item } from '../types';
+import type { Item } from '../schemas/types';
 import { attackEffectRows, type AppliedAttackEffects, type DeclaredAttackEffects } from './attackEffects';
 import {
   castLevel, spellBonusText, spellDamageText, spellHit, spellParts,

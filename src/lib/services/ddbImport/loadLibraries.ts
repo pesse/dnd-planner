@@ -1,9 +1,9 @@
-import { getAllItemsByDir, buildItemIndex } from '$lib/itemLibrary';
-import { getSpellLibrary, buildSpellIndex } from '$lib/spellLibrary';
-import { getClasses } from '$lib/classLibrary';
-import { getSpeciesByKey, getSpeciesList } from '$lib/speciesLibrary';
-import { getBackgroundByKey, getBackgroundsList } from '$lib/backgroundsLibrary';
-import { getFeats } from '$lib/featsLibrary';
+import { getAllItemsByDir, buildItemIndex } from '$lib/libraries/itemLibrary';
+import { getSpellLibrary, buildSpellIndex } from '$lib/libraries/spellLibrary';
+import { getClasses } from '$lib/libraries/classLibrary';
+import { getSpeciesByKey, getSpeciesList } from '$lib/libraries/speciesLibrary';
+import { getBackgroundByKey, getBackgroundsList } from '$lib/libraries/backgroundsLibrary';
+import { getFeats } from '$lib/libraries/featsLibrary';
 import { getProgressionByKey } from '../classProgression';
 import type { DdbImportLibraries } from './assemble';
 

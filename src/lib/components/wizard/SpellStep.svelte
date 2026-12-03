@@ -6,7 +6,7 @@
   import { knownSpellGroups, knownSpells, NO_KNOWN_SPELLS } from '../../services/spellcasting/known';
   import { pickerKnown, pickLevels, pickLibrary } from '../../services/spellcasting/picker';
   import { pickedKeys, setExtra, setPicks } from '../../services/spellcasting/write';
-  import type { SpellInfo } from '../../spellLibrary';
+  import type { SpellInfo } from '../../libraries/spellLibrary';
   import SpellPickField from '../SpellPickField.svelte';
   import { textTip } from '../textTip.svelte';
   import { linkLabels } from '../../utils/text';

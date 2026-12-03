@@ -2,7 +2,7 @@
  * Der Schema-Abschnitt des System-Prompts für generierbare Entitäten.
  * Handgeschriebener Prompt-Text und damit Inhalt, nicht Kommentar.
  */
-import type { FileEntry } from '../types';
+import type { FileEntry } from '../schemas/types';
 import { monsterSchema } from '../schemas/monster';
 import { toLlmJsonSchema } from '../schemas/llmJson';
 

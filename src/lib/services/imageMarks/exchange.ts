@@ -2,7 +2,7 @@
 import { invoke } from '@tauri-apps/api/core';
 import { save } from '@tauri-apps/plugin-dialog';
 import encodeAvif from '@jsquash/avif/encode';
-import { isTauri } from '../httpFetch';
+import { isTauri } from '../../platform/httpFetch';
 import type { ImageMark } from '../../schemas/imageMark';
 
 /** Die Zwischenablage nimmt nur PNG; AVIF wird deshalb über ein Canvas umkodiert. */

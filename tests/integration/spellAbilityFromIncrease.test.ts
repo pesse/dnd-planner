@@ -5,7 +5,7 @@
  *   npm run test -- spellAbilityFromIncrease
  */
 import { describe, expect, it } from 'vitest';
-import { getFeats } from '../../src/lib/featsLibrary';
+import { getFeats } from '../../src/lib/libraries/featsLibrary';
 import { abilityIncreaseChoiceId, abilityIncreaseRefs } from '../../src/lib/services/declaration/abilityIncrease';
 import {
   answeredAbility,

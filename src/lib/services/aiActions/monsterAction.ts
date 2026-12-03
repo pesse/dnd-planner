@@ -2,10 +2,10 @@
  * KI-Aktionen für Monster (Anlage / Überarbeitung) als `EntityActionSpec`.
  * Workflow + Boilerplate stecken in factory.ts; hier nur Schema + Prosa.
  */
-import type { Monster } from '../../types';
+import type { Monster } from '../../schemas/types';
 import { monsterSchema } from '../../schemas/monster';
 import { toLlmJsonSchema } from '../../schemas/llmJson';
-import { parseMonster } from '../../utils/schemaValidation';
+import { parseMonster } from '../../schemas/schemaValidation';
 import {
   MONSTER_LIBRARY_TOOLS_ANTHROPIC,
   MONSTER_LIBRARY_TOOLS_OPENAI,

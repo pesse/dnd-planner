@@ -4,6 +4,7 @@
  * Anzeigelabels hier (`ABILITY_ABBR_DE`, `ABILITY_LABEL`).
  */
 import { z } from 'zod';
+import { sign } from '$lib/utils/num';
 
 export const ABILITY_KEYS = ['str', 'dex', 'con', 'int', 'wis', 'cha'] as const;
 export type AbilityKey = (typeof ABILITY_KEYS)[number];
@@ -73,3 +74,10 @@ export const abilityStatsSchema = abilityRecord(z.number().int()).default(() =>
   abilityRecordOf(() => 10),
 );
 export type AbilityStats = z.infer<typeof abilityStatsSchema>;
+
+export function mod(score: number): number {
+  return Math.floor((score - 10) / 2);
+}
+
+/** Modifikator in Bogen-Schreibweise: 12 → „+1", 8 → „-1". */
+export const modStr = (score: number): string => sign(mod(score));

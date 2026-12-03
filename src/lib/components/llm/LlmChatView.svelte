@@ -2,7 +2,7 @@
   /** Chat-Verlauf mit History: Nachrichtenliste, Live-Stream und Übernahme-Aktionen. */
   import { llmLoading, llmMessages } from '../../stores/llm';
   import { activeFile, activeCampaign, appendContent } from '../../stores/campaign';
-  import { replaceWithResponse, suggestNewFilePath, writeNewFile } from '../../services/responseArtifacts';
+  import { replaceWithResponse, suggestNewFilePath, writeNewFile } from '../../app/responseArtifacts';
   import ResponseBlocks from './ResponseBlocks.svelte';
   import NewFileRow from './NewFileRow.svelte';
 

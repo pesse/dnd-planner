@@ -1,9 +1,9 @@
 <script lang="ts">
   import { onMount, untrack } from 'svelte';
-  import type { ClassProgression, ClassFeature } from '$lib/types';
+  import type { ClassProgression, ClassFeature } from '$lib/schemas/types';
   import { featureChoiceGrantSchema, type FeatureChoiceGrant } from '$lib/schemas/featureChoice';
   import { isEmptyProficiencyGrant } from '$lib/schemas/grants';
-  import { getClasses, classDisplayName, type ClassInfo } from '$lib/classLibrary';
+  import { getClasses, classDisplayName, type ClassInfo } from '$lib/libraries/classLibrary';
   import ProficiencyGrantEditForm from './ProficiencyGrantEditForm.svelte';
   import SkillGrantEditForm from './SkillGrantEditForm.svelte';
   import DeclarationEditForm from './DeclarationEditForm.svelte';

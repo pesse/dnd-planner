@@ -5,7 +5,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { AsyncLocalStorage } from 'node:async_hooks';
-import { setDebugTap, type DebugEntry } from '../src/lib/stores/debug';
+import { setDebugTap, type DebugEntry } from '../src/lib/platform/debug';
 import type { StepReport } from './harness';
 // @ts-expect-error — reine JS-Utility ohne Typdeklaration
 import { writeReportIndex } from './reportIndex.mjs';

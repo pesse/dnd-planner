@@ -1,6 +1,6 @@
 <script lang="ts">
   import './levelUp.css';
-  import type { ClassProgression } from '$lib/types';
+  import type { ClassProgression } from '$lib/schemas/types';
   import type { LevelUpAssistantUi } from './assistantState.svelte';
   import { getProgressionByKey } from '../../services/classProgression';
   import { subclassArtCandidates } from '../../services/levelUp/subclassArt';

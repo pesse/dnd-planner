@@ -9,15 +9,15 @@ import type { AbilityName } from '$lib/schemas/abilities';
 import type { ArmorTraining, SkillName, WeaponCategory } from '$lib/schemas/vocabulary';
 import type { ProficiencyGrant, SkillGrant } from '$lib/schemas/grants';
 import { isEmptyProficiencyGrant } from '$lib/schemas/grants';
-import { SKILL_DEFS, skillLabelDe } from '$lib/domain/skills';
+import { SKILL_DEFS, skillLabelDe } from '$lib/schemas/skills';
 import { normName } from '$lib/utils/text';
 import type { ProficiencyFlags } from '$lib/schemas/characterSchema';
 import type { Change } from '$lib/schemas/levelUp';
 import { type AbilityKey } from '$lib/schemas/abilities';
 import { getProgressionByKey } from './classProgression';
-import { getSpeciesByKey } from '$lib/speciesLibrary';
-import { getBackgroundByKey } from '$lib/backgroundsLibrary';
-import { getFeats, featDisplayName, type FeatEntry } from '$lib/featsLibrary';
+import { getSpeciesByKey } from '$lib/libraries/speciesLibrary';
+import { getBackgroundByKey } from '$lib/libraries/backgroundsLibrary';
+import { getFeats, featDisplayName, type FeatEntry } from '$lib/libraries/featsLibrary';
 
 import { abilityKeyOf, ABILITY_LABEL } from '$lib/schemas/abilities';
 

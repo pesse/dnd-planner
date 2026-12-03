@@ -1,7 +1,7 @@
 /** Initiative-Reihenfolge und Zugwechsel einer Karte. */
 import type { Combat, Token } from '../../schemas/battleMap';
-import { mod } from '../../domain/skills';
-import type { Monster } from '../../types';
+import { mod } from '../../schemas/abilities';
+import type { Monster } from '../../schemas/types';
 import { loadTokenMonster } from './tokenDetails';
 
 type Combatant = Pick<Token, 'id' | 'name' | 'initiative' | 'hp'>;

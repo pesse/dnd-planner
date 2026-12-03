@@ -2,12 +2,12 @@
   /** Kopfleiste der Kampfkarte; Vorlage und Spielkarte unterscheiden sich in Farbe und Aktionen. */
   import { activeFile } from '../../stores/campaign';
   import FileTitle from '../FileTitle.svelte';
-  import { deleteActiveEntry } from '../../services/deleteEntry';
-  import { navigateBack, navigateHome, navigateTo, replaceActive } from '../../services/navigation';
+  import { deleteActiveEntry } from '../../app/deleteEntry';
+  import { navigateBack, navigateHome, navigateTo, replaceActive } from '../../app/navigation';
   import { campaignDirOf } from '../../services/battleMap/tokenDetails';
   import type { BattleMap } from '../../schemas/battleMap';
   import type { ViewRect } from '../../schemas/battleMap';
-  import { navHistoryState } from '../../stores/navigationHistory';
+  import { navHistoryState } from '../../app/navigationHistory';
   import type { MapEditor } from '../../services/battleMap/mapEditor.svelte';
   import { openPlayerWindow } from '../../services/battleMap/playerWindow';
   import { hideHandout, playerHandout } from '../../services/handouts/playerHandout.svelte';

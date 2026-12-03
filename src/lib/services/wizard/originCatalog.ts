@@ -1,8 +1,8 @@
 /** Die vollständigen Einträge für die Herkunfts-Schritte — Raster und Detailansicht lesen sie. */
-import type { Background, ClassProgression, Species } from '$lib/types';
-import { getClassTree } from '$lib/classLibrary';
-import { getSpeciesList, getSpeciesByKey } from '$lib/speciesLibrary';
-import { getBackgroundsList, getBackgroundByKey } from '$lib/backgroundsLibrary';
+import type { Background, ClassProgression, Species } from '$lib/schemas/types';
+import { getClassTree } from '$lib/libraries/classLibrary';
+import { getSpeciesList, getSpeciesByKey } from '$lib/libraries/speciesLibrary';
+import { getBackgroundsList, getBackgroundByKey } from '$lib/libraries/backgroundsLibrary';
 import { getProgressionByKey } from '../classProgression';
 
 export type OriginKind = 'class' | 'background' | 'species';

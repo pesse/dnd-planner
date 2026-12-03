@@ -7,7 +7,7 @@ import type { Character } from '../schemas/characterSchema';
 import type { FeatureGrant } from '../schemas/grants';
 import type { SaveBonusValue, SavingThrowEffect } from '../schemas/savingThrow';
 import { situationalLabelDe } from '../schemas/situationalBonus';
-import { buildItemIndex, displayName, getAllItemsByDir } from '../itemLibrary';
+import { buildItemIndex, displayName, getAllItemsByDir } from '../libraries/itemLibrary';
 import { featureIdOf } from '../utils/text';
 import { sign } from '../utils/num';
 import type { CharacterAura } from './auras';

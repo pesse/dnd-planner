@@ -2,7 +2,7 @@
   import { activeFile } from '../../../stores/campaign';
   import { askName } from '../../../stores/nameDialog';
   import { actKeyOf, encounterPathOf, type CampaignSection, type CampaignTreeState } from './campaignTreeState.svelte';
-  import type { Campaign } from '../../../types';
+  import type { Campaign } from '../../../schemas/types';
   import '../tree.css';
 
   let { tree, campaign, section, filePath, filename, index, count }: {

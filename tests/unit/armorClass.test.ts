@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { armorClassDerivation, type ArmorClassFeature } from '../../src/lib/services/armorClass';
 import { acTip } from '../../src/lib/services/characterSheetTips';
-import type { ItemInfo } from '../../src/lib/itemLibrary';
+import type { ItemInfo } from '../../src/lib/libraries/itemLibrary';
 import type { WornItem } from '../../src/lib/services/wornItems';
 import type { FeatureGrant } from '../../src/lib/schemas/grants';
 import { featureGrantSchema } from '../../src/lib/schemas/grants';

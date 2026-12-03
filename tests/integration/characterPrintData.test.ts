@@ -7,7 +7,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { characterSchema } from '../../src/lib/schemas/characterSchema';
-import { getClasses } from '../../src/lib/classLibrary';
+import { getClasses } from '../../src/lib/libraries/classLibrary';
 import { getProgressionByKey } from '../../src/lib/services/classProgression';
 import { CLASS_RESOURCE_COLUMNS } from '../../src/lib/domain/classResources';
 import { loadCharacterPrintData } from '../../src/lib/print/character/data';

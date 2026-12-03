@@ -3,8 +3,8 @@ import { get, writable } from 'svelte/store';
 import { z } from 'zod';
 import { imageMarkSchema, type ImageMark, type ImageMarkStatus } from '../schemas/imageMark';
 import { imageFingerprint } from '../services/imageMarks/fingerprint';
-import { artUrl } from '../artUrl';
-import { pushNotice } from './toasts';
+import { artUrl } from '../libraries/artUrl';
+import { pushNotice } from '../platform/toasts';
 
 const STORAGE_KEY = 'image-marks';
 

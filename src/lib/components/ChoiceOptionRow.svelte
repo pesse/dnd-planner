@@ -6,7 +6,7 @@
   import { type ChoiceOption } from '$lib/schemas/featureChoice';
   import { isEmptyFeatureGrant } from '$lib/services/declaration/grants';
   import { optionChips, prerequisiteText, quotasForPick } from '$lib/services/declarationSummary';
-  import { confirmAction } from '$lib/stores/confirmDialog';
+  import { confirmAction } from '$lib/platform/confirmDialog';
   import FeatureGrantEditForm from './FeatureGrantEditForm.svelte';
   import OptionQuotaEditForm from './OptionQuotaEditForm.svelte';
   import SummaryChips from './ui/SummaryChips.svelte';

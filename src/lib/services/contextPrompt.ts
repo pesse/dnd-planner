@@ -3,8 +3,8 @@
  * Rein: keine Stores, kein Vault-Zugriff. Die Reihenfolge der Abschnitte steckt
  * ausschließlich in `buildSystemPrompt`.
  */
-import type { Campaign, FileEntry, Monster } from '../types';
-import { monsterSizeLabel, monsterTypeLabel } from '../types';
+import type { Campaign, FileEntry, Monster } from '../schemas/types';
+import { monsterSizeLabel, monsterTypeLabel } from '../schemas/types';
 import { formatMinimumLine } from './characterContext';
 import { parseFrontmatter, stripFrontmatter } from '../utils/frontmatter';
 import { renderJsonFormat } from './contextJsonFormat';

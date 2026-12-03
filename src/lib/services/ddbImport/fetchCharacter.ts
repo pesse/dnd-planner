@@ -1,6 +1,6 @@
 /** Lädt einen öffentlichen Charakter vom inoffiziellen D&D-Beyond-Character-Service. */
 import { ddbCharacterJsonSchema, ddbCharacterResponseSchema, type DdbCharacterJson } from '$lib/schemas/ddbCharacterJson';
-import { httpFetch } from '../httpFetch';
+import { httpFetch } from '../../platform/httpFetch';
 
 export const DDB_CHARACTER_SERVICE = 'https://character-service.dndbeyond.com/character/v5/character/';
 

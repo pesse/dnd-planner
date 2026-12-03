@@ -13,9 +13,9 @@
   import PanelSection from './PanelSection.svelte';
   import CatalogDrawer from '../catalog/CatalogDrawer.svelte';
   import type { CatalogRow } from '../../services/catalog/catalogTypes';
-  import { getTraps, trapDisplayName } from '../../trapsLibrary';
-  import { getMonsterLibrary } from '../../monsterLibrary';
-  import type { Monster } from '../../types';
+  import { getTraps, trapDisplayName } from '../../libraries/trapsLibrary';
+  import { getMonsterLibrary } from '../../libraries/monsterLibrary';
+  import type { Monster } from '../../schemas/types';
   import MonsterTooltip from '../MonsterTooltip.svelte';
 
   let { editor, center }: { editor: MapEditor; center: () => Point } = $props();

@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { SKILL_DEFS, mod, skillSheetKey } from '../domain/skills';
+  import { SKILL_DEFS, skillSheetKey } from '../schemas/skills';
+import { mod } from '../schemas/abilities';
   import type { Character } from '../schemas/characterSchema';
   import type { SkillName } from '../schemas/vocabulary';
   import type { PendingCharacterUpgrade } from '../schemas/characterUpgrades';
@@ -11,7 +12,7 @@
   import { masteryOffer, type MasteryOffer } from '../services/weaponMastery';
   import { attunementLimit } from '../services/wornItems';
   import { optionPoolOffers, type OptionPoolOffer } from '../services/declaration/optionPool';
-  import { matchItem } from '../itemLibrary';
+  import { matchItem } from '../libraries/itemLibrary';
   import { abilityMods, attackContext, computeSkills } from '../services/characterFormFields';
   import { createHpBasis } from '../services/hitPointBasis.svelte';
   import { hpDerivation } from '../services/hitPointDerivation';

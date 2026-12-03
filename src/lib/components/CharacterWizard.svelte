@@ -7,7 +7,7 @@
   import type { AbilityKey } from '../services/wizard/pointBuy';
   import { createSpellStepValues } from '../services/wizard/spellStep.svelte';
   import { createWizardPreview } from '../services/wizard/wizardPreview.svelte';
-  import { getBackgroundByKey } from '../backgroundsLibrary';
+  import { getBackgroundByKey } from '../libraries/backgroundsLibrary';
   import { loadOriginCatalog, type OriginCatalog, type OriginKind } from '../services/wizard/originCatalog';
   import { preloadSpeciesArt } from '../services/wizard/originArt';
   import { STANDARD_LANGUAGE_PICKS } from '../services/wizard/personal';
@@ -18,7 +18,7 @@
   import { wizardFightingStyleOffer, wizardMasteryOffer, wizardOptionPools, wizardTraitFeatOffers } from '../services/wizard/wizardOffers';
   import { createFormCasting } from '../services/characterFormCasting.svelte';
   import { wizardCastingInput } from '../services/wizard/castingDraft';
-  import { getSpellLibrary } from '../spellLibrary';
+  import { getSpellLibrary } from '../libraries/spellLibrary';
   import { fillRandom } from '../services/wizard/randomFill';
   import type { Character } from '../schemas/characterSchema';
   import WeaponMasteryPicker from './WeaponMasteryPicker.svelte';

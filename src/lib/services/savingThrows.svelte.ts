@@ -1,8 +1,8 @@
 /** Rettungswürfe und Auren zum aktuellen Stand; bis Bibliothek und Merkmale geladen sind, ohne deklarierte Zuschläge. */
 import { abilityRecordOf, type AbilityKey } from '../schemas/abilities';
 import type { Character } from '../schemas/characterSchema';
-import type { ItemIndex } from '../itemLibrary';
-import { mod } from '../domain/skills';
+import type { ItemIndex } from '../libraries/itemLibrary';
+import { mod } from '../schemas/abilities';
 import { characterAuras, type CharacterAura } from './auras';
 import { effectiveProficiencyBonus } from './classProgression';
 import type { AbilityResolution } from './effectiveAbilities';

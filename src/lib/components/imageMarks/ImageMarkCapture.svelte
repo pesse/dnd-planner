@@ -3,7 +3,7 @@
   import { get } from 'svelte/store';
   import ImageMarkEditor from './ImageMarkEditor.svelte';
   import { activeFile } from '$lib/stores/campaign';
-  import { pushNotice } from '$lib/stores/toasts';
+  import { pushNotice } from '$lib/platform/toasts';
   import type { ImageMarkDraft } from '$lib/stores/imageMarks';
   import { imageAddress } from '$lib/services/imageMarks/address';
   import { hitPoint, imageAt, type ImageHit } from '$lib/services/imageMarks/hitTest';

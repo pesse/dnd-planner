@@ -3,7 +3,7 @@
   import { llmConfig, saveConfig, deleteApiKey, loadApiKeyForProvider } from '../../stores/llm';
   import { modelSupportsTemperature } from '../../services/anthropicService';
   import ImageGenSettings from './ImageGenSettings.svelte';
-  import { ANTHROPIC_MODELS, GROQ_MODELS, QUALITYMINDS_MODELS, defaultModelFor, defaultBaseUrlFor } from '../../llmModels';
+  import { ANTHROPIC_MODELS, GROQ_MODELS, QUALITYMINDS_MODELS, defaultModelFor, defaultBaseUrlFor } from '../../services/llm/models';
 
   let { onclose }: { onclose: () => void } = $props();
 

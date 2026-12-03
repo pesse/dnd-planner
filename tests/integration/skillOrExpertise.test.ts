@@ -6,9 +6,9 @@
  */
 import { describe, expect, it } from 'vitest';
 import { characterSchema, type Character } from '../../src/lib/schemas/characterSchema';
-import { getFeats } from '../../src/lib/featsLibrary';
+import { getFeats } from '../../src/lib/libraries/featsLibrary';
 import { applyChanges } from '../../src/lib/services/applyChanges';
-import { skillSheetKey } from '../../src/lib/domain/skills';
+import { skillSheetKey } from '../../src/lib/schemas/skills';
 import { optionListRefs, optionListRider } from '../../src/lib/services/declaration/optionList';
 import { riderGrantChanges } from '../../src/lib/services/levelUp/changes';
 

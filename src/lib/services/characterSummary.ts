@@ -5,7 +5,7 @@
  */
 import type { Character } from '$lib/schemas/characterSchema';
 import { ABILITY_KEYS, ABILITY_LABEL } from '$lib/schemas/abilities';
-import { SKILL_DEFS } from '$lib/domain/skills';
+import { SKILL_DEFS } from '$lib/schemas/skills';
 import { armorProficiencyLabels, weaponProficiencyLabels } from '$lib/domain/proficiencies';
 import { sign } from '$lib/utils/num';
 import { effectiveProficiencyBonus } from './classProgression';

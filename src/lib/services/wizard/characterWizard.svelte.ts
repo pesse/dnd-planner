@@ -17,15 +17,15 @@ import { isLanguageChoice } from '../declaration/languages';
 import { splitChoiceAnswer } from '../declaration/source';
 import { COMMON_LANGUAGE } from './personal';
 import { wizardAnswers, wizardDeclaredChoices, wizardRiders } from './wizardChoices';
-import { getItemsByDir } from '$lib/itemLibrary';
+import { getItemsByDir } from '$lib/libraries/itemLibrary';
 import type { ToolItem } from '../declaration/toolProficiency';
-import type { DeclaredFeature } from '../declaredFeature';
+import type { DeclaredFeature } from '../../domain/declaredFeature';
 import { gatherStartingEquipment, type EquipmentGroup } from './startingEquipment';
 import { pointBuyStart, type AbilityScores } from './pointBuy';
 import type { AsiAllocation } from './backgroundAsi';
 import { collectGrants, type CollectedGrants, type OpenChoice } from '../proficiencyGrants';
 import { SKILL_NAMES } from '$lib/schemas/vocabulary';
-import { spellInfoByKey, type SpellInfo } from '$lib/spellLibrary';
+import { spellInfoByKey, type SpellInfo } from '$lib/libraries/spellLibrary';
 import { traitFeatPicks, wizardGrantInput } from './castingDraft';
 import { Keyed } from './keyed.svelte';
 

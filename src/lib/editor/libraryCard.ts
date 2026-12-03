@@ -3,10 +3,10 @@
  * Gemeinsam sind Ablage, Dateiname und das Nachziehen von Bibliotheks- und Vault-Cache.
  */
 import { createCardEditor, type CardEditor } from '$lib/editor/cardEditor.svelte';
-import { jsonParser, type ParseResult } from '$lib/utils/schemaValidation';
+import { jsonParser, type ParseResult } from '$lib/schemas/schemaValidation';
 import { slugKeepUmlauts } from '$lib/utils/text';
 import { invalidateVault } from '$lib/stores/campaign';
-import type { FileEntry } from '$lib/types';
+import type { FileEntry } from '$lib/schemas/types';
 
 interface LibraryCardConfig<T> {
   type: FileEntry['type'];

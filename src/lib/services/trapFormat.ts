@@ -1,8 +1,8 @@
 /** Fallenwerte als deutsche Kurzzeilen — für Bibliothekskarte und Kampfkarte gleich. */
 import { ABILITY_ABBR_DE, ABILITY_LABEL } from '../schemas/abilities';
 import type { Trap, TrapCheck, TrapDamage, TrapTier } from '../schemas/trap';
-import { skillLabelDe } from '../domain/skills';
-import { DAMAGE_TYPE_LABELS } from '../itemLabels';
+import { skillLabelDe } from '../schemas/skills';
+import { DAMAGE_TYPE_LABELS } from '../libraries/itemLabels';
 import { parsePool, poolDe } from '../utils/dice';
 
 export function checkDe(c: TrapCheck): string {

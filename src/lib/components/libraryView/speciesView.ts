@@ -1,7 +1,7 @@
 /** Größe und Bewegungsrate eines Volks — die Werte stehen in den Trait-Deklarationen, nicht im Kopf. */
-import type { Species } from '$lib/types';
+import type { Species } from '$lib/schemas/types';
 import { MONSTER_SIZES, type MonsterSize } from '$lib/schemas/vocabulary';
-import { ftToM } from '$lib/itemFormat';
+import { ftToM } from '$lib/utils/units';
 
 const sizeDe = (s: string): string => MONSTER_SIZES[s as MonsterSize] ?? s;
 

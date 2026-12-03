@@ -6,8 +6,8 @@
  */
 import { describe, expect, it } from 'vitest';
 import { invoke } from '@tauri-apps/api/core';
-import type { Item } from '../../src/lib/types';
-import { getItemsByDir } from '../../src/lib/itemLibrary';
+import type { Item } from '../../src/lib/schemas/types';
+import { getItemsByDir } from '../../src/lib/libraries/itemLibrary';
 import { itemDeclarationLines } from '../../src/lib/services/itemDeclarations';
 
 const byKey = async (dir: string, key: string) => {

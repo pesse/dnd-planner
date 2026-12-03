@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { Monster } from '../../types';
-  import { modStr } from '../../domain/skills';
+  import type { Monster } from '../../schemas/types';
+  import { modStr } from '../../schemas/abilities';
   import { ABILITY_ABBR_DE, ABILITY_KEYS } from '../../schemas/abilities';
   import './monsterEditForm.css';
 

@@ -5,13 +5,13 @@
 import type { Character } from '$lib/schemas/characterSchema';
 import type { DdbSheet } from '$lib/schemas/ddbSheet';
 import { formatClassLevel, formatSpecies } from '$lib/schemas/classLevelText';
-import { displayName, type ItemIndex } from '$lib/itemLibrary';
-import { featDisplayName, matchFeatEntry, type FeatEntry } from '$lib/featsLibrary';
-import { resolveSpell, type SpellInfo } from '$lib/spellLibrary';
+import { displayName, type ItemIndex } from '$lib/libraries/itemLibrary';
+import { featDisplayName, matchFeatEntry, type FeatEntry } from '$lib/libraries/featsLibrary';
+import { resolveSpell, type SpellInfo } from '$lib/libraries/spellLibrary';
 import type { Species } from '$lib/schemas/species';
 import type { Background } from '$lib/schemas/background';
 import type { ClassProgression } from '$lib/schemas/classProgression';
-import { classDisplayName } from '$lib/classLibrary';
+import { classDisplayName } from '$lib/libraries/classLibrary';
 import { emptyCombatAdjustments } from '$lib/schemas/combatAdjustment';
 import { normName } from '$lib/utils/text';
 import { addExtra } from '../spellcasting/write';

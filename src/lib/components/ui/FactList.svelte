@@ -1,14 +1,14 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
-  import { featDisplayName, type FeatEntry } from '$lib/featsLibrary';
-  import { navigateTo } from '$lib/services/navigation';
-  import { featEntry } from '$lib/services/vaultLinks';
+  import { featDisplayName, type FeatEntry } from '$lib/libraries/featsLibrary';
+  import { navigateTo } from '$lib/app/navigation';
+  import { featEntry } from '$lib/app/vaultLinks';
   import { createHoverTip } from '$lib/utils/hoverTip.svelte';
   import { textTip } from '../textTip.svelte';
   import FeatTooltip from '../FeatTooltip.svelte';
   import Markdown from '../Markdown.svelte';
   import Modal from './Modal.svelte';
-  import type { Fact, FactGroup } from './factList';
+  import type { Fact, FactGroup } from '../../services/factList';
 
   let { title, groups, emptyText = '', children }: {
     title: string;

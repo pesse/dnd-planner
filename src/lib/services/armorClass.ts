@@ -6,7 +6,7 @@ import { ABILITY_ABBR_DE, ABILITY_KEYS, ABILITY_LABEL, ABILITY_NAMES, type Abili
 import type { ArmorClassCondition, ArmorClassEffect } from '../schemas/armorClass';
 import type { FeatureGrant } from '../schemas/grants';
 import { situationalLabelDe } from '../schemas/situationalBonus';
-import { displayName, type ItemInfo } from '../itemLibrary';
+import { displayName, type ItemInfo } from '../libraries/itemLibrary';
 import { featureIdOf } from '../utils/text';
 import { sign } from '../utils/num';
 import { adjustmentRows, type DerivationRow } from './hitPointDerivation';

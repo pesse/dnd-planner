@@ -8,8 +8,8 @@
  *   npm run test -- levelUpFeatAccess
  */
 import { describe, expect, it } from 'vitest';
-import { getClasses } from '../../src/lib/classLibrary';
-import { getFeats } from '../../src/lib/featsLibrary';
+import { getClasses } from '../../src/lib/libraries/classLibrary';
+import { getFeats } from '../../src/lib/libraries/featsLibrary';
 import { getProgressionByKey } from '../../src/lib/services/classProgression';
 import { isSpellAccessFeature } from '../../src/lib/services/declaration/casting';
 import {
@@ -23,7 +23,7 @@ import {
 import { buildDoc } from '../../src/lib/services/levelUp/doc';
 import { buildFeatureChoices } from '../../src/lib/services/levelUp/questions';
 import { computeSubclassFeatures, featToGainedFeature, subclassFeaturesForFlow } from '../../src/lib/services/levelUp/features';
-import { declaredFeatures } from '../../src/lib/services/declaredFeature';
+import { declaredFeatures } from '../../src/lib/domain/declaredFeature';
 import { noDeclaredSpells } from '../../src/lib/services/levelUp/spells';
 import type { Change } from '../../src/lib/schemas/levelUp';
 import {

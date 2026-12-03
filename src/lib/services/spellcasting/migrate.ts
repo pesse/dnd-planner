@@ -5,7 +5,7 @@
  */
 import type { CharacterSpells } from '$lib/schemas/characterSchema';
 import type { CharacterSpellcasting } from '$lib/schemas/spellcasting';
-import type { SpellInfo } from '$lib/spellLibrary';
+import type { SpellInfo } from '$lib/libraries/spellLibrary';
 import type { LooseSpell, ProjectionLookup } from './project';
 import { poolQuotas, type QuotaState, type SourceState, type SpellcastingState } from './state';
 import { SLOT_POOL } from '../resources/slots';

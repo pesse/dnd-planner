@@ -2,7 +2,7 @@
 import type { FeatureGrant } from '../schemas/grants';
 import type { SenseEffect, SenseKind, SpeedEffect, SpeedMode } from '../schemas/movement';
 import { SENSE_KINDS, SPEED_MODES } from '../schemas/movement';
-import { ftToMVal } from '../itemFormat';
+import { ftToMVal } from '../utils/units';
 import { featureIdOf } from '../utils/text';
 import { levelStep } from './resources/amount';
 import { MOVEMENT_LABELS, SENSE_LABELS } from './monsterFormat';

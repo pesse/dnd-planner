@@ -2,7 +2,7 @@
  * Stile der Blöcke neben den beiden festen Blättern: Ressourcen, Options-Pools, Ausrüstung
  * samt Geldmitteln, Merkmalslisten, Zauberlisten.
  */
-import { RULE_TEXT_PRINT_CSS } from '$lib/utils/printCss';
+import { RULE_TEXT_PRINT_CSS } from '$lib/print/printCss';
 
 export const BLOCK_CSS = `
 /* Offene Zeilen und Werte in Meisterschafts-, Pool- und Vorrat-Kästen */

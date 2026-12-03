@@ -1,9 +1,9 @@
 <script lang="ts">
   /** Zauber-Steckbrief — im Tooltip wie im Detail-Popup derselbe. */
-  import type { Spell } from '../types';
-  import { SPELL_SCHOOLS, spellLevelLabel, spellDesc, spellHigherLevel, spellComponents } from '../types';
-  import { SCHOOL_COLORS } from '../spellLibrary';
-  import { spellArtUrl } from '../libraryArt';
+  import type { Spell } from '../schemas/types';
+  import { SPELL_SCHOOLS, spellLevelLabel, spellDesc, spellHigherLevel, spellComponents } from '../schemas/types';
+  import { SCHOOL_COLORS } from '../libraries/spellLibrary';
+  import { spellArtUrl } from '../libraries/libraryArt';
   import Markdown from './Markdown.svelte';
   import ArtFrame from './ui/ArtFrame.svelte';
   import { spellAttackSummary } from '../services/spellAttackCalc';

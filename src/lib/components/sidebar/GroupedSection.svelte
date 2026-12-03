@@ -2,7 +2,7 @@
   import { untrack } from 'svelte';
   import { activeFile, vaultVersion } from '../../stores/campaign';
   import { confirmNavigation } from '../../stores/navigationGuard';
-  import { navigateTo } from '../../services/navigation';
+  import { navigateTo } from '../../app/navigation';
   import { catalogEntry } from '../../services/catalog/catalogTypes';
   import type { GroupedSection, TreeGroup, TreeLeaf } from '../../services/sidebar/groupedSections';
   import SectionHeader from './SectionHeader.svelte';

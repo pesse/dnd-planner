@@ -7,12 +7,12 @@ import type { CharacterBackground, CharacterClass, CharacterFeatureEntry, Charac
 import type { Change, FeatureRider } from '$lib/schemas/levelUp';
 import { SKILL_NAMES, type SkillName } from '$lib/schemas/vocabulary';
 import type { AbilityName } from '$lib/schemas/abilities';
-import { skillEnName } from '$lib/domain/skills';
+import { skillEnName } from '$lib/schemas/skills';
 import { totalLevel } from '$lib/schemas/classLevelText';
-import type { SpellInfo } from '$lib/spellLibrary';
+import type { SpellInfo } from '$lib/libraries/spellLibrary';
 import { choiceLabelsDe, type AnalysisChoice } from './analysis/types';
 import type { CoverageBadge } from './declarationCoverage';
-import type { DeclaredFeature } from './declaredFeature';
+import type { DeclaredFeature } from '../domain/declaredFeature';
 import {
   declaredClassFeatures, declaredFeatFeatures, declaredSpeciesFeatures, type DeclaredSlotSource,
 } from './characterFeatures';

@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest';
 import { attackCountOf, attackFootnotes, loadDeclaredAttackEffects } from '../../src/lib/services/attackEffects';
 import { ownedGrantFeatures } from '../../src/lib/services/hitPoints';
 import { buildAttackFromWeapon, computeAttackBonus, computeAttackDamage } from '../../src/lib/services/attackCalc';
-import { buildItemIndex, getAllItemsByDir, matchItem } from '../../src/lib/itemLibrary';
+import { buildItemIndex, getAllItemsByDir, matchItem } from '../../src/lib/libraries/itemLibrary';
 import { characterSchema, type CharacterInventoryEntry } from '../../src/lib/schemas/characterSchema';
 import type { WeaponProficiencies } from '../../src/lib/services/weaponProficiency';
 

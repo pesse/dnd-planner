@@ -1,9 +1,9 @@
 <script lang="ts">
   import { tick, untrack } from 'svelte';
   import { activeFile } from '../../stores/campaign';
-  import { historyScroll } from '../../utils/historyScroll';
+  import { historyScroll } from '../../editor/historyScroll';
   import type { CatalogColumn, CatalogRow, CatalogSpec } from '../../services/catalog/catalogTypes';
-  import type { FileEntry } from '../../types';
+  import type { FileEntry } from '../../schemas/types';
   import GallerySpotlight from './GallerySpotlight.svelte';
   import ThumbImg from '../ui/ThumbImg.svelte';
   import TextTooltip from '../TextTooltip.svelte';

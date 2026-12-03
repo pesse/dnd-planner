@@ -1,4 +1,4 @@
-import type { LlmConfig, LlmProvider } from '../types';
+import type { LlmConfig, LlmProvider } from '../schemas/types';
 import { ollamaChat, ollamaGenerate } from './llm/ollama';
 import {
   groqChat,

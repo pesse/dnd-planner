@@ -5,7 +5,7 @@
  * aber im ganzen Bestand leer: v2 liefert die Größe nur als Merkmalstext. Gelesen wird
  * deshalb der ENGLISCHE Text gegen das Kreaturen-Vokabular, deutsch erst beim Schreiben.
  */
-import { MONSTER_SIZES, MONSTER_SIZE_KEYS, type MonsterSize } from '$lib/types';
+import { MONSTER_SIZES, MONSTER_SIZE_KEYS, type MonsterSize } from '$lib/schemas/types';
 import { declaredChoice } from './declaredChoice';
 import { isRedacted, type DeclarableFeature } from './declarationCoverage';
 import type { AnalysisChoice } from './analysis/types';

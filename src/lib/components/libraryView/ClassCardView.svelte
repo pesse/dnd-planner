@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { ClassProgression } from '$lib/types';
+  import type { ClassProgression } from '$lib/schemas/types';
   import LibraryCardFrame from '../ui/LibraryCardFrame.svelte';
   import Markdown from '../Markdown.svelte';
   import FeatureList, { type FeatureListEntry } from '../FeatureList.svelte';

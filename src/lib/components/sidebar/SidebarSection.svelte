@@ -1,7 +1,7 @@
 <script lang="ts">
   import { activeFile, vaultVersion } from '../../stores/campaign';
   import { confirmNavigation } from '../../stores/navigationGuard';
-  import { navigateTo } from '../../services/navigation';
+  import { navigateTo } from '../../app/navigation';
   import { catalogEntry } from '../../services/catalog/catalogTypes';
   import type { LibraryEntry, LibrarySection } from '../../services/sidebar/librarySections';
   import SectionHeader from './SectionHeader.svelte';

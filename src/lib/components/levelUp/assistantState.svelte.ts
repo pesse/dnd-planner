@@ -12,10 +12,10 @@ import { totalLevel } from '$lib/schemas/classLevelText';
 import type { Trait } from '$lib/schemas/species';
 import { hitPointChanges } from '$lib/services/levelUp/hitPoints';
 import { loadBaseClasses } from '$lib/services/wizard/originCatalog';
-import type { ClassProgression } from '$lib/types';
-import { blankSpell, getSpellLibrary, createSpellInline } from '$lib/spellLibrary';
+import type { ClassProgression } from '$lib/schemas/types';
+import { blankSpell, getSpellLibrary, createSpellInline } from '$lib/libraries/spellLibrary';
 import { type Change, type LevelUpQuestion, type LevelUpChangeSet } from '$lib/schemas/levelUp';
-import { FEAT_CATEGORY_DE, searchFeats, featDesc, featDisplayName, type FeatEntry } from '$lib/featsLibrary';
+import { FEAT_CATEGORY_DE, searchFeats, featDesc, featDisplayName, type FeatEntry } from '$lib/libraries/featsLibrary';
 import type { FeatCategory } from '$lib/schemas/vocabulary';
 import { FIGHTING_STYLE_CATEGORY, featCategoryOptions, pickableFeats, type FightingStyleOption } from '$lib/services/fightingStyle';
 import { featPrereqMet, type FeatPrereqContext } from '$lib/services/featPrerequisites';
@@ -23,7 +23,7 @@ import { slotTotal, type CategorySlot } from '$lib/services/levelUp/featUnlocks'
 import { type Character } from '$lib/schemas/characterSchema';
 import { type AbilityKey } from '$lib/schemas/abilities';
 import { cappedScore } from '$lib/services/declaration/abilityIncrease';
-import { SPELL_SCHOOLS } from '$lib/types';
+import { SPELL_SCHOOLS } from '$lib/schemas/types';
 
 export const SCHOOL_KEYS = Object.keys(SPELL_SCHOOLS);
 

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { activeFile } from '../stores/campaign';
-  import { renameFile, renameStartValue } from '../services/renameFile';
+  import { renameFile, renameStartValue } from '../app/renameFile';
 
   let { label, titleClass = '', renamable = false, onrename }: {
     label: string;

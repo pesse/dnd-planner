@@ -7,7 +7,7 @@
  */
 import { describe, it, expect } from 'vitest';
 import { upgradeLegacyMonster } from '../../src/lib/schemas/monsterLegacy';
-import { parseMonster } from '../../src/lib/utils/schemaValidation';
+import { parseMonster } from '../../src/lib/schemas/schemaValidation';
 import type { Monster } from '../../src/lib/schemas/monster';
 
 /** Nach `vault/monsters/tiere/katze.json`: metrische Bewegung, deutsche Fertigkeiten, HG „0". */

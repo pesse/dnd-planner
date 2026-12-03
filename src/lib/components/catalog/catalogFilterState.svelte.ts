@@ -1,6 +1,6 @@
 /** Facetten, Suche und Sortierung einer Tabelle: aus dem Verlauf, sonst die zuletzt benutzten des Katalogs. */
 import { onMount, untrack } from 'svelte';
-import { arrivalReader, registerViewState } from '../../services/viewState';
+import { arrivalReader, registerViewState } from '../../app/viewState';
 import { CATALOGS } from '../../services/catalog/catalogs';
 import type { CatalogFilters, CatalogKind, CatalogLayout } from '../../services/catalog/catalogTypes';
 

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { derived } from 'svelte/store';
   import { activeFile, fileContent, replaceContent } from '../stores/campaign';
-  import { validateTemplate, fixTemplate } from '../utils/templateValidation';
+  import { validateTemplate, fixTemplate } from '../schemas/templateValidation';
 
   const validation = derived([activeFile, fileContent], ([$activeFile, $fileContent]) =>
     validateTemplate($activeFile?.type, $fileContent)

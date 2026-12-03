@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { Monster } from '../../types';
-  import { ftToM } from '../../itemFormat';
+  import type { Monster } from '../../schemas/types';
+  import { ftToM } from '../../utils/units';
   import './monsterEditForm.css';
 
   let { monster, onchange }: { monster: Monster; onchange: () => void } = $props();

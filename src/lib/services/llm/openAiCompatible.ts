@@ -2,7 +2,7 @@
  * Groq und QualityMinds: identische Technik (OpenAI `/chat/completions`), getrennte
  * Identität — eigene Base-URL, eigener Keychain-Slot, eigenes UI-Label.
  */
-import type { LlmConfig } from '../../types';
+import type { LlmConfig } from '../../schemas/types';
 import { TASK_TEMPERATURE } from '../vaultTools';
 import type { ChatMessage } from '../vaultTools';
 import { stripJsonFence } from '../jsonFence';

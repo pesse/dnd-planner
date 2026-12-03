@@ -1,11 +1,11 @@
 <script lang="ts">
-  import type { Spell } from '$lib/types';
-  import { SPELL_SCHOOLS } from '$lib/types';
-  import { prepareSpellPrint } from '$lib/utils/printSpell';
-  import { printHtmlDocument } from '$lib/utils/printFrame';
-  import { SCHOOL_COLORS } from '$lib/spellLibrary';
+  import type { Spell } from '$lib/schemas/types';
+  import { SPELL_SCHOOLS } from '$lib/schemas/types';
+  import { prepareSpellPrint } from '$lib/print/printSpell';
+  import { printHtmlDocument } from '$lib/print/printFrame';
+  import { SCHOOL_COLORS } from '$lib/libraries/spellLibrary';
   import SpellCardView from './libraryView/SpellCardView.svelte';
-  import { parseSpell as _parseSpell, jsonParser } from '$lib/utils/schemaValidation';
+  import { parseSpell as _parseSpell, jsonParser } from '$lib/schemas/schemaValidation';
   import SpellEditForm from './SpellEditForm.svelte';
   import EditorPanel from './EditorPanel.svelte';
   import CardParseError from './ui/CardParseError.svelte';

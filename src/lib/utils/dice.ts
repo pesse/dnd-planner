@@ -65,3 +65,11 @@ export function throwPool(pool: DicePool, random: () => number = Math.random): {
   const dice = pool.dice.flatMap((d) => throwDice({ ...d, bonus: 0 }, random).rolls.map((value) => ({ sides: d.sides, value })));
   return { dice, total: Math.max(0, dice.reduce((s, d) => s + d.value, pool.bonus)) };
 }
+
+/**
+ * `1d8+2` → `1W8+2`. Die Wurfanzahl muss Teil des Musters sein: zwischen Ziffer und `d` steht
+ * keine Wortgrenze, ein `\bd`-Muster trifft nur das alleinstehende `d8`.
+ */
+export function formatDamageDice(dice: string): string {
+  return dice.replace(/\b(\d*)[dD](\d+)\b/g, (_, count, faces) => `${count}W${faces}`);
+}

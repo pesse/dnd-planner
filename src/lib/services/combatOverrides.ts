@@ -4,8 +4,8 @@
  */
 import { COMBAT_STATS, type CombatAdjustments, type CombatStat } from '../schemas/combatAdjustment';
 import type { Character } from '../schemas/characterSchema';
-import { displayName, matchItem, type ItemIndex } from '../itemLibrary';
-import { mToFt } from '../itemFormat';
+import { displayName, matchItem, type ItemIndex } from '../libraries/itemLibrary';
+import { mToFt } from '../utils/units';
 import { sign } from '../utils/num';
 import type { CombatFallbacks } from './combatFallbacks';
 import { idleItemsIn } from './wornItems';

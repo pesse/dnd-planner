@@ -1,10 +1,10 @@
 <script lang="ts">
   /** Persönliches: Alter, Gesinnung, Größe, Äußeres — die deutschen Bogen-Felder plus `presentation`. */
-  import { CHARACTER_ALIGNMENTS_DE, SIZE_CATEGORIES_DE } from '../../types';
+  import { CHARACTER_ALIGNMENTS_DE, SIZE_CATEGORIES_DE } from '../../schemas/types';
   import { withCurrent } from '../../services/characterFormFields';
   import { diffMark, type DiffDir } from '../../utils/diffHighlight';
   import { PRESENTATIONS, type PersonalData, type Presentation } from '../../schemas/characterSchema';
-  import { PRESENTATION_LABEL } from '../../domain/presentation';
+  import { PRESENTATION_LABEL } from '../../schemas/presentation';
   import './form.css';
 
   let { personal, savedPersonal, presentation = $bindable(), savedPresentation, dirOf }: {

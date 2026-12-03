@@ -40,7 +40,7 @@
   import { resourceGrantSchema } from '$lib/schemas/resource';
   import { isEmptyFeatureGrant } from '$lib/services/declaration/grants';
   import { castingChips, resourceChips } from '$lib/services/declarationSummary';
-  import { confirmAction } from '$lib/stores/confirmDialog';
+  import { confirmAction } from '$lib/platform/confirmDialog';
   import SchemaField from './schemaForm/SchemaField.svelte';
   import SummaryChips from './ui/SummaryChips.svelte';
   import FeatureChoiceEditForm, { DEFAULT_CHOICE_KIND, newChoice, type DeclarationCarrier } from './FeatureChoiceEditForm.svelte';

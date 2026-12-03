@@ -1,14 +1,14 @@
 <script lang="ts">
   import { activeCampaign } from '../stores/campaign';
-  import type { Encounter } from '../types';
+  import type { Encounter } from '../schemas/types';
   import MonsterMiniCard from './MonsterMiniCard.svelte';
   import EncounterHeader from './encounter/EncounterHeader.svelte';
   import EncounterMonsterSection from './encounter/EncounterMonsterSection.svelte';
   import ParseError from './ui/ParseError.svelte';
   import RichTextEditor from './RichTextEditor.svelte';
-  import { printEncounter } from '../services/encounterPrint';
+  import { printEncounter } from '../print/encounterPrint';
   import { loadEncounterMonsters } from '../stores/context';
-  import { parseEncounter, jsonParser } from '../utils/schemaValidation';
+  import { parseEncounter, jsonParser } from '../schemas/schemaValidation';
   import { createCardEditor } from '../editor/cardEditor.svelte';
   import './encounter/encounterCard.css';
 

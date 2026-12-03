@@ -28,7 +28,7 @@
 import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { migrateMonsterLegacy } from '$lib/schemas/monster';
-import { parseMonster } from '$lib/utils/schemaValidation';
+import { parseMonster } from '$lib/schemas/schemaValidation';
 import type { Monster } from '$lib/schemas/monster';
 import {
   applyGermanText,

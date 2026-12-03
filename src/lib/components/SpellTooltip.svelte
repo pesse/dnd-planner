@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { Spell } from '../types';
-  import { SCHOOL_COLORS } from '../spellLibrary';
+  import type { Spell } from '../schemas/types';
+  import { SCHOOL_COLORS } from '../libraries/spellLibrary';
   import SpellDetail from './SpellDetail.svelte';
   import { tipWheel } from '../utils/tipWheel';
 

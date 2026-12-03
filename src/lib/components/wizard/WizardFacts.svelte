@@ -2,7 +2,7 @@
   import type { Character } from '../../schemas/characterSchema';
   import { previewFacts } from '../../services/wizard/previewFacts';
   import FactList from '../ui/FactList.svelte';
-  import type { FactGroup } from '../ui/factList';
+  import type { FactGroup } from '../../services/factList';
 
   let { character }: { character: Character | null } = $props();
 

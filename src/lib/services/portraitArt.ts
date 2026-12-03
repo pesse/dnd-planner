@@ -1,6 +1,6 @@
 /** Die Stimmungsbilder aus `vault/art/`, die zu einem Charakter passen — als Portrait-Vorlage. */
 import { PRESENTATIONS, type Character, type Presentation } from '$lib/schemas/characterSchema';
-import { artUrl } from '$lib/artUrl';
+import { artUrl } from '$lib/libraries/artUrl';
 import { artExists, slugOf } from './wizard/originArt';
 
 export type PortraitArtSource = Pick<Character, 'classes' | 'species' | 'backgroundRef'> & {

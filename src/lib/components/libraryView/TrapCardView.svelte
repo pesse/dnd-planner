@@ -2,8 +2,8 @@
   import { TRAP_SEVERITIES, type Trap } from '$lib/schemas/trap';
   import { sourceLabel } from '$lib/services/sourceRegistry';
   import { checkDe, damageDe, saveDe } from '$lib/services/trapFormat';
-  import { availableArt } from '$lib/artUrl';
-  import { trapArtUrl } from '$lib/libraryArt';
+  import { availableArt } from '$lib/libraries/artUrl';
+  import { trapArtUrl } from '$lib/libraries/libraryArt';
   import CardArt from '../ui/CardArt.svelte';
   import LibraryCardFrame from '../ui/LibraryCardFrame.svelte';
   import Markdown from '../Markdown.svelte';

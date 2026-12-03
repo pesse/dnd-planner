@@ -7,8 +7,8 @@ import { featSchema, type Feat } from '$lib/schemas/feat';
 import { itemKeyOf, itemSchema, type Item } from '$lib/schemas/item';
 import type { DdbFeature, DdbItem, DdbItemDetail } from '$lib/schemas/ddbSheet';
 import { isImportSource, type SourceKey } from '$lib/schemas/source';
-import { FEATS_PATH } from '$lib/featsLibrary';
-import { ITEMS_PATH } from '$lib/itemLibrary';
+import { FEATS_PATH } from '$lib/libraries/featsLibrary';
+import { ITEMS_PATH } from '$lib/libraries/itemLibrary';
 import { slugAscii } from '$lib/utils/text';
 
 const ARMOR_CATEGORIES: Record<number, string> = { 1: 'Light', 2: 'Medium', 3: 'Heavy', 4: 'Shield' };

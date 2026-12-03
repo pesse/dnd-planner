@@ -1,10 +1,10 @@
 /** Zauber-Tabelle in zwei Ansichten über dieselben Zeilen: nach Schule (Vault-Ordner) und nach Grad. */
-import { SPELLS_PATH } from '../../spellLibrary';
-import { spellArtUrl } from '../../libraryArt';
-import { SPELL_CLASS_LABELS, spellComponents, type Spell } from '../../types';
-import { parseSpell } from '../../utils/schemaValidation';
-import { listSubdirs, scanJsonFolder } from '../library/createLibrary';
-import { memoOnce } from '../library/memo';
+import { SPELLS_PATH } from '../../libraries/spellLibrary';
+import { spellArtUrl } from '../../libraries/libraryArt';
+import { SPELL_CLASS_LABELS, spellComponents, type Spell } from '../../schemas/types';
+import { parseSpell } from '../../schemas/schemaValidation';
+import { listSubdirs, scanJsonFolder } from '../../platform/createLibrary';
+import { memoOnce } from '../../platform/memo';
 import {
   levelBadgeText, levelGroupLabel, levelLabel, schoolDirColor, schoolDirLabel, spellBadgeColor,
 } from '../spellBadge';

@@ -3,9 +3,9 @@
  * Kein Store-Zugriff — eingetragen werden die Ergebnisse in `stores/context.ts`.
  */
 import { invoke } from '@tauri-apps/api/core';
-import type { Monster } from '../types';
-import { normalizeMonster, normalizeCharacter, parseMonster } from '../utils/schemaValidation';
-import { getMonsterLibrary, invalidateMonsterLibrary } from '../monsterLibrary';
+import type { Monster } from '../schemas/types';
+import { normalizeMonster, normalizeCharacter, parseMonster } from '../schemas/schemaValidation';
+import { getMonsterLibrary, invalidateMonsterLibrary } from '../libraries/monsterLibrary';
 import { characterMinimum } from './characterContext';
 import type {
   ActSummaryEntry,

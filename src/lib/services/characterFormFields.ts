@@ -3,7 +3,7 @@
  * Rein und total — `CharacterFormPatch` deckt jedes Feld ab, das das Formular besitzt,
  * ein neues Schema-Feld ist damit ein Compile-Fehler statt einer stillen Lücke.
  */
-import { SKILL_DEFS } from '../domain/skills';
+import { SKILL_DEFS } from '../schemas/skills';
 import type { AbilityFlags, AbilityScores } from '../schemas/abilities';
 import { formatClassLevel, totalLevel } from '../schemas/classLevelText';
 import { effectiveProficiencyBonus } from './classProgression';

@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { holdsPoundWeight, libraryWeightKg, totalWeightKg } from '../../src/lib/utils/inventoryWeight';
 import { inventoryWeightFix, type LegacyLinkLibraries, type LegacyLinkTarget } from '../../src/lib/services/characterLegacyLinks';
-import { buildItemIndex, type ItemInfo } from '../../src/lib/itemLibrary';
+import { buildItemIndex, type ItemInfo } from '../../src/lib/libraries/itemLibrary';
 import type { Character } from '../../src/lib/schemas/characterSchema';
 
 type Line = Character['inventory'][number];

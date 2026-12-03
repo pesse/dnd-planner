@@ -6,10 +6,10 @@
 import { invoke } from '@tauri-apps/api/core';
 import { type Character, type PersonalData } from '../schemas/characterSchema';
 import { formatSpecies, formatClassLevel, totalLevel } from '../schemas/classLevelText';
-import { normalizeCharacter } from '../utils/schemaValidation';
+import { normalizeCharacter } from '../schemas/schemaValidation';
 import { sign } from '../utils/num';
 import { effectiveProficiencyBonus } from './classProgression';
-import { SKILL_DEFS } from '../domain/skills';
+import { SKILL_DEFS } from '../schemas/skills';
 import { characterSummary, type SummarySectionId, type SummaryValue } from './characterSummary';
 import {
   resolveCharacterFeatures,

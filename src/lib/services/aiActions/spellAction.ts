@@ -2,10 +2,10 @@
  * KI-Aktionen für Zauber (Anlage / Überarbeitung) als `EntityActionSpec`.
  * Workflow + Boilerplate stecken in factory.ts; hier nur Schema + Prosa.
  */
-import type { Spell } from '../../types';
+import type { Spell } from '../../schemas/types';
 import { spellSchema } from '../../schemas/spell';
 import { toLlmJsonSchema } from '../../schemas/llmJson';
-import { parseSpell } from '../../utils/schemaValidation';
+import { parseSpell } from '../../schemas/schemaValidation';
 import { buildCreateAction, buildEditAction, type CreateActionOptions } from './factory';
 import type { EntityActionSpec } from './spec';
 

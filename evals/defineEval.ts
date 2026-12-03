@@ -4,7 +4,7 @@
  * Prompt-Stand, verglichen wird über `--title` und das Nebeneinanderlegen der Reports.
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import type { LlmConfig } from '../src/lib/types';
+import type { LlmConfig } from '../src/lib/schemas/types';
 import type { AiAction } from '../src/lib/services/aiActions/types';
 import { coreAssertions, printStepReport, runEval, type Assertion, type EvalStep, type StepReport } from './harness';
 import { installCapture, writeEvalReport, type EvalReport } from './report';

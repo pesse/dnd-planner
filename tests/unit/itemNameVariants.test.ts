@@ -2,8 +2,8 @@
  *   npm run test -- itemNameVariants
  */
 import { describe, expect, it } from 'vitest';
-import { buildNameIndex } from '../../src/lib/services/library/nameIndex';
-import { itemNameVariants } from '../../src/lib/itemLibrary';
+import { buildNameIndex } from '../../src/lib/platform/nameIndex';
+import { itemNameVariants } from '../../src/lib/libraries/itemLibrary';
 
 describe('Schreibvarianten im Item-Index', () => {
   it('kennt Preissuffix, Komma-Umstellung und Rüstungskurzform', () => {

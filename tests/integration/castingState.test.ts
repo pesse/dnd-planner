@@ -11,7 +11,7 @@ import { sharedSlots } from '../../src/lib/services/resources/project';
 import { resolveResources } from '../../src/lib/services/resources/resolve';
 import { resolveCasting, type CastingCharacter } from '../../src/lib/services/spellcasting/resolve';
 import { openPicks, spellcastingState, type SourceState, type SpellcastingState } from '../../src/lib/services/spellcasting/state';
-import { getSpellLibrary, resolveSpell } from '../../src/lib/spellLibrary';
+import { getSpellLibrary, resolveSpell } from '../../src/lib/libraries/spellLibrary';
 
 interface ExampleFile {
   exampleCharacters: { spellcasting: unknown }[];

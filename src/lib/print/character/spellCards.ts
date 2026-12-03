@@ -4,9 +4,9 @@
  */
 import type { GroupedSpellcasting } from '$lib/services/spellcasting/grouped';
 import type { ProjectionLookup } from '$lib/services/spellcasting/project';
-import { loadSpellByPath } from '$lib/spellLibrary';
-import type { Spell } from '$lib/types';
-import { spellCardPages } from '$lib/utils/printSpell';
+import { loadSpellByPath } from '$lib/libraries/spellLibrary';
+import type { Spell } from '$lib/schemas/types';
+import { spellCardPages } from '$lib/print/printSpell';
 import { CARDS_PAGE_CLASS } from './css/cards';
 
 /** Jeder Zauber des Bogens einmal, in derselben Ordnung wie die Liste: erst Grad, dann Name. */

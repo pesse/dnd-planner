@@ -1,8 +1,8 @@
 <script lang="ts">
   import type { Rule } from '$lib/schemas/rule';
-  import { parseRule } from '$lib/utils/schemaValidation';
+  import { parseRule } from '$lib/schemas/schemaValidation';
   import { createLibraryCardEditor } from '$lib/editor/libraryCard';
-  import { invalidateRulesCache } from '$lib/rulesLibrary';
+  import { invalidateRulesCache } from '$lib/libraries/rulesLibrary';
   import RuleEditForm from './RuleEditForm.svelte';
   import EditorPanel from './EditorPanel.svelte';
   import CardParseError from './ui/CardParseError.svelte';

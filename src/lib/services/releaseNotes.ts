@@ -1,5 +1,5 @@
 // Release-Notes aller übersprungenen Versionen für den Update-Dialog; latest.json trägt nur die des neuesten Releases.
-import { httpFetch } from './httpFetch';
+import { httpFetch } from '../platform/httpFetch';
 
 const RELEASES_URL = 'https://api.github.com/repos/pesse/dnd-planner/releases';
 

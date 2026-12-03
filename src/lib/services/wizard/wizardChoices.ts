@@ -18,7 +18,7 @@ import { declaredGrantRiders } from '../declaration/grants';
 import { characterPropertyChoices } from '../characterProperties';
 import type { AnalysisChoice } from '../analysis/types';
 import type { DeclaredAnswer } from '../declaredChoice';
-import type { DeclaredFeature } from '../declaredFeature';
+import type { DeclaredFeature } from '../../domain/declaredFeature';
 import type { FeatureRider } from '$lib/schemas/levelUp';
 
 /**

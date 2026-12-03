@@ -7,7 +7,7 @@
  * Transport über den echten Produktionspfad (`runAiAction`); mitgeschnitten werden Latenz,
  * Server-Zeit, Tokens und der echte Request/Response (siehe report.ts).
  */
-import type { LlmConfig } from '../src/lib/types';
+import type { LlmConfig } from '../src/lib/schemas/types';
 import type { AiAction } from '../src/lib/services/aiActions/types';
 import { runAiAction } from '../src/lib/services/aiActions/runner';
 import { captureRun, type CapturedCall } from './report';

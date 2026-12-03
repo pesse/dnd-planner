@@ -1,4 +1,4 @@
-import { promptDialog } from './promptDialog';
+import { promptDialog } from '../platform/promptDialog';
 
 /**
  * Schützt vor Datenverlust: die aktive Karte registriert ihren Guard, `confirmNavigation`

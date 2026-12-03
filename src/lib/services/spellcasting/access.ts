@@ -6,7 +6,7 @@
 import { ABILITY_LABEL, ABILITY_LABEL_BY_NAME, abilityKeyOf, type AbilityKey, type AbilityName } from '$lib/schemas/abilities';
 import type { AbilityBinding, CastingGrant } from '$lib/schemas/casting';
 import { SPELL_SCHOOLS, type SpellSchool } from '$lib/schemas/vocabulary';
-import { resolveClass } from '$lib/spellLibrary';
+import { resolveClass } from '$lib/libraries/spellLibrary';
 import { CLASS_NAME_DE_BY_SLUG } from '../classProgression';
 import { castingSourceOf } from './resolve';
 import { NO_ANSWERS } from '../declaration/carriers';

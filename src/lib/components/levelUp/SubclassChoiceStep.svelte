@@ -1,7 +1,7 @@
 <script lang="ts">
   import './levelUp.css';
   import type { LevelUpAssistantUi } from './assistantState.svelte';
-  import { artUrl } from '$lib/artUrl';
+  import { artUrl } from '$lib/libraries/artUrl';
   import { subclassArtNames } from '../../services/levelUp/subclassArt';
   import ChoiceGroup from '../wizard/ChoiceGroup.svelte';
   import ChoiceOption from '../wizard/ChoiceOption.svelte';

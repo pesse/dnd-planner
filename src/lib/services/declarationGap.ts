@@ -5,7 +5,7 @@
  * Vorbild ist `DeclaredSpells.unreadable`: laut melden statt still verlieren.
  */
 import type { DeclarableFeature } from './declarationCoverage';
-import { ownsSheetLine } from './declaredFeature';
+import { ownsSheetLine } from '../domain/declaredFeature';
 
 export type DeclarationGapKind = 'spells' | 'resource' | 'ability' | 'choice';
 

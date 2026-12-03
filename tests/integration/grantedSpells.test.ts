@@ -8,7 +8,7 @@
  *   npm run test -- grantedSpells
  */
 import { describe, expect, it } from 'vitest';
-import { getClasses } from '../../src/lib/classLibrary';
+import { getClasses } from '../../src/lib/libraries/classLibrary';
 import { getProgressionByKey } from '../../src/lib/services/classProgression';
 import type { ClassFeature } from '../../src/lib/schemas/classProgression';
 import {
@@ -20,7 +20,7 @@ import {
   withoutSpellGrantFeatures,
 } from '../../src/lib/services/grantedSpells';
 import { resolveDeclaredSpells } from '../../src/lib/services/levelUp/spells';
-import { getSpellLibrary } from '../../src/lib/spellLibrary';
+import { getSpellLibrary } from '../../src/lib/libraries/spellLibrary';
 import {
   CIRCLE_OF_LAND_KEY,
   EXPECTED_CIRCLE_SPELLS,

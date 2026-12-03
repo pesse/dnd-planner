@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { ClassProgression } from '$lib/types';
-  import { parseClass } from '$lib/utils/schemaValidation';
+  import type { ClassProgression } from '$lib/schemas/types';
+  import { parseClass } from '$lib/schemas/schemaValidation';
   import ClassEditForm from './ClassEditForm.svelte';
   import EditorPanel from './EditorPanel.svelte';
   import CardParseError from './ui/CardParseError.svelte';
@@ -13,7 +13,7 @@
   import { translateRule } from '$lib/services/aiActions/translateAction';
   import type { RuleTranslation } from '$lib/schemas/translation';
   import { createLibraryCardEditor } from '$lib/editor/libraryCard';
-  import { invalidateClassCache } from '$lib/classLibrary';
+  import { invalidateClassCache } from '$lib/libraries/classLibrary';
   import { declarationCoverage, coverageBadge } from '$lib/services/declarationCoverage';
   import DeclarationBadge from './DeclarationBadge.svelte';
 

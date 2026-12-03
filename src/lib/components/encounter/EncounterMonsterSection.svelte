@@ -4,8 +4,8 @@
    * Katalog-Picker wie im Cockpit. Gespeichert wird nur der Slug.
    */
   import type { Encounter } from '../../schemas/encounter';
-  import type { Monster } from '../../types';
-  import { getMonsterLibrary } from '../../monsterLibrary';
+  import type { Monster } from '../../schemas/types';
+  import { getMonsterLibrary } from '../../libraries/monsterLibrary';
   import { readScopeMonsters } from '../../services/contextLoad';
   import { scopeMonsterRows } from '../../services/catalog/monsterCatalog';
   import type { CatalogRow } from '../../services/catalog/catalogTypes';

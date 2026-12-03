@@ -5,7 +5,7 @@ import { adjustHp, campaignDirOf, concentrationDc, encounterKeyOf, encounterPath
 import { shortName } from '../../src/lib/services/battleMap/tokenSources';
 import { toPlayerState } from '../../src/lib/services/battleMap/playerState';
 import { asMapTemplate, isMapTemplatePath } from '../../src/lib/services/battleMap/mapTemplates';
-import { ruleIconUrl } from '../../src/lib/conditionIcon';
+import { ruleIconUrl } from '../../src/lib/libraries/conditionIcon';
 import { advanceTurn, initiativeOrder, startCombat } from '../../src/lib/services/battleMap/initiative';
 import { encounterXp, scopeDirOf, totalCount, withEntryCount, withMonsterCount, withRestored } from '../../src/lib/services/battleMap/encounterEdit';
 import { missingMonsters } from '../../src/lib/services/battleMap/tokenSources';

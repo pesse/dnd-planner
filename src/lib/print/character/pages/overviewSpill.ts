@@ -3,7 +3,7 @@
  * die nächste Seite, vor „Persönliches" & Co. Der Angriffskasten bleibt so immer auf Blatt 1 und
  * behält nur die Schreiblinien, die ganz hineinpassen.
  */
-import { esc } from '../html';
+import { esc } from '../../../utils/html';
 
 /** Auffangseite, falls keine Folgeseite gewählt ist; bleibt sonst verborgen. */
 export const spillPage = (name: string): string =>

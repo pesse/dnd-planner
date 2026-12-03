@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { rateLimitWaits } from '../stores/rateLimit';
+  import { rateLimitWaits } from '../platform/rateLimit';
 </script>
 
 {#if $rateLimitWaits.length > 0}

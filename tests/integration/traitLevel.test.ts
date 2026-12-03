@@ -5,7 +5,7 @@
  *   npm run test -- traitLevel
  */
 import { describe, expect, it } from 'vitest';
-import { getSpeciesByKey, getSpeciesList } from '../../src/lib/speciesLibrary';
+import { getSpeciesByKey, getSpeciesList } from '../../src/lib/libraries/speciesLibrary';
 import { traitsBetween, traitsUpTo } from '../../src/lib/services/traitLevel';
 import { resolveSpeciesTraits } from '../../src/lib/services/characterFeatures';
 import { speciesNoteFeatures } from '../../src/lib/services/levelUp/features';

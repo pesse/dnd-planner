@@ -8,7 +8,7 @@
  *   npm run test -- sheetValueTraits
  */
 import { describe, expect, it } from 'vitest';
-import { getSpeciesByKey, getSpeciesList } from '../../src/lib/speciesLibrary';
+import { getSpeciesByKey, getSpeciesList } from '../../src/lib/libraries/speciesLibrary';
 import type { Trait } from '../../src/lib/schemas/species';
 import { isEmptyProficiencyGrant } from '../../src/lib/schemas/grants';
 import { isSheetValueTrait, withoutSheetValueTraits } from '../../src/lib/services/sheetValueTraits';

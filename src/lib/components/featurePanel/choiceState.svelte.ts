@@ -10,8 +10,8 @@ import {
 import { changesWouldAlter, type ApplyContext } from '$lib/services/applyChanges';
 import type { CoverageBadge } from '$lib/services/declarationCoverage';
 import type { LedgerRow } from '$lib/services/featureLedger';
-import { getSpellLibrary, type SpellInfo } from '$lib/spellLibrary';
-import { getItemsByDir } from '$lib/itemLibrary';
+import { getSpellLibrary, type SpellInfo } from '$lib/libraries/spellLibrary';
+import { getItemsByDir } from '$lib/libraries/itemLibrary';
 import type { ToolItem } from '$lib/services/declaration/toolProficiency';
 import { classifyChange, type DiffDir } from '$lib/utils/diffHighlight';
 

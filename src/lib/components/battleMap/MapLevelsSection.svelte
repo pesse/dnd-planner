@@ -2,7 +2,7 @@
   /** Stockwerke anlegen, benennen, ausrichten und löschen; Bild, Nebel und Licht der gewählten Ebene stehen im Abschnitt „Karte". */
   import type { MapEditor } from '../../services/battleMap/mapEditor.svelte';
   import { BASE_LEVEL, levelStack, tokensOn } from '../../services/battleMap/levels';
-  import { confirmAction } from '../../stores/confirmDialog';
+  import { confirmAction } from '../../platform/confirmDialog';
   import PanelSection from './PanelSection.svelte';
 
   let { editor }: { editor: MapEditor } = $props();

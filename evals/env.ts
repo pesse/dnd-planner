@@ -6,7 +6,7 @@
  * Titel-Label und Beschreibung des Reports. Damit besteht eine neue Eval-Strecke
  * nur noch aus Fällen + Assertions (siehe defineEval.ts).
  */
-import type { LlmConfig } from '../src/lib/types';
+import type { LlmConfig } from '../src/lib/schemas/types';
 
 export interface EvalEnv {
   /** Ohne API-Key/Modell wird jede Eval-Suite übersprungen (kein CI-Bruch). */

@@ -3,7 +3,7 @@
 Test-Strecke, um die **Antwort-Qualität** der KI-Actions zu messen und Prompts zu
 optimieren, ohne dass die Qualität sinkt. Läuft headless (ohne Tauri) über den
 **echten Produktionspfad** (z.B. `createSpellAction` samt Tools); außerhalb
-von Tauri fällt der HTTP-Transport via `src/lib/services/httpFetch.ts` auf das globale
+von Tauri fällt der HTTP-Transport via `src/lib/platform/httpFetch.ts` auf das globale
 `fetch` zurück.
 
 Ein Lauf wertet immer die **echten Action-Prompts** aus und schreibt **einen Report**.
@@ -144,7 +144,7 @@ Eine Datei `evals/<name>.eval.test.ts` anlegen — mehr braucht es nicht. Fälle
 `{ label, action, input, core, soft }`; die Assertion-Objekte sind **Label → Prüfung**:
 
 ```ts
-import type { Item } from '../src/lib/types';
+import type { Item } from '../src/lib/schemas/types';
 import { createItemAction } from '../src/lib/services/aiActions/itemAction';
 import { defineEval } from './defineEval';
 import { mentions, minChars, nonEmpty } from './checks';

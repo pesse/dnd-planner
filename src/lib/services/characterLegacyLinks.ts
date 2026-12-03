@@ -4,10 +4,10 @@
  * Bibliothek nicht heran. `apply` mutiert die Formular-Objekte in place; den UI-Nachlauf
  * (Anzeige-Spiegel, offene Picker) macht der Aufrufer.
  */
-import { classDisplayName, type ClassInfo } from '$lib/classLibrary';
-import { speciesDisplayName, type SpeciesInfo } from '$lib/speciesLibrary';
-import { backgroundDisplayName, type BackgroundInfo } from '$lib/backgroundsLibrary';
-import { displayName, matchItem, matchWeaponName, type ItemIndex } from '$lib/itemLibrary';
+import { classDisplayName, type ClassInfo } from '$lib/libraries/classLibrary';
+import { speciesDisplayName, type SpeciesInfo } from '$lib/libraries/speciesLibrary';
+import { backgroundDisplayName, type BackgroundInfo } from '$lib/libraries/backgroundsLibrary';
+import { displayName, matchItem, matchWeaponName, type ItemIndex } from '$lib/libraries/itemLibrary';
 import { parseClassLevelText, cleanClassName } from '$lib/schemas/classLevelText';
 import { normName } from '$lib/utils/text';
 import { holdsPoundWeight, libraryWeightKg } from '$lib/utils/inventoryWeight';
@@ -21,7 +21,7 @@ import { buildAttackFromWeapon, type WeaponAttackContext } from './attackCalc';
 import { staleMagicBonus } from './attackEffects';
 import type { LoadedSpellcasting } from './spellcasting/project';
 import { buildAttackFromSpell, spellAttackOptions } from './spellAttacks';
-import type { SpellIndex } from '$lib/spellLibrary';
+import type { SpellIndex } from '$lib/libraries/spellLibrary';
 import {
   applyFlatSpellPlan,
   hasFlatSpellContent,

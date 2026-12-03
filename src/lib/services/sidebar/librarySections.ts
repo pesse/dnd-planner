@@ -3,10 +3,10 @@
  * Sektion vollständig; das Auf-/Zuklappen, Öffnen und Löschen liegt in
  * `SidebarSection.svelte`.
  */
-import { getClassTree, classDisplayName } from '../../classLibrary';
-import { getSpeciesList, speciesDisplayName } from '../../speciesLibrary';
-import { getBackgroundsList, backgroundDisplayName } from '../../backgroundsLibrary';
-import type { FileEntry } from '../../types';
+import { getClassTree, classDisplayName } from '../../libraries/classLibrary';
+import { getSpeciesList, speciesDisplayName } from '../../libraries/speciesLibrary';
+import { getBackgroundsList, backgroundDisplayName } from '../../libraries/backgroundsLibrary';
+import type { FileEntry } from '../../schemas/types';
 import type { CreateKind } from './createSpecs';
 import type { CatalogKind } from '../catalog/catalogTypes';
 

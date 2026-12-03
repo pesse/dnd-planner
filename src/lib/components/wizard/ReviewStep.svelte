@@ -7,7 +7,7 @@
   import { choiceLabelsDe } from '../../services/analysis/types';
   import { loadSheetSpellcasting, type SheetSpellcasting } from '../../services/spellcasting/project';
   import type { Character } from '../../schemas/characterSchema';
-  import type { FeatureSource } from '../../services/declaredFeature';
+  import type { FeatureSource } from '../../domain/declaredFeature';
   import FeatureList, { type FeatureListEntry } from '../FeatureList.svelte';
 
   let { w, createError }: { w: CharacterWizard; createError: string } = $props();

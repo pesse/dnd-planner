@@ -1,5 +1,5 @@
 /** Alles, was der Bogen aus einem Charakter herleitet: einmal gerechnet für Bogenseite, Karten-Popup und Tisch-Block. */
-import { matchItem } from '../itemLibrary';
+import { matchItem } from '../libraries/itemLibrary';
 import { coversWeapon, weaponNameSet } from './weaponProficiency';
 import { createFormCasting } from './characterFormCasting.svelte';
 import { createCharacterAbilities } from './characterAbilities.svelte';
@@ -20,7 +20,7 @@ import { wornItemsIn } from './wornItems';
 import { characterMovement } from './movement';
 import { declaredSpeed } from './characterProperties';
 import type { AttackCalcContext } from './attackCalc';
-import { mod } from '../domain/skills';
+import { mod } from '../schemas/abilities';
 import { abilityRecordOf } from '../schemas/abilities';
 import { hpDerivation } from './hitPointDerivation';
 import { combatTips, hpTip, NO_COMBAT_TIPS } from './characterSheetTips';

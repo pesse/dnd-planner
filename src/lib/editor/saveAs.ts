@@ -1,4 +1,4 @@
-import { promptDialog } from '$lib/stores/promptDialog';
+import { promptDialog } from '$lib/platform/promptDialog';
 
 /** Wählbarer Ablageort im Save-as-Dialog (z.B. Schule, Kategorie, Akt). */
 export interface SaveAsBucket {

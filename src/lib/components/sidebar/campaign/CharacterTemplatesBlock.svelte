@@ -1,15 +1,15 @@
 <script lang="ts">
   /** Die Charaktervorlagen der Kampagne: öffnen im Charakter-Editor, aus einem Charakter anlegen, löschen. */
   import { activeFile } from '../../../stores/campaign';
-  import { navigateTo } from '../../../services/navigation';
-  import { confirmAction } from '../../../stores/confirmDialog';
+  import { navigateTo } from '../../../app/navigation';
+  import { confirmAction } from '../../../platform/confirmDialog';
   import type { CharacterTemplateRef } from '../../../services/templates/templates';
   import {
     characterTemplatesDir, deleteCharacterTemplate, listCampaignCharacterTemplates, saveCharacterAsTemplate, templateLevelPath,
   } from '../../../services/templates/campaignCharacterTemplates';
   import SectionHeader from '../SectionHeader.svelte';
   import NewCharacterTemplateChooser from '../../NewCharacterTemplateChooser.svelte';
-  import type { Campaign } from '../../../types';
+  import type { Campaign } from '../../../schemas/types';
   import '../tree.css';
 
   let { campaign }: { campaign: Campaign } = $props();

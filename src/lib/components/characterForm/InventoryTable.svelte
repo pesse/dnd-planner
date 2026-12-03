@@ -6,11 +6,11 @@
    * Volltext-Karte auf dem Ausdruck.
    */
   import { invoke } from '@tauri-apps/api/core';
-  import { openItemPage } from '../../services/vaultLinks';
+  import { openItemPage } from '../../app/vaultLinks';
   import {
     searchItems, displayName, matchItem, type ItemIndex, type ItemInfo, type ItemSuggestion,
-  } from '../../itemLibrary';
-  import { CATEGORY_COLORS } from '../../itemLabels';
+  } from '../../libraries/itemLibrary';
+  import { CATEGORY_COLORS } from '../../libraries/itemLabels';
   import {
     attackIndexOf, buildAttackFromWeapon, type WeaponAttackContext,
   } from '../../services/attackCalc';
@@ -27,8 +27,8 @@
   import PinButton from '../ui/PinButton.svelte';
   import InventoryLineChoices from './InventoryLineChoices.svelte';
   import type { Attack, Character, ProficiencyFlags } from '../../schemas/characterSchema';
-  import type { Item } from '../../types';
-  import { withChosenResistance } from '../../utils/chosenResistance';
+  import type { Item } from '../../schemas/types';
+  import { withChosenResistance } from '../../libraries/chosenResistance';
   import './form.css';
 
   type InventoryLine = Character['inventory'][number];

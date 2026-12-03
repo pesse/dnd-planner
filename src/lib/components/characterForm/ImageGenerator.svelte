@@ -25,7 +25,7 @@
   import { runAiAction } from '../../services/aiActions/runner';
   import { llmConfig } from '../../stores/llm';
   import type { PortraitTextKey } from '../../schemas/portraitTranslation';
-  import { PRESENTATION_LABEL } from '../../domain/presentation';
+  import { PRESENTATION_LABEL } from '../../schemas/presentation';
   import { PRESENTATIONS } from '../../schemas/characterSchema';
   import HelpButton from '../help/HelpButton.svelte';
   import PromptEditor from './PromptEditor.svelte';

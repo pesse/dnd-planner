@@ -4,7 +4,8 @@
  * gegen die Attributswerte driften.
  */
 import { abilityRecordOf, type AbilityKey } from '../schemas/abilities';
-import { SKILL_DEFS, mod } from '../domain/skills';
+import { SKILL_DEFS } from '../schemas/skills';
+import { mod } from '../schemas/abilities';
 import type { SkillName } from '../schemas/vocabulary';
 import type { Monster } from '../schemas/monster';
 

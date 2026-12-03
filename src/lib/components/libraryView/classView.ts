@@ -1,5 +1,5 @@
 /** Anzeige-Projektion einer Klassen-Progression — Bibliothekskarte und Wizard lesen dieselbe. */
-import type { ClassProgression, ClassFeature } from '$lib/types';
+import type { ClassProgression, ClassFeature } from '$lib/schemas/types';
 import type { ClassOverview } from '$lib/schemas/classProgression';
 import { ABILITY_LABEL_BY_NAME } from '$lib/schemas/abilities';
 import {

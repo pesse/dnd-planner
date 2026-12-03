@@ -2,8 +2,8 @@
   /** Was an einer Inventarzeile entschieden wird: Resistenz, Ausprägung, beim Fund ausgewürfelte Vorräte. */
   import type { Character } from '../../schemas/characterSchema';
   import type { DamageType } from '../../schemas/vocabulary';
-  import type { ItemInfo } from '../../itemLibrary';
-  import { DAMAGE_TYPE_LABELS } from '../../itemLabels';
+  import type { ItemInfo } from '../../libraries/itemLibrary';
+  import { DAMAGE_TYPE_LABELS } from '../../libraries/itemLabels';
   import { diceDe, parseDice, throwDice, type DiceFormula, type DiceThrow } from '../../utils/dice';
   import Dice from '../ui/die/Dice.svelte';
 

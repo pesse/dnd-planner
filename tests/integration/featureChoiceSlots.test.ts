@@ -18,7 +18,7 @@ import {
 } from '../../src/lib/services/characterChoices';
 import { classFeatureSchema } from '../../src/lib/schemas/classProgression';
 import { declaredChoiceRefs, optionChoiceId } from '../../src/lib/services/declaration/optionList';
-import { declaredFeatures } from '../../src/lib/services/declaredFeature';
+import { declaredFeatures } from '../../src/lib/domain/declaredFeature';
 
 const MAGIC_INITIATE_KEY = 'srd-2024_magic-initiate';
 const ELF_LINEAGE_KEY = 'srd-2024_elf_elven-lineage';

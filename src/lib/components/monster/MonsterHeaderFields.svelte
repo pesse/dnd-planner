@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { Monster } from '../../types';
-  import { MONSTER_SIZES, MONSTER_TYPES, MONSTER_ALIGNMENTS } from '../../types';
+  import type { Monster } from '../../schemas/types';
+  import { MONSTER_SIZES, MONSTER_TYPES, MONSTER_ALIGNMENTS } from '../../schemas/types';
   import { crLabel, parseCr } from '../../services/monsterFormat';
   import './monsterEditForm.css';
 

@@ -5,7 +5,7 @@
   import { CONDITIONS } from '../../schemas/vocabulary';
   import { isFighter, TOKEN_EFFECTS } from '../../schemas/battleMap';
   import { rollNow } from '../../services/battleMap/diceTray.svelte';
-  import { badgeIconUrl } from '../../conditionIcon';
+  import { badgeIconUrl } from '../../libraries/conditionIcon';
   import { isBloodied } from '../../services/battleMap/tokenDetails';
   import type { MapEditor } from '../../services/battleMap/mapEditor.svelte';
   import { initiativeOrder, rollMonsterInitiatives } from '../../services/battleMap/initiative';

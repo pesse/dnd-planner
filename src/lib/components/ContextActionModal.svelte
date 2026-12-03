@@ -5,13 +5,13 @@
   import { describeAiStep } from '../services/aiActions/describeStep';
   import { activeFile, fileContent } from '../stores/campaign';
   import { monsterLibrary, campaignCharacterData, contextFlags } from '../stores/context';
-  import { monsterTypeLabel } from '../types';
+  import { monsterTypeLabel } from '../schemas/types';
   import Modal from './ui/Modal.svelte';
   import AiStatusBanner from './ui/AiStatusBanner.svelte';
   import LlmProviderSelect from './ui/LlmProviderSelect.svelte';
   import { createRunClock } from '../utils/runClock.svelte';
   import type { AgentStep } from '../services/vaultTools';
-  import type { ContextAction } from '../services/contextActions';
+  import type { ContextAction } from '../app/contextActions';
 
   let { action, onclose }: { action: ContextAction; onclose: () => void } = $props();
 

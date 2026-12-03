@@ -4,10 +4,10 @@
  * kann die UI die Verlinkung anbieten.
  */
 import { getProgressionByKey, featuresUpTo } from './classProgression';
-import { getSpeciesByKey } from '$lib/speciesLibrary';
+import { getSpeciesByKey } from '$lib/libraries/speciesLibrary';
 import { traitsUpTo, type LeveledTrait } from './traitLevel';
-import { getFeats, featDesc, featDisplayName, matchFeatEntry } from '$lib/featsLibrary';
-import { getBackgroundByKey } from '$lib/backgroundsLibrary';
+import { getFeats, featDesc, featDisplayName, matchFeatEntry } from '$lib/libraries/featsLibrary';
+import { getBackgroundByKey } from '$lib/libraries/backgroundsLibrary';
 import { BENEFIT_TYPE_LABELS } from '$lib/schemas/background';
 import { spellAccessGrantOf, spellAccessValues, type SpellAccessValues } from './spellcasting/access';
 import { characterLevel } from './declaration/carriers';
@@ -17,7 +17,7 @@ import type { CharacterClass, CharacterSpecies, CharacterBackground, CharacterFe
 import type { FeatureGrant } from '$lib/schemas/grants';
 import type { FeatureChoiceGrant } from '$lib/schemas/featureChoice';
 import type { Trait } from '$lib/schemas/species';
-import { declaredFeatures, type DeclaredFeature, type FeatureSource } from './declaredFeature';
+import { declaredFeatures, type DeclaredFeature, type FeatureSource } from '../domain/declaredFeature';
 
 /** Name und Beschreibung DE-bevorzugt — das ist die Anzeigeform, nicht die KI-Eingabe. */
 export interface ResolvedFeature {

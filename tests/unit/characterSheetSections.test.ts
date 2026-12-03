@@ -8,8 +8,8 @@ import {
   defaultSelection, sheetSections, SHEET_PAGES, STATIC_SECTION_IDS,
 } from '../../src/lib/print/character/sections';
 import type { CharacterPrintData } from '../../src/lib/print/character/data';
-import { itemCardFacts } from '../../src/lib/utils/itemCardFacts';
-import type { Item } from '../../src/lib/types';
+import { itemCardFacts } from '../../src/lib/print/itemCardFacts';
+import type { Item } from '../../src/lib/schemas/types';
 import { savingThrowDerivations } from '../../src/lib/services/savingThrows';
 import { effectiveProficiencyBonus } from '../../src/lib/services/classProgression';
 import { groupedSpell } from '../support/groupedSpell';

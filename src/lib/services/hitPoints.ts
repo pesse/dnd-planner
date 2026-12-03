@@ -12,7 +12,7 @@ import { hpFlatSum, hpPerLevelSources, hpPerLevelSum, type PerLevelFeature, type
 import type { Character } from '../schemas/characterSchema';
 import type { ChoiceOption } from '../schemas/featureChoice';
 import { adjustmentSum } from '../schemas/combatAdjustment';
-import { getBackgroundByKey } from '$lib/backgroundsLibrary';
+import { getBackgroundByKey } from '$lib/libraries/backgroundsLibrary';
 
 export interface HpBasis {
   conMod: number;

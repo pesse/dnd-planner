@@ -7,7 +7,7 @@
   import { Markdown } from 'tiptap-markdown';
   import { invoke } from '@tauri-apps/api/core';
   import { fileContent, activeFile, historyState, undoContent, redoContent } from '../stores/campaign';
-  import { openVaultLink } from '../services/vaultLinks';
+  import { openVaultLink } from '../app/vaultLinks';
   import { parseFrontmatter } from '../utils/frontmatter';
   import './editor.css';
 

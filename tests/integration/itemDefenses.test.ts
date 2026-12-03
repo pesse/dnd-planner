@@ -5,11 +5,11 @@
  */
 import { describe, expect, it } from 'vitest';
 import type { CharacterInventoryEntry } from '../../src/lib/schemas/characterSchema';
-import { buildItemIndex, getAllItemsByDir } from '../../src/lib/itemLibrary';
+import { buildItemIndex, getAllItemsByDir } from '../../src/lib/libraries/itemLibrary';
 import { characterDefenses } from '../../src/lib/services/defenses';
 import { wornItemsIn } from '../../src/lib/services/wornItems';
 import { loadItem } from '../../src/lib/print/character/itemCards';
-import { withChosenResistance } from '../../src/lib/utils/chosenResistance';
+import { withChosenResistance } from '../../src/lib/libraries/chosenResistance';
 
 const ARMOR = 'srd-2024_armor-of-resistance-hide-armor';
 

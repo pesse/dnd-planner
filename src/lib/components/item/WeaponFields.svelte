@@ -1,8 +1,8 @@
 <script lang="ts">
   /** Waffenwerte: Kategorie, Schaden, Reichweiten, Eigenschaften, Meisterschaft. */
-  import type { Item } from '$lib/types';
-  import { DAMAGE_TYPE_LABELS, MASTERY_INFO } from '$lib/itemLabels';
-  import { ftToMVal, mToFt } from '$lib/itemFormat';
+  import type { Item } from '$lib/schemas/types';
+  import { DAMAGE_TYPE_LABELS, MASTERY_INFO } from '$lib/libraries/itemLabels';
+  import { ftToMVal, mToFt } from '$lib/utils/units';
   import { WEAPON_MASTERIES } from '$lib/schemas/vocabulary';
 
   let { draft = $bindable(), propsText = $bindable() }: { draft: Item; propsText: string } = $props();

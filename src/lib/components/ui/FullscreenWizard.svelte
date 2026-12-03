@@ -10,9 +10,9 @@
    */
   import { onDestroy, type Snippet } from 'svelte';
   import { interceptNavigation } from '../../services/entryPeek';
-  import { navigateTo } from '../../services/navigation';
-  import { confirmAction } from '../../stores/confirmDialog';
-  import type { FileEntry } from '../../types';
+  import { navigateTo } from '../../app/navigation';
+  import { confirmAction } from '../../platform/confirmDialog';
+  import type { FileEntry } from '../../schemas/types';
   import EntryPeekModal from './EntryPeekModal.svelte';
 
   let { title, label, scope = '', mainWidth, steps = [], current = 0, status, onstep, onclose, children, headerExtra, detail, preview, footer }: {

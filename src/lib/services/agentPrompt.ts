@@ -1,5 +1,5 @@
 /** System-Prompt des Vault-Agenten: Werkzeuge, Vault-Struktur, Vorlagen, Regel-Recherche. */
-import type { Campaign } from '../types';
+import type { Campaign } from '../schemas/types';
 import { DOCUMENT_TEMPLATES } from '../templates';
 import { encounterSchema } from '../schemas/encounter';
 import { monsterSchema } from '../schemas/monster';

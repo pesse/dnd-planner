@@ -1,7 +1,7 @@
 <script lang="ts">
   /** Talentwahl aus einer Kategorie außer Kampfstil: Attributswerterhöhung, Epische Gabe. */
   import { onMount } from 'svelte';
-  import { FEAT_CATEGORY_DE, featDisplayName, getFeats, type FeatEntry } from '$lib/featsLibrary';
+  import { FEAT_CATEGORY_DE, featDisplayName, getFeats, type FeatEntry } from '$lib/libraries/featsLibrary';
   import { FEAT_CATEGORIES, type FeatCategory } from '$lib/schemas/vocabulary';
   import type { FeatureChoiceGrant } from '$lib/schemas/featureChoice';
 

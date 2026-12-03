@@ -1,7 +1,7 @@
 <script lang="ts">
   import { peekedEntry } from '../services/entryPeek';
-  import { navigateTo } from '../services/navigation';
-  import type { FileEntry } from '../types';
+  import { navigateTo } from '../app/navigation';
+  import type { FileEntry } from '../schemas/types';
   import EntryPeekModal from './ui/EntryPeekModal.svelte';
 
   // Erst schließen: die Ungespeichert-Rückfrage des Guards läge sonst unter dem Popup.

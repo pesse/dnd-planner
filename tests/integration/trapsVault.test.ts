@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
 import { trapSchema } from '../../src/lib/schemas/trap';
-import { getTraps } from '../../src/lib/trapsLibrary';
+import { getTraps } from '../../src/lib/libraries/trapsLibrary';
 import { damageFormula, trapTiers } from '../../src/lib/services/trapFormat';
 import { parsePool } from '../../src/lib/utils/dice';
 

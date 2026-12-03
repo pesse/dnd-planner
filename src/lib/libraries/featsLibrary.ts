@@ -1,0 +1,93 @@
+/**
+ * Lese-Index der Talent-Bibliothek. Geschrieben wird ausschließlich über den
+ * Talent-Karten-Editor — ein Charakter kann nur auf vorhandene Talente verlinken.
+ */
+import { createLibrary } from '../platform/createLibrary';
+import { normName } from '../utils/text';
+import { FEAT_CATEGORIES, type FeatCategory } from '../schemas/vocabulary';
+import { migrateFeatLegacy } from '../schemas/feat';
+import { parseDeclaration, type DeclarationFields } from '../domain/declaredFeature';
+
+export const FEATS_PATH = './vault/feats';
+
+export { FEAT_CATEGORY_DE } from '../schemas/vocabulary';
+
+export interface FeatEntry extends DeclarationFields {
+  name: string;
+  nameDe?: string;
+  desc?: string;
+  descDe?: string;
+  /** Fehlt bei inline erzeugten Talenten. */
+  prerequisite?: string;
+  prerequisiteDe?: string;
+  category?: FeatCategory;
+  repeatable?: boolean;
+  sourceKey?: string;
+  librarySource?: string;
+  /** Bei inline erzeugten Talenten leer. */
+  path?: string;
+}
+
+export function featDisplayName(f: FeatEntry): string {
+  return f.nameDe ?? f.name;
+}
+
+export function featDesc(f: FeatEntry): string {
+  return f.descDe || f.desc || '';
+}
+
+export function featPrereq(f: FeatEntry): string {
+  return f.prerequisiteDe || f.prerequisite || '';
+}
+
+const library = createLibrary<FeatEntry & { path: string }>({
+  path: FEATS_PATH,
+  displayName: featDisplayName,
+  maxResults: 8,
+  read: (raw, { path, filename }) => {
+    // Dieser Pfad parst feldweise, das Schema-Gate läuft hier nicht — der Fold muss sein.
+    const data = migrateFeatLegacy(raw) as Record<string, any>;
+    return {
+      name: data.name ?? filename.replace('.json', ''),
+      nameDe: data.nameDe,
+      desc: data.desc,
+      descDe: data.descDe,
+      prerequisite: data.prerequisite,
+      prerequisiteDe: data.prerequisiteDe,
+      repeatable: data.repeatable === true,
+      category: (FEAT_CATEGORIES as readonly string[]).includes(data.category)
+        ? (data.category as FeatCategory)
+        : undefined,
+      // Bibliotheks-Talente führen ihre Identität als `key`; inline gespeicherte als `sourceKey`.
+      sourceKey: data.sourceKey ?? data.key,
+      librarySource: data.source,
+      ...parseDeclaration(data),
+      path,
+    };
+  },
+});
+
+export const getFeats = library.list;
+export const invalidateFeatsCache = library.invalidate;
+export const searchFeats = library.search as (
+  library: FeatEntry[],
+  query: string,
+  maxResults?: number,
+) => FeatEntry[];
+
+/**
+ * Bibliotheks-Treffer für eine Charakter-Referenz: `sourceKey` zuerst, Name (DE oder EN)
+ * als Fallback für Altdaten ohne Key. Einzige Stelle dieser Regel — `resolveFeatLinks`
+ * und der Talent-Picker im Charakter-Editor müssen dasselbe „verlinkt" verstehen.
+ */
+export function matchFeatEntry(
+  library: FeatEntry[],
+  ref: { sourceKey?: string; name?: string },
+): FeatEntry | undefined {
+  const key = ref.sourceKey?.trim();
+  const nm = normName(ref.name);
+  return library.find(
+    (f) => (!!key && f.sourceKey === key)
+      || (!!nm && (normName(featDisplayName(f)) === nm || normName(f.name) === nm)),
+  );
+}

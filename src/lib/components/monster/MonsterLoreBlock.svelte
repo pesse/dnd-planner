@@ -6,7 +6,7 @@
 
 <script lang="ts">
   import Markdown from '../Markdown.svelte';
-  import { getMonsterLore, loreText, type MonsterLoreHit } from '../../monsterLoreLibrary';
+  import { getMonsterLore, loreText, type MonsterLoreHit } from '../../libraries/monsterLoreLibrary';
 
   /** `slug` ist der Dateiname der Bibliotheksdatei `path` ohne Endung — eins von beiden genügt. */
   let { path, slug: slugProp, collapsible = false }: { path?: string; slug?: string; collapsible?: boolean } = $props();

@@ -5,7 +5,7 @@
  *   npm run test -- spellRefs
  */
 import { describe, expect, it } from 'vitest';
-import { SPELL_REF_SCHEME, spellRefKey } from '../../src/lib/services/vaultLinks';
+import { SPELL_REF_SCHEME, spellRefKey } from '../../src/lib/app/vaultLinks';
 import { renderMarkdown, renderMarkdownInline } from '../../src/lib/utils/markdown';
 
 describe('spellRefKey', () => {

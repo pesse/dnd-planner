@@ -9,7 +9,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { getProgressionByKey } from '../../src/lib/services/classProgression';
-import { getFeats } from '../../src/lib/featsLibrary';
+import { getFeats } from '../../src/lib/libraries/featsLibrary';
 import { vaultFeatures } from '../support/vaultFeatures';
 import {
   declarationGapLines,

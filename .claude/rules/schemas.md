@@ -10,7 +10,7 @@ What a schema field means for the flows that read it — none of it is visible f
 - **The closed rule vocabularies are English** (`SKILL_NAMES`, `WEAPON_CATEGORIES`,
   `ARMOR_TRAININGS`, `WEAPON_MASTERIES` in `schemas/vocabulary.ts`, `ABILITY_NAMES` in
   `schemas/abilities.ts`), and German appears at exactly two boundaries: the sheet-key tables
-  (`domain/skills.ts`, `schemas/abilities.ts`) and display labels
+  (`schemas/skills.ts`, `schemas/abilities.ts`) and display labels
   (`domain/proficiencies.ts`). **Adding a third translation table is the mistake to avoid.**
   Prompts name the vocabulary via `z.enum(SKILL_NAMES)`; translation happens when a `Change` is
   *applied*, not when it is produced.
@@ -29,7 +29,7 @@ What a schema field means for the flows that read it — none of it is visible f
 - **The declaration triple is identical at class feature, trait and feat** — one spread,
   `featureDeclarationFields` (`schemas/featureChoice.ts`), so a fourth field reaches all three
   carriers by itself. Consequently **the origin of a feature decides exactly one thing**: which
-  sheet field its note line goes into (`forClassFeaturesField`, `services/declaredFeature.ts`).
+  sheet field its note line goes into (`forClassFeaturesField`, `domain/declaredFeature.ts`).
   `source` lives on `DeclaredFeature`, never in a vault schema — a trait does not know it is a
   trait, the flow does.
 - **At a FEATURE, `grants.proficiencies` is the only proficiency sink.** `proficiencyGrant`

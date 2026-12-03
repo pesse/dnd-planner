@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { monsterLoreSchema } from '../../src/lib/schemas/monsterLore';
-import { getMonsterLore } from '../../src/lib/monsterLoreLibrary';
+import { getMonsterLore } from '../../src/lib/libraries/monsterLoreLibrary';
 
 const LORE = 'vault/monster-lore';
 

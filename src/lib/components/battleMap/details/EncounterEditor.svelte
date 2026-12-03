@@ -2,14 +2,14 @@
   /** Ein Encounter zum Bearbeiten im Tab Vorbereitung. Speichert selbst, wie die Karte, und hält seine Tokens auf der Karte in Zahl. */
   import { onMount } from 'svelte';
   import { ENCOUNTER_DIFFICULTIES, type Encounter } from '../../../schemas/encounter';
-  import type { Monster } from '../../../types';
+  import type { Monster } from '../../../schemas/types';
   import type { MapEditor } from '../../../services/battleMap/mapEditor.svelte';
   import { encounterXp, scopeDirOf, serializeEncounter, totalCount, withEntryCount, withMonsterCount, withRestored } from '../../../services/battleMap/encounterEdit';
   import { useEncounterPicker, type EncounterPickTarget } from '../../../services/battleMap/encounterPicker.svelte';
   import { encounterDrafts } from '../../../services/battleMap/tokenSources';
   import { pxToCell, type Point } from '../../../services/battleMap/geometry';
   import { formatMonsterList, readScopeMonsters } from '../../../services/contextLoad';
-  import { getMonsterLibrary } from '../../../monsterLibrary';
+  import { getMonsterLibrary } from '../../../libraries/monsterLibrary';
   import { scopeMonsterRows } from '../../../services/catalog/monsterCatalog';
   import { patchEncounterSummary } from '../../../stores/context';
   import { crLabel } from '../../../services/monsterFormat';

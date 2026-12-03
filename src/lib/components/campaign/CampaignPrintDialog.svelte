@@ -3,7 +3,7 @@
    * Wahl der Kampagnenteile plus Vorschau. Gedruckt wird derselbe String, der rechts im
    * Iframe steht — der Katalog liegt in `print/campaign/sections.ts`.
    */
-  import { printHtmlDocument } from '../../utils/printFrame';
+  import { printHtmlDocument } from '../../print/printFrame';
   import { loadCampaignPrintData, type CampaignPrintData } from '../../print/campaign/data';
   import { buildCampaignHtml } from '../../print/campaign/document';
   import { campaignSections, defaultSelection } from '../../print/campaign/sections';

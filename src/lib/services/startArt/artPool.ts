@@ -1,5 +1,5 @@
 /** Die Figuren der Startseite, aus dem, was gerade unter `vault/art/` liegt. */
-import { artUrl, listArt } from '$lib/artUrl';
+import { artUrl, listArt } from '$lib/libraries/artUrl';
 
 const FIGURE_DIRS = ['figures', 'classes', 'backgrounds', 'monster-scenes'];
 

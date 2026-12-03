@@ -4,7 +4,7 @@
    * Form wie Übung | Expertise am Bogen. Werte ENGLISCH, Beschriftung deutsch aus
    * derselben `SKILL_DEFS`-Tabelle wie der Bogen-Schlüssel.
    */
-  import { SKILL_DEFS } from '$lib/domain/skills';
+  import { SKILL_DEFS } from '$lib/schemas/skills';
   import type { SkillGrant } from '$lib/schemas/grants';
   import type { SkillName } from '$lib/schemas/vocabulary';
 

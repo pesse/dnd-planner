@@ -1,13 +1,13 @@
 <script lang="ts">
-  import { createCharacterEditor } from '../services/characterEditor.svelte';
+  import { createCharacterEditor } from '../editor/characterEditor.svelte';
   import { createCharacterSideFiles } from '../services/characterSideFiles.svelte';
   import { createCharacterPortrait } from '../services/characterPortrait.svelte';
   import { createCharacterGallery } from '../services/characterGallery.svelte';
   import { createFormLibraries } from '../services/characterFormLibraries.svelte';
   import { createPanelLayout } from '../utils/panelLayout.svelte';
-  import { masteryLabel } from '../itemLabels';
-  import { deleteActiveEntry } from '../services/deleteEntry';
-  import { arrivalReader, registerViewState } from '../services/viewState';
+  import { masteryLabel } from '../libraries/itemLabels';
+  import { deleteActiveEntry } from '../app/deleteEntry';
+  import { arrivalReader, registerViewState } from '../app/viewState';
   import { onMount, untrack } from 'svelte';
   import type { CoverageBadge } from '../services/declarationCoverage';
   import type { EditSectionId } from '../services/characterEditSections';

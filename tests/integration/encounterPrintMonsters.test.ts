@@ -10,9 +10,9 @@
 import { describe, expect, it } from 'vitest';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { loadPrintMonsters } from '../../src/lib/services/encounterPrint';
-import { globalMonsterCandidates, findGlobalMonsterPath, MONSTERS_PATH } from '../../src/lib/monsterLibrary';
-import type { Encounter } from '../../src/lib/types';
+import { loadPrintMonsters } from '../../src/lib/print/encounterPrint';
+import { globalMonsterCandidates, findGlobalMonsterPath, MONSTERS_PATH } from '../../src/lib/libraries/monsterLibrary';
+import type { Encounter } from '../../src/lib/schemas/types';
 
 interface VaultEncounter {
   file: string;

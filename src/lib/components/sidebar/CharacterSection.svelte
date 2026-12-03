@@ -5,7 +5,7 @@
   import DdbImportWizard from '../ddbImport/DdbImportWizard.svelte';
   import NewCharacterChooser from '../NewCharacterChooser.svelte';
   import SectionHeader from './SectionHeader.svelte';
-  import { navigateTo } from '../../services/navigation';
+  import { navigateTo } from '../../app/navigation';
   import { catalogEntry } from '../../services/catalog/catalogTypes';
   import { characterSection as state, CHARACTERS_PATH } from './characterSectionState.svelte';
   import './tree.css';

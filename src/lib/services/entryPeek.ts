@@ -3,7 +3,7 @@
  * solange ein Vollbild-Assistent offen ist, auch für jeden Verweis, der `navigateTo` ruft.
  */
 import { writable } from 'svelte/store';
-import type { FileEntry } from '../types';
+import type { FileEntry } from '../schemas/types';
 
 type Peek = (entry: FileEntry) => void;
 

@@ -1,7 +1,7 @@
 import { invoke } from '@tauri-apps/api/core';
 import { CHARACTERS_PATH, characterLabel, listCharacterDirs } from '../characterDirectory';
 import { formatClassLevel, formatSpecies, totalLevel } from '../../schemas/classLevelText';
-import { parseCharacter } from '../../utils/schemaValidation';
+import { parseCharacter } from '../../schemas/schemaValidation';
 import { resolveCharacterPortrait } from '../characterPortrait.svelte';
 import type { Character } from '../../schemas/characterSchema';
 import { byLabel, type CatalogCell, type CatalogFacetValue, type CatalogRow, type CatalogSpec } from './catalogTypes';

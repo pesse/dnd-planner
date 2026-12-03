@@ -4,7 +4,7 @@
  * SRD-Prosa, gebündelt in `src/lib/data/` und offline erzeugt von `scripts/srd/`.
  */
 import MiniSearch from 'minisearch';
-import { getRules, ruleDisplayName, type RuleInfo } from '$lib/rulesLibrary';
+import { getRules, ruleDisplayName, type RuleInfo } from '$lib/libraries/rulesLibrary';
 
 interface Chunk {
   id: string;

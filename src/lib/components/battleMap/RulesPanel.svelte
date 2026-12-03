@@ -1,8 +1,8 @@
 <script lang="ts">
   /** Regelglossar im Spiel-Tab: durchsuchbar, der Regeltext steht im Tooltip. */
-  import { getRules, ruleDisplayName, ruleText, type RuleInfo } from '../../rulesLibrary';
+  import { getRules, ruleDisplayName, ruleText, type RuleInfo } from '../../libraries/rulesLibrary';
   import { RULE_CATEGORIES, RULE_CATEGORY_DE, type RuleCategory } from '../../schemas/rule';
-  import { ruleTipMarkdown } from '../ruleRefLinks.svelte';
+  import { ruleTipMarkdown } from '../../services/ruleTip';
   import { pinnableTip } from './tips/pinnableTip';
   import PanelSection from './PanelSection.svelte';
 

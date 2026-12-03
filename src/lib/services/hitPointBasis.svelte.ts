@@ -1,5 +1,5 @@
 /** KON, Stufe und TP-Boni zum aktuellen Stand — für `hitPointsFix` und die TP-Herleitung, in Editor und Bogen. */
-import { mod } from '../domain/skills';
+import { mod } from '../schemas/abilities';
 import type { AbilityResolution } from './effectiveAbilities';
 import { hpBasisOf, loadHpLibraryParts, type HpBasis, type HpLibraryParts, type OwnedLinks } from './hitPoints';
 import type { PerLevelSource } from './perLevelEffects';

@@ -6,7 +6,7 @@ import type { CastOption, CastingGrant, Quota } from '../schemas/casting';
 import type { ChoiceOption, FeatureChoiceGrant, FeatureChoiceKind, OptionPrerequisite } from '../schemas/featureChoice';
 import type { FeatureGrant } from '../schemas/grants';
 import type { ResourceGrant, ResourceRecharge } from '../schemas/resource';
-import type { DeclarationFields } from './declaredFeature';
+import type { DeclarationFields } from '../domain/declaredFeature';
 import { filledGrantFields } from './declaration/grants';
 import { FEAT_CATEGORY_DE } from '../schemas/vocabulary';
 

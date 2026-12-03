@@ -4,7 +4,7 @@
  *   npm run test -- spellLibraryIndex
  */
 import { describe, expect, it } from 'vitest';
-import { dedupeSpellsByKey, type SpellInfo } from '../../src/lib/spellLibrary';
+import { dedupeSpellsByKey, type SpellInfo } from '../../src/lib/libraries/spellLibrary';
 import { spellKeyOf } from '../../src/lib/schemas/spell';
 
 const spell = (name: string, key: string, path: string): SpellInfo => ({

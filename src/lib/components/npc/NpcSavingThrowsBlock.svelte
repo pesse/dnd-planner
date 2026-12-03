@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { mod } from '../../domain/skills';
+  import { mod } from '../../schemas/abilities';
   import { ABILITY_ABBR_DE, ABILITY_KEYS } from '../../schemas/abilities';
   import { sign } from '../../utils/num';
   import type { Npc, NpcStats } from '../../schemas/npc';

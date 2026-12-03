@@ -5,11 +5,11 @@
 import { invoke } from '@tauri-apps/api/core';
 import { activeCampaign, invalidateVault } from '../../../stores/campaign';
 import { confirmNavigation } from '../../../stores/navigationGuard';
-import { navigateTo } from '../../../services/navigation';
+import { navigateTo } from '../../../app/navigation';
 import { loadActSummaries, loadEncounterContext } from '../../../stores/context';
 import { listActDirs, moveAct } from '../../../services/actOrder';
 import { extractActTitle } from '../../../utils/actExtract';
-import type { Campaign, FileEntry } from '../../../types';
+import type { Campaign, FileEntry } from '../../../schemas/types';
 import { slugKeepUmlauts, slugToName } from '../../../utils/text';
 import { npcSchema } from '../../../schemas/npc';
 import { encounterSchema } from '../../../schemas/encounter';

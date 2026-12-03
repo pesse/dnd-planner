@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { toasts, dismissToast, type Toast } from '../stores/toasts';
+  import { toasts, dismissToast, type Toast } from '../platform/toasts';
 
   function run(toast: Toast) {
     toast.action?.run();

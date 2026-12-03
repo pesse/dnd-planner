@@ -4,9 +4,9 @@
  *   npm run test -- itemArt
  */
 import { describe, expect, it } from 'vitest';
-import { itemArtUrl, itemInfoArtUrl } from '../../src/lib/libraryArt';
-import { toHomebrewCopy, type ItemInfo } from '../../src/lib/itemLibrary';
-import type { Item } from '../../src/lib/types';
+import { itemArtUrl, itemInfoArtUrl } from '../../src/lib/libraries/libraryArt';
+import { toHomebrewCopy, type ItemInfo } from '../../src/lib/libraries/itemLibrary';
+import type { Item } from '../../src/lib/schemas/types';
 
 const item = (over: Partial<Item>): Item => ({
   key: 'srd-2024_javelin',

@@ -3,7 +3,7 @@
   import type { Character } from '../../../schemas/characterSchema';
   import type { CharacterSheetModel } from '../../../services/characterSheetModel.svelte';
   import { ABILITY_ABBR_DE, ABILITY_KEYS } from '../../../schemas/abilities';
-  import { SKILL_DEFS } from '../../../domain/skills';
+  import { SKILL_DEFS } from '../../../schemas/skills';
   import { computeAttackBonus, computeAttackDamage } from '../../../services/attackCalc';
   import { groupedSpellcasting } from '../../../services/spellcasting/grouped';
   import { rollNow } from '../../../services/battleMap/diceTray.svelte';

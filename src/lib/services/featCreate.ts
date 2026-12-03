@@ -4,9 +4,9 @@
  * Talent-Picker im Charakter-Editor.
  */
 import { invoke } from '@tauri-apps/api/core';
-import { FEAT_TEMPLATE, type Feat } from '$lib/types';
-import { getFeats, searchFeats, featDisplayName } from '$lib/featsLibrary';
-import { parseFeat } from '$lib/utils/schemaValidation';
+import { FEAT_TEMPLATE, type Feat } from '$lib/schemas/types';
+import { getFeats, searchFeats, featDisplayName } from '$lib/libraries/featsLibrary';
+import { parseFeat } from '$lib/schemas/schemaValidation';
 
 /** Leerer Talent-Entwurf mit gegebenem Namen. */
 export function blankFeat(name: string): Feat {

@@ -1,7 +1,7 @@
 <script lang="ts">
-  import type { MonsterAttack, MonsterDamageRoll } from '../../types';
+  import type { MonsterAttack, MonsterDamageRoll } from '../../schemas/types';
   import { DAMAGE_DICE, DAMAGE_TYPES } from '../../schemas/vocabulary';
-  import { DAMAGE_TYPE_LABELS } from '../../itemLabels';
+  import { DAMAGE_TYPE_LABELS } from '../../libraries/itemLabels';
   import './monsterEditForm.css';
 
   let {

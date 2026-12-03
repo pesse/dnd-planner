@@ -3,8 +3,8 @@
  * Deklaration `startingEquipmentOptions`, die Prosa nur als Anzeige daneben.
  */
 import { getProgressionByKey } from '../classProgression';
-import { getBackgroundByKey } from '$lib/backgroundsLibrary';
-import { getItemsByDir, buildItemIndex, displayName, type ItemIndex } from '$lib/itemLibrary';
+import { getBackgroundByKey } from '$lib/libraries/backgroundsLibrary';
+import { getItemsByDir, buildItemIndex, displayName, type ItemIndex } from '$lib/libraries/itemLibrary';
 import type { StartingEquipmentOption, StartingItem } from '$lib/schemas/startingEquipment';
 
 const EQUIPMENT_CANDIDATE_DIRS = [

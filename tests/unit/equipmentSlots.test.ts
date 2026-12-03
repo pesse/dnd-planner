@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { placeEquipment, slotsFor } from '../../src/lib/services/equipmentSlots';
 import { equipmentQuips } from '../../src/lib/services/equipmentQuips';
-import type { ItemInfo } from '../../src/lib/itemLibrary';
+import type { ItemInfo } from '../../src/lib/libraries/itemLibrary';
 import type { EquippedLine } from '../../src/lib/services/wornItems';
 import type { EquipmentSlot } from '../../src/lib/schemas/equipmentSlot';
 

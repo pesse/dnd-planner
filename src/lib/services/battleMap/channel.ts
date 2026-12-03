@@ -5,9 +5,9 @@
  * `dice` zeigt den letzten Wurf der SL, solange sie ihre Würfe teilt.
  */
 import { emit, listen } from '@tauri-apps/api/event';
-import { isTauri } from '../httpFetch';
+import { isTauri } from '../../platform/httpFetch';
 import type { PlayerState } from './playerState';
-import type { Badge } from '../../conditionIcon';
+import type { Badge } from '../../libraries/conditionIcon';
 import type { Roll } from './diceLog.svelte';
 
 export interface ShownHandout {

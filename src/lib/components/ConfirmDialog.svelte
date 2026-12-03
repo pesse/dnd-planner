@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { confirmPrompt } from '$lib/stores/confirmDialog';
+  import { confirmPrompt } from '$lib/platform/confirmDialog';
   import PromptDialog from './ui/PromptDialog.svelte';
 
   function choose(ok: boolean) {

@@ -1,8 +1,8 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { fetch as tauriFetch } from '@tauri-apps/plugin-http';
-import type { LlmConfig } from '../types';
-import { logDebug } from '../stores/debug';
-import { addTokenUsage } from '../stores/llm';
+import type { LlmConfig } from '../schemas/types';
+import { logDebug } from '../platform/debug';
+import { addTokenUsage } from '../platform/tokenUsage';
 import {
   VAULT_TOOLSET,
   TASK_TEMPERATURE,

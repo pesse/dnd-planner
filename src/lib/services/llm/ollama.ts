@@ -1,5 +1,5 @@
 /** Ollama: eigenes API-Format (`/api/chat`, `/api/generate`), kein Tool-Calling. */
-import type { LlmConfig } from '../../types';
+import type { LlmConfig } from '../../schemas/types';
 import type { ChatMessage } from '../vaultTools';
 import { effTemp, rustFetch } from './transport';
 

@@ -10,7 +10,7 @@ import { type ChoiceOption } from '../../schemas/featureChoice';
 import type { FeatureGrant } from '../../schemas/grants';
 import { isCharacterPropertyRef } from '../characterProperties';
 import { emptyRider } from './rider';
-import { ownsSheetLine } from '../declaredFeature';
+import { ownsSheetLine } from '../../domain/declaredFeature';
 import {
   choiceGrants, choiceIdSuffix, declaredChoicesOf, declaredChoicesOfKind, featureIdPart,
   type DeclaredChoiceRef, type DeclaredChoiceSource,

@@ -8,22 +8,22 @@ import { createItemAction } from '../aiActions/itemAction';
 import { createMonsterAction } from '../aiActions/monsterAction';
 import { createSpellAction } from '../aiActions/spellAction';
 import { blankFeat, featDraftName, searchFeatLibrary } from '../featCreate';
-import { getClasses, classDisplayName, searchClassDrafts } from '../../classLibrary';
-import { searchSpeciesDrafts } from '../../speciesLibrary';
-import { searchBackgroundDrafts } from '../../backgroundsLibrary';
-import { searchRuleDrafts } from '../../rulesLibrary';
+import { getClasses, classDisplayName, searchClassDrafts } from '../../libraries/classLibrary';
+import { searchSpeciesDrafts } from '../../libraries/speciesLibrary';
+import { searchBackgroundDrafts } from '../../libraries/backgroundsLibrary';
+import { searchRuleDrafts } from '../../libraries/rulesLibrary';
 import type { Rule } from '../../schemas/rule';
-import { searchTrapDrafts } from '../../trapsLibrary';
+import { searchTrapDrafts } from '../../libraries/trapsLibrary';
 import { trapSchema, type Trap } from '../../schemas/trap';
 import { OWN_SOURCE } from '../../schemas/source';
 import {
   blankItem, displayName as itemDisplayName, getItemsByDir, loadedItemDirs, searchItems, toHomebrewCopy,
-} from '../../itemLibrary';
-import { blankSpell, getSpellLibrary, loadSpellByPath, searchSpells as searchSpellLib } from '../../spellLibrary';
-import { parseBackground, parseClass, parseRule, parseSpecies, parseTrap, normalizeItem } from '../../utils/schemaValidation';
-import { searchMonsterLibrary } from '../../monsterLibrary';
-import { BACKGROUND_TEMPLATE, CLASS_TEMPLATE, MONSTER_TEMPLATE, SPECIES_TEMPLATE } from '../../types';
-import type { Background, ClassProgression, FileEntryType, Item, Monster, Species, Spell } from '../../types';
+} from '../../libraries/itemLibrary';
+import { blankSpell, getSpellLibrary, loadSpellByPath, searchSpells as searchSpellLib } from '../../libraries/spellLibrary';
+import { parseBackground, parseClass, parseRule, parseSpecies, parseTrap, normalizeItem } from '../../schemas/schemaValidation';
+import { searchMonsterLibrary } from '../../libraries/monsterLibrary';
+import { BACKGROUND_TEMPLATE, CLASS_TEMPLATE, MONSTER_TEMPLATE, SPECIES_TEMPLATE } from '../../schemas/types';
+import type { Background, ClassProgression, FileEntryType, Item, Monster, Species, Spell } from '../../schemas/types';
 
 /** Deckungsgleich mit den Props von `CreateCardModal`. */
 export interface CreateSpec<T> {

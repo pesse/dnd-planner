@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { Species } from '$lib/types';
+  import type { Species } from '$lib/schemas/types';
   import type { Trait } from '$lib/schemas/species';
   import DeclarationEditForm from './DeclarationEditForm.svelte';
   import FormSection from './ui/FormSection.svelte';

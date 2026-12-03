@@ -2,7 +2,8 @@
  * Die Zahlenspalten der Klassentabelle als Bogen-Blöcke: was ein Zähler ist (Kästchen zum
  * Abstreichen), was ein skalierender Wert (Zahl) und was schon anderswo auf dem Bogen steht.
  */
-import { formatDamageDice, ftToM } from '$lib/itemFormat';
+import { formatDamageDice } from '$lib/utils/dice';
+import { ftToM } from '$lib/utils/units';
 
 export type ResourceKind = 'skip' | 'count' | 'value';
 

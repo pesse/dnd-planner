@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { navigateTo } from '../../services/navigation';
+  import { navigateTo } from '../../app/navigation';
   import { formatClassLevel } from '../../schemas/classLevelText';
-  import { speciesDisplayName, type SpeciesInfo } from '../../speciesLibrary';
-  import { backgroundDisplayName, type BackgroundInfo } from '../../backgroundsLibrary';
+  import { speciesDisplayName, type SpeciesInfo } from '../../libraries/speciesLibrary';
+  import { backgroundDisplayName, type BackgroundInfo } from '../../libraries/backgroundsLibrary';
   import { diffMark, type DiffDir } from '../../utils/diffHighlight';
   import type { CharacterFormFields } from '../../services/characterFormFields';
   import type { FormLibraries } from '../../services/characterFormLibraries.svelte';

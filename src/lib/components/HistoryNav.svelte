@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { navigateBack, navigateForward } from '$lib/services/navigation';
-  import { navHistoryState } from '$lib/stores/navigationHistory';
+  import { navigateBack, navigateForward } from '$lib/app/navigation';
+  import { navHistoryState } from '$lib/app/navigationHistory';
   import { activeFile } from '$lib/stores/campaign';
 
   // Der Vault-Präfix steht an jedem Pfad und trägt nichts zur Unterscheidung bei.

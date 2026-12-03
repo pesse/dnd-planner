@@ -3,10 +3,10 @@
  * Debug-Mitschnitt, Token-Zählung und Rate-Limit-Retry.
  */
 import { invoke } from '@tauri-apps/api/core';
-import { httpFetch } from '../httpFetch';
-import type { LlmConfig } from '../../types';
-import { logDebug } from '../../stores/debug';
-import { addTokenUsage } from '../../stores/llm';
+import { httpFetch } from '../../platform/httpFetch';
+import type { LlmConfig } from '../../schemas/types';
+import { logDebug } from '../../platform/debug';
+import { addTokenUsage } from '../../platform/tokenUsage';
 import { withRateLimitRetry } from '../retry';
 
 export interface DebugMeta { provider: string; label: string; }

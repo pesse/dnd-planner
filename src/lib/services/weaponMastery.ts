@@ -8,8 +8,8 @@ import type { WeaponMastery } from '$lib/schemas/vocabulary';
 import { columnValue, featuresUpTo, getProgressionByKey } from './classProgression';
 import { choiceGrants } from './declaration/source';
 import { isProficientWithWeapon, type WeaponProficiencies } from './weaponProficiency';
-import { getItemsByDir, displayName, type ItemInfo } from '$lib/itemLibrary';
-import { getFeats } from '$lib/featsLibrary';
+import { getItemsByDir, displayName, type ItemInfo } from '$lib/libraries/itemLibrary';
+import { getFeats } from '$lib/libraries/featsLibrary';
 
 /** Name der Tabellenspalte in Open5e v2 (Barbar/Kämpfer haben sie, die übrigen drei nicht). */
 const MASTERY_COLUMN = 'Weapon Mastery';

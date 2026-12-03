@@ -3,16 +3,17 @@
  * Tauri/Dateizugriff: das Schreiben bleibt am Aufrufer, so bleibt das hier testbar.
  */
 import { characterSchema, type Character } from '$lib/schemas/characterSchema';
-import { SKILL_DEFS, mod } from '$lib/domain/skills';
+import { SKILL_DEFS } from '$lib/schemas/skills';
+import { mod } from '$lib/schemas/abilities';
 import { abilityRecordOf, type AbilityKey } from '$lib/schemas/abilities';
 import { type SkillName } from '$lib/schemas/vocabulary';
 import { collectGrants, proficiencyGrantChanges } from '../proficiencyGrants';
-import { getSpeciesByKey } from '$lib/speciesLibrary';
+import { getSpeciesByKey } from '$lib/libraries/speciesLibrary';
 import type { Species } from '$lib/schemas/species';
-import { getFeats, featDisplayName } from '$lib/featsLibrary';
+import { getFeats, featDisplayName } from '$lib/libraries/featsLibrary';
 import { effectiveProficiencyBonus, getProgressionByKey, spellSlotsAt } from '../classProgression';
 import type { ClassProgression } from '$lib/schemas/classProgression';
-import { getSpellLibrary, resolveSpell } from '$lib/spellLibrary';
+import { getSpellLibrary, resolveSpell } from '$lib/libraries/spellLibrary';
 import { validateRiderSpells } from '../levelUp/spells';
 import { addExtra, cloneSpellcasting, pruneSpellcasting } from '../spellcasting/write';
 import { riderGrantChanges } from '../levelUp/changes';
@@ -25,12 +26,12 @@ import { abilityIncreasesOf, cappedScore } from '../declaration/abilityIncrease'
 import { optionListNoteLines } from '../declaration/optionList';
 import { ownSheetNote } from '../levelUp/sheetNotes';
 import { characterPropertyAnswerChanges } from '../characterProperties';
-import { forClassFeaturesField } from '../declaredFeature';
+import { forClassFeaturesField } from '../../domain/declaredFeature';
 import { resolveSizeCat, sizeChoiceId } from '../speciesSize';
 import { applyFeatureLedger, applyLinks, applyScores, draftScores, featLinks, wizardGrantInput } from './castingDraft';
 import { equipmentIndex, startingItemName } from './startingEquipment';
 import { applyPersonal } from './personal';
-import { matchWeaponName } from '$lib/itemLibrary';
+import { matchWeaponName } from '$lib/libraries/itemLibrary';
 import { ABILITY_KEYS, type AbilityScores } from './pointBuy';
 import type { CharacterWizard } from './characterWizard.svelte';
 import { keySlug } from '$lib/utils/text';

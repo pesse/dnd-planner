@@ -14,7 +14,7 @@ import {
 } from '../../src/lib/services/spellcasting/resolve';
 import { slotLookup } from '../../src/lib/services/resources/project';
 import { resolveResources } from '../../src/lib/services/resources/resolve';
-import { getSpellLibrary, resolveSpell } from '../../src/lib/spellLibrary';
+import { getSpellLibrary, resolveSpell } from '../../src/lib/libraries/spellLibrary';
 
 /** Sources + Pools + Quotas zusammensetzen wird `state.ts` (Stufe 2 des Plans). */
 async function resolveViews(c: CastingCharacter): Promise<{

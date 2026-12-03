@@ -8,7 +8,7 @@ import { describe, expect, it } from 'vitest';
 import { characterSchema, type OptionPick } from '../../src/lib/schemas/characterSchema';
 import { featuresUpTo, getProgressionByKey } from '../../src/lib/services/classProgression';
 import { featUnlocks, type UnlockState } from '../../src/lib/services/levelUp/featUnlocks';
-import { getFeats } from '../../src/lib/featsLibrary';
+import { getFeats } from '../../src/lib/libraries/featsLibrary';
 import { featCategoryOptions, pickableFeats } from '../../src/lib/services/fightingStyle';
 import { activeQuotas } from '../../src/lib/services/spellcasting/quota';
 import { resolveCasting } from '../../src/lib/services/spellcasting/resolve';

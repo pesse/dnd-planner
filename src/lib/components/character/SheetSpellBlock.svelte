@@ -6,9 +6,9 @@
    */
   import './sheet.css';
   import { sign } from '../../utils/num';
-  import { navigateTo } from '../../services/navigation';
-  import { matchSpell, SCHOOL_COLORS, type SpellIndex, type SpellInfo } from '../../spellLibrary';
-  import { prepareMultiSpellPrint } from '../../utils/printSpell';
+  import { navigateTo } from '../../app/navigation';
+  import { matchSpell, SCHOOL_COLORS, type SpellIndex, type SpellInfo } from '../../libraries/spellLibrary';
+  import { prepareMultiSpellPrint } from '../../print/printSpell';
   import { createSpellHover, loadSpellCached } from '../spellHover.svelte';
   import { CLASS_NAME_DE_BY_SLUG } from '../../services/classProgression';
   import { ABILITY_LABEL_BY_NAME } from '../../schemas/abilities';
@@ -18,7 +18,7 @@
   import { castTimeOf } from '../../services/spellcasting/spellTraits';
   import type { LoadedSpellcasting } from '../../services/spellcasting/project';
   import SpellTooltip from '../SpellTooltip.svelte';
-  import type { Spell } from '../../types';
+  import type { Spell } from '../../schemas/types';
 
   let { characterName, casting, spellIndex }: {
     characterName: string;

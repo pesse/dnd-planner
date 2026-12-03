@@ -1,8 +1,8 @@
 <script lang="ts">
   import type { Trap } from '$lib/schemas/trap';
-  import { parseTrap } from '$lib/utils/schemaValidation';
+  import { parseTrap } from '$lib/schemas/schemaValidation';
   import { createLibraryCardEditor } from '$lib/editor/libraryCard';
-  import { invalidateTrapsCache } from '$lib/trapsLibrary';
+  import { invalidateTrapsCache } from '$lib/libraries/trapsLibrary';
   import TrapEditForm from './TrapEditForm.svelte';
   import EditorPanel from './EditorPanel.svelte';
   import CardParseError from './ui/CardParseError.svelte';

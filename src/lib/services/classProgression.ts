@@ -6,8 +6,8 @@ import {
   type ClassProgression,
   type ClassFeature,
 } from '$lib/schemas/classProgression';
-import { findClassByKey } from '$lib/classLibrary';
-import { memoByKey } from './library/memo';
+import { findClassByKey } from '$lib/libraries/classLibrary';
+import { memoByKey } from '../platform/memo';
 export { mapV2, parseCoreTraits, parseCoreTraitRows, parseSkillGrant } from './classTableParse';
 import { firstInt, numOr } from '$lib/utils/num';
 import { totalLevel } from '$lib/schemas/classLevelText';

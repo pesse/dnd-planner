@@ -1,6 +1,6 @@
 /** Öffnet die Spieleransicht als eigenes Fenster, das sich auf Beamer oder Zweitmonitor ziehen lässt. */
 import { WebviewWindow } from '@tauri-apps/api/webviewWindow';
-import { isTauri } from '../httpFetch';
+import { isTauri } from '../../platform/httpFetch';
 
 const LABEL = 'player';
 const URL_PATH = '/player';

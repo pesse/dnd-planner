@@ -8,7 +8,7 @@
 import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { SPELL_REF_SCHEME } from '../../src/lib/services/vaultLinks';
+import { SPELL_REF_SCHEME } from '../../src/lib/app/vaultLinks';
 
 function jsonFiles(dir: string, out: string[] = []): string[] {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {

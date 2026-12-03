@@ -2,7 +2,7 @@
   /** Im Spielerfenster: Zustände und Effekte des angetippten Charakters umschalten. */
   import { CONDITIONS, CONDITION_KEYS } from '../../schemas/vocabulary';
   import { TOKEN_EFFECTS, TOKEN_EFFECT_KEYS, type Token } from '../../schemas/battleMap';
-  import { badgeIconUrl, type Badge } from '../../conditionIcon';
+  import { badgeIconUrl, type Badge } from '../../libraries/conditionIcon';
 
   let {
     name,

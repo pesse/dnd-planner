@@ -7,7 +7,7 @@
 import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { RULE_REF_SCHEME } from '../../src/lib/services/vaultLinks';
+import { RULE_REF_SCHEME } from '../../src/lib/app/vaultLinks';
 import { ruleSchema } from '../../src/lib/schemas/rule';
 
 function jsonFiles(dir: string, out: string[] = []): string[] {

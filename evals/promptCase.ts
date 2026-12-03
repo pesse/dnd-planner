@@ -7,7 +7,7 @@
  * Streaming, Rate-Limit-Retry, Token-Zählung und dem Mitschnitt, den der Report ausliest.
  */
 import { z } from 'zod';
-import type { LlmConfig } from '../src/lib/types';
+import type { LlmConfig } from '../src/lib/schemas/types';
 import type { ChatMessage } from '../src/lib/services/vaultTools';
 import { rawChatCompletion } from '../src/lib/services/llm/openAiCompatible';
 import { jsonOutputInstruction } from '../src/lib/services/aiActions/runner';

@@ -4,10 +4,10 @@
    * werden nur Entscheidungen (`services/spellcasting/write.ts`) — SG und Angriffsbonus stehen
    * hier read-only. Die Plätze zeigt `ResourcePools`.
    */
-  import { navigateTo } from '../../services/navigation';
+  import { navigateTo } from '../../app/navigation';
   import { sign } from '../../utils/num';
   import { ABILITY_LABEL_BY_NAME } from '../../schemas/abilities';
-  import { SCHOOL_COLORS, type SpellInfo } from '../../spellLibrary';
+  import { SCHOOL_COLORS, type SpellInfo } from '../../libraries/spellLibrary';
   import { CLASS_NAME_DE_BY_SLUG } from '../../services/classProgression';
   import { groupedSpellcasting, type SpellQuotaGroup } from '../../services/spellcasting/grouped';
   import { NO_KNOWN_SPELLS } from '../../services/spellcasting/known';

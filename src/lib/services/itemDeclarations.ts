@@ -1,5 +1,5 @@
 /** Die mechanischen Deklarationen eines Gegenstands als deutsche Kartenzeilen. */
-import type { Item } from '$lib/types';
+import type { Item } from '$lib/schemas/types';
 import { ABILITY_ABBR_DE, ABILITY_LABEL, abilityKeyOf, type AbilityKey } from '$lib/schemas/abilities';
 import { itemSchema, type AbilityEffect } from '$lib/schemas/item';
 import type { ArmorClassEffect } from '$lib/schemas/armorClass';
@@ -9,8 +9,8 @@ import type { DefenseEffect } from '$lib/schemas/defense';
 import { situationalLabelDe } from '$lib/schemas/situationalBonus';
 import { CONDITIONS, type DamageType } from '$lib/schemas/vocabulary';
 import { SLOT_LABEL_DE } from '$lib/schemas/equipmentSlot';
-import { DAMAGE_TYPE_LABELS, PROPERTY_LABELS, damageTypeShort } from '$lib/itemLabels';
-import { formatDamageDice } from '$lib/itemFormat';
+import { DAMAGE_TYPE_LABELS, PROPERTY_LABELS, damageTypeShort } from '$lib/libraries/itemLabels';
+import { formatDamageDice } from '$lib/utils/dice';
 import { sign } from '$lib/utils/num';
 import { CONDITION_DE } from './armorClass';
 import { RECHARGE_DE } from './resources/project';

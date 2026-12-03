@@ -1,7 +1,7 @@
 <script lang="ts">
   import { activeFile } from '../../../stores/campaign';
   import type { CampaignSection, CampaignTreeState } from './campaignTreeState.svelte';
-  import type { Campaign } from '../../../types';
+  import type { Campaign } from '../../../schemas/types';
   import '../tree.css';
 
   let { tree, campaign, section, filePath, filename }: {

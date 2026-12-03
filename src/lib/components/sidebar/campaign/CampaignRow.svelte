@@ -3,7 +3,7 @@
   import SectionBlock from './SectionBlock.svelte';
   import CharacterTemplatesBlock from './CharacterTemplatesBlock.svelte';
   import { SECTIONS, type CampaignTreeState } from './campaignTreeState.svelte';
-  import type { Campaign } from '../../../types';
+  import type { Campaign } from '../../../schemas/types';
   import '../tree.css';
 
   let { tree, campaign }: { tree: CampaignTreeState; campaign: Campaign } = $props();

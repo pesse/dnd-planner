@@ -1,10 +1,10 @@
 <script lang="ts">
-  import type { Monster } from '../types';
-  import { monsterAlignmentLabel, monsterSizeLabel, monsterTypeLabel } from '../types';
+  import type { Monster } from '../schemas/types';
+  import { monsterAlignmentLabel, monsterSizeLabel, monsterTypeLabel } from '../schemas/types';
   import { ABILITY_ABBR_DE, ABILITY_KEYS } from '../schemas/abilities';
-  import { modStr } from '../domain/skills';
+  import { modStr } from '../schemas/abilities';
   import { crLabel, speedLine } from '../services/monsterFormat';
-  import { monsterArtUrl } from '../libraryArt';
+  import { monsterArtUrl } from '../libraries/libraryArt';
   import ArtFrame from './ui/ArtFrame.svelte';
   import TooltipFrame from './ui/TooltipFrame.svelte';
 

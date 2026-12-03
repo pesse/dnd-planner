@@ -6,7 +6,7 @@
   import { GROUPED_SECTIONS, TRAPS_SECTION } from '$lib/services/sidebar/groupedSections';
   import { LIBRARY_SECTIONS } from '$lib/services/sidebar/librarySections';
   import { catalogEntry } from '$lib/services/catalog/catalogTypes';
-  import { navigateTo } from '$lib/services/navigation';
+  import { navigateTo } from '$lib/app/navigation';
   import { libraryManagerOpen } from '$lib/stores/libraries';
   import type { Rect } from '$lib/services/startArt/scene';
   import { fade, scale } from 'svelte/transition';

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { FeatEntry } from '../featsLibrary';
+  import type { FeatEntry } from '../libraries/featsLibrary';
   import FeatDetail from './FeatDetail.svelte';
   import { tipWheel } from '../utils/tipWheel';
 

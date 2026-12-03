@@ -5,8 +5,8 @@
  *   npm run test -- itemCardFacts
  */
 import { describe, expect, it } from 'vitest';
-import { itemCardFacts } from '../../src/lib/utils/itemCardFacts';
-import type { Item } from '../../src/lib/types';
+import { itemCardFacts } from '../../src/lib/print/itemCardFacts';
+import type { Item } from '../../src/lib/schemas/types';
 
 const item = (over: Partial<Item>): Item => ({
   key: 'srd-2024_longsword',

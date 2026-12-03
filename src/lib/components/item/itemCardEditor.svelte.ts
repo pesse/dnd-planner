@@ -3,15 +3,15 @@
  * Listen-/Objektfelder, die im Formular Freitext, im Draft aber Struktur sind.
  */
 import { createCardEditor, type CardEditor } from '$lib/editor/cardEditor.svelte';
-import { ITEMS_PATH, dirOf, invalidateItemCache } from '$lib/itemLibrary';
-import { CATEGORY_LABELS, CATEGORY_TO_DIR, PROPERTY_LABELS, PROPERTY_INDEX_BY_LABEL, rarityColor } from '$lib/itemLabels';
+import { ITEMS_PATH, dirOf, invalidateItemCache } from '$lib/libraries/itemLibrary';
+import { CATEGORY_LABELS, CATEGORY_TO_DIR, PROPERTY_LABELS, PROPERTY_INDEX_BY_LABEL, rarityColor } from '$lib/libraries/itemLabels';
 import { translateItem } from '$lib/services/aiActions/translateAction';
 import type { ItemTranslation } from '$lib/schemas/translation';
 import { convertDistances } from '$lib/utils/distanceText';
-import { normalizeItem } from '$lib/utils/schemaValidation';
+import { normalizeItem } from '$lib/schemas/schemaValidation';
 import { slugKeepUmlauts } from '$lib/utils/text';
 import { invalidateVault } from '$lib/stores/campaign';
-import type { Item } from '$lib/types';
+import type { Item } from '$lib/schemas/types';
 
 const categoryKeyOf = dirOf;
 

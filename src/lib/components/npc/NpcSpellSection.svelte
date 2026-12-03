@@ -5,13 +5,13 @@
    */
   import {
     getSpellLibrary, loadSpellByPath, searchSpells, SCHOOL_COLORS, type SpellSuggestion,
-  } from '../../spellLibrary';
-  import { spellDesc, spellHigherLevel, spellComponents, spellSchoolLabel } from '../../types';
+  } from '../../libraries/spellLibrary';
+  import { spellDesc, spellHigherLevel, spellComponents, spellSchoolLabel } from '../../schemas/types';
   import { createSuggestNav } from '../../utils/suggestNav.svelte';
   import { dropdownPlacement } from '../../utils/dropdownPlacement';
   import Markdown from '../Markdown.svelte';
   import type { Npc } from '../../schemas/npc';
-  import type { Spell } from '../../types';
+  import type { Spell } from '../../schemas/types';
   import './npcCard.css';
 
   let { npc }: { npc: Npc } = $props();

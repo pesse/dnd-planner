@@ -10,7 +10,7 @@
  *
  *   npm run eval -- --eval spell --runs 3
  */
-import type { Spell } from '../src/lib/types';
+import type { Spell } from '../src/lib/schemas/types';
 import { createSpellAction, editSpellAction } from '../src/lib/services/aiActions/spellAction';
 import { defineEval } from './defineEval';
 import { inRange, mentions, minChars, nonEmpty, unchanged } from './checks';

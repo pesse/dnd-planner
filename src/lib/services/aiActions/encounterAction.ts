@@ -8,10 +8,10 @@
  * Encounter-JSON selbst. Akt-Kontext, Party und die Monster-Bibliothek bekommt das
  * Modell als Kontextblöcke im User-Input (siehe designEncounter).
  */
-import type { Encounter } from '../../types';
+import type { Encounter } from '../../schemas/types';
 import { encounterSchema } from '../../schemas/encounter';
 import { toLlmJsonSchema } from '../../schemas/llmJson';
-import { parseEncounter } from '../../utils/schemaValidation';
+import { parseEncounter } from '../../schemas/schemaValidation';
 import { buildCreateAction, type CreateActionOptions } from './factory';
 import type { EntityActionSpec } from './spec';
 

@@ -2,7 +2,7 @@
   /** Spielerfigur im Kartenpanel: Kurzkarte, Tisch-Block und der volle Bogen als Popup über der Karte. */
   import { invoke } from '@tauri-apps/api/core';
   import type { Character } from '../../../schemas/characterSchema';
-  import { parseCharacter } from '../../../utils/schemaValidation';
+  import { parseCharacter } from '../../../schemas/schemaValidation';
   import { createFormLibraries } from '../../../services/characterFormLibraries.svelte';
   import { createCharacterSheetModel } from '../../../services/characterSheetModel.svelte';
   import { createCharacterSideFiles } from '../../../services/characterSideFiles.svelte';

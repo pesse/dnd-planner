@@ -5,7 +5,7 @@
 import type { CastingState, ComponentWaiver } from '$lib/schemas/casting';
 import type { BlockedState } from '$lib/services/spellcasting/resolve';
 import type { GroupedSpell, SpellQuotaGroup } from '$lib/services/spellcasting/grouped';
-import { esc } from '../html';
+import { esc } from '../../../utils/html';
 
 const STATE_DE: Record<CastingState, string> = { 'wild-shape': 'Tiergestalt', rage: 'Kampfrausch' };
 const STATE_MARK: Record<CastingState, string> = { 'wild-shape': 'T', rage: 'KR' };

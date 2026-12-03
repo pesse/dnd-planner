@@ -11,7 +11,7 @@ import {
   proficiencyBonus,
   spellSlotsAt,
 } from './classProgression';
-import { getClasses, classDisplayName } from '$lib/classLibrary';
+import { getClasses, classDisplayName } from '$lib/libraries/classLibrary';
 import { isWeaponMasteryFeature, masteryAllowanceFor } from './weaponMastery';
 import { swapCadences } from '../schemas/casting';
 import { isSpellcastingFeature } from './declaration/casting';

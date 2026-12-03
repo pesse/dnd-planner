@@ -1,7 +1,7 @@
 /** Regeltext eines Bibliothekseintrags als Tooltip-Markdown, einmal geladen und reaktiv abrufbar. */
-import { getRuleByKey } from '../rulesLibrary';
-import type { Badge } from '../conditionIcon';
-import { ruleTipMarkdown } from './ruleRefLinks.svelte';
+import { getRuleByKey } from '../libraries/rulesLibrary';
+import type { Badge } from '../libraries/conditionIcon';
+import { ruleTipMarkdown } from '../services/ruleTip';
 
 const tips = $state<Record<string, string>>({});
 const requested = new Set<string>();

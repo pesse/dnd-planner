@@ -7,7 +7,7 @@
   import { abilityKeyOf, ABILITY_LABEL } from '$lib/schemas/abilities';
   import { skillLabelDe } from '$lib/services/proficiencyGrants';
   import { PRESENTATIONS, type Presentation } from '$lib/schemas/characterSchema';
-  import { PRESENTATION_LABEL } from '$lib/domain/presentation';
+  import { PRESENTATION_LABEL } from '$lib/schemas/presentation';
   import { originArtCandidates, slugOf } from '../../services/wizard/originArt';
   import ChoiceGroup from './ChoiceGroup.svelte';
   import ChoiceOption from './ChoiceOption.svelte';

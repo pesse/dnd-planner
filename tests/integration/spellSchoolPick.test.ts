@@ -9,7 +9,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { getProgressionByKey } from '../../src/lib/services/classProgression';
-import { getSpellLibrary } from '../../src/lib/spellLibrary';
+import { getSpellLibrary } from '../../src/lib/libraries/spellLibrary';
 import { spellAccessChoices, spellAccessGrantOf } from '../../src/lib/services/spellcasting/access';
 import { buildFeatureChoices } from '../../src/lib/services/levelUp/questions';
 import { pickLibrary } from '../../src/lib/services/spellcasting/picker';

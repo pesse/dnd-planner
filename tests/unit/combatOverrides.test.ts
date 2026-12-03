@@ -10,7 +10,7 @@ import {
 } from '../../src/lib/services/combatOverrides';
 import { emptyCombatAdjustments } from '../../src/lib/schemas/combatAdjustment';
 import type { CombatFallbacks } from '../../src/lib/services/combatFallbacks';
-import { buildItemIndex, type ItemInfo } from '../../src/lib/itemLibrary';
+import { buildItemIndex, type ItemInfo } from '../../src/lib/libraries/itemLibrary';
 
 const FB: CombatFallbacks = {
   ac: 13, hpMax: 44, speed: '9', speedRows: [{ labelDe: 'Elf', feet: 30 }],

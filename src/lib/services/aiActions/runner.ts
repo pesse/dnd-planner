@@ -3,7 +3,7 @@
  * Anthropic und QM/vllm Schemata serverseitig erzwingen; Groq und Ollama bekommen das Schema
  * als Prompt-Block. Tools können nur Anthropic und Groq.
  */
-import type { LlmConfig } from '../../types';
+import type { LlmConfig } from '../../schemas/types';
 import { getClient } from '../llmClient';
 import { agentLoop } from '../llm/agentLoop';
 import { TASK_TEMPERATURE } from '../vaultTools';

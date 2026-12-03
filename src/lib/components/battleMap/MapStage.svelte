@@ -6,7 +6,7 @@
   import { drawFog, drawLighting, flickerLights, tokenLights, type LightSpot } from '../../services/battleMap/overlayRender';
   import { initialsOf, shortName } from '../../services/battleMap/tokenSources';
   import { isBloodied } from '../../services/battleMap/tokenDetails';
-  import { badgeIconUrl } from '../../conditionIcon';
+  import { badgeIconUrl } from '../../libraries/conditionIcon';
   import EyeIcon from '../ui/EyeIcon.svelte';
   import { textTip } from '../textTip.svelte';
   import type { HpPop } from '../../services/battleMap/hpPops.svelte';

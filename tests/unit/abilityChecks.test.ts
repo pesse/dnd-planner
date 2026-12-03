@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { checkSources, skillCheckEffects } from '../../src/lib/services/abilityChecks';
 import { featureGrantSchema } from '../../src/lib/schemas/grants';
-import { SKILL_DEFS } from '../../src/lib/domain/skills';
+import { SKILL_DEFS } from '../../src/lib/schemas/skills';
 
 const def = (en: string) => SKILL_DEFS.find((d) => d.en === en)!;
 const feature = (name: string, checks: unknown[]) => ({ name, grants: featureGrantSchema.parse({ checks }) });

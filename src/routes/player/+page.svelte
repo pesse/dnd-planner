@@ -18,7 +18,7 @@
   import { hpPops, popHp } from '$lib/services/battleMap/hpPops.svelte';
   import { fitRect, pxToCell, snapCell, toImage, type Camera, type Point } from '$lib/services/battleMap/geometry';
   import { clampToView, type PlayerState } from '$lib/services/battleMap/playerState';
-  import { isTauri } from '$lib/services/httpFetch';
+  import { isTauri } from '$lib/platform/httpFetch';
   import TextTooltip from '$lib/components/TextTooltip.svelte';
   import { textTipState } from '$lib/components/textTip.svelte';
   import { installTitleTips, titleTipState } from '$lib/components/titleTips.svelte';

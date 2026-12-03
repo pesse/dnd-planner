@@ -1,6 +1,6 @@
 import { writable, get } from 'svelte/store';
 import { invoke } from '@tauri-apps/api/core';
-import type { Campaign, FileEntry } from '../types';
+import type { Campaign, FileEntry } from '../schemas/types';
 
 export const activeCampaign = writable<Campaign | null>(null);
 

@@ -2,14 +2,14 @@
  * Was der erste Karten- oder Charakteraufruf sonst am Stück nachlädt, wird hier im Leerlauf
  * vorgewärmt — eine Einheit je Scheibe, sonst ruckelt das Vorwärmen selbst.
  */
-import { listItemDirs, getItemsByDir } from '$lib/itemLibrary';
-import { getSpellLibrary } from '$lib/spellLibrary';
-import { getClasses } from '$lib/classLibrary';
-import { getSpeciesList } from '$lib/speciesLibrary';
-import { getBackgroundsList } from '$lib/backgroundsLibrary';
-import { getFeats } from '$lib/featsLibrary';
-import { getRules } from '$lib/rulesLibrary';
-import { getTraps } from '$lib/trapsLibrary';
+import { listItemDirs, getItemsByDir } from '$lib/libraries/itemLibrary';
+import { getSpellLibrary } from '$lib/libraries/spellLibrary';
+import { getClasses } from '$lib/libraries/classLibrary';
+import { getSpeciesList } from '$lib/libraries/speciesLibrary';
+import { getBackgroundsList } from '$lib/libraries/backgroundsLibrary';
+import { getFeats } from '$lib/libraries/featsLibrary';
+import { getRules } from '$lib/libraries/rulesLibrary';
+import { getTraps } from '$lib/libraries/trapsLibrary';
 import { getSourceDeclarations } from '$lib/services/sourceRegistry';
 import {
   parseCharacter,
@@ -17,7 +17,7 @@ import {
   parseMonster,
   parseSpell,
   parseEncounter,
-} from '$lib/utils/schemaValidation';
+} from '$lib/schemas/schemaValidation';
 
 type Job = () => Promise<unknown>;
 

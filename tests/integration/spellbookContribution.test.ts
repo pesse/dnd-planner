@@ -9,7 +9,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { characterSchema, type Character } from '../../src/lib/schemas/characterSchema';
-import { getSpellLibrary } from '../../src/lib/spellLibrary';
+import { getSpellLibrary } from '../../src/lib/libraries/spellLibrary';
 import { groupedSpellcasting, type SpellQuotaGroup } from '../../src/lib/services/spellcasting/grouped';
 import { pickerKnown, pickLibrary } from '../../src/lib/services/spellcasting/picker';
 import { loadSpellcasting } from '../../src/lib/services/spellcasting/project';

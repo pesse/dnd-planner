@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { trapArtUrl } from '../../src/lib/libraryArt';
-import { TRAP_ICON_URL } from '../../src/lib/conditionIcon';
+import { trapArtUrl } from '../../src/lib/libraries/libraryArt';
+import { TRAP_ICON_URL } from '../../src/lib/libraries/conditionIcon';
 
 describe('trapArtUrl', () => {
   const art = new Set(['traps/hidden-pit', 'traps/hidden-pit-triggered', 'traps/spiked-pit']);

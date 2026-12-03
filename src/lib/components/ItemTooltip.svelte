@@ -1,12 +1,14 @@
 <script lang="ts">
-  import type { Item } from '../types';
-  import { structuralType } from '../itemLibrary';
-  import { PROPERTY_LABELS, WEAPON_CATEGORY_LABELS, WEAPON_RANGE_LABELS, ARMOR_CATEGORY_LABELS, DAMAGE_TYPE_LABELS, masteryLabel, rarityColor } from '../itemLabels';
-  import { formatCost, formatRarity, formatDamageDice, ftToM, magicBonusText, attunementText } from '../itemFormat';
+  import type { Item } from '../schemas/types';
+  import { structuralType } from '../libraries/itemLibrary';
+  import { PROPERTY_LABELS, WEAPON_CATEGORY_LABELS, WEAPON_RANGE_LABELS, ARMOR_CATEGORY_LABELS, DAMAGE_TYPE_LABELS, masteryLabel, rarityColor } from '../libraries/itemLabels';
+  import { formatCost, formatRarity, magicBonusText, attunementText } from '../libraries/itemFormat';
+import { formatDamageDice } from '../utils/dice';
+import { ftToM } from '../utils/units';
   import Markdown from './Markdown.svelte';
   import ArtFrame from './ui/ArtFrame.svelte';
   import ItemDeclarationList from './item/ItemDeclarationList.svelte';
-  import { itemArtUrl } from '../libraryArt';
+  import { itemArtUrl } from '../libraries/libraryArt';
   import type { ItemTrainingNote } from '../services/itemProficiency';
   import { tipWheel } from '../utils/tipWheel';
 

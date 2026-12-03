@@ -9,7 +9,7 @@ import { validateRiderSpells } from '../levelUp/spells';
 import { groupedSpellcasting, type GroupedSpellcasting } from '../spellcasting/grouped';
 import type { FormCasting } from '../characterFormCasting.svelte';
 import type { AnalysisChoice } from '../analysis/types';
-import type { SpellInfo } from '../../spellLibrary';
+import type { SpellInfo } from '../../libraries/spellLibrary';
 
 /**
  * Was kein Kontingent zählt: die Deklaration eines Merkmals gewinnt (`optionListRider`

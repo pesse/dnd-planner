@@ -30,8 +30,8 @@
  */
 import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
-import type { LlmConfig } from '$lib/types';
-import { normalizeItem } from '$lib/utils/schemaValidation';
+import type { LlmConfig } from '$lib/schemas/types';
+import { normalizeItem } from '$lib/schemas/schemaValidation';
 import { translateItem } from '$lib/services/aiActions/translateAction';
 import { runAiAction } from '$lib/services/aiActions/runner';
 import { convertDistances } from '$lib/utils/distanceText';

@@ -5,8 +5,8 @@
    * zwei verschiedene Ziele schreibt (Frage vs. gewährter Zauber). Hier gibt es nur EIN
    * Ziel: den kanonischen Namen an den Aufrufer zurückreichen.
    */
-  import { blankSpell, createSpellInline } from '../spellLibrary';
-  import { SPELL_SCHOOLS } from '../types';
+  import { blankSpell, createSpellInline } from '../libraries/spellLibrary';
+  import { SPELL_SCHOOLS } from '../schemas/types';
   import Modal from './ui/Modal.svelte';
 
   let { name, levels, onclose, oncreated }: {

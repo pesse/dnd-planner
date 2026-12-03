@@ -10,21 +10,21 @@
  *   npm run test -- abilityAndToolGrants
  */
 import { describe, expect, it } from 'vitest';
-import { getFeats } from '../../src/lib/featsLibrary';
-import { getClasses } from '../../src/lib/classLibrary';
+import { getFeats } from '../../src/lib/libraries/featsLibrary';
+import { getClasses } from '../../src/lib/libraries/classLibrary';
 import { libraryKey } from '../support/libraryKey';
 import { getProgressionByKey } from '../../src/lib/services/classProgression';
 import { characterSchema } from '../../src/lib/schemas/characterSchema';
 import { featSchema } from '../../src/lib/schemas/feat';
 import { applyChanges } from '../../src/lib/services/applyChanges';
 import { buildFeatureChoices } from '../../src/lib/services/levelUp/questions';
-import { declaredFeatures as tagged, type DeclaredFeature } from '../../src/lib/services/declaredFeature';
+import { declaredFeatures as tagged, type DeclaredFeature } from '../../src/lib/domain/declaredFeature';
 import { declaredGrantRiders } from '../../src/lib/services/declaration/grants';
 import { riderChanges } from '../../src/lib/services/levelUp/changes';
 import {
   isToolProficiencyFeature, toolLabel, toolProficiencyChoices, toolProficiencyRiders,
 } from '../../src/lib/services/declaration/toolProficiency';
-import { getItemsByDir } from '../../src/lib/itemLibrary';
+import { getItemsByDir } from '../../src/lib/libraries/itemLibrary';
 import {
   abilityIncreaseChoiceId, abilityIncreaseChoices, abilityIncreaseRefs, abilityIncreaseRiders,
   isAbilityIncreaseFeature,

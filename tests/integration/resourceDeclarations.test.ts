@@ -5,15 +5,15 @@
  *   npm run test -- resourceDeclarations
  */
 import { describe, expect, it } from 'vitest';
-import { getClasses } from '../../src/lib/classLibrary';
-import { getFeats } from '../../src/lib/featsLibrary';
+import { getClasses } from '../../src/lib/libraries/classLibrary';
+import { getFeats } from '../../src/lib/libraries/featsLibrary';
 import { CLASS_RESOURCE_COLUMNS } from '../../src/lib/domain/classResources';
 import type { ClassProgression } from '../../src/lib/schemas/classProgression';
 import type { ResourceGrant } from '../../src/lib/schemas/resource';
 import { getProgressionByKey, levelTables } from '../../src/lib/services/classProgression';
 import { resolveResources } from '../../src/lib/services/resources/resolve';
 import { resourceViews } from '../../src/lib/services/resources/project';
-import { getSpeciesByKey, getSpeciesList } from '../../src/lib/speciesLibrary';
+import { getSpeciesByKey, getSpeciesList } from '../../src/lib/libraries/speciesLibrary';
 import { libraryKey } from '../support/libraryKey';
 import { testCharacter } from '../support/testCharacter';
 

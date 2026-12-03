@@ -4,11 +4,11 @@
  * liegen kann und beim ersten Bearbeiten global → akt-lokal kopiert wird.
  */
 import { invoke } from '@tauri-apps/api/core';
-import type { Monster } from '../../types';
-import { normalizeMonster, parseMonster } from '../../utils/schemaValidation';
-import { toActLocalJson, toLibraryJson } from '../../utils/vaultJson';
+import type { Monster } from '../../schemas/types';
+import { normalizeMonster, parseMonster } from '../../schemas/schemaValidation';
+import { toActLocalJson, toLibraryJson } from '../../schemas/vaultJson';
 import { OWN_SOURCE } from '../../schemas/source';
-import { MONSTERS_PATH, globalMonsterCandidates, findGlobalMonsterPath } from '../../monsterLibrary';
+import { MONSTERS_PATH, globalMonsterCandidates, findGlobalMonsterPath } from '../../libraries/monsterLibrary';
 
 /** Was das Schema an der Datei beanstandet; die Karte zeigt es an, lädt aber trotzdem. */
 const schemaIssues = (raw: unknown): string[] => {

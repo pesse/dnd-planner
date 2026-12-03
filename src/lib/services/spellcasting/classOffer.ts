@@ -3,7 +3,7 @@
  * offenen (nicht fest gewährten) Quotas ihrer Klassen-/Subklassen-Quellen. Fest gewährte
  * Quotas (Domänenzauber etc.) brauchen keinen Picker: sie entstehen beim Laden von selbst.
  */
-import { getSpellLibrary, resolveSpell } from '$lib/spellLibrary';
+import { getSpellLibrary, resolveSpell } from '$lib/libraries/spellLibrary';
 import type { AbilityName } from '$lib/schemas/abilities';
 import type { ClassProgression } from '$lib/schemas/classProgression';
 import { classQuotaRoles, NO_SCALE, quotaContext, quotaViews, sourceTables, type QuotaView } from './quota';

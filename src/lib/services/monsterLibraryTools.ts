@@ -6,7 +6,7 @@
  * Damit sieht das Modell Homebrew und SRD gleichrangig, und was es findet, existiert im Vault
  * auch als Datei; ein Encounter kann den Slug direkt verlinken.
  */
-import { getMonsterLibrary, searchMonsterLibrary, type MonsterLibraryHit } from '$lib/monsterLibrary';
+import { getMonsterLibrary, searchMonsterLibrary, type MonsterLibraryHit } from '$lib/libraries/monsterLibrary';
 import { toolDefsToAnthropic, toolDefsToOpenAi, type ToolDef } from './toolDef';
 
 const TOOL_LIST: ToolDef[] = [

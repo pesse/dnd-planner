@@ -5,12 +5,12 @@
   import { runAiAction } from '../services/aiActions/runner';
   import { describeAiStep } from '../services/aiActions/describeStep';
   import { newCardDraft } from '../editor/cardEditor.svelte';
-  import { navigateTo } from '../services/navigation';
+  import { navigateTo } from '../app/navigation';
   import Modal from './ui/Modal.svelte';
   import AiStatusBanner from './ui/AiStatusBanner.svelte';
   import LlmProviderSelect from './ui/LlmProviderSelect.svelte';
   import { createRunClock } from '../utils/runClock.svelte';
-  import type { FileEntry } from '../types';
+  import type { FileEntry } from '../schemas/types';
   import type { AiAction } from '../services/aiActions/types';
   import type { AgentStep } from '../services/vaultTools';
 

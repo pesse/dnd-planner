@@ -6,11 +6,11 @@
 import { getProgressionByKey, featuresUpTo } from '../classProgression';
 import { traitsUpTo } from '../traitLevel';
 import type { ClassProgression } from '$lib/schemas/classProgression';
-import { getSpeciesByKey } from '$lib/speciesLibrary';
+import { getSpeciesByKey } from '$lib/libraries/speciesLibrary';
 import type { Trait } from '$lib/schemas/species';
-import { featSpecialisation, getBackgroundByKey } from '$lib/backgroundsLibrary';
+import { featSpecialisation, getBackgroundByKey } from '$lib/libraries/backgroundsLibrary';
 import type { Background } from '$lib/schemas/background';
-import { getFeats, featDesc, featDisplayName, type FeatEntry } from '$lib/featsLibrary';
+import { getFeats, featDesc, featDisplayName, type FeatEntry } from '$lib/libraries/featsLibrary';
 import { isFlowOwnedChoiceFeature } from '../levelUp';
 import { spellAccessGrantOf, type SpellAccessGrant } from '../spellcasting/access';
 import { isSpellAccessFeature } from '../declaration/casting';
@@ -19,7 +19,7 @@ import { sizeChoiceOf } from '../speciesSize';
 import type { AnalysisChoice } from '../analysis/types';
 import type { FeatureClassContext, GainedFeature } from '../analysis/types';
 import type { SummaryFeature } from '../aiActions/fieldSummaryAction';
-import { declarationOf, declaredFeatures, ownsSheetLine, type DeclaredFeature } from '../declaredFeature';
+import { declarationOf, declaredFeatures, ownsSheetLine, type DeclaredFeature } from '../../domain/declaredFeature';
 import { ABILITY_LABEL_BY_NAME } from '$lib/schemas/abilities';
 import { classCastingAbility } from '../spellcasting/classOffer';
 

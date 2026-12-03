@@ -1,6 +1,6 @@
 import { derived, get, writable, type Writable } from 'svelte/store';
 import { activeFile, activeCampaign, fileContent } from './campaign';
-import type { FileEntry, Monster } from '../types';
+import type { FileEntry, Monster } from '../schemas/types';
 import {
   buildCharacterContextFromRaw,
   loadCharacterNotes,

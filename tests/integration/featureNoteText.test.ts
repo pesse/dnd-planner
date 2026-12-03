@@ -5,7 +5,7 @@
  *   npm run test -- featureNoteText
  */
 import { describe, expect, it } from 'vitest';
-import { getClasses } from '../../src/lib/classLibrary';
+import { getClasses } from '../../src/lib/libraries/classLibrary';
 import { getProgressionByKey } from '../../src/lib/services/classProgression';
 import { featureNote } from '../../src/lib/services/featureText';
 import type { ClassFeature } from '../../src/lib/schemas/classProgression';

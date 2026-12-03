@@ -20,7 +20,7 @@ import {
   type SkillName,
 } from '../schemas/vocabulary';
 import { abilityKeyOf, abilityRecordOf, type AbilityKey, type AbilityStats } from '../schemas/abilities';
-import { mod } from '$lib/domain/skills';
+import { mod } from '$lib/schemas/abilities';
 import { numOr } from '$lib/utils/num';
 import { capitalize, DEFAULT_DOCUMENT } from './open5eSource';
 

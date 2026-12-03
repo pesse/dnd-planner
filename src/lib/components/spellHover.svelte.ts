@@ -1,6 +1,6 @@
-import { loadSpellByPath, type SpellInfo } from '../spellLibrary';
+import { loadSpellByPath, type SpellInfo } from '../libraries/spellLibrary';
 import { createHoverTip } from '../utils/hoverTip.svelte';
-import type { Spell } from '../types';
+import type { Spell } from '../schemas/types';
 
 /**
  * Zauberdaten des Hover-Tooltips, MODUL-weit geteilt: Zeile und Dialog sind gleichzeitig

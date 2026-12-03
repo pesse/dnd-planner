@@ -1,8 +1,8 @@
 /** Die Stimmungsbilder eines Bibliothekseintrags für seinen Bilder-Reiter, nach Volk gruppiert. */
 import { PRESENTATIONS } from '$lib/schemas/characterSchema';
-import { PRESENTATION_LABEL } from '$lib/domain/presentation';
-import { artUrl, availableArt } from '$lib/artUrl';
-import { getSpeciesList, speciesDisplayName } from '$lib/speciesLibrary';
+import { PRESENTATION_LABEL } from '$lib/schemas/presentation';
+import { artUrl, availableArt } from '$lib/libraries/artUrl';
+import { getSpeciesList, speciesDisplayName } from '$lib/libraries/speciesLibrary';
 import { resolveOriginArt, slugOf } from './wizard/originArt';
 
 export type ArtEntryKind = 'species' | 'class' | 'subclass' | 'background' | 'monster';

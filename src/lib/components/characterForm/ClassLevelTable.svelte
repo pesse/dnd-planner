@@ -3,8 +3,8 @@
    * Klassen & Stufen: strukturierte Zeilen (multiclass-fähig) mit Bibliotheks-Link je
    * Grundklasse und Subklassen-Dropdown. Der Anzeige-String wird daraus abgeleitet.
    */
-  import { navigateTo } from '../../services/navigation';
-  import { classDisplayName, searchClasses, type ClassInfo } from '../../classLibrary';
+  import { navigateTo } from '../../app/navigation';
+  import { classDisplayName, searchClasses, type ClassInfo } from '../../libraries/classLibrary';
   import { totalLevel } from '../../schemas/classLevelText';
   import { subclassLevel } from '../../services/classProgression';
   import type { CharacterClass } from '../../schemas/characterSchema';

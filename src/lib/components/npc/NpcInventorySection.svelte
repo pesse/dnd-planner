@@ -7,16 +7,16 @@
   import {
     getAllItemsByDir, searchItems, displayName, buildItemIndex, matchItem, structuralType,
     type ItemInfo, type ItemSuggestion,
-  } from '../../itemLibrary';
-  import { CATEGORY_COLORS } from '../../itemLabels';
-  import { formatRarity, weaponDamageLine } from '../../itemFormat';
-  import { openItemPage } from '../../services/vaultLinks';
+  } from '../../libraries/itemLibrary';
+  import { CATEGORY_COLORS } from '../../libraries/itemLabels';
+  import { formatRarity, weaponDamageLine } from '../../libraries/itemFormat';
+  import { openItemPage } from '../../app/vaultLinks';
   import { createSuggestNav } from '../../utils/suggestNav.svelte';
   import { dropdownPlacement } from '../../utils/dropdownPlacement';
   import { createHoverTip } from '../../utils/hoverTip.svelte';
   import ItemTooltip from '../ItemTooltip.svelte';
   import type { Npc } from '../../schemas/npc';
-  import type { Item } from '../../types';
+  import type { Item } from '../../schemas/types';
   import './npcCard.css';
 
   let { npc }: { npc: Npc } = $props();

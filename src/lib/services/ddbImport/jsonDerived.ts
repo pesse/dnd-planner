@@ -5,7 +5,8 @@
 import type { DdbCharacterJson, DdbModifier } from '$lib/schemas/ddbCharacterJson';
 import { ABILITY_KEYS, ABILITY_NAMES, type AbilityKey, type AbilityScores } from '$lib/schemas/abilities';
 import { SKILL_NAMES, type SkillName } from '$lib/schemas/vocabulary';
-import { SKILL_DEFS, mod } from '$lib/domain/skills';
+import { SKILL_DEFS } from '$lib/schemas/skills';
+import { mod } from '$lib/schemas/abilities';
 
 const ARMOR_LIGHT = 1;
 const ARMOR_MEDIUM = 2;

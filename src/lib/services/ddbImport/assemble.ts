@@ -5,9 +5,10 @@
 import { characterSchema, type Character } from '$lib/schemas/characterSchema';
 import type { DdbSheet } from '$lib/schemas/ddbSheet';
 import { MONSTER_SIZES, type MonsterSize } from '$lib/schemas/vocabulary';
-import { SKILL_DEFS, mod } from '$lib/domain/skills';
-import { presentationFromGender } from '$lib/domain/presentation';
-import { displayName, matchWeaponName, type ItemIndex } from '$lib/itemLibrary';
+import { SKILL_DEFS } from '$lib/schemas/skills';
+import { mod } from '$lib/schemas/abilities';
+import { presentationFromGender } from '$lib/schemas/presentation';
+import { displayName, matchWeaponName, type ItemIndex } from '$lib/libraries/itemLibrary';
 import { normName } from '$lib/utils/text';
 import { libraryWeightKg } from '$lib/utils/inventoryWeight';
 import { FindingLog, findingId, type Resolutions } from './findings';

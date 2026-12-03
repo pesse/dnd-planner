@@ -5,7 +5,7 @@
   import type { Token } from '../../../schemas/battleMap';
   import type { MapEditor } from '../../../services/battleMap/mapEditor.svelte';
   import { adjustHp, concentrationDc, isBloodied } from '../../../services/battleMap/tokenDetails';
-  import { badgeIconUrl } from '../../../conditionIcon';
+  import { badgeIconUrl } from '../../../libraries/conditionIcon';
   import { badgeTip } from '../../ruleTips.svelte';
   import { diceLog } from '../../../services/battleMap/diceLog.svelte';
 

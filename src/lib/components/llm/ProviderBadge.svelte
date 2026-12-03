@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { LlmProvider } from '../../types';
-  import type { TokenUsage } from '../../stores/llm';
+  import type { LlmProvider } from '../../schemas/types';
+  import type { TokenUsage } from '../../platform/tokenUsage';
 
   let {
     provider,

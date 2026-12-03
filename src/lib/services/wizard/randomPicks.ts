@@ -2,7 +2,7 @@
  * Auswahlregeln der Zufallsfüllung, rein und mit eingespeistem Zufall. Gewürfelt wird nur
  * unter gültigen Optionen; wo eine Regel „sinnvoll" kennt, gewichtet sie danach.
  */
-import { SKILL_DEFS } from '$lib/domain/skills';
+import { SKILL_DEFS } from '$lib/schemas/skills';
 import type { AnalysisChoice } from '../analysis/types';
 import type { AbilityScores } from './pointBuy';
 

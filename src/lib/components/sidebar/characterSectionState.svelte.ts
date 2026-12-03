@@ -2,7 +2,7 @@
  * Ladezustand und Anlage-/Import-Flows der „Charaktere"-Sektion der Seitenleiste.
  */
 import { invoke } from '@tauri-apps/api/core';
-import { navigateTo } from '../../services/navigation';
+import { navigateTo } from '../../app/navigation';
 import { invalidateVault } from '../../stores/campaign';
 import { createWizardCharacter } from '../../services/characterCreate';
 import {

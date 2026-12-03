@@ -2,8 +2,8 @@
 import type { DefenseEffect, ManualDefense } from '../schemas/defense';
 import type { FeatureGrant } from '../schemas/grants';
 import { CONDITIONS } from '../schemas/vocabulary';
-import { DAMAGE_TYPE_LABELS } from '../itemLabels';
-import { displayName, type ItemInfo } from '../itemLibrary';
+import { DAMAGE_TYPE_LABELS } from '../libraries/itemLabels';
+import { displayName, type ItemInfo } from '../libraries/itemLibrary';
 import { featureIdOf } from '../utils/text';
 import type { WornItem } from './wornItems';
 import { branchMatch } from './declaration/branch';

@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { ruleText } from '$lib/rulesLibrary';
+  import { ruleText } from '$lib/libraries/rulesLibrary';
   import { RULE_CATEGORY_DE, type Rule } from '$lib/schemas/rule';
   import { sourceLabel } from '$lib/services/sourceRegistry';
-  import { ruleIconUrl } from '$lib/conditionIcon';
+  import { ruleIconUrl } from '$lib/libraries/conditionIcon';
   import CardArt from '../ui/CardArt.svelte';
   import LibraryCardFrame from '../ui/LibraryCardFrame.svelte';
   import Markdown from '../Markdown.svelte';

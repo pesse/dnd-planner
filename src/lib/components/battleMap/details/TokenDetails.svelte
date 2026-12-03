@@ -7,12 +7,12 @@
   import { cockpit } from '../../../services/battleMap/cockpitTab.svelte';
   import { isFighter, type Token } from '../../../schemas/battleMap';
   import type { Encounter } from '../../../schemas/encounter';
-  import type { Monster } from '../../../types';
+  import type { Monster } from '../../../schemas/types';
   import type { MapEditor } from '../../../services/battleMap/mapEditor.svelte';
   import { encounterPath, loadEncounter, loadTokenMonster } from '../../../services/battleMap/tokenDetails';
   import MonsterStatBlock from '../../MonsterStatBlock.svelte';
   import MonsterLoreBlock from '../../monster/MonsterLoreBlock.svelte';
-  import { monsterArtSlug } from '../../../libraryArt';
+  import { monsterArtSlug } from '../../../libraries/libraryArt';
   import CharacterTokenInfo from './CharacterTokenInfo.svelte';
   import HpTracker from './HpTracker.svelte';
   import ConditionPicker from './ConditionPicker.svelte';

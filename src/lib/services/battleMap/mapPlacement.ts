@@ -1,6 +1,6 @@
 /** Wohin eine Karte oder Vorlage geschrieben wird: Name, Kampagne und — nur bei Karten — Akt. */
-import { promptDialog } from '../../stores/promptDialog';
-import type { Campaign } from '../../types';
+import { promptDialog } from '../../platform/promptDialog';
+import type { Campaign } from '../../schemas/types';
 
 export interface MapPlacement {
   name: string;

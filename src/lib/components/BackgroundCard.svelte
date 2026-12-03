@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { Background } from '$lib/types';
-  import { parseBackground } from '$lib/utils/schemaValidation';
+  import type { Background } from '$lib/schemas/types';
+  import { parseBackground } from '$lib/schemas/schemaValidation';
   import BackgroundEditForm from './BackgroundEditForm.svelte';
   import EditorPanel from './EditorPanel.svelte';
   import CardParseError from './ui/CardParseError.svelte';
@@ -13,7 +13,7 @@
   import { translateBackground } from '$lib/services/aiActions/translateAction';
   import type { BackgroundTranslation } from '$lib/schemas/translation';
   import { createLibraryCardEditor } from '$lib/editor/libraryCard';
-  import { invalidateBackgroundsCache } from '$lib/backgroundsLibrary';
+  import { invalidateBackgroundsCache } from '$lib/libraries/backgroundsLibrary';
 
   const ed = createLibraryCardEditor<Background>({
     type: 'background',

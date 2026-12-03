@@ -4,7 +4,7 @@
  */
 import { migrateSourceKey } from './source';
 import { parseClassLevelText } from './classLevelText';
-import { presentationFromGender } from '../domain/presentation';
+import { presentationFromGender } from './presentation';
 
 export const CHARACTER_VERSION = 11;
 

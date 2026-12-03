@@ -7,7 +7,7 @@
 import { formatClassLevel, formatSpecies } from '$lib/schemas/classLevelText';
 import { characterSchema, type Character, type CharacterFeatureEntry, type OptionPick } from '$lib/schemas/characterSchema';
 import type { CharacterSpellcasting } from '$lib/schemas/spellcasting';
-import { mod } from '$lib/domain/skills';
+import { mod } from '$lib/schemas/abilities';
 import { choiceLabelsDe, type AnalysisChoice } from '../analysis/types';
 import type { DeclaredAnswer } from '../declaredChoice';
 import { cloneSpellcasting } from '../spellcasting/write';

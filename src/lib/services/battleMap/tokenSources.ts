@@ -1,11 +1,11 @@
 /** Tokens aus Gruppe, Encounter, Monster- und Fallenbibliothek anlegen und ihre Bilder auflösen. */
 import { invoke } from '@tauri-apps/api/core';
-import { artUrl, availableArt } from '../../artUrl';
-import { monsterArtSlug, trapArtUrl } from '../../libraryArt';
+import { artUrl, availableArt } from '../../libraries/artUrl';
+import { monsterArtSlug, trapArtUrl } from '../../libraries/libraryArt';
 import type { Token, TokenKind, TokenLight } from '../../schemas/battleMap';
-import type { Monster } from '../../types';
+import type { Monster } from '../../schemas/types';
 import { newUid } from '../../utils/uid';
-import { normalizeCharacter } from '../../utils/schemaValidation';
+import { normalizeCharacter } from '../../schemas/schemaValidation';
 import { CHARACTERS_PATH } from '../characterDirectory';
 import { resolveCharacterPortrait } from '../characterPortrait.svelte';
 import { fetchEncounterMonsters } from '../contextLoad';

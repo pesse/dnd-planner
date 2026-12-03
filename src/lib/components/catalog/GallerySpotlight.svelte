@@ -11,7 +11,7 @@
   import EntryCard from '../ui/EntryCard.svelte';
   import ArtPicker from '../ui/ArtPicker.svelte';
   import type { CatalogRow } from '../../services/catalog/catalogTypes';
-  import type { FileEntry } from '../../types';
+  import type { FileEntry } from '../../schemas/types';
 
   let { row, entry, images, position, origin, onclose, onstep, onopen, openLabel = 'Öffnen' }: {
     row: CatalogRow;

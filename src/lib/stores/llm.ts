@@ -1,6 +1,6 @@
 import { writable } from 'svelte/store';
 import { invoke } from '@tauri-apps/api/core';
-import type { LlmConfig, LlmProvider } from '../types';
+import type { LlmConfig, LlmProvider } from '../schemas/types';
 
 export const llmConfig = writable<LlmConfig>({
   provider: 'ollama',
@@ -10,24 +10,6 @@ export const llmConfig = writable<LlmConfig>({
 
 export const llmLoading = writable<boolean>(false);
 export const llmMessages = writable<{ role: 'user' | 'assistant'; content: string }[]>([]);
-
-export interface TokenUsage { sent: number; received: number; }
-
-export const tokenStats = writable<{ last: TokenUsage; session: TokenUsage }>({
-  last:    { sent: 0, received: 0 },
-  session: { sent: 0, received: 0 },
-});
-
-export function addTokenUsage(usage: TokenUsage): void {
-  tokenStats.update((s) => ({
-    last: usage,
-    session: { sent: s.session.sent + usage.sent, received: s.session.received + usage.received },
-  }));
-}
-
-export function resetTokenStats(): void {
-  tokenStats.set({ last: { sent: 0, received: 0 }, session: { sent: 0, received: 0 } });
-}
 
 /** Der Key liegt im OS-Keychain, nicht neben der übrigen Config im localStorage. */
 export async function loadApiKeyForProvider(provider: LlmProvider): Promise<string | null> {

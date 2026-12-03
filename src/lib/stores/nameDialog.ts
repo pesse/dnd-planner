@@ -1,5 +1,5 @@
 /** Gerendert von components/NameDialog.svelte. */
-import { promptDialog } from './promptDialog';
+import { promptDialog } from '../platform/promptDialog';
 
 export interface NameRequest {
   title: string;

@@ -8,7 +8,7 @@
     saveJsonBlock,
     suggestNewFilePath,
     writeNewFile,
-  } from '../../services/responseArtifacts';
+  } from '../../app/responseArtifacts';
   import ResponseBlocks from './ResponseBlocks.svelte';
   import NewFileRow from './NewFileRow.svelte';
 

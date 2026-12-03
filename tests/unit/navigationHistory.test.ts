@@ -1,11 +1,11 @@
 import { describe, expect, it, vi } from 'vitest';
 import { get } from 'svelte/store';
-import type { FileEntry } from '../../src/lib/types';
+import type { FileEntry } from '../../src/lib/schemas/types';
 
 /** Der Verlauf ist Modul-State — jeder Fall braucht eine frische Instanz. */
 async function freshHistory() {
   vi.resetModules();
-  return import('../../src/lib/stores/navigationHistory');
+  return import('../../src/lib/app/navigationHistory');
 }
 
 const entry = (name: string): FileEntry => ({ name, path: `./vault/notes/${name}.md`, type: 'notes' });

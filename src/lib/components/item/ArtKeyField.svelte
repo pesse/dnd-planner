@@ -1,9 +1,9 @@
 <script lang="ts">
   /** Bild eines anderen Bibliotheks-Items leihen (`artKey`) — der Weg zu einem Bild für Homebrew. */
-  import type { Item } from '$lib/types';
-  import { displayName, getAllItemsByDir, searchItems, type ItemInfo, type ItemSuggestion } from '$lib/itemLibrary';
-  import { itemArtUrl } from '$lib/libraryArt';
-  import { rarityColor } from '$lib/itemLabels';
+  import type { Item } from '$lib/schemas/types';
+  import { displayName, getAllItemsByDir, searchItems, type ItemInfo, type ItemSuggestion } from '$lib/libraries/itemLibrary';
+  import { itemArtUrl } from '$lib/libraries/libraryArt';
+  import { rarityColor } from '$lib/libraries/itemLabels';
   import { createSuggestNav } from '$lib/utils/suggestNav.svelte';
   import { dropdownPlacement } from '$lib/utils/dropdownPlacement';
   import ArtFrame from '../ui/ArtFrame.svelte';

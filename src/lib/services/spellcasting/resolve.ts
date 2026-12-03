@@ -3,7 +3,7 @@
  * → `CastingSource[]`; Deklarationsfehler des Vaults kommen als `issues` zurück.
  */
 import type { CharacterInventoryEntry } from '$lib/schemas/characterSchema';
-import { resolveClass } from '$lib/spellLibrary';
+import { resolveClass } from '$lib/libraries/spellLibrary';
 import type { AbilityBinding, CastingBlock, CastingGrant, QuotaPatch, QuotaRef } from '$lib/schemas/casting';
 import {
   NO_ANSWERS,

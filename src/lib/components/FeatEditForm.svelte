@@ -1,8 +1,8 @@
 <script lang="ts">
-  import type { Feat } from '$lib/types';
+  import type { Feat } from '$lib/schemas/types';
   import DeclarationEditForm from './DeclarationEditForm.svelte';
   import { FEAT_CATEGORIES } from '$lib/schemas/vocabulary';
-  import { FEAT_CATEGORY_DE } from '$lib/featsLibrary';
+  import { FEAT_CATEGORY_DE } from '$lib/libraries/featsLibrary';
   import FormSection from './ui/FormSection.svelte';
   import OriginalText from './ui/OriginalText.svelte';
   import LibraryFormHeader from './ui/LibraryFormHeader.svelte';

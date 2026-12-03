@@ -16,7 +16,7 @@
   } from '../../stores/context';
   import type { ContextFlags } from '../../services/contextTypes';
   import { CHARACTER_CONTEXT_LEVELS, CHARACTER_CONTEXT_LABELS, CHARACTER_CONTEXT_HINTS } from '../../services/characterContext';
-  import { monsterTypeLabel, type FileEntryType } from '../../types';
+  import { monsterTypeLabel, type FileEntryType } from '../../schemas/types';
   import { activeFile, fileContent } from '../../stores/campaign';
 
   let showPrompt = $state(false);

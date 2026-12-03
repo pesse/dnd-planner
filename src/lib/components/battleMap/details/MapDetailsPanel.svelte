@@ -5,7 +5,7 @@
   import { encounterKeyOf } from '../../../services/battleMap/tokenDetails';
   import { isMapTemplatePath } from '../../../services/battleMap/mapTemplates';
   import type { Point } from '../../../services/battleMap/geometry';
-  import type { FileEntry } from '../../../types';
+  import type { FileEntry } from '../../../schemas/types';
   import EntryCard from '../../ui/EntryCard.svelte';
   import TokenDetails from './TokenDetails.svelte';
   import EncounterDetails from './EncounterDetails.svelte';

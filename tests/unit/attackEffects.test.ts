@@ -12,7 +12,7 @@ import {
 import {
   attackBonusParts, attackDamageParts, blankAttack, computeAttackBonus, computeAttackDamage, type AttackCalcContext,
 } from '../../src/lib/services/attackCalc';
-import type { ItemInfo } from '../../src/lib/itemLibrary';
+import type { ItemInfo } from '../../src/lib/libraries/itemLibrary';
 import type { WornItem } from '../../src/lib/services/wornItems';
 import type { Attack } from '../../src/lib/schemas/characterSchema';
 import { featureGrantSchema, type FeatureGrant } from '../../src/lib/schemas/grants';

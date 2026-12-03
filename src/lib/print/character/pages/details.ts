@@ -7,7 +7,8 @@ import { renderMarkdown, ruleText } from '$lib/utils/markdown';
 import type { ResolvedFeature } from '$lib/services/characterFeatures';
 import { pinnedFeatures } from '$lib/services/featurePins';
 import type { CharacterPrintData } from '../data';
-import { block, esc, escLines, row } from '../html';
+import { block, row } from '../html';
+import { esc, escLines } from '../../../utils/html';
 
 function feature(f: ResolvedFeature): string {
   const level = f.gainedAt ? `<span class="feat-level"> (Stufe ${f.gainedAt})</span>` : '';

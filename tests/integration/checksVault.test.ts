@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { checkSources, skillCheckEffects } from '../../src/lib/services/abilityChecks';
 import { ownedGrantFeatures } from '../../src/lib/services/hitPoints';
 import { characterSchema } from '../../src/lib/schemas/characterSchema';
-import { SKILL_DEFS } from '../../src/lib/domain/skills';
+import { SKILL_DEFS } from '../../src/lib/schemas/skills';
 
 const mods = { str: 3, dex: 1, con: 2, int: 0, wis: 3, cha: -1 };
 

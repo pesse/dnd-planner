@@ -3,7 +3,7 @@
    * Der Ersatzrahmen einer Bibliothekskarte, wenn das Schema den Inhalt nicht lesen kann:
    * Karte und Bearbeiten melden, der JSON-Tab bleibt der Weg zur Reparatur.
    */
-  import type { CardTab } from '$lib/editor/cardEditor.svelte';
+  import type { CardTab } from '$lib/app/viewState';
   import EditorPanel from '../EditorPanel.svelte';
   import ParseError from './ParseError.svelte';
 

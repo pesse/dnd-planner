@@ -1,6 +1,6 @@
 /** Woher eine Zeile der Angriffstabelle kommt, als kleines Zeichen für Bogen und Druck. */
 import type { Attack } from '../schemas/characterSchema';
-import { esc } from '../print/character/html';
+import { esc } from '../utils/html';
 import type { AttackEffectOrigin, AttackFootnote } from './attackEffects';
 
 export type AttackOrigin = AttackEffectOrigin | 'weapon';

@@ -4,7 +4,7 @@
    * Homebrew, das (noch) nicht in `vault/spells` liegt, bleiben so eintragbar.
    * Eine Instanz je Kontingent (Zaubertrick/Zauber) statt einer eigenen Komponente je Seite.
    */
-  import { searchSpells, SCHOOL_COLORS, type SpellInfo, type SpellSuggestion } from '../../spellLibrary';
+  import { searchSpells, SCHOOL_COLORS, type SpellInfo, type SpellSuggestion } from '../../libraries/spellLibrary';
   import { createSuggestNav } from '../../utils/suggestNav.svelte';
   import { dropdownPlacement } from '../../utils/dropdownPlacement';
   import './form.css';

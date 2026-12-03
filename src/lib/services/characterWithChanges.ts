@@ -2,7 +2,7 @@
  * Ein Change-Set auf eine Kopie des Charakters — der Editor-Swap und die Vorschau des
  * Stufenaufstiegs rechnen hier denselben Endstand.
  */
-import { parseCharacter } from '../utils/schemaValidation';
+import { parseCharacter } from '../schemas/schemaValidation';
 import { formatClassLevel } from '../schemas/classLevelText';
 import { applyChanges, type ApplyContext } from './applyChanges';
 import { proficiencyBonus } from './classProgression';

@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { Feat } from '$lib/types';
-  import { parseFeat } from '$lib/utils/schemaValidation';
+  import type { Feat } from '$lib/schemas/types';
+  import { parseFeat } from '$lib/schemas/schemaValidation';
   import FeatEditForm from './FeatEditForm.svelte';
   import EditorPanel from './EditorPanel.svelte';
   import CardParseError from './ui/CardParseError.svelte';
@@ -11,7 +11,7 @@
   import { translateFeat } from '$lib/services/aiActions/translateAction';
   import type { FeatTranslation } from '$lib/schemas/translation';
   import { createLibraryCardEditor } from '$lib/editor/libraryCard';
-  import { invalidateFeatsCache } from '$lib/featsLibrary';
+  import { invalidateFeatsCache } from '$lib/libraries/featsLibrary';
   import { declarationCoverage, coverageBadge } from '$lib/services/declarationCoverage';
   import DeclarationBadge from './DeclarationBadge.svelte';
 

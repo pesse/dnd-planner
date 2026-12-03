@@ -3,7 +3,7 @@
  * rohe-JSON-Ansicht, die eine Karte ohne Speichern-Leiste ersetzt.
  */
 import { createCardEditor, type CardEditor } from '$lib/editor/cardEditor.svelte';
-import { normalizeNpc } from '$lib/utils/schemaValidation';
+import { normalizeNpc } from '$lib/schemas/schemaValidation';
 import type { Npc } from '$lib/schemas/npc';
 
 function parseNpc(json: string): Npc | null {

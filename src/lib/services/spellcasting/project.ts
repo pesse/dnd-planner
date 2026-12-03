@@ -5,7 +5,7 @@ import type { AbilityName } from '$lib/schemas/abilities';
 import { abilityKeyOf, ABILITY_LABEL } from '$lib/schemas/abilities';
 import type { Character, CharacterFeatureEntry, CharacterSpells } from '$lib/schemas/characterSchema';
 import type { CharacterSpellcasting } from '$lib/schemas/spellcasting';
-import { getSpellLibrary, resolveSpell, type SpellInfo } from '$lib/spellLibrary';
+import { getSpellLibrary, resolveSpell, type SpellInfo } from '$lib/libraries/spellLibrary';
 import { sign } from '$lib/utils/num';
 import { effectiveProficiencyBonus } from '../classProgression';
 import type { ResourceRef } from '$lib/schemas/resource';

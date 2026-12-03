@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { Monster } from '../types';
+  import type { Monster } from '../schemas/types';
   import MonsterHeaderFields from './monster/MonsterHeaderFields.svelte';
   import MonsterMovementFields from './monster/MonsterMovementFields.svelte';
   import MonsterStatsGrid from './monster/MonsterStatsGrid.svelte';

@@ -9,7 +9,7 @@ import { CARDS_CSS } from './css/cards';
 import { FRAME_CSS } from './css/frames';
 import { OVERVIEW_CSS } from './css/overview';
 import { PAGE_CSS } from './css/page';
-import { esc } from './html';
+import { esc } from '../../utils/html';
 import { sheetSections, type SheetPageId, type SheetSection } from './sections';
 import { SPILL_SCRIPT } from './pages/overviewSpill';
 

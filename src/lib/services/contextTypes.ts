@@ -2,7 +2,7 @@
  * Die Datenformen des LLM-Kontexts: was geladen, gepinnt und gefiltert wird.
  * Neutral gehalten, weil Store (Halter) und Prompt-Rendering (Leser) sie teilen.
  */
-import type { FileEntry } from '../types';
+import type { FileEntry } from '../schemas/types';
 import type { CharacterContextLevel, CharacterMinimum, CharacterNotes } from './characterContext';
 
 export interface EncounterSummaryEntry {

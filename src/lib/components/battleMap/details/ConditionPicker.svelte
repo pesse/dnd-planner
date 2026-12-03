@@ -5,7 +5,7 @@
   import type { MapEditor } from '../../../services/battleMap/mapEditor.svelte';
   import { pinnableTip } from '../tips/pinnableTip';
   import { badgeTip } from '../../ruleTips.svelte';
-  import { badgeIconUrl } from '../../../conditionIcon';
+  import { badgeIconUrl } from '../../../libraries/conditionIcon';
 
   let { editor, token: t }: { editor: MapEditor; token: Token } = $props();
 

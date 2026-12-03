@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { getFeats, type FeatEntry } from '$lib/featsLibrary';
+  import { getFeats, type FeatEntry } from '$lib/libraries/featsLibrary';
   import { traitFeatStatus, type TraitFeatOffer } from '../../services/traitFeat';
   import FeatCardView from '../libraryView/FeatCardView.svelte';
   import type { CharacterWizard } from '../../services/wizard/characterWizard.svelte';

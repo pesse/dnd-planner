@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { collectGrants } from '../../src/lib/services/proficiencyGrants';
 import { buildFeaturePrep } from '../../src/lib/services/wizard/featurePrep';
 import { wizardDeclaredChoices, wizardRiders } from '../../src/lib/services/wizard/wizardChoices';
-import { getItemsByDir } from '../../src/lib/itemLibrary';
+import { getItemsByDir } from '../../src/lib/libraries/itemLibrary';
 
 const soldierBasics = {
   species: { sourceKey: 'srd-2024_human', name: 'Mensch' },

@@ -18,7 +18,7 @@ import {
   type DamageType,
   type SkillName,
 } from './vocabulary';
-import { SKILL_DEFS } from '../domain/skills';
+import { SKILL_DEFS } from './skills';
 
 const fold = (s: string): string => s.toLowerCase().replace(/[\s_.\-–—:]+/g, '').replace(/ß/g, 'ss');
 

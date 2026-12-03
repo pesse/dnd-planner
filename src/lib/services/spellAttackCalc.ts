@@ -5,8 +5,8 @@
 import { ABILITY_ABBR_DE, type AbilityKey } from '../schemas/abilities';
 import type { Attack } from '../schemas/characterSchema';
 import type { SpellAttack } from '../schemas/spellAttack';
-import { formatDamageDice } from '../itemFormat';
-import { DAMAGE_TYPE_LABELS, damageTypeShort } from '../itemLabels';
+import { formatDamageDice } from '../utils/dice';
+import { DAMAGE_TYPE_LABELS, damageTypeShort } from '../libraries/itemLabels';
 import { sign } from '../utils/num';
 import { attackEffectRows } from './attackEffects';
 import type { AttackCalcContext, AttackPart, AttackParts } from './attackCalc';

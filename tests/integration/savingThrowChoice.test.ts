@@ -6,7 +6,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { getProgressionByKey } from '../../src/lib/services/classProgression';
-import { declaredFeatures } from '../../src/lib/services/declaredFeature';
+import { declaredFeatures } from '../../src/lib/domain/declaredFeature';
 import { declaredGrantRiders } from '../../src/lib/services/declaration/grants';
 import { riderGrantChanges } from '../../src/lib/services/levelUp/changes';
 import {

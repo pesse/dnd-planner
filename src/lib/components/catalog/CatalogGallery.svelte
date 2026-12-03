@@ -1,8 +1,8 @@
 <script lang="ts">
   import { activeFile } from '../../stores/campaign';
-  import { historyScroll } from '../../utils/historyScroll';
+  import { historyScroll } from '../../editor/historyScroll';
   import type { CatalogRow, CatalogSpec } from '../../services/catalog/catalogTypes';
-  import type { FileEntry } from '../../types';
+  import type { FileEntry } from '../../schemas/types';
   import GallerySpotlight from './GallerySpotlight.svelte';
   import { CatalogSpotlight, catalogImages } from './catalogSpotlight.svelte';
 

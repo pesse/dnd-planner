@@ -3,7 +3,7 @@
    * Wahl der Bogen-Abschnitte plus Vorschau. Gedruckt wird derselbe String, der links
    * im Iframe steht — der Katalog liegt in `print/character/sections.ts`.
    */
-  import { printHtmlDocument } from '../../utils/printFrame';
+  import { printHtmlDocument } from '../../print/printFrame';
   import { loadCharacterPrintData, type CharacterPrintData, type PrintDataInput } from '../../print/character/data';
   import { buildCharacterSheetHtml } from '../../print/character/document';
   import { SHEET_PAGES, defaultSelection, sheetSections } from '../../print/character/sections';

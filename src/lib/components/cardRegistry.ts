@@ -1,6 +1,6 @@
 /** Welcher Entitätstyp welche Karte öffnet — Titelzeile inklusive. */
 import type { Component } from 'svelte';
-import type { FileEntryType } from '../types';
+import type { FileEntryType } from '../schemas/types';
 import BackgroundCard from './BackgroundCard.svelte';
 import ClassCard from './ClassCard.svelte';
 import EncounterCard from './EncounterCard.svelte';

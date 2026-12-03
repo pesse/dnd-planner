@@ -5,7 +5,7 @@
  *   npm run test -- traitFeat
  */
 import { describe, expect, it } from 'vitest';
-import { getFeats } from '../../src/lib/featsLibrary';
+import { getFeats } from '../../src/lib/libraries/featsLibrary';
 import { loadTraitFeatOffers, traitFeatOffers, traitFeatQuota, traitFeatStatus } from '../../src/lib/services/traitFeat';
 import { buildFeaturePrep } from '../../src/lib/services/wizard/featurePrep';
 import { featLinks, wizardGrantInput } from '../../src/lib/services/wizard/castingDraft';

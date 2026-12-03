@@ -13,8 +13,8 @@
 import { readFileSync, writeFileSync, readdirSync, statSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { mapOpen5eCreature } from '$lib/services/open5eCreatureMapper';
-import { parseMonster } from '$lib/utils/schemaValidation';
-import { MONSTER_TYPE_DIR } from '$lib/types';
+import { parseMonster } from '$lib/schemas/schemaValidation';
+import { MONSTER_TYPE_DIR } from '$lib/schemas/types';
 import type { Monster } from '$lib/schemas/monster';
 import { parseStatBlock, statBlockHtml } from './mm/statBlocks';
 import { compareWithSrd } from './mm/compareSrd';

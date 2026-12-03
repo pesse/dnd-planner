@@ -2,7 +2,7 @@
 import { invoke } from '@tauri-apps/api/core';
 import { encounterSchema, type Encounter } from '../../schemas/encounter';
 import type { BattleMap, Token } from '../../schemas/battleMap';
-import type { FileEntry, Monster } from '../../types';
+import type { FileEntry, Monster } from '../../schemas/types';
 import { CHARACTERS_PATH } from '../characterDirectory';
 import { fetchEncounterMonsters } from '../contextLoad';
 

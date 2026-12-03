@@ -4,8 +4,8 @@
    * nennt die Quelle); übernommen wird in Erstellung/Level-Up, nicht hier.
    */
   import { diffMark, type DiffDir } from '../../utils/diffHighlight';
-  import { displayName, matchItem, searchItems, type ItemIndex, type ItemInfo } from '../../itemLibrary';
-  import { MASTERY_INFO, masteryLabel } from '../../itemLabels';
+  import { displayName, matchItem, searchItems, type ItemIndex, type ItemInfo } from '../../libraries/itemLibrary';
+  import { MASTERY_INFO, masteryLabel } from '../../libraries/itemLabels';
   import { PROFICIENCY_FLAGS, proficiencyLabel } from '../../domain/proficiencies';
   import type { ProficiencyFlags } from '../../schemas/characterSchema';
   import TagEditor from './TagEditor.svelte';

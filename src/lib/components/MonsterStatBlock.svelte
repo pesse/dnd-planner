@@ -1,7 +1,7 @@
 <script lang="ts">
-  import type { Monster } from '../types';
-  import { monsterSizeLabel, monsterTypeLabel, monsterAlignmentLabel } from '../types';
-  import { modStr } from '../domain/skills';
+  import type { Monster } from '../schemas/types';
+  import { monsterSizeLabel, monsterTypeLabel, monsterAlignmentLabel } from '../schemas/types';
+  import { modStr } from '../schemas/abilities';
   import { ABILITY_ABBR_DE, ABILITY_KEYS } from '../schemas/abilities';
   import {
     actionGroups, actionTitle, attackLine, attacksWithoutProse, conditionLine, crLabel, damageLine, languagesLine,
@@ -9,7 +9,7 @@
   } from '../services/monsterFormat';
   import Markdown from './Markdown.svelte';
   import ArtFrame from './ui/ArtFrame.svelte';
-  import { monsterArtUrl } from '../libraryArt';
+  import { monsterArtUrl } from '../libraries/libraryArt';
 
   let { monster, count = 1, notes = '' }: { monster: Monster; count?: number; notes?: string } = $props();
 

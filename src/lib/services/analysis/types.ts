@@ -4,7 +4,7 @@
  * Import-Zyklus in `src/lib`.
  */
 import type { SpellSchool } from '../../schemas/vocabulary';
-import type { DeclaredFeature } from '../declaredFeature';
+import type { DeclaredFeature } from '../../domain/declaredFeature';
 
 /**
  * Merkmal ODER Talent, eine Eingabe-Einheit für beides. Die deutschen Felder gehen NICHT

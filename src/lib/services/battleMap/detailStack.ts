@@ -1,5 +1,5 @@
 /** Der Verlauf des Detailfensters als unveränderlicher Stapel; ganz unten liegt immer die Übersicht. */
-import type { FileEntry } from '../../types';
+import type { FileEntry } from '../../schemas/types';
 
 export type MapDetail =
   | { kind: 'overview' }

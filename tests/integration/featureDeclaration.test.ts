@@ -10,7 +10,7 @@
  *   npm run test -- featureDeclaration
  */
 import { describe, expect, it } from 'vitest';
-import { getClasses } from '../../src/lib/classLibrary';
+import { getClasses } from '../../src/lib/libraries/classLibrary';
 import { libraryKey } from '../support/libraryKey';
 import { getProgressionByKey } from '../../src/lib/services/classProgression';
 import type { ClassFeature } from '../../src/lib/schemas/classProgression';
@@ -24,7 +24,7 @@ import { SKILL_NAMES } from '../../src/lib/schemas/vocabulary';
 import { buildFeatureChoices } from '../../src/lib/services/levelUp/questions';
 import type { DeclaredChoiceSource } from '../../src/lib/services/declaration/source';
 import { riderChanges } from '../../src/lib/services/levelUp/changes';
-import { forClassFeaturesField } from '../../src/lib/services/declaredFeature';
+import { forClassFeaturesField } from '../../src/lib/domain/declaredFeature';
 import { classFeatureSchema } from '../../src/lib/schemas/classProgression';
 import { traitSchema, migrateSpeciesLegacy } from '../../src/lib/schemas/species';
 import { featSchema, migrateFeatLegacy } from '../../src/lib/schemas/feat';
@@ -32,9 +32,9 @@ import { CLASS_TABLE_CHOICE_KINDS, featureChoiceGrantSchema } from '../../src/li
 import { castingGrantSchema } from '../../src/lib/schemas/casting';
 import { spellAccessGrantOf } from '../../src/lib/services/spellcasting/access';
 import { optionActivatesQuota, optionListRider, optionSpellNames, unredactedChoiceFeatures, withoutDeclaredChoiceFeatures } from '../../src/lib/services/declaration/optionList';
-import { getSpeciesByKey, getSpeciesList } from '../../src/lib/speciesLibrary';
-import { getFeats } from '../../src/lib/featsLibrary';
-import { declaredFeatures as tagged, type DeclaredFeature } from '../../src/lib/services/declaredFeature';
+import { getSpeciesByKey, getSpeciesList } from '../../src/lib/libraries/speciesLibrary';
+import { getFeats } from '../../src/lib/libraries/featsLibrary';
+import { declaredFeatures as tagged, type DeclaredFeature } from '../../src/lib/domain/declaredFeature';
 import { declaredGrantRiders } from '../../src/lib/services/declaration/grants';
 
 /** Die erste (hier: einzige) Wahl ihrer Art am Merkmal. */

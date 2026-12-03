@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { Species } from '$lib/types';
-  import { parseSpecies } from '$lib/utils/schemaValidation';
+  import type { Species } from '$lib/schemas/types';
+  import { parseSpecies } from '$lib/schemas/schemaValidation';
   import SpeciesEditForm from './SpeciesEditForm.svelte';
   import EditorPanel from './EditorPanel.svelte';
   import CardParseError from './ui/CardParseError.svelte';
@@ -13,7 +13,7 @@
   import { translateRule } from '$lib/services/aiActions/translateAction';
   import type { RuleTranslation } from '$lib/schemas/translation';
   import { createLibraryCardEditor } from '$lib/editor/libraryCard';
-  import { invalidateSpeciesCache } from '$lib/speciesLibrary';
+  import { invalidateSpeciesCache } from '$lib/libraries/speciesLibrary';
   import { declarationCoverage, coverageBadge } from '$lib/services/declarationCoverage';
   import DeclarationBadge from './DeclarationBadge.svelte';
 

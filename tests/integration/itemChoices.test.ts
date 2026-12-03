@@ -6,7 +6,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import type { Character, CharacterInventoryEntry } from '../../src/lib/schemas/characterSchema';
-import { buildItemIndex, getAllItemsByDir } from '../../src/lib/itemLibrary';
+import { buildItemIndex, getAllItemsByDir } from '../../src/lib/libraries/itemLibrary';
 import { characterDefenses } from '../../src/lib/services/defenses';
 import { resolveResources } from '../../src/lib/services/resources/resolve';
 import { loadSpellcasting } from '../../src/lib/services/spellcasting/project';

@@ -1,4 +1,4 @@
-import { getRules, invalidateRulesCache, ruleDisplayName, ruleText } from '../../rulesLibrary';
+import { getRules, invalidateRulesCache, ruleDisplayName, ruleText } from '../../libraries/rulesLibrary';
 import { RULE_CATEGORIES, RULE_CATEGORY_DE } from '../../schemas/rule';
 import { sourceFacet, SOURCE_FACET, type CatalogSpec } from './catalogTypes';
 

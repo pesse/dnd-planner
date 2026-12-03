@@ -1,7 +1,7 @@
 <script lang="ts">
   /** Die mechanischen Deklarationen eines Gegenstands im Karten-Editor. */
   import { SvelteSet } from 'svelte/reactivity';
-  import type { Item } from '$lib/types';
+  import type { Item } from '$lib/schemas/types';
   import { EQUIPMENT_SLOTS, SLOT_LABEL_DE, type EquipmentSlot } from '$lib/schemas/equipmentSlot';
   import { itemDeclarationLines } from '$lib/services/itemDeclarations';
   import SchemaField from '../schemaForm/SchemaField.svelte';

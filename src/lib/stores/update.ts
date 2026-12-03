@@ -1,6 +1,6 @@
 import { writable } from 'svelte/store';
-import { isTauri } from '../services/httpFetch';
-import { pushError } from './toasts';
+import { isTauri } from '../platform/httpFetch';
+import { pushError } from '../platform/toasts';
 import { fetchReleaseNotesSince } from '../services/releaseNotes';
 
 export type UpdateStatus = 'idle' | 'available' | 'downloading' | 'installing' | 'error';

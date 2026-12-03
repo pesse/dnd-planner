@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
-  import { historyScroll } from '../utils/historyScroll';
+  import { historyScroll } from '../editor/historyScroll';
 
   type Tab = 'karte' | 'bearbeiten' | 'json' | (string & {});
 

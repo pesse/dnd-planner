@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { MonsterTrait } from '../../types';
+  import type { MonsterTrait } from '../../schemas/types';
   import './monsterEditForm.css';
 
   let {

@@ -7,8 +7,8 @@
  */
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { getClasses } from '../../src/lib/classLibrary';
-import { getFeats } from '../../src/lib/featsLibrary';
+import { getClasses } from '../../src/lib/libraries/classLibrary';
+import { getFeats } from '../../src/lib/libraries/featsLibrary';
 import { castingGrantSchema, type CastingGrant, type Quota } from '../../src/lib/schemas/casting';
 import type { ClassFeature, ClassProgression } from '../../src/lib/schemas/classProgression';
 import type { FeatureChoiceGrant } from '../../src/lib/schemas/featureChoice';
@@ -25,8 +25,8 @@ import {
 } from '../../src/lib/services/declaration/optionList';
 import { parseSpellGrantRows } from '../../src/lib/services/grantedSpells';
 import { isFlowOwnedChoiceFeature } from '../../src/lib/services/levelUp';
-import { getSpeciesByKey, getSpeciesList } from '../../src/lib/speciesLibrary';
-import { getSpellLibrary, resolveSpell } from '../../src/lib/spellLibrary';
+import { getSpeciesByKey, getSpeciesList } from '../../src/lib/libraries/speciesLibrary';
+import { getSpellLibrary, resolveSpell } from '../../src/lib/libraries/spellLibrary';
 import { libraryKey } from '../support/libraryKey';
 
 /** Stand der Inventur (Plan Stufe 1). */

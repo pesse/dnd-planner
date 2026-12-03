@@ -2,7 +2,7 @@
  *   npm run test -- presentation
  */
 import { describe, expect, it } from 'vitest';
-import { presentationFromGender } from '../../src/lib/domain/presentation';
+import { presentationFromGender } from '../../src/lib/schemas/presentation';
 
 describe('presentationFromGender', () => {
   it('liest deutsche Bogenwerte und englische D&D-Beyond-Angaben', () => {

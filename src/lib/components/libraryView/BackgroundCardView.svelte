@@ -1,13 +1,13 @@
 <script lang="ts">
-  import type { Background } from '$lib/types';
+  import type { Background } from '$lib/schemas/types';
   import { type Benefit, type BenefitType, BENEFIT_TYPES, BENEFIT_TYPE_LABELS } from '$lib/schemas/background';
   import LibraryCardFrame from '../ui/LibraryCardFrame.svelte';
   import Markdown from '../Markdown.svelte';
-  import { getFeats, featDisplayName, type FeatEntry } from '$lib/featsLibrary';
+  import { getFeats, featDisplayName, type FeatEntry } from '$lib/libraries/featsLibrary';
   import { abilityKeyOf, ABILITY_LABEL } from '$lib/schemas/abilities';
   import { skillLabelDe } from '$lib/services/proficiencyGrants';
-  import { navigateTo } from '$lib/services/navigation';
-  import { featEntry } from '$lib/services/vaultLinks';
+  import { navigateTo } from '$lib/app/navigation';
+  import { featEntry } from '$lib/app/vaultLinks';
   import { createHoverTip } from '$lib/utils/hoverTip.svelte';
   import FeatTooltip from '../FeatTooltip.svelte';
 

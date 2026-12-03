@@ -3,7 +3,7 @@
  * Anthropic im SDK-Modul; `agentLoop` wählt zwischen ihnen. Ollama kann kein
  * Tool-Calling und wird abgelehnt.
  */
-import type { LlmConfig } from '../../types';
+import type { LlmConfig } from '../../schemas/types';
 import { VAULT_TOOLSET, TASK_TEMPERATURE } from '../vaultTools';
 import type { AgentOptions, AgentToolset } from '../vaultTools';
 import { anthropicAgentLoop } from '../anthropicService';

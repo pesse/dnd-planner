@@ -2,7 +2,7 @@
  * Gewählte Teile → ein eigenständiges HTML-Dokument. Genau dieser String steht in der
  * Vorschau und geht an `printHtmlDocument`.
  */
-import { buildPrintHtmlMarkdown } from '../../utils/printEncounter';
+import { buildPrintHtmlMarkdown } from '../printEncounter';
 import { renderMarkdown } from '../../utils/markdown';
 import { stripFrontmatter } from '../../utils/frontmatter';
 import { campaignSections } from './sections';

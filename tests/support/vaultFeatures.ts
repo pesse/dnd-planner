@@ -2,11 +2,11 @@
  * Jedes deklarierbare Merkmal des echten Vaults — Klassen- und Subklassenmerkmale,
  * Speziesmerkmale, Talente — mit einer stabilen Id für Ausnahmelisten.
  */
-import { getClasses } from '../../src/lib/classLibrary';
-import { getFeats } from '../../src/lib/featsLibrary';
+import { getClasses } from '../../src/lib/libraries/classLibrary';
+import { getFeats } from '../../src/lib/libraries/featsLibrary';
 import { getProgressionByKey } from '../../src/lib/services/classProgression';
 import type { GapCandidate } from '../../src/lib/services/declarationGap';
-import { getSpeciesByKey, getSpeciesList } from '../../src/lib/speciesLibrary';
+import { getSpeciesByKey, getSpeciesList } from '../../src/lib/libraries/speciesLibrary';
 import { libraryKey } from './libraryKey';
 
 export interface VaultFeature {

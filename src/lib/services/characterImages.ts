@@ -1,7 +1,7 @@
 /** Die Bilder des Bilder-Reiters: je ein Stimmungsbild zu Volk, Hintergrund, Klassen und Unterklassen. */
 import type { Character } from '$lib/schemas/characterSchema';
 import { subclassArtNames } from './levelUp/subclassArt';
-import { artUrl } from '$lib/artUrl';
+import { artUrl } from '$lib/libraries/artUrl';
 import { originArtNames, resolveOriginArt, slugOf, type OriginArtKeys } from './wizard/originArt';
 
 export interface ConceptArt {

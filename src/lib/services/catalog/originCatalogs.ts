@@ -1,12 +1,12 @@
 /** Klassen, Spezies und Hintergründe als Kataloge: wenige Spalten, dafür ein Stimmungsbild. */
-import { availableArt } from '../../artUrl';
+import { availableArt } from '../../libraries/artUrl';
 import { artSpecies, presentEntryArt } from '../libraryEntryArt';
-import { CLASSES_PATH } from '../../classLibrary';
-import { SPECIES_PATH } from '../../speciesLibrary';
-import { BACKGROUNDS_PATH } from '../../backgroundsLibrary';
-import { featDisplayName, getFeats } from '../../featsLibrary';
+import { CLASSES_PATH } from '../../libraries/classLibrary';
+import { SPECIES_PATH } from '../../libraries/speciesLibrary';
+import { BACKGROUNDS_PATH } from '../../libraries/backgroundsLibrary';
+import { featDisplayName, getFeats } from '../../libraries/featsLibrary';
 import { sourceLabel } from '../sourceRegistry';
-import { scanJsonFolder, type FileContext } from '../library/createLibrary';
+import { scanJsonFolder, type FileContext } from '../../platform/createLibrary';
 import { byLabel, sourceFacet, SOURCE_FACET, type CatalogFacetValue, type CatalogRow, type CatalogSpec } from './catalogTypes';
 
 type Raw = Record<string, any>;

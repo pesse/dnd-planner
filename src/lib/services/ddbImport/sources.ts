@@ -2,7 +2,7 @@
 import { z } from 'zod';
 import { importSourceFromTitle, isImportSource, OWN_SOURCE, type SourceKey } from '$lib/schemas/source';
 import type { SourceDeclaration } from '$lib/schemas/sourceDeclaration';
-import { httpFetch } from '../httpFetch';
+import { httpFetch } from '../../platform/httpFetch';
 import { htmlText } from './htmlText';
 
 export const DDB_CONFIG_URL = 'https://www.dndbeyond.com/api/config/json';

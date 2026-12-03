@@ -1,7 +1,7 @@
 <script lang="ts">
   /** Für jeden Gegenstand: Kosten (Menge + Münze) und Gewicht. */
-  import type { Item } from '$lib/types';
-  import { COST_UNIT_LABELS } from '$lib/itemLabels';
+  import type { Item } from '$lib/schemas/types';
+  import { COST_UNIT_LABELS } from '$lib/libraries/itemLabels';
 
   let { draft = $bindable() }: { draft: Item } = $props();
 

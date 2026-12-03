@@ -1,7 +1,7 @@
 <script lang="ts">
   /** Zeigt eine Szene des Monsters groß im Spielerfenster, über der Karte. */
-  import type { Monster } from '../../../types';
-  import { monsterArtSlug } from '../../../libraryArt';
+  import type { Monster } from '../../../schemas/types';
+  import { monsterArtSlug } from '../../../libraries/libraryArt';
   import { loadEntryArt } from '../../../services/libraryEntryArt';
   import { hideHandout, isShownImage, showHandout } from '../../../services/handouts/playerHandout.svelte';
 

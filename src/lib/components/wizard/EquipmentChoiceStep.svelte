@@ -2,7 +2,7 @@
   import './wizard.css';
   import { CharacterWizard, toolPickKey } from '../../services/wizard/characterWizard.svelte';
   import { equipmentIndex, startingItemName } from '../../services/wizard/startingEquipment';
-  import { getToolChoices, displayName as itemDisplayName, type ItemIndex } from '../../itemLibrary';
+  import { getToolChoices, displayName as itemDisplayName, type ItemIndex } from '../../libraries/itemLibrary';
   import { EQUIPMENT_CHOICE_LABEL, type EquipmentChoiceCategory, type StartingItem } from '../../schemas/startingEquipment';
   import TooltipSelect, { type TooltipOption } from '../TooltipSelect.svelte';
 

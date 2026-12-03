@@ -1,8 +1,8 @@
 <script lang="ts">
-  import type { Spell } from '$lib/types';
-  import { spellLevelLabel, spellDesc, spellHigherLevel, spellComponents, SPELL_SCHOOLS, SPELL_CLASS_LABELS, labelOf } from '$lib/types';
-  import { SCHOOL_COLORS } from '$lib/spellLibrary';
-  import { spellArtUrl } from '$lib/libraryArt';
+  import type { Spell } from '$lib/schemas/types';
+  import { spellLevelLabel, spellDesc, spellHigherLevel, spellComponents, SPELL_SCHOOLS, SPELL_CLASS_LABELS, labelOf } from '$lib/schemas/types';
+  import { SCHOOL_COLORS } from '$lib/libraries/spellLibrary';
+  import { spellArtUrl } from '$lib/libraries/libraryArt';
   import CardArt from '../ui/CardArt.svelte';
   import Markdown from '../Markdown.svelte';
 

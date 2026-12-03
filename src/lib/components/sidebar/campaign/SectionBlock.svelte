@@ -4,7 +4,7 @@
   import FileRow from './FileRow.svelte';
   import { askName } from '../../../stores/nameDialog';
   import { sectionEntryPath, sectionKeyOf, type CampaignSection, type CampaignTreeState } from './campaignTreeState.svelte';
-  import type { Campaign } from '../../../types';
+  import type { Campaign } from '../../../schemas/types';
   import '../tree.css';
 
   let { tree, campaign, section }: {

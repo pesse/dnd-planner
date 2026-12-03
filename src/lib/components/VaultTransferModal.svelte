@@ -3,7 +3,7 @@
   import { invoke } from '@tauri-apps/api/core';
   import Modal from './ui/Modal.svelte';
   import { open as openFileDialog, save as saveFileDialog } from '@tauri-apps/plugin-dialog';
-  import { invalidateLibraryCaches } from '../services/library/invalidate';
+  import { invalidateLibraryCaches } from '../stores/libraryCaches';
 
   let { onclose }: { onclose: () => void } = $props();
 

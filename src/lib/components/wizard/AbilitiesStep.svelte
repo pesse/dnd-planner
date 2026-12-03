@@ -1,10 +1,10 @@
 <script lang="ts">
   import './wizard.css';
-  import type { ClassProgression } from '$lib/types';
+  import type { ClassProgression } from '$lib/schemas/types';
   import type { CharacterWizard } from '../../services/wizard/characterWizard.svelte';
   import { ABILITY_LABEL, ABILITY_LABEL_BY_NAME } from '$lib/schemas/abilities';
   import { ABILITY_KEYS, STANDARD_ARRAY, isStandardArray, primaryAbilityKeys, recommendedScores, type AbilityKey } from '../../services/wizard/pointBuy';
-  import { mod } from '$lib/domain/skills';
+  import { mod } from '$lib/schemas/abilities';
   import { sign } from '$lib/utils/num';
   import PointBuyBlock from './PointBuyBlock.svelte';
   import GlossaryTerm from '../GlossaryTerm.svelte';

@@ -8,7 +8,7 @@
     replaceWithResponse,
     suggestNewFilePath,
     writeNewFile,
-  } from '../../services/responseArtifacts';
+  } from '../../app/responseArtifacts';
   import MarkdownBody from './MarkdownBody.svelte';
   import NewFileRow from './NewFileRow.svelte';
 

@@ -6,10 +6,10 @@
   /** SL-Ansicht einer Kampfkarte als Vollbild-Overlay. Speichert selbst — eine Karte im Spiel hat keinen Entwurf. */
   import { onDestroy } from 'svelte';
   import { activeFile } from '../../stores/campaign';
-  import { navigateTo } from '../../services/navigation';
+  import { navigateTo } from '../../app/navigation';
   import { interceptNavigation } from '../../services/entryPeek';
   import { campaignDirOf } from '../../services/battleMap/tokenDetails';
-  import type { FileEntry } from '../../types';
+  import type { FileEntry } from '../../schemas/types';
   import { cockpit } from '../../services/battleMap/cockpitTab.svelte';
   import { MapEditor, type MapTool } from '../../services/battleMap/mapEditor.svelte';
   import MapCanvas from './MapCanvas.svelte';

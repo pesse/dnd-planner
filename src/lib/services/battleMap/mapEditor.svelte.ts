@@ -5,7 +5,7 @@
 import { popHp } from './hpPops.svelte';
 import { TOKEN_EFFECT_KEYS, type BattleMap, type FogOp, type Token, type TokenLight, type TokenEffect, type ViewRect } from '../../schemas/battleMap';
 import { CONDITION_KEYS, type Condition } from '../../schemas/vocabulary';
-import type { Badge } from '../../conditionIcon';
+import type { Badge } from '../../libraries/conditionIcon';
 import { AutosaveFile } from '../../utils/autosaveFile.svelte';
 import { newUid } from '../../utils/uid';
 import { DetailHistory } from './detailHistory.svelte';

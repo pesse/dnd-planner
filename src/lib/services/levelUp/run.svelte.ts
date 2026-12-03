@@ -25,8 +25,8 @@ import { spellAccessGrantOf, type SpellAccessGrant } from '../spellcasting/acces
 import { isSpellAccessFeature } from '../declaration/casting';
 import { nextFeatSourceId } from '../declaration/featInstances';
 import type { LevelUpDoc } from '../../schemas/levelUp';
-import { getSpellLibrary } from '../../spellLibrary';
-import { getFeats } from '../../featsLibrary';
+import { getSpellLibrary } from '../../libraries/spellLibrary';
+import { getFeats } from '../../libraries/featsLibrary';
 import { loadWornAbilityEffects } from '../effectiveAbilities';
 import type { Character } from '../../schemas/characterSchema';
 

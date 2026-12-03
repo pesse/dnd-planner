@@ -2,8 +2,8 @@
  * Talente sind der einzige Träger, den ein Charakter MEHRFACH haben kann — dieses Modul hält die
  * Identität einer Vergabe fest, damit Antwort und Auswahl ihre Instanz wiederfinden.
  */
-import { featSpecialisation, getBackgroundByKey } from '$lib/backgroundsLibrary';
-import { getFeats, matchFeatEntry, type FeatEntry } from '$lib/featsLibrary';
+import { featSpecialisation, getBackgroundByKey } from '$lib/libraries/backgroundsLibrary';
+import { getFeats, matchFeatEntry, type FeatEntry } from '$lib/libraries/featsLibrary';
 import type { CharacterBackground, CharacterFeatureEntry } from '$lib/schemas/characterSchema';
 import type { DeclaringCharacter } from './carriers';
 

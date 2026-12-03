@@ -1,5 +1,5 @@
 /** Farben und Texte der Zauber-Badges in Seitenleiste und Tabelle: Hue = Schule, Helligkeit = Grad. */
-import { SCHOOL_COLORS, SPELL_SCHOOL_DIR } from '../spellLibrary';
+import { SCHOOL_COLORS, SPELL_SCHOOL_DIR } from '../libraries/spellLibrary';
 
 const SCHOOL_KEY_OF_DIR: Record<string, string> =
   Object.fromEntries(Object.entries(SPELL_SCHOOL_DIR).map(([key, dir]) => [dir, key]));

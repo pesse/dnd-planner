@@ -1,16 +1,16 @@
 <script lang="ts">
   import './sheet.css';
-  import { openItemPage } from '../../services/vaultLinks';
-  import { displayName, matchItem, structuralType, type ItemIndex } from '../../itemLibrary';
-  import { CATEGORY_COLORS } from '../../itemLabels';
-  import { formatRarity, weaponDamageLine } from '../../itemFormat';
+  import { openItemPage } from '../../app/vaultLinks';
+  import { displayName, matchItem, structuralType, type ItemIndex } from '../../libraries/itemLibrary';
+  import { CATEGORY_COLORS } from '../../libraries/itemLabels';
+  import { formatRarity, weaponDamageLine } from '../../libraries/itemFormat';
   import { lineWeightKg, totalWeightKg, formatKg } from '../../utils/inventoryWeight';
   import { createItemHover } from '../itemHover.svelte';
   import ItemTooltip from '../ItemTooltip.svelte';
   import EquipmentFigure from './EquipmentFigure.svelte';
   import { itemTrainingNote, type ItemTrainingNote } from '../../services/itemProficiency';
   import type { Character } from '../../schemas/characterSchema';
-  import type { ItemInfo } from '../../itemLibrary';
+  import type { ItemInfo } from '../../libraries/itemLibrary';
 
   let { character, itemIndex, figureUrl, dexMod }: {
     character: Character; itemIndex: ItemIndex; figureUrl: string; dexMod: number;

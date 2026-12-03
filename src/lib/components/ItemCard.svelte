@@ -1,8 +1,8 @@
 <script lang="ts">
-  import type { Item } from '$lib/types';
-  import { normalizeItem } from '$lib/utils/schemaValidation';
-  import { prepareItemPrint } from '$lib/utils/printItem';
-  import { printHtmlDocument } from '$lib/utils/printFrame';
+  import type { Item } from '$lib/schemas/types';
+  import { normalizeItem } from '$lib/schemas/schemaValidation';
+  import { prepareItemPrint } from '$lib/print/printItem';
+  import { printHtmlDocument } from '$lib/print/printFrame';
   import EditorPanel from './EditorPanel.svelte';
   import AiEditModal from './AiEditModal.svelte';
   import { editItemAction } from '$lib/services/aiActions/itemAction';

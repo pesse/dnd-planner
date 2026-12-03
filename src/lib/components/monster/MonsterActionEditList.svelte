@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { MonsterAction, MonsterAttack } from '../../types';
+  import type { MonsterAction, MonsterAttack } from '../../schemas/types';
   import { ACTION_GROUP_LABELS } from '../../services/monsterFormat';
   import MonsterAttackFields from './MonsterAttackFields.svelte';
   import './monsterEditForm.css';

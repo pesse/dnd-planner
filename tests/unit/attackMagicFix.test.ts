@@ -7,7 +7,7 @@
 import { describe, expect, it } from 'vitest';
 import { attackMagicFix, type LegacyLinkLibraries, type LegacyLinkTarget } from '../../src/lib/services/characterLegacyLinks';
 import { blankAttack } from '../../src/lib/services/attackCalc';
-import { buildItemIndex, type ItemInfo } from '../../src/lib/itemLibrary';
+import { buildItemIndex, type ItemInfo } from '../../src/lib/libraries/itemLibrary';
 import type { Attack } from '../../src/lib/schemas/characterSchema';
 
 const AXE: ItemInfo = {

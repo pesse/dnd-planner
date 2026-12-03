@@ -3,7 +3,7 @@
  * damit bewusst KEINE LLM-Aufgabe; den Fuß-Faktor liefert `ftToMVal`, damit App-Rendering
  * und Umrechnung nicht auseinanderlaufen.
  */
-import { ftToMVal } from '../itemFormat';
+import { ftToMVal } from './units';
 
 const MI_TO_KM = 1.6;
 

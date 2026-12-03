@@ -7,7 +7,7 @@ import { abilityKeyOf, type AbilityKey } from '../schemas/abilities';
 import { attackEffectSchema, type AttackEffect } from '../schemas/attackEffect';
 import { spellAttackSchema, type SpellAttack } from '../schemas/spellAttack';
 import type { Attack } from '../schemas/characterSchema';
-import type { SpellInfo, SpellIndex } from '../spellLibrary';
+import type { SpellInfo, SpellIndex } from '../libraries/spellLibrary';
 import type { SpellcastingState } from './spellcasting/state';
 import type { AttackEffectSpell } from './attackEffects';
 import { computeAttackBonus, computeAttackDamage, type AttackCalcContext } from './attackCalc';

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { Background } from '$lib/types';
+  import type { Background } from '$lib/schemas/types';
   import { type Benefit, BENEFIT_TYPES, BENEFIT_TYPE_LABELS } from '$lib/schemas/background';
   import ProficiencyGrantEditForm from './ProficiencyGrantEditForm.svelte';
   import FormSection from './ui/FormSection.svelte';

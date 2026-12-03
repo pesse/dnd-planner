@@ -1,6 +1,6 @@
 /** Die Bild-Anbieter und ihre Einstellungen: Felder im localStorage, Tokens im OS-Keychain. */
 import { invoke } from '@tauri-apps/api/core';
-import { logDebug } from '../../stores/debug';
+import { logDebug } from '../../platform/debug';
 import type { GeneratedImage, ImageOptions, ImageProvider } from './types';
 import { cloudflare } from './providers/cloudflare';
 import { openai } from './providers/openai';

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { availableArt } from '$lib/artUrl';
+  import { availableArt } from '$lib/libraries/artUrl';
   import { artSpecies, entryArtCandidates, resolveEntryArt, type ArtEntryKind, type EntryArtGroup } from '$lib/services/libraryEntryArt';
   import ArtGallery from '../ui/ArtGallery.svelte';
 

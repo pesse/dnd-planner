@@ -2,10 +2,10 @@
   import { updateState, updateDialogOpen } from '../../stores/update';
   import { libraries, libraryManagerOpen, updateCount, installing, installProgress } from '../../stores/libraries';
   import InstallProgressBar from '../library/InstallProgressBar.svelte';
-  import { revealLogDir } from '../../services/appLog';
-  import { checkForNews, checkingForNews } from '../../services/checkForNews';
-  import { pushError } from '../../stores/toasts';
-  import { navigateHome } from '../../services/navigation';
+  import { revealLogDir } from '../../platform/appLog';
+  import { checkForNews, checkingForNews } from '../../app/checkForNews';
+  import { pushError } from '../../platform/toasts';
+  import { navigateHome } from '../../app/navigation';
   import { imageMarks, imageMarksOpen } from '../../stores/imageMarks';
 
   let { onTransferClick }: { onTransferClick(): void } = $props();

@@ -1,8 +1,8 @@
 <script lang="ts">
   /** Die Lese-Karte eines Bibliothekseintrags oder Charakters, direkt aus seiner Datei. */
   import { invoke } from '@tauri-apps/api/core';
-  import { parseBackground, parseCharacter, parseClass, parseFeat, normalizeItem, parseMonster, parseSpecies, parseSpell, type ParseResult } from '../../utils/schemaValidation';
-  import type { FileEntry, Item } from '../../types';
+  import { parseBackground, parseCharacter, parseClass, parseFeat, normalizeItem, parseMonster, parseSpecies, parseSpell, type ParseResult } from '../../schemas/schemaValidation';
+  import type { FileEntry, Item } from '../../schemas/types';
   import SpellCardView from '../libraryView/SpellCardView.svelte';
   import FeatCardView from '../libraryView/FeatCardView.svelte';
   import ClassCardView from '../libraryView/ClassCardView.svelte';
@@ -12,7 +12,7 @@
   import MonsterStatBlock from '../MonsterStatBlock.svelte';
   import MonsterLoreBlock from '../monster/MonsterLoreBlock.svelte';
   import CharacterPeekCard from '../character/CharacterPeekCard.svelte';
-  import { rarityColor } from '../../itemLabels';
+  import { rarityColor } from '../../libraries/itemLabels';
 
   let { entry }: { entry: FileEntry } = $props();
 

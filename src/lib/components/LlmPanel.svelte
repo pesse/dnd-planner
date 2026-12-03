@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { llmLoading, llmMessages, llmConfig, loadSavedConfig, tokenStats, resetTokenStats } from '../stores/llm';
+  import { llmLoading, llmMessages, llmConfig, loadSavedConfig } from '../stores/llm';
+import { tokenStats, resetTokenStats } from '../platform/tokenUsage';
   import { onMount } from 'svelte';
   import { systemPrompt } from '../stores/context';
   import { activeFile, activeCampaign, replaceContent, invalidateVault } from '../stores/campaign';
@@ -8,8 +9,8 @@
   import { RULES_TOOLSET } from '../services/rulesTools';
   import type { AgentStep, AgentOptions } from '../services/vaultTools';
   import { buildAgentSystemPrompt } from '../services/agentPrompt';
-  import { writeNewFile } from '../services/responseArtifacts';
-  import { debugLog } from '../stores/debug';
+  import { writeNewFile } from '../app/responseArtifacts';
+  import { debugLog } from '../platform/debug';
   import { LLM_MODES, type LlmMode } from './llm/panelMode';
   import ModeBar from './llm/ModeBar.svelte';
   import ProviderBadge from './llm/ProviderBadge.svelte';

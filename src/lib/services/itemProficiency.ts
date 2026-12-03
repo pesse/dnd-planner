@@ -5,7 +5,7 @@
 import { PROFICIENCY_FLAGS } from '../domain/proficiencies';
 import type { ProficiencyFlags } from '../schemas/characterSchema';
 import type { ArmorTraining } from '../schemas/vocabulary';
-import type { ItemInfo } from '../itemLibrary';
+import type { ItemInfo } from '../libraries/itemLibrary';
 import { armorDexBonus } from './armorClass';
 import { isProficientWithWeapon, type WeaponLike } from './weaponProficiency';
 

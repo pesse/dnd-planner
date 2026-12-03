@@ -9,7 +9,7 @@
  *   npm run test -- speciesSize
  */
 import { describe, expect, it } from 'vitest';
-import { getSpeciesByKey, getSpeciesList } from '../../src/lib/speciesLibrary';
+import { getSpeciesByKey, getSpeciesList } from '../../src/lib/libraries/speciesLibrary';
 import { isSheetValueTrait } from '../../src/lib/services/sheetValueTraits';
 import {
   resolveSizeCat,
@@ -19,7 +19,7 @@ import {
   sizeTraitOf,
 } from '../../src/lib/services/speciesSize';
 import { characterPropertyChoice, characterPropertyRefs, propertyChoiceId } from '../../src/lib/services/characterProperties';
-import { declaredFeatures as tagged } from '../../src/lib/services/declaredFeature';
+import { declaredFeatures as tagged } from '../../src/lib/domain/declaredFeature';
 import { buildFeaturePrep } from '../../src/lib/services/wizard/featurePrep';
 import { buildWizardCharacter } from '../../src/lib/services/wizard/assembleCharacter';
 import type { CharacterWizard } from '../../src/lib/services/wizard/characterWizard.svelte';

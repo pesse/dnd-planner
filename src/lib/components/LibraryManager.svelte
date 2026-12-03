@@ -12,7 +12,7 @@
     forgetAccessCode,
     type Library,
   } from '../stores/libraries';
-  import { confirmAction } from '../stores/confirmDialog';
+  import { confirmAction } from '../platform/confirmDialog';
   import InstallProgressBar from './library/InstallProgressBar.svelte';
   import ArtOption from './library/ArtOption.svelte';
   import {

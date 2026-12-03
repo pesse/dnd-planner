@@ -11,11 +11,11 @@
  *   npm run test -- characterProperties
  */
 import { describe, expect, it } from 'vitest';
-import { getSpeciesByKey, getSpeciesList } from '../../src/lib/speciesLibrary';
+import { getSpeciesByKey, getSpeciesList } from '../../src/lib/libraries/speciesLibrary';
 import { libraryKey } from '../support/libraryKey';
 import { characterSchema } from '../../src/lib/schemas/characterSchema';
 import { applyChanges } from '../../src/lib/services/applyChanges';
-import { declaredFeatures as tagged } from '../../src/lib/services/declaredFeature';
+import { declaredFeatures as tagged } from '../../src/lib/domain/declaredFeature';
 import { declaredGrantChanges } from '../../src/lib/services/declaration/grants';
 import { sizeTraitOf } from '../../src/lib/services/speciesSize';
 import { featureChoiceGrantSchema } from '../../src/lib/schemas/featureChoice';

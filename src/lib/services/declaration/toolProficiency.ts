@@ -7,7 +7,7 @@
 import type { AnalysisChoice } from '../analysis/types';
 import type { FeatureRider } from '../../schemas/levelUp';
 import { declaredChoice } from '../declaredChoice';
-import { toolsOfCategory } from '../../itemLibrary';
+import { toolsOfCategory } from '../../libraries/itemLibrary';
 import { emptyRider } from './rider';
 import {
   choiceIdSuffix, declaredChoicesOfKind, featureIdPart, splitChoiceAnswer,

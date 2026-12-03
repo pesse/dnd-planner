@@ -14,14 +14,14 @@
     updateImageMark,
   } from '$lib/stores/imageMarks';
   import { IMAGE_MARK_STATUSES, type ImageMark, type ImageMarkStatus } from '$lib/schemas/imageMark';
-  import { confirmAction } from '$lib/stores/confirmDialog';
+  import { confirmAction } from '$lib/platform/confirmDialog';
   import {
     copyImageToClipboard,
     exportImageMarks,
     replaceArtFromClipboard,
     replaceableArt,
   } from '$lib/services/imageMarks/exchange';
-  import { pushError, pushNotice } from '$lib/stores/toasts';
+  import { pushError, pushNotice } from '$lib/platform/toasts';
 
   let { onclose }: { onclose: () => void } = $props();
 

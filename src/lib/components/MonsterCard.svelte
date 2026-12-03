@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { Monster } from '../types';
-  import { MONSTER_TYPES, MONSTER_TYPE_DIR } from '../types';
+  import type { Monster } from '../schemas/types';
+  import { MONSTER_TYPES, MONSTER_TYPE_DIR } from '../schemas/types';
   import MonsterStatBlock from './MonsterStatBlock.svelte';
   import MonsterEditForm from './MonsterEditForm.svelte';
   import EditorPanel from './EditorPanel.svelte';
@@ -8,14 +8,14 @@
   import MonsterLoreBlock from './monster/MonsterLoreBlock.svelte';
   import EntryArtTab from './libraryView/EntryArtTab.svelte';
   import EntryArtStage from './libraryView/EntryArtStage.svelte';
-  import { monsterArtSlug } from '../libraryArt';
+  import { monsterArtSlug } from '../libraries/libraryArt';
   import CardTools from './ui/CardTools.svelte';
   import AiEditModal from './AiEditModal.svelte';
   import TranslateModal from './TranslateModal.svelte';
   import { translateMonster } from '../services/aiActions/translateAction';
   import type { MonsterTranslation } from '../schemas/translation';
   import { convertDistances } from '$lib/utils/distanceText';
-  import { parseMonster, normalizeMonster, jsonParser } from '../utils/schemaValidation';
+  import { parseMonster, normalizeMonster, jsonParser } from '../schemas/schemaValidation';
   import { createCardEditor } from '../editor/cardEditor.svelte';
   import { editMonsterAction } from '../services/aiActions/monsterAction';
   import { slugKeepUmlauts } from '../utils/text';

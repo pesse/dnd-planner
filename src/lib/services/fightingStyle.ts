@@ -11,7 +11,7 @@ import { choiceGrants } from './declaration/source';
 import { choiceActive, choiceBranchState, type BranchState } from './declaration/branch';
 import type { LedgerAnswerEntry } from './declaration/ledgerAnswers';
 import { featuresUpTo, getProgressionByKey } from './classProgression';
-import { getFeats, featDisplayName, featDesc, featPrereq, type FeatEntry } from '$lib/featsLibrary';
+import { getFeats, featDisplayName, featDesc, featPrereq, type FeatEntry } from '$lib/libraries/featsLibrary';
 
 export const FIGHTING_STYLE_CATEGORY: FeatCategory = 'Fighting Style';
 

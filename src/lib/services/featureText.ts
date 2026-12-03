@@ -3,7 +3,7 @@
  * Optionen ausbuchstabieren. Die gehören an die Option (Tooltip im Picker) — sonst stünden
  * über dem Auswahlfeld der Kampfüberlegenheit zwanzig Manöver.
  */
-import type { DeclaredFeature } from './declaredFeature';
+import type { DeclaredFeature } from '../domain/declaredFeature';
 
 export interface FeatureNote {
   titleDe: string;

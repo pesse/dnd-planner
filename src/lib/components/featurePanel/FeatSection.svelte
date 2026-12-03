@@ -5,13 +5,13 @@
    */
   import type { Character } from '$lib/schemas/characterSchema';
   import type { Change } from '$lib/schemas/levelUp';
-  import { navigateTo } from '$lib/services/navigation';
-  import { featEntry } from '$lib/services/vaultLinks';
+  import { navigateTo } from '$lib/app/navigation';
+  import { featEntry } from '$lib/app/vaultLinks';
   import { confirmNavigation } from '$lib/stores/navigationGuard';
   import {
     getFeats, searchFeats, featDisplayName, featDesc, featPrereq, matchFeatEntry,
     FEAT_CATEGORY_DE, type FeatEntry,
-  } from '$lib/featsLibrary';
+  } from '$lib/libraries/featsLibrary';
   import { blankFeat, featDraftName, searchFeatLibrary } from '$lib/services/featCreate';
   import type { FeatureLedger, LedgerRow } from '$lib/services/featureLedger';
   import type { FeaturePins } from '$lib/services/featurePins';

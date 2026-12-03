@@ -1,12 +1,12 @@
-import { getMonsterLibrary, invalidateMonsterLibrary } from '../../monsterLibrary';
-import { availableArt } from '../../artUrl';
-import { monsterArtSlug, monsterArtUrl } from '../../libraryArt';
+import { getMonsterLibrary, invalidateMonsterLibrary } from '../../libraries/monsterLibrary';
+import { availableArt } from '../../libraries/artUrl';
+import { monsterArtSlug, monsterArtUrl } from '../../libraries/libraryArt';
 import { presentEntryArt } from '../libraryEntryArt';
-import { monsterAlignmentLabel, monsterSizeLabel, monsterTypeLabel } from '../../types';
+import { monsterAlignmentLabel, monsterSizeLabel, monsterTypeLabel } from '../../schemas/types';
 import { MONSTER_SIZE_KEYS } from '../../schemas/vocabulary';
 import { crLabel } from '../monsterFormat';
 import { readScopeMonsters } from '../contextLoad';
-import type { Monster } from '../../types';
+import type { Monster } from '../../schemas/types';
 import { getSourceDeclarations } from '../sourceRegistry';
 import { byLabel, sourceFacets, SOURCE_FACET, type CatalogRow, type CatalogSpec } from './catalogTypes';
 

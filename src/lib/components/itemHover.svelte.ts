@@ -1,8 +1,8 @@
 import { invoke } from '@tauri-apps/api/core';
 import { createHoverTip } from '../utils/hoverTip.svelte';
-import type { Item } from '../types';
+import type { Item } from '../schemas/types';
 import type { DamageType } from '../schemas/vocabulary';
-import { withChosenResistance } from '../utils/chosenResistance';
+import { withChosenResistance } from '../libraries/chosenResistance';
 
 /**
  * Gegenstandsdaten des Hover-Tooltips, MODUL-weit geteilt von Bogen und Formular. Anders

@@ -2,7 +2,7 @@
 import { invoke } from '@tauri-apps/api/core';
 import type { BattleMap } from '../../schemas/battleMap';
 import { serializeBattleMap } from './mapFiles';
-import { confirmAction } from '../../stores/confirmDialog';
+import { confirmAction } from '../../platform/confirmDialog';
 import { slugKeepUmlauts } from '../../utils/text';
 import type { MapPlacement } from './mapPlacement';
 import { campaignDirOf } from './tokenDetails';

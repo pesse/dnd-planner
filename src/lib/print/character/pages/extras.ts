@@ -4,15 +4,16 @@
  * führt er auf seinem zweiten Blatt.
  */
 import type { WeaponMastery } from '$lib/schemas/vocabulary';
-import { masteryLabel, masteryRuleDe } from '$lib/itemLabels';
+import { masteryLabel, masteryRuleDe } from '$lib/libraries/itemLabels';
 import { coversWeapon, weaponNameSet } from '$lib/services/weaponProficiency';
 import { formatKg, formatTotalWeight, lineWeightKg } from '$lib/utils/inventoryWeight';
 import { poolPickLines } from '$lib/services/declaration/optionPool';
 import { auraLinesDe } from '$lib/services/auras';
 import { defenseWhenDe } from '$lib/services/defenses';
-import { ftToM } from '$lib/itemFormat';
+import { ftToM } from '$lib/utils/units';
 import type { CharacterPrintData } from '../data';
-import { block, esc, escLines, field, table, tickBoxes, writeLines } from '../html';
+import { block, field, table, tickBoxes, writeLines } from '../html';
+import { esc, escLines } from '../../../utils/html';
 
 export function renderMasteries(d: CharacterPrintData): string {
   const chosen = d.character.masteries ?? [];

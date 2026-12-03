@@ -3,12 +3,12 @@
  * über die Bibliothek. Wie die Zauberkarten messen sie im DOM und entstehen erst auf Anforderung.
  */
 import type { Character } from '$lib/schemas/characterSchema';
-import { buildItemIndex, getAllItemsByDir, matchItem, type ItemInfo } from '$lib/itemLibrary';
+import { buildItemIndex, getAllItemsByDir, matchItem, type ItemInfo } from '$lib/libraries/itemLibrary';
 import type { DamageType } from '$lib/schemas/vocabulary';
-import { withChosenResistance } from '$lib/utils/chosenResistance';
+import { withChosenResistance } from '$lib/libraries/chosenResistance';
 import { invoke } from '@tauri-apps/api/core';
-import type { Item } from '$lib/types';
-import { itemCardPages } from '$lib/utils/printItemCard';
+import type { Item } from '$lib/schemas/types';
+import { itemCardPages } from '$lib/print/printItemCard';
 import { CARDS_PAGE_CLASS } from './css/cards';
 
 export interface CardItem {

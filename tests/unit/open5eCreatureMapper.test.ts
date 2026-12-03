@@ -6,7 +6,7 @@
 import { describe, it, expect } from 'vitest';
 import { OPEN5E_CAT, OPEN5E_ANCIENT_RED_DRAGON } from '../fixtures/open5eCreatures';
 import { mapOpen5eCreature } from '../../src/lib/services/open5eCreatureMapper';
-import { parseMonster } from '../../src/lib/utils/schemaValidation';
+import { parseMonster } from '../../src/lib/schemas/schemaValidation';
 import { saveBonus, passivePerception } from '../../src/lib/services/monsterDerived';
 
 const cat = mapOpen5eCreature(OPEN5E_CAT);

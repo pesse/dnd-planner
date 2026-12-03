@@ -9,7 +9,7 @@
   import { defaultResolution } from './findingHints';
   import '../wizard/wizard.css';
   import { ddbCharacterId } from '../../services/ddbImport/fetchCharacter';
-  import { analyzeDdbCharacter, finishDdbImport, searchLibrary, type DdbAnalysis } from '../../services/ddbImport/session';
+  import { analyzeDdbCharacter, finishDdbImport, searchLibrary, type DdbAnalysis } from '../../app/ddbImportSession';
   import type { FindingKind, ImportFinding, Resolution, Resolutions } from '../../services/ddbImport/findings';
   import type { Character } from '../../schemas/characterSchema';
 

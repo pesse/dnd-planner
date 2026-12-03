@@ -7,7 +7,7 @@
  * Angriffe, Notizen und die Werte, die Rüstung und Zustände laufend ändern.
  */
 import { ABILITY_ABBR_DE, ABILITY_KEYS, ABILITY_LABEL } from '$lib/schemas/abilities';
-import { SKILL_DEFS } from '$lib/domain/skills';
+import { SKILL_DEFS } from '$lib/schemas/skills';
 import { PROFICIENCY_FLAGS, proficiencyLabel } from '$lib/domain/proficiencies';
 import { formatClassLevel, formatSpecies } from '$lib/schemas/classLevelText';
 import { sign } from '$lib/utils/num';
@@ -16,7 +16,8 @@ import { effectiveProficiencyBonus } from '$lib/services/classProgression';
 import { attackFootnoteHtml, attackOriginIcon, attackOriginLegend } from '$lib/services/attackOrigin';
 import type { AttackFootnote } from '$lib/services/attackEffects';
 import type { CharacterPrintData, PrintAttack } from '../data';
-import { chainCircles, esc } from '../html';
+import { chainCircles } from '../html';
+import { esc } from '../../../utils/html';
 import { renderAuras, renderDefenses, renderMasteries, renderMovement } from './extras';
 import { spillPage } from './overviewSpill';
 

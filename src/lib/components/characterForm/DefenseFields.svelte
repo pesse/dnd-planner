@@ -2,7 +2,7 @@
   /** Resistenzen und Immunitäten: die aus Merkmalen und Gegenständen zum Lesen, darunter eigene Einträge. */
   import { CONDITIONS, CONDITION_KEYS, DAMAGE_TYPES } from '../../schemas/vocabulary';
   import type { ManualDefense } from '../../schemas/defense';
-  import { DAMAGE_TYPE_LABELS } from '../../itemLabels';
+  import { DAMAGE_TYPE_LABELS } from '../../libraries/itemLabels';
   import { defenseWhenDe, type CharacterDefense } from '../../services/defenses';
   import './form.css';
 

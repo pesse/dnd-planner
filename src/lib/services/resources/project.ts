@@ -3,7 +3,7 @@
  * und Bogen.
  */
 import type { ResourceRecharge } from '$lib/schemas/resource';
-import { formatDamageDice } from '$lib/itemFormat';
+import { formatDamageDice } from '$lib/utils/dice';
 import { sign } from '$lib/utils/num';
 import type { ResolvedResource } from './resolve';
 import { NINE, PACT_POOL, SLOT_POOL } from './slots';

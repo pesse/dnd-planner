@@ -1,10 +1,10 @@
-import { getAllItemsByDir, invalidateItemCache, type ItemInfo } from '../../itemLibrary';
+import { getAllItemsByDir, invalidateItemCache, type ItemInfo } from '../../libraries/itemLibrary';
 import {
   ARMOR_CATEGORY_LABELS, CATEGORY_LABELS, DIR_TO_CATEGORY, PROPERTY_LABELS, RARITY_LABELS,
   WEAPON_CATEGORY_LABELS, WEAPON_RANGE_LABELS, rarityColor,
-} from '../../itemLabels';
-import { formatCost, weaponDamageLine } from '../../itemFormat';
-import { itemInfoArtUrl } from '../../libraryArt';
+} from '../../libraries/itemLabels';
+import { formatCost, weaponDamageLine } from '../../libraries/itemFormat';
+import { itemInfoArtUrl } from '../../libraries/libraryArt';
 import { getSourceDeclarations } from '../sourceRegistry';
 import { byLabel, sourceFacets, SOURCE_FACET, type CatalogCell, type CatalogFacetValue, type CatalogSpec } from './catalogTypes';
 

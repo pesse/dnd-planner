@@ -8,7 +8,7 @@ import { buildDdbCharacter, type DdbImportLibraries, type DdbImportResult } from
 import { loadDdbImportLibraries } from '../../src/lib/services/ddbImport/loadLibraries';
 import { characterSchema } from '../../src/lib/schemas/characterSchema';
 import { parseDdbJson } from '../../src/lib/services/ddbImport/parseJson';
-import { searchLibrary } from '../../src/lib/services/ddbImport/session';
+import { searchLibrary } from '../../src/lib/app/ddbImportSession';
 import { ddbCharacterJsonSchema } from '../../src/lib/schemas/ddbCharacterJson';
 import { BOOK_SOURCE_ID, ddbGnomeWizardJson } from '../fixtures/ddbCharacterJson';
 

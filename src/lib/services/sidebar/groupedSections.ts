@@ -2,24 +2,24 @@
  * Die gruppierten Bäume der Seitenleiste: Monster nach Typ, Zauber nach Schule
  * (zweite Gruppierung nach Grad), Gegenstände, Talente und Regeln nach Kategorie.
  */
-import { getItemsByDir, invalidateItemCache, listItemDirs } from '../../itemLibrary';
-import { rarityColor } from '../../itemLabels';
+import { getItemsByDir, invalidateItemCache, listItemDirs } from '../../libraries/itemLibrary';
+import { rarityColor } from '../../libraries/itemLabels';
 import { itemDirLabel } from '../catalog/itemCatalog';
-import { SPELLS_PATH } from '../../spellLibrary';
+import { SPELLS_PATH } from '../../libraries/spellLibrary';
 import {
   levelBadgeText, levelGroupLabel, levelLabel, schoolDirColor as schoolColor, schoolDirLabel, spellBadgeColor,
 } from '../spellBadge';
-import { MONSTERS_PATH } from '../../monsterLibrary';
-import { FEAT_CATEGORY_DE, featDisplayName, getFeats, invalidateFeatsCache } from '../../featsLibrary';
+import { MONSTERS_PATH } from '../../libraries/monsterLibrary';
+import { FEAT_CATEGORY_DE, featDisplayName, getFeats, invalidateFeatsCache } from '../../libraries/featsLibrary';
 import { FEAT_CATEGORIES } from '../../schemas/vocabulary';
-import { getRules, invalidateRulesCache, ruleDisplayName } from '../../rulesLibrary';
+import { getRules, invalidateRulesCache, ruleDisplayName } from '../../libraries/rulesLibrary';
 import { RULE_CATEGORIES, RULE_CATEGORY_DE } from '../../schemas/rule';
-import { getTraps, invalidateTrapsCache, trapDisplayName } from '../../trapsLibrary';
+import { getTraps, invalidateTrapsCache, trapDisplayName } from '../../libraries/trapsLibrary';
 import { TRAP_SEVERITIES, type TrapSeverity } from '../../schemas/trap';
 import { crLabel } from '../monsterFormat';
-import { parseMonster } from '../../utils/schemaValidation';
-import { monsterTypeLabel, type FileEntry } from '../../types';
-import { listSubdirs, scanJsonFolder, type FileContext } from '../library/createLibrary';
+import { parseMonster } from '../../schemas/schemaValidation';
+import { monsterTypeLabel, type FileEntry } from '../../schemas/types';
+import { listSubdirs, scanJsonFolder, type FileContext } from '../../platform/createLibrary';
 import type { CreateKind } from './createSpecs';
 import type { CatalogKind } from '../catalog/catalogTypes';
 

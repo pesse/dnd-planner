@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { DebugEntry } from '../stores/debug';
-  import { describeEntry } from '../utils/debugFormat';
+  import type { DebugEntry } from '../platform/debug';
+  import { describeEntry } from '../platform/debugFormat';
   import { prettyJson } from '../utils/debugJson';
 
   let { entry }: { entry: DebugEntry } = $props();

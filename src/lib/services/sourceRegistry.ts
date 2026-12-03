@@ -2,8 +2,8 @@
  * Die Herkünfte, die installierte Packs deklarieren. Gelesen zur Laufzeit, damit ein neues Buch
  * nur einen Pack braucht und keine App-Version.
  */
-import { scanJsonFolder } from './library/createLibrary';
-import { memoOnce } from './library/memo';
+import { scanJsonFolder } from '../platform/createLibrary';
+import { memoOnce } from '../platform/memo';
 import { sourceDeclarationSchema, type SourceDeclaration } from '../schemas/sourceDeclaration';
 import { SOURCE_KEYS, SOURCE_LABELS, staticSourceLabel, type SourceKey } from '../schemas/source';
 

@@ -5,7 +5,7 @@
 import type { CharacterInventoryEntry } from '$lib/schemas/characterSchema';
 import type { FeatureGrant } from '$lib/schemas/grants';
 import type { DamageType } from '$lib/schemas/vocabulary';
-import { buildItemIndex, getAllItemsByDir, matchItem, type ItemIndex, type ItemInfo } from '$lib/itemLibrary';
+import { buildItemIndex, getAllItemsByDir, matchItem, type ItemIndex, type ItemInfo } from '$lib/libraries/itemLibrary';
 
 export interface WornItem {
   /** `item.key`, ersatzweise der Inventarname. */

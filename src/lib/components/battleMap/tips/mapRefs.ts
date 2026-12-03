@@ -2,11 +2,11 @@
  * Verweise im Karten-Cockpit: Regel-Links öffnen ein angeheftetes Tooltip-Fenster statt die
  * Karte zu verlassen, Würfelangaben („1W4", „2W6 + 3", „Angriffswurf: +4") legen ihren Wurf in die Würfel-Box.
  */
-import { getRuleByKey } from '../../../rulesLibrary';
-import { RULE_REF_SCHEME } from '../../../services/vaultLinks';
+import { getRuleByKey } from '../../../libraries/rulesLibrary';
+import { RULE_REF_SCHEME } from '../../../app/vaultLinks';
 import { pinTip, tooltipSpot } from '../../../services/battleMap/pinnedTips.svelte';
 import { rollNow } from '../../../services/battleMap/diceTray.svelte';
-import { ruleTipMarkdown } from '../../ruleRefLinks.svelte';
+import { ruleTipMarkdown } from '../../../services/ruleTip';
 
 /** Großes „D“ nur mit Anzahl davor — „D4“ allein ist eine Raumnummer. */
 const DICE = /(?<![\p{L}\d])(?:\d*[Ww]|\d+[Dd]|d)\d+(?:\s*[+−-]\s*\d+(?![\p{L}\d]))?(?![\p{L}\d])/gu;

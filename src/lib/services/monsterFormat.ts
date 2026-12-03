@@ -3,12 +3,12 @@
  * Kontext-Prompt zeigen dieselben Zeilen — gespeichert sind Fuß und englische Schlüssel,
  * hier werden sie zu Metern und Labels.
  */
-import { ftToM } from '../itemFormat';
+import { ftToM } from '../utils/units';
 import { sign } from '../utils/num';
-import { DAMAGE_TYPE_LABELS } from '../itemLabels';
+import { DAMAGE_TYPE_LABELS } from '../libraries/itemLabels';
 import { CONDITIONS, type Condition, type DamageType, type SkillName } from '../schemas/vocabulary';
 import { ABILITY_ABBR_DE, ABILITY_KEYS } from '../schemas/abilities';
-import { skillLabelDe } from '../domain/skills';
+import { skillLabelDe } from '../schemas/skills';
 import { passivePerception, saveBonus, skillBonus } from './monsterDerived';
 import type { Monster, MonsterAction, MonsterAttack, MonsterDamageRoll } from '../schemas/monster';
 

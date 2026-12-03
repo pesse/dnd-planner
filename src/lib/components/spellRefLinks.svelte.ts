@@ -1,9 +1,9 @@
 /** Zauberverweise (`[Feuerball](spell:srd-2024_fireball)`) im Regeltext: Tooltip und Sprung zur Karte. */
-import { getSpellLibrary, spellInfoByKey } from '../spellLibrary';
-import { openSpellRef, SPELL_REF_SCHEME } from '../services/vaultLinks';
+import { getSpellLibrary, spellInfoByKey } from '../libraries/spellLibrary';
+import { openSpellRef, SPELL_REF_SCHEME } from '../app/vaultLinks';
 import { createRefLinks } from './refLinks.svelte';
 import { loadSpellCached } from './spellHover.svelte';
-import type { Spell } from '../types';
+import type { Spell } from '../schemas/types';
 
 const links = createRefLinks<Spell>({
   scheme: SPELL_REF_SCHEME,

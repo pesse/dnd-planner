@@ -2,20 +2,21 @@
  * Die Figur mit den angelegten Gegenständen, daneben was wo sitzt. Die Kommentare der Figur
  * stehen als nummerierte Marke am Platz und darunter ausgeschrieben — Papier kennt kein Hover.
  */
-import { buildItemIndex, displayName, getAllItemsByDir } from '$lib/itemLibrary';
-import { itemInfoArtUrl } from '$lib/libraryArt';
+import { buildItemIndex, displayName, getAllItemsByDir } from '$lib/libraries/itemLibrary';
+import { itemInfoArtUrl } from '$lib/libraries/libraryArt';
 import type { Character } from '$lib/schemas/characterSchema';
 import { SLOT_LABEL_DE, type EquipmentSlot } from '$lib/schemas/equipmentSlot';
 import { FIGURE_SOCKETS, figureLinesIn, placeEquipment, type Placed, type SlotFill } from '$lib/services/equipmentSlots';
 import { equipmentQuips } from '$lib/services/equipmentQuips';
 import { paperdollCandidates, resolveOriginArt } from '$lib/services/wizard/originArt';
-import { itemCardFacts } from '$lib/utils/itemCardFacts';
-import { withChosenResistance } from '$lib/utils/chosenResistance';
-import type { Item } from '$lib/types';
+import { itemCardFacts } from '$lib/print/itemCardFacts';
+import { withChosenResistance } from '$lib/libraries/chosenResistance';
+import type { Item } from '$lib/schemas/types';
 import { renderMarkdown } from '$lib/utils/markdown';
 import type { CharacterPrintData } from '../data';
 import { loadItem } from '../itemCards';
-import { block, esc, row } from '../html';
+import { block, row } from '../html';
+import { esc } from '../../../utils/html';
 
 export interface PrintFigure {
   dollUrl: string;

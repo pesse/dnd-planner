@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { SKILL_DEFS, mod } from '../../domain/skills';
+  import { SKILL_DEFS } from '../../schemas/skills';
+import { mod } from '../../schemas/abilities';
   import { sign } from '../../utils/num';
   import type { Npc } from '../../schemas/npc';
   import './npcCard.css';

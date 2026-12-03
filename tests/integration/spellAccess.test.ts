@@ -9,7 +9,7 @@
  *   npm run test -- spellAccess
  */
 import { describe, expect, it } from 'vitest';
-import { getFeats } from '../../src/lib/featsLibrary';
+import { getFeats } from '../../src/lib/libraries/featsLibrary';
 import { buildFeaturePrep } from '../../src/lib/services/wizard/featurePrep';
 import {
   spellAccessChoices,

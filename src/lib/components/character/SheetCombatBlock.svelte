@@ -2,7 +2,7 @@
   import './sheet.css';
   import { sign } from '../../utils/num';
   import { effectiveProficiencyBonus } from '../../services/classProgression';
-  import { MASTERY_INFO, masteryLabel } from '../../itemLabels';
+  import { MASTERY_INFO, masteryLabel } from '../../libraries/itemLabels';
   import { textTip } from '../textTip.svelte';
   import GlossaryTerm from '../GlossaryTerm.svelte';
   import {

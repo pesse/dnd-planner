@@ -1,6 +1,6 @@
 <script lang="ts">
   import { ABILITY_ABBR_DE, ABILITY_KEYS } from '../../schemas/abilities';
-  import { mod, modStr } from '../../domain/skills';
+  import { mod, modStr } from '../../schemas/abilities';
   import type { Npc } from '../../schemas/npc';
 
   let { npc }: { npc: Npc } = $props();

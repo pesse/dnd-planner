@@ -1,7 +1,7 @@
 <script lang="ts">
   /** Vorschau eines Bibliothekseintrags oder Charakters, statt dorthin zu wechseln. */
   import { fade, scale } from 'svelte/transition';
-  import type { FileEntry } from '../../types';
+  import type { FileEntry } from '../../schemas/types';
   import EntryCard from './EntryCard.svelte';
 
   let { entry, onclose, onleave }: {

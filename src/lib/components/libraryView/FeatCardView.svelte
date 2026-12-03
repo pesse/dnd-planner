@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { FEAT_CATEGORY_DE, featDesc, featPrereq, type FeatEntry } from '$lib/featsLibrary';
-  import { featArtUrl } from '$lib/libraryArt';
+  import { FEAT_CATEGORY_DE, featDesc, featPrereq, type FeatEntry } from '$lib/libraries/featsLibrary';
+  import { featArtUrl } from '$lib/libraries/libraryArt';
   import CardArt from '../ui/CardArt.svelte';
   import LibraryCardFrame from '../ui/LibraryCardFrame.svelte';
   import Markdown from '../Markdown.svelte';

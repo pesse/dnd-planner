@@ -3,7 +3,7 @@
  * Einsteigertexte nur für Begriffe, die sie nicht führt.
  */
 import { lookupRule } from './rulesReference';
-import { ruleText } from '$lib/rulesLibrary';
+import { ruleText } from '$lib/libraries/rulesLibrary';
 
 const BEGINNER_TIPS: Record<string, string> = {
   Übungsbonus:

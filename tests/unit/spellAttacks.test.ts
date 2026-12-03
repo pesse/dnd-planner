@@ -11,7 +11,7 @@ import {
 } from '../../src/lib/services/attackCalc';
 import { buildAttackFromSpell, spellAttackSourceOf, spellRidersOf, toggleSpellAttack } from '../../src/lib/services/spellAttacks';
 import { spellAttackSummary } from '../../src/lib/services/spellAttackCalc';
-import { buildSpellIndex, type SpellInfo } from '../../src/lib/spellLibrary';
+import { buildSpellIndex, type SpellInfo } from '../../src/lib/libraries/spellLibrary';
 import type { Attack } from '../../src/lib/schemas/characterSchema';
 
 const spell = (key: string, name: string, level: number, extra: Partial<SpellInfo>): SpellInfo =>

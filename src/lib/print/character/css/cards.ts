@@ -3,7 +3,7 @@
  * nicht hat — deshalb ein benannter `@page`. Und das Kartenwerk steht verschachtelt, sonst
  * schlagen `.card`, `.head`, `.desc` und `.md` in die Bogenseiten aus.
  */
-import { CARD_BODY_CSS, CARD_GRID_CSS } from '$lib/utils/printCardCss';
+import { CARD_BODY_CSS, CARD_GRID_CSS } from '$lib/print/printCardCss';
 
 /** Der Klassenname, unter dem das 3×3-Raster steht. */
 export const CARDS_PAGE_CLASS = 'cards';

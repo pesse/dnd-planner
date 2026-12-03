@@ -1,6 +1,6 @@
 <script lang="ts">
   import { activeFile } from '../stores/campaign';
-  import { deleteActiveEntry } from '../services/deleteEntry';
+  import { deleteActiveEntry } from '../app/deleteEntry';
   import { CARD_REGISTRY, type CardType } from './cardRegistry';
   import FileTitle from './FileTitle.svelte';
   import './toolbar.css';

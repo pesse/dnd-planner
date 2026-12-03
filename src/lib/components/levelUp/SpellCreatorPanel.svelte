@@ -1,6 +1,6 @@
 <script lang="ts">
   import './levelUp.css';
-  import { SPELL_SCHOOLS } from '$lib/types';
+  import { SPELL_SCHOOLS } from '$lib/schemas/types';
   import { SCHOOL_KEYS, type LevelUpAssistantUi } from './assistantState.svelte';
 
   let { ui }: { ui: LevelUpAssistantUi } = $props();

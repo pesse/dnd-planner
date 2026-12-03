@@ -3,7 +3,7 @@
  * `grants` FEHLT (nie angesehen, läuft über die KI-Kette) gegen `grants: {}` (geprüft,
  * gewährt nichts) — `isRedacted` fragt nach der ANWESENHEIT, `hasDeclaredMechanics` nach Inhalt.
  */
-import { GRANT_KEYS, type GrantFields } from './declaredFeature';
+import { GRANT_KEYS, type GrantFields } from '../domain/declaredFeature';
 import { isEmptyFeatureGrant } from './declaration/grants';
 
 /**

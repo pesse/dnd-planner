@@ -1,8 +1,8 @@
 /** Die RK-Herleitung zum aktuellen Stand — Editor (Formularstand) und Bogen (Draft) lesen dasselbe. */
 import { abilityRecordOf, type AbilityKey } from '../schemas/abilities';
 import type { Character } from '../schemas/characterSchema';
-import type { ItemIndex } from '../itemLibrary';
-import { mod } from '../domain/skills';
+import type { ItemIndex } from '../libraries/itemLibrary';
+import { mod } from '../schemas/abilities';
 import { armorClassDerivation, type ArmorClassFeature } from './armorClass';
 import { acTip } from './characterSheetTips';
 import type { AbilityResolution } from './effectiveAbilities';

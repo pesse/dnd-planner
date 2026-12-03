@@ -3,7 +3,7 @@
  * (llmClient.ts). Die UI spricht sie nur an, wenn `client.capabilities.<flag>` true ist —
  * nie über den Providernamen. Die `@capability`-Zeilen nennen das jeweilige Flag.
  */
-import type { LlmConfig } from '../types';
+import type { LlmConfig } from '../schemas/types';
 import type { ChatMessage } from './vaultTools';
 import { createClient, createMessage, firstText, requireApiKey, DEFAULT_MAX_TOKENS } from './anthropicService';
 import { stripJsonFence } from './jsonFence';

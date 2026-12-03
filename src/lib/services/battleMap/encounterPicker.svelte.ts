@@ -1,6 +1,6 @@
 /** Die Monster-Schublade des Cockpits: lebt im Detailpanel, damit Filter und Scrollposition einen Detailwechsel überstehen. */
 import { getContext, setContext } from 'svelte';
-import type { Monster } from '../../types';
+import type { Monster } from '../../schemas/types';
 import type { CatalogRow } from '../catalog/catalogTypes';
 
 /** Der gerade offene Encounter, in den die Schublade wählt. */

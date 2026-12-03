@@ -1,7 +1,7 @@
 /** Regeltexte, die das Spielerfenster beim Überfahren zeigt — es liest den Vault nicht selbst. */
-import { getRuleByKey } from '../../rulesLibrary';
-import { ruleTipMarkdown } from '../../components/ruleRefLinks.svelte';
-import { BADGE_KEYS } from '../../conditionIcon';
+import { getRuleByKey } from '../../libraries/rulesLibrary';
+import { ruleTipMarkdown } from '../ruleTip';
+import { BADGE_KEYS } from '../../libraries/conditionIcon';
 
 export const BLOODIED_TIP = 'bloodied';
 

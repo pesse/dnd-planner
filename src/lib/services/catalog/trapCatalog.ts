@@ -1,6 +1,6 @@
-import { getTraps, invalidateTrapsCache, trapDisplayName } from '../../trapsLibrary';
-import { availableArt } from '../../artUrl';
-import { trapArtUrl } from '../../libraryArt';
+import { getTraps, invalidateTrapsCache, trapDisplayName } from '../../libraries/trapsLibrary';
+import { availableArt } from '../../libraries/artUrl';
+import { trapArtUrl } from '../../libraries/libraryArt';
 import { TRAP_SEVERITIES, type TrapCheck, type TrapDamage } from '../../schemas/trap';
 import { parsePool } from '../../utils/dice';
 import { checkDe, damageDe, saveDe } from '../trapFormat';

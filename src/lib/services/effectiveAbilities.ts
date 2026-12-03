@@ -6,7 +6,7 @@
 import { abilityRecordOf, type AbilityKey, type AbilityScores } from '$lib/schemas/abilities';
 import type { CharacterInventoryEntry } from '$lib/schemas/characterSchema';
 import type { AbilityEffect } from '$lib/schemas/item';
-import { mod } from '../domain/skills';
+import { mod } from '../schemas/abilities';
 import { cappedScore } from './declaration/abilityIncrease';
 import { wornItems, type WornItem } from './wornItems';
 

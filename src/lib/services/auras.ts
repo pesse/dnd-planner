@@ -2,7 +2,7 @@
 import type { AbilityScores } from '../schemas/abilities';
 import type { FeatureGrant } from '../schemas/grants';
 import { CONDITIONS, type Condition, type DamageType } from '../schemas/vocabulary';
-import { DAMAGE_TYPE_LABELS } from '../itemLabels';
+import { DAMAGE_TYPE_LABELS } from '../libraries/itemLabels';
 import { featureIdOf, linkLabels } from '../utils/text';
 import { sign } from '../utils/num';
 import { resolveSaveBonus } from './savingThrows';

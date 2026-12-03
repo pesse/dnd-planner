@@ -5,7 +5,7 @@
  */
 import { PRESENTATIONS, type Presentation } from '$lib/schemas/characterSchema';
 import type { OriginKind } from './originCatalog';
-import { artUrl } from '$lib/artUrl';
+import { artUrl } from '$lib/libraries/artUrl';
 
 /** `srd-2024_dwarf` → `dwarf` */
 export const slugOf = (key: string): string => key.slice(key.indexOf('_') + 1);

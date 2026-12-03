@@ -11,8 +11,8 @@
 import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { parseMonster } from '../../src/lib/utils/schemaValidation';
-import { MONSTER_TYPE_DIR } from '../../src/lib/types';
+import { parseMonster } from '../../src/lib/schemas/schemaValidation';
+import { MONSTER_TYPE_DIR } from '../../src/lib/schemas/types';
 
 function monsterFiles(dir: string, out: string[] = []): string[] {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {

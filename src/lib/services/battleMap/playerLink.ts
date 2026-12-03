@@ -3,7 +3,7 @@
  * Züge und Zustände der Spieler nur für Charaktere an, die sie gerade sehen dürfen.
  */
 import type { BattleMap, Token } from '../../schemas/battleMap';
-import type { Badge } from '../../conditionIcon';
+import type { Badge } from '../../libraries/conditionIcon';
 import { onPlayerMessage, sendToPlayer, type ToGm } from './channel';
 import { snapCell, type Point } from './geometry';
 import { seenByPlayers, toPlayerState, type PlayerImages } from './playerState';

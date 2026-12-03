@@ -6,7 +6,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { maxDiceTotal, ownedGrantFeatures, ownedHpPerLevel, hpDiceTotalOf } from '../../src/lib/services/hitPoints';
-import { mod } from '../../src/lib/domain/skills';
+import { mod } from '../../src/lib/schemas/abilities';
 import { testCharacter } from '../support/testCharacter';
 
 describe('TP-Grundlage aus der Bibliothek', () => {

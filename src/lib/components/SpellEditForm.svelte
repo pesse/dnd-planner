@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { Spell } from '../types';
-  import { SPELL_SCHOOLS, SPELL_CLASS_KEYS, SPELL_CLASS_LABELS } from '../types';
+  import type { Spell } from '../schemas/types';
+  import { SPELL_SCHOOLS, SPELL_CLASS_KEYS, SPELL_CLASS_LABELS } from '../schemas/types';
   import { ABILITY_ABBR_DE, ABILITY_KEYS } from '../schemas/abilities';
   import FormSection from './ui/FormSection.svelte';
 

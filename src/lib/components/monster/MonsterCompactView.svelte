@@ -1,10 +1,10 @@
 <script lang="ts">
-  import type { Monster } from '../../types';
-  import { monsterSizeLabel, monsterTypeLabel } from '../../types';
-  import { modStr } from '../../domain/skills';
+  import type { Monster } from '../../schemas/types';
+  import { monsterSizeLabel, monsterTypeLabel } from '../../schemas/types';
+  import { modStr } from '../../schemas/abilities';
   import { ABILITY_ABBR_DE, ABILITY_KEYS } from '../../schemas/abilities';
   import { crLabel, speedLine } from '../../services/monsterFormat';
-  import { monsterArtUrl } from '../../libraryArt';
+  import { monsterArtUrl } from '../../libraries/libraryArt';
   import ArtFrame from '../ui/ArtFrame.svelte';
   // `.source-badge`/`.source-act` bleiben dort: der Klassenname wird gebaut, ein
   // scoped Selektor fände ihn nicht.
