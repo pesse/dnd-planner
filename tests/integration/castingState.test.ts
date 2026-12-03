@@ -11,7 +11,8 @@ import { characterSpellcastingSchema, type CharacterSpellcasting } from '../../s
 import { sharedSlots } from '../../src/lib/domain/resources/project';
 import { resolveResources } from '../../src/lib/domain/resources/resolve';
 import { resolveCasting, type CastingCharacter } from '../../src/lib/domain/spellcasting/resolve';
-import { openPicks, spellcastingState, type SourceState, type SpellcastingState } from '../../src/lib/domain/spellcasting/state';
+import { spellcastingState, type SourceState, type SpellcastingState } from '../../src/lib/domain/spellcasting/state';
+import { openQuotas } from '../support/openQuotas';
 import { getSpellLibrary } from '../../src/lib/libraries/spellLibrary';
 import { resolveSpell } from '../../src/lib/domain/spells';
 
@@ -66,7 +67,7 @@ describe('Fee-Zauberer, Charakterstufe 5', () => {
   it('deckt die gespeicherten Wahlen genau ab', async () => {
     const s = await state(character, 0);
     expect(s.issues).toEqual([]);
-    expect(openPicks(s)).toEqual([]);
+    expect(openQuotas(s)).toEqual([]);
 
     const sorcerer = sourceOf(s, 'srd-2024_sorcerer_spellcasting');
     expect(quotaOf(sorcerer, 'cantrips').spells).toHaveLength(5);
@@ -104,7 +105,7 @@ describe('Barde (Kolleg des Wissens), Klassenstufe 10', () => {
   it('reproduziert Kontingente, Plätze und Zusatzzauber', async () => {
     const s = await state(character, 1);
     expect(s.issues).toEqual([]);
-    expect(openPicks(s)).toEqual([]);
+    expect(openQuotas(s)).toEqual([]);
     expect(slotsOf(s, 'standard').slice(0, 6)).toEqual([4, 3, 3, 3, 2, 0]);
 
     const bard = sourceOf(s, 'srd-2024_bard_spellcasting');

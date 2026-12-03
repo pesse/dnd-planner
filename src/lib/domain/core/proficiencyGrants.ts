@@ -262,7 +262,3 @@ export function collectGrants(c: GrantInput, ctx: GrantContext): CollectedGrants
 
   return out;
 }
-
-export function choiceAllows(choice: OpenChoice, skill: SkillName): boolean {
-  return choice.from.length === 0 || choice.from.includes(skill);
-}

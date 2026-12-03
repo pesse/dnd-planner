@@ -16,11 +16,11 @@ import { libraryKey } from '../support/libraryKey';
 import { getProgressionByKey } from '../../src/lib/libraries/classLibrary';
 import type { ClassFeature } from '../../src/lib/schemas/classProgression';
 import { chosenOption, declaredChoiceRefs, isOptionListFeature, optionChoiceId, optionListChoice, optionListChoices, optionListNoteLines, optionListRefs, optionListRiders } from '../../src/lib/domain/declaration/optionList';
-import { expertiseChoice, expertiseChoiceId, expertiseChoices, expertiseRefs, expertiseRider, isExpertiseFeature } from '../../src/lib/domain/declaration/expertise';
+import { expertiseChoice, expertiseChoiceId, expertiseChoices, expertiseRefs, expertiseRider } from '../../src/lib/domain/declaration/expertise';
 import {
-  isSkillProficiencyFeature, skillProficiencyChoice, skillProficiencyRefs, skillProficiencyRiders,
+  skillProficiencyChoice, skillProficiencyRefs, skillProficiencyRiders,
 } from '../../src/lib/domain/declaration/skillProficiency';
-import { isLanguagesFeature, languageChoices, languageRiders } from '../../src/lib/domain/declaration/languages';
+import { languageChoices, languageRiders, languageRefs } from '../../src/lib/domain/declaration/languages';
 import { SKILL_NAMES } from '../../src/lib/schemas/vocabulary';
 import { buildFeatureChoices } from '../../src/lib/services/levelUp/questions';
 import type { DeclaredChoiceSource } from '../../src/lib/domain/core/declaredChoiceSource';
@@ -200,7 +200,7 @@ describe('deklarierte Zweigwahlen', () => {
     const found: string[] = [];
     for (const info of await getClasses()) {
       const prog = await getProgressionByKey(libraryKey(info));
-      for (const f of prog?.features ?? []) if (isExpertiseFeature(f)) found.push(f.key);
+      for (const f of prog?.features ?? []) if (expertiseRefs(f).length) found.push(f.key);
     }
     expect(found.sort()).toEqual([
       'srd-2024_bard_expertise',
@@ -292,7 +292,7 @@ describe('deklarierte Zweigwahlen', () => {
     expect(prep.declared.filter(isOptionListFeature).map((f) => f.key)).toEqual([
       'srd-2024_druid_primal-order',
     ]);
-    expect(prep.declared.filter(isExpertiseFeature)).toEqual([]);
+    expect(prep.declared.filter((f) => expertiseRefs(f).length)).toEqual([]);
     expect(prep.gained.map((f) => f.name)).not.toContain('Primal Order');
   });
 });
@@ -451,7 +451,7 @@ describe('deklarierte Fertigkeitsübung', () => {
     const found: string[] = [];
     for (const info of await getClasses()) {
       const prog = await getProgressionByKey(libraryKey(info));
-      for (const f of prog?.features ?? []) if (isSkillProficiencyFeature(f)) found.push(f.key);
+      for (const f of prog?.features ?? []) if (skillProficiencyRefs(f).length) found.push(f.key);
     }
     // Barbar „Urtümliches Wissen" gewährt daneben den STÄRKE-Wurf im Kampfrausch — deshalb
     // trägt es `aiInterpretsRest` (eigener Test unten), sonst fiele diese Hälfte still weg.
@@ -591,7 +591,7 @@ describe('deklarierte Sprachwahl', () => {
     const found: string[] = [];
     for (const info of await getClasses()) {
       const prog = await getProgressionByKey(libraryKey(info));
-      for (const f of prog?.features ?? []) if (isLanguagesFeature(f)) found.push(f.key);
+      for (const f of prog?.features ?? []) if (languageRefs(f).length) found.push(f.key);
     }
     // „Diebessprache" gewährt neben der freien Wahl eine FESTE Sprache. Die steht in
     // `grants.languages`, sonst fiele sie mit dem Merkmal aus der KI-Deutung.

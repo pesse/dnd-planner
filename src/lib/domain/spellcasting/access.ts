@@ -337,11 +337,6 @@ export function answeredAbility(
   return pickAnswer(answersOf(grant, ledger, 'ability'), grant.abilities);
 }
 
-/** Gegenstück zu `answeredAbility`; die Vorgabe der Quelle steckt schon in `grant.lists`. */
-export function answeredList(grant: SpellAccessGrant, ledger: readonly LedgerAnswerEntry[]): string {
-  return fixedList(grant) || (pickAnswer(answersOf(grant, ledger, 'list'), grant.lists) ?? '');
-}
-
 /**
  * Zwei Instanzen desselben Talents trennt die Vergabe-Stufe oder das vergebende Merkmal —
  * ohne den Zusatz stünden auf Karte und Bogen zwei gleichlautende Zeilen. EINE Funktion für beide, denn `withSpellValues`

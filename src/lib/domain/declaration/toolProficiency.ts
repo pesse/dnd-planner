@@ -26,8 +26,6 @@ export const isToolProficiencyRef = (r: DeclaredChoiceRef): boolean => r.grant.k
 export const toolProficiencyRefs = <T extends DeclaredChoiceSource>(f: T): DeclaredChoiceRef<T>[] =>
   declaredChoicesOfKind(f, 'toolProficiency');
 
-export const isToolProficiencyFeature = (f: DeclaredChoiceSource): boolean => toolProficiencyRefs(f).length > 0;
-
 export const toolProficiencyChoiceId = (r: DeclaredChoiceRef): string =>
   `tools_${featureIdPart(r.feature)}${choiceIdSuffix(r.ordinal)}`;
 

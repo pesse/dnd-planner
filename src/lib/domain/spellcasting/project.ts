@@ -11,7 +11,6 @@ import { spellPools } from '../resources/project';
 import { applyManualSlots, findResource, resolveResources } from '../resources/resolve';
 import { legacySpellcasting } from './legacy';
 import { resolveCasting } from './resolve';
-import type { ResolvedPool } from './quota';
 import { originCountsClassLevel, type CastingSource } from './source';
 import { spellcastingState, type SpellcastingState } from './state';
 import type { ProjectionLookup, LegacySheetInput, SheetSourceRow } from './projectionInput';
@@ -161,39 +160,6 @@ export function contextLines(view: SheetSpellcasting): string[] {
     lines.push(level.level === 0 ? `- Zaubertricks: ${names}` : `- Grad ${level.level}: ${names}`);
   }
   return lines;
-}
-
-export interface OpenSpellChoice {
-  sourceId: string;
-  sourceLabel: string;
-  quotaId: string;
-  count: number;
-  /** Zulässige Grade; leer = keine Gradschranke. */
-  levels: number[];
-  /** Zauberlisten als englische Klassen-Keys. */
-  lists: string[];
-  /** `pool.from` unverändert: der Pool IST die Auswahl einer anderen Quota (Zauberbuch). */
-  from: ResolvedPool['from'] | null;
-}
-
-export function openSpellChoices(state: SpellcastingState, lookup: ProjectionLookup): OpenSpellChoice[] {
-  const out: OpenSpellChoice[] = [];
-  for (const source of state.sources) {
-    const label = sourceLabel(source.source, lookup);
-    for (const quota of source.quotas) {
-      if (quota.open <= 0) continue;
-      out.push({
-        sourceId: source.source.id,
-        sourceLabel: label,
-        quotaId: quota.view.quotaId,
-        count: quota.open,
-        levels: quota.view.levels,
-        lists: quota.view.pool.lists,
-        from: quota.view.pool.from ?? null,
-      });
-    }
-  }
-  return out;
 }
 
 export interface LoadedSpellcasting {

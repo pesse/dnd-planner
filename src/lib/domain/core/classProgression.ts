@@ -80,11 +80,6 @@ export function spellSlotsAt(prog: ClassProgression, level: number): number[] {
   return Array.from({ length: 9 }, (_, i) => (count > 0 && grade >= 1 && grade <= 9 && i === grade - 1 ? count : 0));
 }
 
-export function featuresGainedAt(prog: ClassProgression, level: number): ClassFeature[] {
-  const t = clampLevel(level);
-  return prog.features.filter((f) => f.gainedAt.includes(t));
-}
-
 export function featuresUpTo(prog: ClassProgression, level: number): ClassFeature[] {
   const t = clampLevel(level);
   return prog.features

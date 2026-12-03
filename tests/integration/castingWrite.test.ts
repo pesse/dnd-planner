@@ -9,7 +9,7 @@ import { characterSchema, type Character } from '../../src/lib/schemas/character
 import { testCharacter } from '../support/testCharacter';
 import { applyChanges } from '../../src/lib/services/applyChanges';
 import { formDraftPatch, initialFormCarry, initialFormFields } from '../../src/lib/services/characterFormFields';
-import { openSpellChoices } from '../../src/lib/domain/spellcasting/project';
+import { openQuotas } from '../support/openQuotas';
 import { loadSheetSpellcasting, loadSpellcasting } from '../../src/lib/services/loadSpellcasting';
 import { addExtra, cloneSpellcasting, pickedKeys, setPicks } from '../../src/lib/domain/spellcasting/write';
 
@@ -92,7 +92,7 @@ describe('die migrierten Charaktere', () => {
   it('füllt beim Druiden die Kontingente vollständig', async () => {
     const c = testCharacter('Prüfling Druide');
     const { state } = await loadSpellcasting(c);
-    expect(openSpellChoices(state, (await loadSpellcasting(c)).lookup)).toEqual([]);
+    expect(openQuotas(state)).toEqual([]);
     const picks = c.spellcasting.sources['srd-2024_druid_spellcasting'].picks;
     expect(picks.cantrips).toHaveLength(2);
     expect(picks.prepared).toHaveLength(5);

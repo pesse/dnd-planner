@@ -25,8 +25,6 @@ export const isAbilityIncreaseRef = (r: DeclaredChoiceRef): boolean => r.grant.k
 export const abilityIncreaseRefs = <T extends DeclaredChoiceSource>(f: T): DeclaredChoiceRef<T>[] =>
   declaredChoicesOfKind(f, 'abilityIncrease');
 
-export const isAbilityIncreaseFeature = (f: DeclaredChoiceSource): boolean => abilityIncreaseRefs(f).length > 0;
-
 export const abilityIncreaseChoiceId = (r: DeclaredChoiceRef): string =>
   `ability_${featureIdPart(r.feature)}${choiceIdSuffix(r.ordinal)}`;
 

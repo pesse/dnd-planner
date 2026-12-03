@@ -9,7 +9,7 @@ import { npcSchema } from '$lib/schemas/npc';
 import { handoutSchema } from '$lib/schemas/handout';
 import { characterSchema } from '$lib/schemas/characterSchema';
 import { pendingCharacterUpgrade, upgradeCharacter } from '$lib/schemas/characterUpgrades';
-import { openSpellChoices } from '$lib/domain/spellcasting/project';
+import { openQuotas } from '../support/openQuotas';
 import { loadSpellcasting } from '$lib/services/loadSpellcasting';
 import { buildCharacterChoices, choiceIdOf, collectChoiceSlots } from '$lib/services/featurePanel/characterChoices';
 import { formatClassLevel } from '$lib/schemas/classLevelText';
@@ -141,8 +141,8 @@ describe.each(characterFiles)('Charakter-Vorlage %s', (_label, id, file) => {
   });
 
   it('hat alle Zauberwahlen getroffen, ohne Zusatzbestand', async () => {
-    const { state, lookup } = await loadSpellcasting(c);
-    expect(openSpellChoices(state, lookup)).toEqual([]);
+    const { state } = await loadSpellcasting(c);
+    expect(openQuotas(state)).toEqual([]);
     expect(state.issues).toEqual([]);
     expect(c.spellcasting.manual?.extra ?? []).toEqual([]);
   });

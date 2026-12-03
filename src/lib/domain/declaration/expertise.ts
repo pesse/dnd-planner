@@ -19,7 +19,6 @@ export const isExpertiseRef = (r: DeclaredChoiceRef): boolean => r.grant.kind ==
 export const expertiseRefs = <T extends DeclaredChoiceSource>(f: T): DeclaredChoiceRef<T>[] =>
   declaredChoicesOfKind(f, 'expertise');
 
-export const isExpertiseFeature = (f: DeclaredChoiceSource): boolean => expertiseRefs(f).length > 0;
 
 export const expertiseChoiceId = (r: DeclaredChoiceRef): string =>
   `expertise_${featureIdPart(r.feature)}${choiceIdSuffix(r.ordinal)}`;

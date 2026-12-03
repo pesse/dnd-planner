@@ -22,12 +22,11 @@ import { declaredFeatures as tagged, type DeclaredFeature } from '../../src/lib/
 import { declaredGrantRiders } from '../../src/lib/domain/declaration/grants';
 import { riderChanges } from '../../src/lib/services/levelUp/changes';
 import {
-  isToolProficiencyFeature, toolLabel, toolProficiencyChoices, toolProficiencyRiders,
+  toolLabel, toolProficiencyChoices, toolProficiencyRiders, toolProficiencyRefs,
 } from '../../src/lib/domain/declaration/toolProficiency';
 import { getItemsByDir } from '../../src/lib/libraries/itemLibrary';
 import {
   abilityIncreaseChoiceId, abilityIncreaseChoices, abilityIncreaseRefs, abilityIncreaseRiders,
-  isAbilityIncreaseFeature,
 } from '../../src/lib/domain/declaration/abilityIncrease';
 import type { Change, FeatureRider } from '../../src/lib/schemas/levelUp';
 import type { DeclaredChoiceSource } from '../../src/lib/domain/core/declaredChoiceSource';
@@ -38,8 +37,8 @@ const feat = async (sourceKey: string): Promise<DeclaredFeature> => {
   return tagged('feat', [f!])[0];
 };
 
-const declaringFeats = async (is: (f: DeclaredChoiceSource) => boolean): Promise<string[]> =>
-  (await getFeats()).filter(is).map((f) => f.sourceKey ?? '').sort();
+const declaringFeats = async (refs: (f: DeclaredChoiceSource) => readonly unknown[]): Promise<string[]> =>
+  (await getFeats()).filter((f) => refs(f).length > 0).map((f) => f.sourceKey ?? '').sort();
 
 /** Die Änderungen eines Riders — derselbe Weg, den der Aufstieg geht. */
 const changesOf = (riders: FeatureRider[]): Change[] =>
@@ -49,7 +48,7 @@ describe('deklarierte Werkzeug-Wahl', () => {
   const CRAFTER_ID = 'tools_crafter';
 
   it('deklariert die Werkzeugwahl im ganzen Vault nur, wo die Regel sie kennt', async () => {
-    expect(await declaringFeats(isToolProficiencyFeature)).toEqual(['phb-2024_crafter', 'phb-2024_musician']);
+    expect(await declaringFeats(toolProficiencyRefs)).toEqual(['phb-2024_crafter', 'phb-2024_musician']);
   });
 
   const tools = () => getItemsByDir('tools');
@@ -127,7 +126,7 @@ describe('deklarierte Attributserhöhung', () => {
     changes.filter((c) => c.target === 'ability').map((c) => ({ ability: c.ability, value: c.value, max: c.max }));
 
   it('deklariert im ganzen Vault genau die Talente, deren Prosa ein Attribut erhöht', async () => {
-    expect(await declaringFeats(isAbilityIncreaseFeature)).toEqual([
+    expect(await declaringFeats(abilityIncreaseRefs)).toEqual([
       'phb-2024_athlete',
       'phb-2024_boon-of-energy-resistance',
       'phb-2024_boon-of-fortitude',
@@ -177,7 +176,7 @@ describe('deklarierte Attributserhöhung', () => {
     // Kein Klassenmerkmal deklariert eine: die Erhöhung der Stufentabelle fragt der Aufstieg.
     for (const info of await getClasses()) {
       const prog = await getProgressionByKey(libraryKey(info));
-      for (const f of prog?.features ?? []) expect(isAbilityIncreaseFeature(f), f.key).toBe(false);
+      for (const f of prog?.features ?? []) expect(abilityIncreaseRefs(f), f.key).toEqual([]);
     }
   });
 

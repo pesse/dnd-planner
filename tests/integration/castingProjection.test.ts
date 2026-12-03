@@ -7,7 +7,8 @@
 import { describe, expect, it } from 'vitest';
 import { characterSchema, type Character } from '../../src/lib/schemas/characterSchema';
 import { testCharacter } from '../support/testCharacter';
-import { contextLines, openSpellChoices, sheetSpellcasting, type SheetLevel, type SheetSpellcasting } from '../../src/lib/domain/spellcasting/project';
+import { contextLines, sheetSpellcasting, type SheetLevel, type SheetSpellcasting } from '../../src/lib/domain/spellcasting/project';
+import { openQuotas } from '../support/openQuotas';
 import { loadSheetSpellcasting, loadSpellcasting } from '../../src/lib/services/loadSpellcasting';
 import { effectiveProficiencyBonus } from '../../src/lib/domain/core/classProgression';
 
@@ -113,17 +114,16 @@ describe('Offene Wahlen', () => {
       classes: [{ sourceKey: 'srd-2024_wizard', name: 'Magier', level: 1 }],
       intMod: 3,
     });
-    const { state, lookup } = await loadSpellcasting(c);
-    const open = openSpellChoices(state, lookup);
+    const { state } = await loadSpellcasting(c);
+    const open = openQuotas(state);
 
     expect(open.map((o) => o.quotaId)).toEqual(['cantrips', 'book', 'prepared']);
     expect(open.find((o) => o.quotaId === 'cantrips')).toMatchObject({
-      sourceLabel: 'Magier',
-      count: 3,
+      open: 3,
       levels: [0],
       lists: ['wizard'],
     });
-    expect(open.find((o) => o.quotaId === 'book')).toMatchObject({ count: 6, levels: [1] });
+    expect(open.find((o) => o.quotaId === 'book')).toMatchObject({ open: 6, levels: [1] });
     // `from` heißt wie in der Deklaration (`pool.from`) und nennt auch die Quelle.
     expect(open.find((o) => o.quotaId === 'prepared')?.from).toMatchObject({ quotaId: 'book' });
   });

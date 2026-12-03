@@ -21,15 +21,7 @@ import { declaredGrantChanges } from '../../src/lib/domain/declaration/grants';
 import { sizeTraitOf } from '../../src/lib/services/speciesSize';
 import { featureChoiceGrantSchema } from '../../src/lib/schemas/featureChoice';
 import {
-  characterPropertyAnswerChanges,
-  characterPropertyChanges,
-  characterPropertyChoice,
-  characterPropertyChoices,
-  characterPropertyRefs,
-  characterPropertyOptions,
-  characterPropertyPickers,
-  isCharacterPropertyFeature,
-  propertyChoiceId,
+  characterPropertyAnswerChanges, characterPropertyChanges, characterPropertyChoice, characterPropertyChoices, characterPropertyRefs, characterPropertyOptions, characterPropertyPickers, propertyChoiceId,
 } from '../../src/lib/domain/core/characterProperties';
 import { withoutDeclaredChoiceFeatures } from '../../src/lib/domain/declaration/optionList';
 import { buildFeaturePrep } from '../../src/lib/services/wizard/featurePrep';
@@ -93,7 +85,7 @@ describe('die Wahl einer Grundeigenschaft', () => {
     const ref = characterPropertyRefs(trait)[0];
     const choice = characterPropertyChoice(ref)!;
 
-    expect(isCharacterPropertyFeature(trait)).toBe(true);
+    expect(characterPropertyRefs(trait)).not.toEqual([]);
     expect(choice.options).toEqual(['Small', 'Medium']);
     expect(choice.optionsDe).toEqual(['Klein', 'Mittelgroß']);
     expect(choice.questionDe).toBe('Größenkategorie');

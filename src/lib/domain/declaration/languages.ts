@@ -18,7 +18,6 @@ export const isLanguagesRef = (r: DeclaredChoiceRef): boolean => r.grant.kind ==
 export const languageRefs = <T extends DeclaredChoiceSource>(f: T): DeclaredChoiceRef<T>[] =>
   declaredChoicesOfKind(f, 'languages');
 
-export const isLanguagesFeature = (f: DeclaredChoiceSource): boolean => languageRefs(f).length > 0;
 
 const LANGUAGE_CHOICE_PREFIX = 'languages_';
 

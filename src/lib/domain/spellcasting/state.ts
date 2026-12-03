@@ -163,10 +163,3 @@ export function poolQuotas(
   const all = state.sources.flatMap((s) => s.quotas.filter((q) => isTarget(q.view) || isTarget(q.view.into)));
   return all.sort((a, b) => Number(isTarget(b.view)) - Number(isTarget(a.view)));
 }
-
-/** Offene Wahlen über alle Quellen — der Rohstoff für Picker und Wahl-Plätze. */
-export function openPicks(state: SpellcastingState): { sourceId: string; quotaId: string; open: number }[] {
-  return state.sources
-    .flatMap((s) => s.quotas.map((q) => ({ sourceId: s.source.id, quotaId: q.view.quotaId, open: q.open })))
-    .filter((q) => q.open > 0);
-}

@@ -20,9 +20,6 @@ export const isSkillProficiencyRef = (r: DeclaredChoiceRef): boolean => r.grant.
 export const skillProficiencyRefs = <T extends DeclaredChoiceSource>(f: T): DeclaredChoiceRef<T>[] =>
   declaredChoicesOfKind(f, 'skillProficiency');
 
-export const isSkillProficiencyFeature = (f: DeclaredChoiceSource): boolean =>
-  skillProficiencyRefs(f).length > 0;
-
 export const skillProficiencyChoiceId = (r: DeclaredChoiceRef): string =>
   `skillprof_${featureIdPart(r.feature)}${choiceIdSuffix(r.ordinal)}`;
 

@@ -88,9 +88,6 @@ export function isCharacterPropertyRef(r: DeclaredChoiceRef): boolean {
 export const characterPropertyRefs = <T extends DeclaredChoiceSource>(f: T): DeclaredChoiceRef<T>[] =>
   declaredChoicesOfKind(f, 'characterProperty').filter(isCharacterPropertyRef);
 
-export const isCharacterPropertyFeature = (f: DeclaredChoiceSource): boolean =>
-  characterPropertyRefs(f).length > 0;
-
 export const propertyChoiceId = (r: DeclaredChoiceRef): string =>
   `property_${featureIdPart(r.feature)}${choiceIdSuffix(r.ordinal)}`;
 
