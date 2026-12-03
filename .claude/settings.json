@@ -30,7 +30,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/no-import-grep.mjs\"",
+            "command": "arch-no-import-grep",
             "timeout": 10
           }
         ]

@@ -24,19 +24,21 @@ session hooks in `.claude/settings.json` and the `enola` MCP server in `.mcp.jso
 
 A search for `import`, `from '`, `$lib/` or a package name counts dependencies, and grep gets that
 wrong: it misses transitive paths and re-exports and has to guess relative spellings.
-`.claude/hooks/no-import-grep.mjs` refuses such searches every time.
+The hook `arch-no-import-grep` refuses such searches every time; project patterns beyond
+`import`/`from`/`require` sit in `.claude/import-patterns`.
 
 | Question | Tool |
 |---|---|
-| Which files import X directly (file, directory, package) | `node scripts/arch-reach.mjs X --direct` |
-| Which files reach X transitively, counted per area | `node scripts/arch-reach.mjs X [--from src/lib/services] [--depth 1]` |
-| Through which imports a file reaches X | `node scripts/arch-reach.mjs X --paths` |
+| Which files import X directly (file, directory, package) | `arch-reach X --direct` |
+| Which files reach X transitively, counted per area | `arch-reach X [--from src/lib/services] [--depth 1]` |
+| Through which imports a file reaches X | `arch-reach X --paths` |
 | Module/package level: who depends on X, what breaks | `impact_analysis`, `traverse`, `query_facts kind=dependency` |
 | Who calls a function, how A reaches B | `traverse`, `find_path`, `show_symbol` |
 | What nothing uses | `find_orphans`, `query_insights(explainer='dead-code')` |
 
-`arch-reach.mjs` reads `.enola/facts.jsonl` — after edits add `--fresh`. grep stays for literal
-text: UI strings, comments, config keys.
+`arch-reach` and `arch-no-import-grep` come from `~/dev/arch-tooling/agent/` and must be on the
+PATH, like `enola`. `arch-reach` reads `.enola/facts.jsonl` — after edits add `--fresh`. grep
+stays for literal text: UI strings, comments, config keys.
 
 ## Hooks and tools
 
@@ -46,7 +48,7 @@ text: UI strings, comments, config keys.
 - `pre-tool` refuses the first two file searches of a session (Grep/Glob/grep-like Bash) with a
   pointer to the enola tools; a repeated search goes through — except for import searches, see above.
 - `.claude/settings.json` deliberately differs from what `enola install` writes: plain
-  `enola hook …` commands (no absolute path), a 120 s Stop timeout and the `no-import-grep` hook.
+  `enola hook …` commands (no absolute path), a 120 s Stop timeout and the `arch-no-import-grep` hook.
   Re-run only as `enola install --hooks --targets claude .` and restore those three points afterwards.
 - `enola dashboard --open` shows the snapshot. `~/dev/arch-tooling/viz/arch-view.sh .` reads
   `components:` from `enola-intent.yaml` and fails while only layers are declared.

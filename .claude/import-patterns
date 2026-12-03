@@ -1,0 +1,4 @@
+# Zusätzliche Import-Muster für arch-no-import-grep (ein Regex je Zeile)
+\$lib/
+@tauri-apps
+@sveltejs
