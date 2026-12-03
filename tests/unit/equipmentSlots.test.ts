@@ -6,8 +6,8 @@
 import { describe, expect, it } from 'vitest';
 import { placeEquipment, slotsFor } from '../../src/lib/services/equipmentSlots';
 import { equipmentQuips } from '../../src/lib/services/equipmentQuips';
-import type { ItemInfo } from '../../src/lib/libraries/itemLibrary';
-import type { EquippedLine } from '../../src/lib/services/core/wornItems';
+import type { ItemInfo } from '../../src/lib/domain/items';
+import type { EquippedLine } from '../../src/lib/domain/core/wornItems';
 import type { EquipmentSlot } from '../../src/lib/schemas/equipmentSlot';
 
 const info = (name: string, extra: Partial<ItemInfo> = {}): ItemInfo =>

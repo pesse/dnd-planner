@@ -1,13 +1,6 @@
-/** Deterministische Klassen-Progression aus der Klassen-Bibliothek im Vault. */
+/** Deterministische Klassen-Progression über einer geladenen Klassen-Tabelle. */
 import { adjustmentSum, type CombatAdjustments } from '../../schemas/combatAdjustment';
-import {
-  classProgressionSchema,
-  migrateClassLegacy,
-  type ClassProgression,
-  type ClassFeature,
-} from '$lib/schemas/classProgression';
-import { findClassByKey } from '$lib/libraries/classLibrary';
-import { memoByKey } from '../../platform/memo';
+import type { ClassProgression, ClassFeature } from '$lib/schemas/classProgression';
 export { mapV2, parseCoreTraits, parseCoreTraitRows, parseSkillGrant } from './classTableParse';
 import { firstInt, numOr } from '$lib/utils/num';
 import { totalLevel } from '$lib/schemas/classLevelText';
@@ -25,24 +18,9 @@ export const CLASS_NAME_DE_BY_SLUG: Record<string, string> = Object.fromEntries(
   Object.entries(DE_TO_SLUG).map(([de, slug]) => [slug, de]),
 );
 
-/**
- * Aus `vault/classes`, wo auch Homebrew und eigene Subklassen liegen, die das
- * SRD-Dokument nicht kennt. Über den Migrator parsen — Altbestand trägt `savingThrows`
- * noch in deutschen App-Schlüsseln am Klassenkopf statt englisch im `proficiencyGrant`.
- */
-const localByKey = memoByKey((key: string) =>
-  findClassByKey(key, (data) => classProgressionSchema.safeParse(migrateClassLegacy(data)).data ?? null),
-);
-
-/** Fehlt die Klasse in der Bibliothek, degradiert der Aufrufer auf `null` (isHomebrew → die KI fragt ab). */
-export async function getProgressionByKey(key: string): Promise<ClassProgression | null> {
-  if (!key) return null;
-  return localByKey.get(key);
-}
-
 /** Stufe, ab der die Klasse ihre Subklasse wählt (`grantsSubclass`); `null`, wenn sie keine deklariert. */
-export async function subclassLevel(key: string): Promise<number | null> {
-  const f = (await getProgressionByKey(key))?.features.find((x) => x.grantsSubclass);
+export function subclassLevel(prog: ClassProgression | null | undefined): number | null {
+  const f = prog?.features.find((x) => x.grantsSubclass);
   return f?.gainedAt.length ? Math.min(...f.gainedAt) : null;
 }
 

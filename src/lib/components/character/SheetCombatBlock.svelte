@@ -1,7 +1,7 @@
 <script lang="ts">
   import './sheet.css';
   import { sign } from '../../utils/num';
-  import { effectiveProficiencyBonus } from '../../services/core/classProgression';
+  import { effectiveProficiencyBonus } from '../../domain/core/classProgression';
   import { MASTERY_INFO, masteryLabel } from '../../libraries/itemLabels';
   import { textTip } from '../ui/textTip.svelte';
   import GlossaryTerm from '../ui/GlossaryTerm.svelte';

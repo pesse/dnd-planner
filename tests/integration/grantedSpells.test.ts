@@ -9,7 +9,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { getClasses } from '../../src/lib/libraries/classLibrary';
-import { getProgressionByKey } from '../../src/lib/services/core/classProgression';
+import { getProgressionByKey } from '../../src/lib/libraries/classLibrary';
 import type { ClassFeature } from '../../src/lib/schemas/classProgression';
 import {
   declaredSpellGrants,
@@ -18,7 +18,7 @@ import {
   quotaReadsDescTable,
   unreadableSpellGrant,
   withoutSpellGrantFeatures,
-} from '../../src/lib/services/core/grantedSpells';
+} from '../../src/lib/domain/core/grantedSpells';
 import { resolveDeclaredSpells } from '../../src/lib/services/levelUp/spells';
 import { getSpellLibrary } from '../../src/lib/libraries/spellLibrary';
 import {

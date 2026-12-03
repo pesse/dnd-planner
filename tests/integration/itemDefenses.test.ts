@@ -5,9 +5,10 @@
  */
 import { describe, expect, it } from 'vitest';
 import type { CharacterInventoryEntry } from '../../src/lib/schemas/characterSchema';
-import { buildItemIndex, getAllItemsByDir } from '../../src/lib/libraries/itemLibrary';
+import { getAllItemsByDir } from '../../src/lib/libraries/itemLibrary';
+import { buildItemIndex } from '../../src/lib/domain/items';
 import { characterDefenses } from '../../src/lib/services/defenses';
-import { wornItemsIn } from '../../src/lib/services/core/wornItems';
+import { wornItemsIn } from '../../src/lib/domain/core/wornItems';
 import { loadItem } from '../../src/lib/print/character/pages/itemCards';
 import { withChosenResistance } from '../../src/lib/libraries/chosenResistance';
 

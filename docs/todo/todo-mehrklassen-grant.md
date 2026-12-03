@@ -37,7 +37,7 @@ kommen, nicht aus `proficiencyGrant`.
    → `proficiencyGrantMulticlass: proficiencyGrantSchema`. Migration im bestehenden
    `migrateClassLegacy`: alter `skillGrantMulticlass` → `…Multiclass.skills`
    (idempotent, altes Feld entfernen).
-2. **`src/lib/services/core/proficiencyGrants.ts`** — in `collectGrants` für `classes[1..]`
+2. **`src/lib/domain/core/proficiencyGrants.ts`** — in `collectGrants` für `classes[1..]`
    `addGrant(…)` statt `addSkillGrant(…)`. Sonst nichts: die Summierung ist schon eine
    Funktion für alle Arten.
 3. **`scripts/migrate-proficiency-grants.mts`** — die Tabelle oben als

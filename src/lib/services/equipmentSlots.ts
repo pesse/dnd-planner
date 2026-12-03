@@ -3,9 +3,9 @@
  * entscheidet weiter `wornItems.ts`.
  */
 import { SLOT_ROOM, type EquipmentSlot } from '../schemas/equipmentSlot';
-import { matchItem, type ItemIndex, type ItemInfo } from '../libraries/itemLibrary';
+import { matchItem, type ItemIndex, type ItemInfo } from '../domain/items';
 import type { CharacterInventoryEntry } from '../schemas/characterSchema';
-import { equippedLinesIn, type EquippedLine } from './core/wornItems';
+import { equippedLinesIn, type EquippedLine } from '../domain/core/wornItems';
 
 const BODY_ARMOR = ['Light', 'Medium', 'Heavy'];
 const CARRIED = ['weapon', 'rod', 'wand', 'spellcasting-focus'];

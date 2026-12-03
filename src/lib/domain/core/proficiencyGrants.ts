@@ -14,10 +14,8 @@ import { normName } from '$lib/utils/text';
 import type { ProficiencyFlags } from '$lib/schemas/characterSchema';
 import type { Change } from '$lib/schemas/levelUp';
 import { type AbilityKey } from '$lib/schemas/abilities';
-import { getProgressionByKey } from './classProgression';
-import { getSpeciesByKey } from '$lib/libraries/speciesLibrary';
-import { getBackgroundByKey } from '$lib/libraries/backgroundsLibrary';
-import { getFeats, featDisplayName, type FeatEntry } from '$lib/libraries/featsLibrary';
+import { featDisplayName, type FeatEntry } from '$lib/domain/feats';
+import { classOf, type RulesContext } from '$lib/domain/rulesContext';
 
 import { abilityKeyOf, ABILITY_LABEL } from '$lib/schemas/abilities';
 
@@ -80,6 +78,8 @@ export interface GrantInput {
   backgroundRef?: { sourceKey?: string };
   features?: { sourceKey?: string; name?: string }[];
 }
+
+export type GrantContext = Pick<RulesContext, 'classes' | 'species' | 'backgrounds' | 'feats'>;
 
 const emptyCollected = (): CollectedGrants => ({
   skills: [], choices: [], savingThrows: [], weapons: [], weaponsOther: [], armor: [], tools: [],
@@ -186,7 +186,7 @@ export function proficiencyGrantChanges(
   return out;
 }
 
-function findFeat(lib: FeatEntry[], key: string | undefined, name: string): FeatEntry | undefined {
+function findFeat(lib: readonly FeatEntry[], key: string | undefined, name: string): FeatEntry | undefined {
   const k = key?.trim();
   const n = normName(name);
   return lib.find(
@@ -197,12 +197,12 @@ function findFeat(lib: FeatEntry[], key: string | undefined, name: string): Feat
 }
 
 /** Das Herkunftstalent hängt am Hintergrund und steht nicht in `features`. */
-async function addBackgroundGrants(out: CollectedGrants, key: string, featLib: FeatEntry[]): Promise<void> {
-  const bg = await getBackgroundByKey(key);
+function addBackgroundGrants(out: CollectedGrants, key: string, ctx: GrantContext): void {
+  const bg = ctx.backgrounds.get(key);
   if (!bg) return;
   addGrant(out, bg.proficiencyGrant, { label: bg.nameDe || bg.name || key, sourceKey: key });
   if (!bg.featKey) return;
-  const originFeat = findFeat(featLib, bg.featKey, '');
+  const originFeat = findFeat(ctx.feats, bg.featKey, '');
   if (originFeat)
     addGrant(out, originFeat.grants?.proficiencies, {
       label: `Herkunftstalent: ${featDisplayName(originFeat)}`,
@@ -215,10 +215,9 @@ async function addBackgroundGrants(out: CollectedGrants, key: string, featLib: F
  * vollen Kerntabelle, jede weitere kam per Klassenkombination dazu und gewährt nur
  * `skillGrantMulticlass`.
  */
-async function addClassGrants(out: CollectedGrants, classes: NonNullable<GrantInput['classes']>): Promise<void> {
+function addClassGrants(out: CollectedGrants, classes: NonNullable<GrantInput['classes']>, ctx: GrantContext): void {
   for (const [i, cls] of classes.entries()) {
-    if (!cls.sourceKey) continue;
-    const prog = await getProgressionByKey(cls.sourceKey);
+    const prog = classOf(ctx, cls.sourceKey);
     if (!prog) continue;
     const source: GrantSource = { label: cls.name?.trim() || prog.nameDe || prog.name, sourceKey: cls.sourceKey };
     if (i === 0) addGrant(out, prog.proficiencyGrant, source);
@@ -231,10 +230,10 @@ async function addClassGrants(out: CollectedGrants, classes: NonNullable<GrantIn
  * `proficiencyGrant` daneben gilt nur für Klassenkopf und Hintergrund, die keine
  * Merkmale sind.
  */
-async function addSpeciesGrants(out: CollectedGrants, keys: (string | undefined)[]): Promise<void> {
+function addSpeciesGrants(out: CollectedGrants, keys: (string | undefined)[], ctx: GrantContext): void {
   for (const key of keys) {
     if (!key) continue;
-    const spec = await getSpeciesByKey(key);
+    const spec = ctx.species.get(key);
     if (!spec) continue;
     const specName = spec.nameDe || spec.name || key;
     // Ungegatet: `GrantInput` trägt keine Charakterstufe. Wirkungslos, solange kein Trait mit
@@ -251,7 +250,7 @@ async function addSpeciesGrants(out: CollectedGrants, keys: (string | undefined)
  * Wahl-Annotationen liegen in derselben Liste; sie tragen einen Merkmals-Key, den das
  * Talent-Wörterbuch nicht kennt, und fallen deshalb ohne Sonderfall heraus.
  */
-function addFeatGrants(out: CollectedGrants, refs: NonNullable<GrantInput['features']>, featLib: FeatEntry[]): void {
+function addFeatGrants(out: CollectedGrants, refs: NonNullable<GrantInput['features']>, featLib: readonly FeatEntry[]): void {
   for (const ref of refs) {
     const entry = findFeat(featLib, ref.sourceKey, ref.name ?? '');
     if (!entry) continue;
@@ -263,15 +262,14 @@ function addFeatGrants(out: CollectedGrants, refs: NonNullable<GrantInput['featu
 }
 
 /** Fehlt ein Link lokal, fällt seine Quelle aus — das Panel zeigt nichts, statt zu raten. */
-export async function collectGrants(c: GrantInput): Promise<CollectedGrants> {
+export function collectGrants(c: GrantInput, ctx: GrantContext): CollectedGrants {
   const out = emptyCollected();
-  const featLib = await getFeats();
 
   const bgKey = c.backgroundRef?.sourceKey ?? '';
-  if (bgKey) await addBackgroundGrants(out, bgKey, featLib);
-  await addClassGrants(out, c.classes ?? []);
-  await addSpeciesGrants(out, [c.species?.sourceKey, c.species?.subspeciesKey]);
-  addFeatGrants(out, c.features ?? [], featLib);
+  if (bgKey) addBackgroundGrants(out, bgKey, ctx);
+  addClassGrants(out, c.classes ?? [], ctx);
+  addSpeciesGrants(out, [c.species?.sourceKey, c.species?.subspeciesKey], ctx);
+  addFeatGrants(out, c.features ?? [], ctx.feats);
 
   return out;
 }

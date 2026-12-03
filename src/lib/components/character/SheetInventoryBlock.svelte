@@ -1,7 +1,8 @@
 <script lang="ts">
   import './sheet.css';
   import { openItemPage } from '../../app/vaultLinks';
-  import { displayName, matchItem, structuralType, type ItemIndex } from '../../libraries/itemLibrary';
+  import { structuralType } from '../../libraries/itemLibrary';
+import { displayName, matchItem, type ItemIndex } from '../../domain/items';
   import { CATEGORY_COLORS } from '../../libraries/itemLabels';
   import { formatRarity, weaponDamageLine } from '../../libraries/itemFormat';
   import { lineWeightKg, totalWeightKg, formatKg } from '../../utils/inventoryWeight';
@@ -10,7 +11,7 @@
   import EquipmentFigure from './EquipmentFigure.svelte';
   import { itemTrainingNote, type ItemTrainingNote } from '../../services/itemProficiency';
   import type { Character } from '../../schemas/characterSchema';
-  import type { ItemInfo } from '../../libraries/itemLibrary';
+  import type { ItemInfo } from '../../domain/items';
 
   let { character, itemIndex, figureUrl, dexMod }: {
     character: Character; itemIndex: ItemIndex; figureUrl: string; dexMod: number;

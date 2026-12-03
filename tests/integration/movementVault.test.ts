@@ -5,7 +5,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { characterMovement } from '../../src/lib/services/movement';
-import { declaredSpeed } from '../../src/lib/services/core/characterProperties';
+import { declaredSpeed } from '../../src/lib/domain/core/characterProperties';
 import { ownedGrantFeatures } from '../../src/lib/services/hitPoints';
 import { characterSchema } from '../../src/lib/schemas/characterSchema';
 

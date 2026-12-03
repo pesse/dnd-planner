@@ -16,9 +16,8 @@ import type { Rule } from '../../schemas/rule';
 import { searchTrapDrafts } from '../../libraries/trapsLibrary';
 import { trapSchema, type Trap } from '../../schemas/trap';
 import { OWN_SOURCE } from '../../schemas/source';
-import {
-  blankItem, displayName as itemDisplayName, getItemsByDir, loadedItemDirs, searchItems, toHomebrewCopy,
-} from '../../libraries/itemLibrary';
+import { blankItem, getItemsByDir, loadedItemDirs, searchItems, toHomebrewCopy } from '../../libraries/itemLibrary';
+import { displayName as itemDisplayName } from '../../domain/items';
 import { blankSpell, getSpellLibrary, loadSpellByPath, searchSpells as searchSpellLib } from '../../libraries/spellLibrary';
 import { parseBackground, parseClass, parseRule, parseSpecies, parseTrap, normalizeItem } from '../../schemas/schemaValidation';
 import { searchMonsterLibrary } from '../../libraries/monsterLibrary';

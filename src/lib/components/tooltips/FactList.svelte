@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
-  import { featDisplayName, type FeatEntry } from '$lib/libraries/featsLibrary';
+  import { featDisplayName, type FeatEntry } from '$lib/domain/feats';
   import { navigateTo } from '$lib/app/navigation';
   import { featEntry } from '$lib/app/vaultLinks';
   import { createHoverTip } from '$lib/utils/hoverTip.svelte';

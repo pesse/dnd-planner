@@ -18,7 +18,7 @@ import {
   sizeOptionsOf,
   sizeTraitOf,
 } from '../../src/lib/services/speciesSize';
-import { characterPropertyChoice, characterPropertyRefs, propertyChoiceId } from '../../src/lib/services/core/characterProperties';
+import { characterPropertyChoice, characterPropertyRefs, propertyChoiceId } from '../../src/lib/domain/core/characterProperties';
 import { declaredFeatures as tagged } from '../../src/lib/domain/declaredFeature';
 import { buildFeaturePrep } from '../../src/lib/services/wizard/featurePrep';
 import { buildWizardCharacter } from '../../src/lib/services/wizard/assembleCharacter';

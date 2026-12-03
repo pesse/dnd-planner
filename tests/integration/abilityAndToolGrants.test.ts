@@ -13,7 +13,7 @@ import { describe, expect, it } from 'vitest';
 import { getFeats } from '../../src/lib/libraries/featsLibrary';
 import { getClasses } from '../../src/lib/libraries/classLibrary';
 import { libraryKey } from '../support/libraryKey';
-import { getProgressionByKey } from '../../src/lib/services/core/classProgression';
+import { getProgressionByKey } from '../../src/lib/libraries/classLibrary';
 import { characterSchema } from '../../src/lib/schemas/characterSchema';
 import { featSchema } from '../../src/lib/schemas/feat';
 import { applyChanges } from '../../src/lib/services/applyChanges';
@@ -30,7 +30,7 @@ import {
   isAbilityIncreaseFeature,
 } from '../../src/lib/services/declaration/abilityIncrease';
 import type { Change, FeatureRider } from '../../src/lib/schemas/levelUp';
-import type { DeclaredChoiceSource } from '../../src/lib/services/core/declaredChoiceSource';
+import type { DeclaredChoiceSource } from '../../src/lib/domain/core/declaredChoiceSource';
 
 const feat = async (sourceKey: string): Promise<DeclaredFeature> => {
   const f = (await getFeats()).find((x) => x.sourceKey === sourceKey);

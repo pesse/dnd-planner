@@ -9,7 +9,7 @@
   import type { AbilityName } from '$lib/schemas/abilities';
   import type { ArmorTraining, WeaponCategory } from '$lib/schemas/vocabulary';
   import type { ProficiencyGrant } from '$lib/schemas/grants';
-  import { abilityLabelDe, ARMOR_LABEL_DE, WEAPON_LABEL_DE } from '$lib/services/core/proficiencyGrants';
+  import { abilityLabelDe, ARMOR_LABEL_DE, WEAPON_LABEL_DE } from '$lib/domain/core/proficiencyGrants';
   import SkillGrantEditForm from './SkillGrantEditForm.svelte';
 
   let {

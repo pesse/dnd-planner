@@ -4,15 +4,15 @@
  * `riderProficiencies.tools` und von dort als `Change { target: 'toolProficiency' }` auf
  * den Bogen. Ohne geladene Bibliothek bleibt es bei der Freitextfrage.
  */
-import type { AnalysisChoice } from '../core/analysisTypes';
+import type { AnalysisChoice } from '../../domain/core/analysisTypes';
 import type { FeatureRider } from '../../schemas/levelUp';
-import { declaredChoice } from '../core/declaredChoice';
-import { toolsOfCategory } from '../../libraries/itemLibrary';
+import { declaredChoice } from '../../domain/core/declaredChoice';
+import { toolsOfCategory } from '../../domain/items';
 import { emptyRider } from './rider';
 import {
   choiceIdSuffix, declaredChoicesOfKind, featureIdPart, splitChoiceAnswer,
   type DeclaredChoiceRef, type DeclaredChoiceSource,
-} from '../core/declaredChoiceSource';
+} from '../../domain/core/declaredChoiceSource';
 
 /** Strukturell erfüllt von `ItemInfo` — von einem Werkzeug braucht die Wahl nur das. */
 export interface ToolItem {

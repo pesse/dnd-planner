@@ -4,7 +4,7 @@
  */
 import type { CastingGrant } from '../../schemas/casting';
 import type { FeatureChoiceGrant, FeatureChoiceKind } from '../../schemas/featureChoice';
-import type { FeatureSource } from '../../domain/declaredFeature';
+import type { FeatureSource } from '../declaredFeature';
 
 /** Klassenmerkmal, Trait und Talent erfüllen das gleichermaßen. */
 export interface DeclaredChoiceSource {

@@ -2,20 +2,20 @@
  * Neu gewonnene Merkmale und Talente auf `GainedFeature` normalisiert — die Einheit, in der
  * Deutungs- und Deklarations-Strecke beide lesen.
  */
-import { getProgressionByKey } from '../core/classProgression';
+import { getProgressionByKey } from '../../libraries/classLibrary';
 import { isFlowOwnedChoiceFeature, type LevelUpDelta } from '../levelUp';
 import { quotaBranches, withoutDeclaredChoiceFeatures, type DeclaredChoiceSource } from '../declaration/optionList';
 import { isSpellAccessFeature } from '../declaration/casting';
 import { declarationOf, type DeclarationFields } from '../../domain/declaredFeature';
-import { withoutSpellGrantFeatures, type SpellGrantSource } from '../core/grantedSpells';
+import { withoutSpellGrantFeatures, type SpellGrantSource } from '../../domain/core/grantedSpells';
 import { spellAccessGrantOf, type SpellAccessGrant } from '../spellcasting/access';
 import type { ClassFeature } from '../../schemas/classProgression';
 import type { CharacterSpecies } from '../../schemas/characterSchema';
 import type { Trait } from '../../schemas/species';
 import { getSpeciesByKey } from '../../libraries/speciesLibrary';
-import { traitsBetween } from '../core/traitLevel';
+import { traitsBetween } from '../../domain/core/traitLevel';
 import { withoutSheetValueTraits } from '../sheetValueTraits';
-import type { GainedFeature } from '../core/analysisTypes';
+import type { GainedFeature } from '../../domain/core/analysisTypes';
 import type { FeatCategory } from '../../schemas/vocabulary';
 
 /** Englisch geführt, deutsche Fassung als Beilage. */

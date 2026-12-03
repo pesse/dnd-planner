@@ -1,7 +1,7 @@
 /** Der Ablauf hinter dem Import-Wizard: laden, analysieren, Entscheidungen anwenden, anlegen. */
 import type { DdbSheet } from '$lib/schemas/ddbSheet';
-import { displayName } from '$lib/libraries/itemLibrary';
-import { featDisplayName } from '$lib/libraries/featsLibrary';
+import { displayName } from '$lib/domain/items';
+import { featDisplayName } from '$lib/domain/feats';
 import { classDisplayName } from '$lib/libraries/classLibrary';
 import { normName } from '$lib/utils/text';
 import { invalidateLibraryCaches } from '../stores/libraryCaches';

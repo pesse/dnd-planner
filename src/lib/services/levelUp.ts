@@ -6,11 +6,8 @@
 import type { Character } from '../schemas/characterSchema';
 import { totalLevel } from '../schemas/classLevelText';
 import type { ClassFeature, ClassProgression } from '../schemas/classProgression';
-import {
-  getProgressionByKey,
-  proficiencyBonus,
-  spellSlotsAt,
-} from './core/classProgression';
+import { proficiencyBonus, spellSlotsAt } from '../domain/core/classProgression';
+import { getProgressionByKey } from '../libraries/classLibrary';
 import { getClasses, classDisplayName } from '$lib/libraries/classLibrary';
 import { isWeaponMasteryFeature, masteryAllowanceFor } from './weaponMastery';
 import { swapCadences } from '../schemas/casting';

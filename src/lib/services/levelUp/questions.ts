@@ -4,13 +4,13 @@
  */
 import { isFlowOwnedChoiceFeature, type LevelUpDelta } from '../levelUp';
 import { FIGHTING_STYLE_CATEGORY } from '../fightingStyle';
-import { choiceGrants } from '../core/declaredChoiceSource';
-import { skillLabelDe, abilityLabelDe } from '../core/proficiencyGrants';
+import { choiceGrants } from '../../domain/core/declaredChoiceSource';
+import { skillLabelDe, abilityLabelDe } from '../../domain/core/proficiencyGrants';
 import { withoutDeclaredChoiceFeatures, type DeclaredChoiceSource } from '../declaration/optionList';
 import type { FeatureRider, LevelUpQuestion } from '../../schemas/levelUp';
-import { optionLabel, type AnalysisChoice } from '../core/analysisTypes';
-import type { SpellGrantSource } from '../core/grantedSpells';
-import { withoutSpellGrantFeatures } from '../core/grantedSpells';
+import { optionLabel, type AnalysisChoice } from '../../domain/core/analysisTypes';
+import type { SpellGrantSource } from '../../domain/core/grantedSpells';
+import { withoutSpellGrantFeatures } from '../../domain/core/grantedSpells';
 import { learnInfo } from './spells';
 
 const opt = (value: string, label: string) => ({ value, label });

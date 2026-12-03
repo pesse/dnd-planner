@@ -16,7 +16,7 @@ import {
   type SheetLevel,
   type SheetSpellcasting,
 } from '../../src/lib/services/spellcasting/project';
-import { effectiveProficiencyBonus } from '../../src/lib/services/core/classProgression';
+import { effectiveProficiencyBonus } from '../../src/lib/domain/core/classProgression';
 
 
 const levelOf = (view: SheetSpellcasting, level: number): SheetLevel => {

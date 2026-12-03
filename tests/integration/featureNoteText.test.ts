@@ -6,7 +6,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { getClasses } from '../../src/lib/libraries/classLibrary';
-import { getProgressionByKey } from '../../src/lib/services/core/classProgression';
+import { getProgressionByKey } from '../../src/lib/libraries/classLibrary';
 import { featureNote } from '../../src/lib/services/featureText';
 import type { ClassFeature } from '../../src/lib/schemas/classProgression';
 

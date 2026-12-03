@@ -4,10 +4,8 @@
    * Laufzeit aufgelöst — er liefert Farbpunkt, Hover-Karte, Sprung und die Kurzinfo.
    */
   import { invoke } from '@tauri-apps/api/core';
-  import {
-    getAllItemsByDir, searchItems, displayName, buildItemIndex, matchItem, structuralType,
-    type ItemInfo, type ItemSuggestion,
-  } from '../../libraries/itemLibrary';
+  import { getAllItemsByDir, searchItems, structuralType, type ItemSuggestion } from '../../libraries/itemLibrary';
+import { displayName, buildItemIndex, matchItem, type ItemInfo } from '../../domain/items';
   import { CATEGORY_COLORS } from '../../libraries/itemLabels';
   import { formatRarity, weaponDamageLine } from '../../libraries/itemFormat';
   import { openItemPage } from '../../app/vaultLinks';

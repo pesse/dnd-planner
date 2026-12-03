@@ -14,7 +14,7 @@ import { applyChanges, changesWouldAlter } from '../../src/lib/services/applyCha
 import { characterSchema, emptyProficiencies } from '../../src/lib/schemas/characterSchema';
 import type { Change } from '../../src/lib/schemas/levelUp';
 import { emptySpellcasting } from '../../src/lib/services/spellcasting/write';
-import { buildItemIndex, matchWeaponName, type ItemInfo } from '../../src/lib/libraries/itemLibrary';
+import { buildItemIndex, matchWeaponName, type ItemInfo } from '../../src/lib/domain/items';
 
 const shortsword: ItemInfo = {
   name: 'Shortsword', name_de: 'Kurzschwert', category: 'weapon', rarity: '—', path: 'x/shortsword.json',

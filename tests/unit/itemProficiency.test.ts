@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { itemTraining, itemTrainingNote } from '../../src/lib/services/itemProficiency';
 import { armorDexBonus } from '../../src/lib/services/armorClass';
 import { emptyProficiencies } from '../../src/lib/schemas/characterSchema';
-import type { ItemInfo } from '../../src/lib/libraries/itemLibrary';
+import type { ItemInfo } from '../../src/lib/domain/items';
 
 const item = (over: Partial<ItemInfo>): ItemInfo => ({
   name: 'x', category: 'weapon', rarity: '—', path: 'x.json', key: 'x', magic: false, ...over,

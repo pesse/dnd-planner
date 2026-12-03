@@ -1,5 +1,5 @@
 /** Eine Zeile der Wizard-Seitenleiste: Klartext oder ein Verweis mit Tooltip. `prefix` steht davor („Zaubertrick: "). */
-import type { FeatEntry } from '$lib/libraries/featsLibrary';
+import type { FeatEntry } from '$lib/domain/feats';
 
 export type Fact =
   | { kind: 'text'; text: string }

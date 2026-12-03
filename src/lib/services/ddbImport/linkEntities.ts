@@ -5,8 +5,8 @@
 import type { Character } from '$lib/schemas/characterSchema';
 import type { DdbSheet } from '$lib/schemas/ddbSheet';
 import { formatClassLevel, formatSpecies } from '$lib/schemas/classLevelText';
-import { displayName, type ItemIndex } from '$lib/libraries/itemLibrary';
-import { featDisplayName, matchFeatEntry, type FeatEntry } from '$lib/libraries/featsLibrary';
+import { displayName, type ItemIndex } from '$lib/domain/items';
+import { featDisplayName, matchFeatEntry, type FeatEntry } from '$lib/domain/feats';
 import { resolveSpell, type SpellInfo } from '$lib/libraries/spellLibrary';
 import type { Species } from '$lib/schemas/species';
 import type { Background } from '$lib/schemas/background';

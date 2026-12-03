@@ -8,11 +8,12 @@ import { mod } from '../schemas/abilities';
     collectLegacyFixes,
     type LegacyFix, type LegacyFixKind, type LegacyLinkTarget, type LegacyLinkLibraries,
   } from '../services/characterLegacyLinks';
-  import { collectGrants, type CollectedGrants } from '../services/core/proficiencyGrants';
+  import { collectGrants, type CollectedGrants } from '../domain/core/proficiencyGrants';
+  import { loadRulesContext } from '../libraries/loadRulesContext';
   import { masteryOffer, type MasteryOffer } from '../services/weaponMastery';
-  import { attunementLimit } from '../services/core/wornItems';
+  import { attunementLimit } from '../domain/core/wornItems';
   import { optionPoolOffers, type OptionPoolOffer } from '../services/declaration/optionPool';
-  import { matchItem } from '../libraries/itemLibrary';
+  import { matchItem } from '../domain/items';
   import { abilityMods, attackContext, computeSkills } from '../services/characterFormFields';
   import { createHpBasis } from '../services/hitPointBasis.svelte';
   import { hpDerivation } from '../services/hitPointDerivation';
@@ -25,9 +26,9 @@ import { mod } from '../schemas/abilities';
   import { combatFallbacks } from '../services/combatFallbacks';
   import { armorClassHints, combatOverrides, storedCombatValues } from '../services/combatOverrides';
   import { hpMaxTotal } from '../services/hitPoints';
-  import { effectiveProficiencyBonus } from '../services/core/classProgression';
+  import { effectiveProficiencyBonus } from '../domain/core/classProgression';
   import { characterDefenses } from '../services/defenses';
-  import { wornItemsIn } from '../services/core/wornItems';
+  import { wornItemsIn } from '../domain/core/wornItems';
   import { createOwnedGrantFeatures } from '../services/ownedGrantFeatures.svelte';
   import { attackFootnoteLines, declaredAttackEffects } from '../services/attackEffects';
   import { spellAttackOptions, spellAttackSourceOf, spellRiderOptions, spellRiderSources } from '../services/spellAttacks';
@@ -135,7 +136,8 @@ import { mod } from '../schemas/abilities';
   $effect(() => {
     const input = grantLinks;
     let cancelled = false;
-    void collectGrants(input)
+    void loadRulesContext()
+      .then((ctx) => collectGrants(input, ctx))
       .then((g) => { if (!cancelled) grants = g; })
       .catch(() => { if (!cancelled) grants = null; });
     return () => { cancelled = true; };

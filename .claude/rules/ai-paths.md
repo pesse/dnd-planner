@@ -1,7 +1,7 @@
 ---
 paths:
   - "src/lib/services/aiActions/**/*.ts"
-  - "src/lib/services/core/analysisTypes.ts"
+  - "src/lib/domain/core/analysisTypes.ts"
   - "src/lib/services/levelUp/**/*.ts"
   - "src/lib/services/wizard/**/*.ts"
   - "src/lib/services/llm/**/*.ts"

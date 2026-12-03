@@ -2,9 +2,10 @@
  * Startausrüstung aus Klasse und Hintergrund: je Herkunft eine Wahlgruppe aus der
  * Deklaration `startingEquipmentOptions`, die Prosa nur als Anzeige daneben.
  */
-import { getProgressionByKey } from '../core/classProgression';
+import { getProgressionByKey } from '../../libraries/classLibrary';
 import { getBackgroundByKey } from '$lib/libraries/backgroundsLibrary';
-import { getItemsByDir, buildItemIndex, displayName, type ItemIndex } from '$lib/libraries/itemLibrary';
+import { getItemsByDir } from '$lib/libraries/itemLibrary';
+import { buildItemIndex, displayName, type ItemIndex } from '$lib/domain/items';
 import type { StartingEquipmentOption, StartingItem } from '$lib/schemas/startingEquipment';
 
 const EQUIPMENT_CANDIDATE_DIRS = [

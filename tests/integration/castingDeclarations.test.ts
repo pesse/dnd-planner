@@ -12,7 +12,7 @@ import { getFeats } from '../../src/lib/libraries/featsLibrary';
 import { castingGrantSchema, type CastingGrant, type Quota } from '../../src/lib/schemas/casting';
 import type { ClassFeature, ClassProgression } from '../../src/lib/schemas/classProgression';
 import type { FeatureChoiceGrant } from '../../src/lib/schemas/featureChoice';
-import { getProgressionByKey } from '../../src/lib/services/core/classProgression';
+import { getProgressionByKey } from '../../src/lib/libraries/classLibrary';
 import {
   hasDeclaredMechanics,
   isRedacted,
@@ -23,7 +23,7 @@ import {
   withoutDeclaredChoiceFeatures,
   type DeclaredChoiceSource,
 } from '../../src/lib/services/declaration/optionList';
-import { parseSpellGrantRows } from '../../src/lib/services/core/grantedSpells';
+import { parseSpellGrantRows } from '../../src/lib/domain/core/grantedSpells';
 import { isFlowOwnedChoiceFeature } from '../../src/lib/services/levelUp';
 import { getSpeciesByKey, getSpeciesList } from '../../src/lib/libraries/speciesLibrary';
 import { getSpellLibrary, resolveSpell } from '../../src/lib/libraries/spellLibrary';

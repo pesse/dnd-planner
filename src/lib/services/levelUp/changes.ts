@@ -7,7 +7,7 @@ import { declaredGrantChanges, type DeclaredGrantSource } from '../declaration/g
 import { abilityIncreasesOf } from '../declaration/abilityIncrease';
 import { type DeclaredChoiceSource } from '../declaration/optionList';
 import { poolPicks, type OptionPoolOffer } from '../declaration/optionPool';
-import { characterPropertyAnswerChanges } from '../core/characterProperties';
+import { characterPropertyAnswerChanges } from '../../domain/core/characterProperties';
 import {
   skillLabelDe,
   skillProficiencyChange,
@@ -15,15 +15,15 @@ import {
   weaponProficiencyChange,
   armorTrainingChange,
   savingThrowChange,
-} from '../core/proficiencyGrants';
+} from '../../domain/core/proficiencyGrants';
 import { ABILITY_KEYS, ABILITY_LABEL, type AbilityKey, type AbilityName } from '../../schemas/abilities';
 import { readAbilityName } from '../../schemas/vocabulary';
 import type { FeatureGrant } from '../../schemas/grants';
 import type { OptionPick } from '../../schemas/characterSchema';
 import type { Trait } from '../../schemas/species';
 import type { Change, FeatureRider, LevelUpQuestion, RiderProficiencies } from '../../schemas/levelUp';
-import type { AnalysisChoice, GainedFeature } from '../core/analysisTypes';
-import type { SpellGrantSource } from '../core/grantedSpells';
+import type { AnalysisChoice, GainedFeature } from '../../domain/core/analysisTypes';
+import type { SpellGrantSource } from '../../domain/core/grantedSpells';
 import { answerLabels, answerValues, recordsChoice } from './answers';
 import type { StepId } from './steps';
 import type { LevelUpStyleOffer } from './featUnlocks';

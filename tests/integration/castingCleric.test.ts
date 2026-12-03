@@ -12,7 +12,7 @@ import { sharedSlots } from '../../src/lib/services/resources/project';
 import { resolveCasting } from '../../src/lib/services/spellcasting/resolve';
 import { loadSpellcasting } from '../../src/lib/services/spellcasting/project';
 import { groupedSpellcasting } from '../../src/lib/services/spellcasting/grouped';
-import { effectiveProficiencyBonus } from '../../src/lib/services/core/classProgression';
+import { effectiveProficiencyBonus } from '../../src/lib/domain/core/classProgression';
 
 const CLERIC = 'srd-2024_cleric';
 const LIFE_DOMAIN = 'srd-2024_life-domain';

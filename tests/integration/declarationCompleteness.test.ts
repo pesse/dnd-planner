@@ -8,7 +8,7 @@ import { describe, expect, it } from 'vitest';
 import { isRedacted } from '../../src/lib/services/declarationCoverage';
 import { declarationGapKinds, type DeclarationGapKind } from '../../src/lib/services/declarationGap';
 import { getClasses } from '../../src/lib/libraries/classLibrary';
-import { getProgressionByKey } from '../../src/lib/services/core/classProgression';
+import { getProgressionByKey } from '../../src/lib/libraries/classLibrary';
 import { libraryKey } from '../support/libraryKey';
 import { vaultFeatures } from '../support/vaultFeatures';
 

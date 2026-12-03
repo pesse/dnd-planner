@@ -7,14 +7,13 @@
    */
   import { invoke } from '@tauri-apps/api/core';
   import { openItemPage } from '../../app/vaultLinks';
-  import {
-    searchItems, displayName, matchItem, type ItemIndex, type ItemInfo, type ItemSuggestion,
-  } from '../../libraries/itemLibrary';
+  import { searchItems, type ItemSuggestion } from '../../libraries/itemLibrary';
+import { displayName, matchItem, type ItemIndex, type ItemInfo } from '../../domain/items';
   import { CATEGORY_COLORS } from '../../libraries/itemLabels';
   import {
     attackIndexOf, buildAttackFromWeapon, type WeaponAttackContext,
   } from '../../services/attackCalc';
-  import { attunedCount, type AttunementLimit } from '../../services/core/wornItems';
+  import { attunedCount, type AttunementLimit } from '../../domain/core/wornItems';
   import { itemTrainingNote, type ItemTrainingNote } from '../../services/itemProficiency';
   import { figureLinesIn, placeEquipment, slotsFor, type Placed } from '../../services/equipmentSlots';
   import { SLOT_LABEL_DE, type EquipmentSlot } from '../../schemas/equipmentSlot';

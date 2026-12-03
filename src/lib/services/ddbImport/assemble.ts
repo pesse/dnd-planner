@@ -8,7 +8,7 @@ import { MONSTER_SIZES, type MonsterSize } from '$lib/schemas/vocabulary';
 import { SKILL_DEFS } from '$lib/schemas/skills';
 import { mod } from '$lib/schemas/abilities';
 import { presentationFromGender } from '$lib/schemas/presentation';
-import { displayName, matchWeaponName, type ItemIndex } from '$lib/libraries/itemLibrary';
+import { displayName, matchWeaponName, type ItemIndex } from '$lib/domain/items';
 import { normName } from '$lib/utils/text';
 import { libraryWeightKg } from '$lib/utils/inventoryWeight';
 import { FindingLog, findingId, type Resolutions } from './findings';

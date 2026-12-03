@@ -10,7 +10,7 @@
   import TooltipSelect, { type TooltipOption } from '../ui/TooltipSelect.svelte';
   import LanguagePicker from './LanguagePicker.svelte';
   import Markdown from '../ui/Markdown.svelte';
-  import { optionLabel, type AnalysisChoice } from '../../services/core/analysisTypes';
+  import { optionLabel, type AnalysisChoice } from '../../domain/core/analysisTypes';
   import { isLanguageChoice } from '../../services/declaration/languages';
   import type { FeatureNote } from '../../services/featureText';
   import type { DiffDir } from '../../utils/diffHighlight';

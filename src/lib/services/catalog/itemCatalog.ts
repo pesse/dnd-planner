@@ -1,4 +1,5 @@
-import { getAllItemsByDir, invalidateItemCache, type ItemInfo } from '../../libraries/itemLibrary';
+import { getAllItemsByDir, invalidateItemCache } from '../../libraries/itemLibrary';
+import { type ItemInfo } from '../../domain/items';
 import {
   ARMOR_CATEGORY_LABELS, CATEGORY_LABELS, DIR_TO_CATEGORY, PROPERTY_LABELS, RARITY_LABELS,
   WEAPON_CATEGORY_LABELS, WEAPON_RANGE_LABELS, rarityColor,

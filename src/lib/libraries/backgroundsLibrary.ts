@@ -1,6 +1,5 @@
 /** Lese-Index der Hintergrund-Bibliothek (flach). */
-import { createLibrary } from '../platform/createLibrary';
-import { memoByKey } from '../platform/memo';
+import { createFullIndex, createLibrary } from '../platform/createLibrary';
 import { parseBackground } from '../schemas/schemaValidation';
 import type { Background } from '../schemas/background';
 
@@ -23,12 +22,12 @@ const library = createLibrary<BackgroundInfo>({
   key: (b) => b.key,
 });
 
-const fullByKey = memoByKey((key: string) =>
-  library.loadByKey(key, (data) => {
-    const r = parseBackground(data);
-    return r.ok ? r.data : null;
-  }),
-);
+const full = createFullIndex(BACKGROUNDS_PATH, (data) => {
+  const r = parseBackground(data);
+  return r.ok ? r.data : null;
+});
+
+export const getAllBackgrounds = full.get;
 
 export const getBackgroundsList = library.list;
 export const searchBackgrounds = library.search;
@@ -36,7 +35,7 @@ export const searchBackgroundDrafts = library.searchWithParser;
 
 export function invalidateBackgroundsCache(): void {
   library.invalidate();
-  fullByKey.invalidate();
+  full.invalidate();
 }
 
 /**
@@ -52,4 +51,5 @@ export function featSpecialisation(bg: Background | null | undefined): string {
 }
 
 /** Der volle Hintergrund (inkl. Vorteile) per Key; null = nicht lokal vorhanden/unparsebar. */
-export const getBackgroundByKey = fullByKey.get;
+export const getBackgroundByKey = async (key: string): Promise<Background | null> =>
+  (await full.get()).get(key) ?? null;

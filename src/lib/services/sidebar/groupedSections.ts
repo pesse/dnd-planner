@@ -10,7 +10,8 @@ import {
   levelBadgeText, levelGroupLabel, levelLabel, schoolDirColor as schoolColor, schoolDirLabel, spellBadgeColor,
 } from '../spellBadge';
 import { MONSTERS_PATH } from '../../libraries/monsterLibrary';
-import { FEAT_CATEGORY_DE, featDisplayName, getFeats, invalidateFeatsCache } from '../../libraries/featsLibrary';
+import { FEAT_CATEGORY_DE, getFeats, invalidateFeatsCache } from '../../libraries/featsLibrary';
+import { featDisplayName } from '../../domain/feats';
 import { FEAT_CATEGORIES } from '../../schemas/vocabulary';
 import { getRules, invalidateRulesCache, ruleDisplayName } from '../../libraries/rulesLibrary';
 import { RULE_CATEGORIES, RULE_CATEGORY_DE } from '../../schemas/rule';

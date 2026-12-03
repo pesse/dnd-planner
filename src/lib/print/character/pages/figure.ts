@@ -2,7 +2,8 @@
  * Die Figur mit den angelegten Gegenständen, daneben was wo sitzt. Die Kommentare der Figur
  * stehen als nummerierte Marke am Platz und darunter ausgeschrieben — Papier kennt kein Hover.
  */
-import { buildItemIndex, displayName, getAllItemsByDir } from '$lib/libraries/itemLibrary';
+import { getAllItemsByDir } from '$lib/libraries/itemLibrary';
+import { buildItemIndex, displayName } from '$lib/domain/items';
 import { itemInfoArtUrl } from '$lib/libraries/libraryArt';
 import type { Character } from '$lib/schemas/characterSchema';
 import { SLOT_LABEL_DE } from '$lib/schemas/equipmentSlot';

@@ -2,7 +2,7 @@
  * Was ein Aufstiegs-Lauf anhäuft: Eingaben des Spielers, Ergebnisse der Schritte und der
  * Stand der Maschine. Reine Datenform — gefüllt von `runSteps`, getrieben von `run`.
  */
-import type { GainedFeature } from '../core/analysisTypes';
+import type { GainedFeature } from '../../domain/core/analysisTypes';
 import type { PastChoice } from '../characterFeatures';
 import type { LevelUpDelta } from '../levelUp';
 import type { SpellAccessGrant } from '../spellcasting/access';
@@ -11,7 +11,7 @@ import type { WornAbilityEffect } from '../effectiveAbilities';
 import type { OptionPick } from '../../schemas/characterSchema';
 import type { Trait } from '../../schemas/species';
 import type { FeatureNote, FeatureRider, LevelUpQuestion } from '../../schemas/levelUp';
-import type { FeatEntry } from '../../libraries/featsLibrary';
+import type { FeatEntry } from '../../domain/feats';
 import type { ToolItem } from '../declaration/toolProficiency';
 import type { SpellInfo } from '../../libraries/spellLibrary';
 import type { ChosenFeat } from './features';

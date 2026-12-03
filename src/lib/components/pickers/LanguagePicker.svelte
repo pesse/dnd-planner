@@ -1,6 +1,6 @@
 <script lang="ts">
   /** Sprachwahl als Chips aus den SRD-Sprachtabellen, dazu frei getippte Sprachen (Homebrew). */
-  import { RARE_LANGUAGES, STANDARD_LANGUAGES } from '../../services/core/languages';
+  import { RARE_LANGUAGES, STANDARD_LANGUAGES } from '../../domain/core/languages';
 
   let {
     selected,

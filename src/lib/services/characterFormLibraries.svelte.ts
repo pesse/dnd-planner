@@ -2,7 +2,8 @@
  * Die fünf Bibliotheken, die der Charakterbogen für Autocomplete, Tooltips und die
  * Altformat-Erkennung braucht. Einmal je Charakteransicht erzeugt, indiziert reaktiv.
  */
-import { getAllItemsByDir, buildItemIndex, type ItemInfo } from '../libraries/itemLibrary';
+import { getAllItemsByDir } from '../libraries/itemLibrary';
+import { buildItemIndex, type ItemInfo } from '../domain/items';
 import { getSpellLibrary, buildSpellIndex, type SpellInfo } from '../libraries/spellLibrary';
 import { getClasses, type ClassInfo } from '../libraries/classLibrary';
 import { getSpeciesList, type SpeciesInfo } from '../libraries/speciesLibrary';

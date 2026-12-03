@@ -4,7 +4,7 @@
   import { withShownCombatValues } from '../../services/combatFallbacks';
   import { buildWizardCharacter } from '../../services/wizard/assembleCharacter';
   import { buildCharacterProtocol } from '../../services/characterProtocol';
-  import { choiceLabelsDe } from '../../services/core/analysisTypes';
+  import { choiceLabelsDe } from '../../domain/core/analysisTypes';
   import { loadSheetSpellcasting, type SheetSpellcasting } from '../../services/spellcasting/project';
   import type { Character } from '../../schemas/characterSchema';
   import type { FeatureSource } from '../../domain/declaredFeature';

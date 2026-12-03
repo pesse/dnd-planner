@@ -5,7 +5,7 @@
 import type { CharacterInventoryEntry } from '$lib/schemas/characterSchema';
 import type { FeatureGrant } from '$lib/schemas/grants';
 import type { DamageType } from '$lib/schemas/vocabulary';
-import { buildItemIndex, getAllItemsByDir, matchItem, type ItemIndex, type ItemInfo } from '$lib/libraries/itemLibrary';
+import { matchItem, type ItemIndex, type ItemInfo } from '$lib/domain/items';
 
 export interface WornItem {
   /** `item.key`, ersatzweise der Inventarname. */
@@ -90,8 +90,3 @@ export function attunementLimit(features: readonly { name: string; grants?: Feat
 
 export const attunedCount = (inventory: readonly CharacterInventoryEntry[]): number =>
   inventory.filter((e) => e.attuned).length;
-
-export async function wornItems(inventory: CharacterInventoryEntry[]): Promise<WornItem[]> {
-  if (!inventory.some((e) => e.equipped)) return [];
-  return wornItemsIn(buildItemIndex(await getAllItemsByDir()), inventory);
-}

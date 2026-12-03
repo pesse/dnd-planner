@@ -1,7 +1,7 @@
 <script lang="ts">
   import './wizard.css';
   import type { CharacterWizard } from '../../services/wizard/characterWizard.svelte';
-  import { optionLabel, type AnalysisChoice } from '../../services/core/analysisTypes';
+  import { optionLabel, type AnalysisChoice } from '../../domain/core/analysisTypes';
   import TooltipSelect, { type TooltipOption } from '../ui/TooltipSelect.svelte';
   import { textTip } from '../ui/textTip.svelte';
   import LanguagePicker from '../pickers/LanguagePicker.svelte';

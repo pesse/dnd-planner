@@ -7,13 +7,14 @@ import type { Character } from '../schemas/characterSchema';
 import type { FeatureGrant } from '../schemas/grants';
 import type { SavingThrowEffect } from '../schemas/savingThrow';
 import { situationalLabelDe } from '../schemas/situationalBonus';
-import { buildItemIndex, displayName, getAllItemsByDir } from '../libraries/itemLibrary';
+import { getAllItemsByDir } from '../libraries/itemLibrary';
+import { buildItemIndex, displayName } from '../domain/items';
 import { featureIdOf } from '../utils/text';
 import { sign } from '../utils/num';
 import type { CharacterAura } from './auras';
 import type { DerivationRow } from './hitPointDerivation';
 import { ownedGrantFeatures, type OwnedGrantFeature, type OwnedLinks } from './hitPoints';
-import { idleItemsIn, wornItemsIn, type IdleItem, type WornItem } from './core/wornItems';
+import { idleItemsIn, wornItemsIn, type IdleItem, type WornItem } from '../domain/core/wornItems';
 import { resolveSaveBonus } from './saveBonus';
 
 export interface SavingThrowSource {

@@ -15,7 +15,7 @@ session hooks in `.claude/settings.json` and the `enola` MCP server in `.mcp.jso
   dependency — never by an `exempt:`, a suppression, or a file list in a rule.
 - **No directory cycles either**, inside a layer included: a subfolder never imports its parent
   folder, siblings import each other one way only. Shared pieces get their own subfolder
-  (`components/ui`, `services/core`). Enola's `cycles` measure checks this per directory, without
+  (`components/ui`, `domain/core`). Enola's `cycles` measure checks this per directory, without
   any declaration.
 - A new top-level directory under `src/lib/` needs its layer in `enola-intent.yaml`;
   `enola constraints lint --fail-empty .` fails until it has one.

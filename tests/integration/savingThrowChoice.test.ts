@@ -5,7 +5,7 @@
  *   npm run test -- savingThrowChoice
  */
 import { describe, expect, it } from 'vitest';
-import { getProgressionByKey } from '../../src/lib/services/core/classProgression';
+import { getProgressionByKey } from '../../src/lib/libraries/classLibrary';
 import { declaredFeatures } from '../../src/lib/domain/declaredFeature';
 import { declaredGrantRiders } from '../../src/lib/services/declaration/grants';
 import { riderGrantChanges } from '../../src/lib/services/levelUp/changes';

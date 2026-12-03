@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { collectGrants } from '../../src/lib/services/core/proficiencyGrants';
+import { collectGrants } from '../../src/lib/domain/core/proficiencyGrants';
+import { loadRulesContext } from '../../src/lib/libraries/loadRulesContext';
 import { buildFeaturePrep } from '../../src/lib/services/wizard/featurePrep';
 import { wizardDeclaredChoices, wizardRiders } from '../../src/lib/services/wizard/wizardChoices';
 import { getItemsByDir } from '../../src/lib/libraries/itemLibrary';
@@ -12,12 +13,12 @@ const soldierBasics = {
 
 describe('Werkzeug-Übung aus dem Hintergrund', () => {
   it('sammelt das feste Werkzeug des Hintergrunds mit Herkunft', async () => {
-    const grants = await collectGrants({ backgroundRef: { sourceKey: 'srd-2024_sage' } });
+    const grants = collectGrants({ backgroundRef: { sourceKey: 'srd-2024_sage' } }, await loadRulesContext());
     expect(grants.tools.map((g) => [g.value, g.source.sourceKey])).toEqual([['Kalligrafiewerkzeug', 'srd-2024_sage']]);
   });
 
   it('sammelt bei einer Werkzeug-Wahl nichts — die fragt der Wizard', async () => {
-    const grants = await collectGrants({ backgroundRef: { sourceKey: 'phb-2024_artisan' } });
+    const grants = collectGrants({ backgroundRef: { sourceKey: 'phb-2024_artisan' } }, await loadRulesContext());
     expect(grants.tools).toEqual([]);
   });
 

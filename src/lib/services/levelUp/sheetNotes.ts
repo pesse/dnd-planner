@@ -3,7 +3,7 @@
  * deterministische Ersatzfassung, wenn er nicht laufen konnte.
  */
 import { SHEET_NOTE_MAX_CHARS, type FeatureNote } from '../../schemas/levelUp';
-import type { GainedFeature } from '../core/analysisTypes';
+import type { GainedFeature } from '../../domain/core/analysisTypes';
 
 /**
  * Welche Merkmale eine Bogen-Notiz bekommen, entscheidet der Notiz-Pass (leerer `sheetNote` =

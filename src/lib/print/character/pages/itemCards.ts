@@ -3,7 +3,8 @@
  * über die Bibliothek. Wie die Zauberkarten messen sie im DOM und entstehen erst auf Anforderung.
  */
 import type { Character } from '$lib/schemas/characterSchema';
-import { buildItemIndex, getAllItemsByDir, matchItem, type ItemInfo } from '$lib/libraries/itemLibrary';
+import { getAllItemsByDir } from '$lib/libraries/itemLibrary';
+import { buildItemIndex, matchItem, type ItemInfo } from '$lib/domain/items';
 import type { DamageType } from '$lib/schemas/vocabulary';
 import { withChosenResistance } from '$lib/libraries/chosenResistance';
 import { invoke } from '@tauri-apps/api/core';

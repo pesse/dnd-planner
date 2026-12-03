@@ -3,7 +3,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { buildNameIndex } from '../../src/lib/platform/nameIndex';
-import { itemNameVariants } from '../../src/lib/libraries/itemLibrary';
+import { itemNameVariants } from '../../src/lib/domain/items';
 
 describe('Schreibvarianten im Item-Index', () => {
   it('kennt Preissuffix, Komma-Umstellung und Rüstungskurzform', () => {

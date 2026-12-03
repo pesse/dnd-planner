@@ -7,7 +7,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { collectChoiceSlots } from '../../src/lib/services/featurePanel/characterChoices';
-import { getProgressionByKey } from '../../src/lib/services/core/classProgression';
+import { getProgressionByKey } from '../../src/lib/libraries/classLibrary';
 import { withoutDeclaredChoiceFeatures } from '../../src/lib/services/declaration/optionList';
 import { optionPoolOffers, unmetPrerequisite } from '../../src/lib/services/declaration/optionPool';
 

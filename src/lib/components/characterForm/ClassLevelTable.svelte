@@ -4,9 +4,9 @@
    * Grundklasse und Subklassen-Dropdown. Der Anzeige-String wird daraus abgeleitet.
    */
   import { navigateTo } from '../../app/navigation';
-  import { classDisplayName, searchClasses, type ClassInfo } from '../../libraries/classLibrary';
+  import { classDisplayName, getProgressionByKey, searchClasses, type ClassInfo } from '../../libraries/classLibrary';
   import { totalLevel } from '../../schemas/classLevelText';
-  import { subclassLevel } from '../../services/core/classProgression';
+  import { subclassLevel } from '../../domain/core/classProgression';
   import type { CharacterClass } from '../../schemas/characterSchema';
   import { diffMark, type DiffDir } from '../../utils/diffHighlight';
   import LibraryRefPicker from './LibraryRefPicker.svelte';
@@ -66,7 +66,7 @@
     for (const { sourceKey } of classes) {
       if (!sourceKey || sourceKey in subclassLevels) continue;
       subclassLevels[sourceKey] = null;
-      void subclassLevel(sourceKey).then((lvl) => { subclassLevels[sourceKey] = lvl; });
+      void getProgressionByKey(sourceKey).then((p) => { subclassLevels[sourceKey] = subclassLevel(p); });
     }
   });
 

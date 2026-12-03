@@ -8,7 +8,7 @@
  *   npm run test -- declarationGap
  */
 import { describe, expect, it } from 'vitest';
-import { getProgressionByKey } from '../../src/lib/services/core/classProgression';
+import { getProgressionByKey } from '../../src/lib/libraries/classLibrary';
 import { getFeats } from '../../src/lib/libraries/featsLibrary';
 import { vaultFeatures } from '../support/vaultFeatures';
 import {

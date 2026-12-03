@@ -8,10 +8,8 @@
   import { navigateTo } from '$lib/app/navigation';
   import { featEntry } from '$lib/app/vaultLinks';
   import { confirmNavigation } from '$lib/stores/navigationGuard';
-  import {
-    getFeats, searchFeats, featDisplayName, featDesc, featPrereq, matchFeatEntry,
-    FEAT_CATEGORY_DE, type FeatEntry,
-  } from '$lib/libraries/featsLibrary';
+  import { getFeats, searchFeats, FEAT_CATEGORY_DE } from '$lib/libraries/featsLibrary';
+import { featDisplayName, featDesc, featPrereq, matchFeatEntry, type FeatEntry } from '$lib/domain/feats';
   import { blankFeat, featDraftName, searchFeatLibrary } from '$lib/services/featCreate';
   import type { FeatureLedger, LedgerRow } from '$lib/services/featurePanel/featureLedger';
   import type { FeaturePins } from '$lib/services/featurePins';

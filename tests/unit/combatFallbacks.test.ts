@@ -6,7 +6,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { combatFallbacks, withCombatFallbacks } from '../../src/lib/services/combatFallbacks';
-import { effectiveProficiencyBonus } from '../../src/lib/services/core/classProgression';
+import { effectiveProficiencyBonus } from '../../src/lib/domain/core/classProgression';
 import { combatTips } from '../../src/lib/services/characterSheetTips';
 import { featureGrantSchema } from '../../src/lib/schemas/grants';
 import { testCharacter } from '../support/testCharacter';

@@ -156,7 +156,7 @@ no app change; labels go through `sourceLabel` there, never a table of their own
 
 - **No third translation table.** The rule vocabularies are English; German appears only at the
   sheet-key tables and the display labels.
-- **No second matcher** next to `matchWeaponName` (`itemLibrary.ts`) or `collectLegacyFixes`
+- **No second matcher** next to `matchWeaponName` (`domain/items.ts`) or `collectLegacyFixes`
   (`services/characterLegacyLinks.ts`).
 - **No hand-enumerated field list** next to `APPLY`, `PROFICIENCY_DEFS`, `riderGrantChanges` or
   `proficiencyGrantChanges` — they are typed as total, so a missing sink is a compile error.

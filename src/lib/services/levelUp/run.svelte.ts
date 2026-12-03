@@ -19,7 +19,7 @@ import { createLevelUpChoices } from './choices.svelte';
 import { createLevelUpKnownSpells } from './knownSpells.svelte';
 import { createRunSteps } from './runSteps';
 import { emptyRiders, emptyRunState, isPausedAt, stepOf, type LevelUpRunState } from './runState';
-import { withoutSpellGrantFeatures } from '../core/grantedSpells';
+import { withoutSpellGrantFeatures } from '../../domain/core/grantedSpells';
 import { withoutDeclaredChoiceFeatures } from '../declaration/optionList';
 import { spellAccessGrantOf, type SpellAccessGrant } from '../spellcasting/access';
 import { isSpellAccessFeature } from '../declaration/casting';

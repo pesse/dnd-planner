@@ -7,7 +7,8 @@
 import { describe, expect, it } from 'vitest';
 import { armorClassDerivation } from '../../src/lib/services/armorClass';
 import { ownedGrantFeatures } from '../../src/lib/services/hitPoints';
-import { wornItems } from '../../src/lib/services/core/wornItems';
+import { wornItemsIn } from '../../src/lib/domain/core/wornItems';
+import { getItemIndex } from '../../src/lib/libraries/itemLibrary';
 import { characterSchema, type CharacterInventoryEntry } from '../../src/lib/schemas/characterSchema';
 import type { AbilityScores } from '../../src/lib/schemas/abilities';
 
@@ -20,7 +21,7 @@ async function acOf(c: Record<string, unknown>, m: Partial<AbilityScores>) {
   const character = characterSchema.parse({ name: 'Prüfling', ...c });
   return armorClassDerivation({
     ac: character.ac,
-    worn: await wornItems(character.inventory),
+    worn: wornItemsIn(await getItemIndex(), character.inventory),
     features: await ownedGrantFeatures(character),
     mods: mods(m),
   });

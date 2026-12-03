@@ -1,6 +1,6 @@
 /** Persönliche Angaben aus dem Wizard; `ALIGNMENTS` ist die Tabelle „Gesinnung“ des SRD. */
 import type { Character } from '$lib/schemas/characterSchema';
-import { COMMON_LANGUAGE } from '../core/languages';
+import { COMMON_LANGUAGE } from '../../domain/core/languages';
 
 export const STANDARD_LANGUAGE_PICKS = 2;
 

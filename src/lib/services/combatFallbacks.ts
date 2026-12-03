@@ -10,8 +10,8 @@ import type { FeatureGrant } from '../schemas/grants';
 import type { InitiativeEffect } from '../schemas/initiative';
 import { SKILL_DEFS } from '../schemas/skills';
 import { armorClassDerivation, type ArmorClassFeature } from './armorClass';
-import { declaredSpeed, speedMeters } from './core/characterProperties';
-import { effectiveProficiencyBonus, proficiencyBonus } from './core/classProgression';
+import { declaredSpeed, speedMeters } from '../domain/core/characterProperties';
+import { effectiveProficiencyBonus, proficiencyBonus } from '../domain/core/classProgression';
 import { sign } from '../utils/num';
 import { featureIdOf } from '../utils/text';
 import { effectiveScores, loadWornAbilityEffects } from './effectiveAbilities';
@@ -20,7 +20,7 @@ import { checkSources, skillCheckEffects, skillValues, type CheckSource } from '
 import { hpBasisOf, hpMaxTotal, loadHpLibraryParts, type HpLibraryParts } from './hitPoints';
 import { loadSavingThrowInputs } from './savingThrows';
 import { resolveSaveBonus } from './saveBonus';
-import type { IdleItem, WornItem } from './core/wornItems';
+import type { IdleItem, WornItem } from '../domain/core/wornItems';
 
 export interface CombatFallbacks {
   /** null, solange Bibliotheken und Merkmale laden. */

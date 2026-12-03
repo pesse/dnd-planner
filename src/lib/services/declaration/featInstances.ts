@@ -3,7 +3,8 @@
  * Identität einer Vergabe fest, damit Antwort und Auswahl ihre Instanz wiederfinden.
  */
 import { featSpecialisation, getBackgroundByKey } from '$lib/libraries/backgroundsLibrary';
-import { getFeats, matchFeatEntry, type FeatEntry } from '$lib/libraries/featsLibrary';
+import { getFeats } from '$lib/libraries/featsLibrary';
+import { matchFeatEntry, type FeatEntry } from '$lib/domain/feats';
 import type { CharacterBackground, CharacterFeatureEntry } from '$lib/schemas/characterSchema';
 import type { DeclaringCharacter } from './declaringCharacter';
 

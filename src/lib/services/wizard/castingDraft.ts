@@ -8,10 +8,10 @@ import { formatClassLevel, formatSpecies } from '$lib/schemas/classLevelText';
 import { characterSchema, type Character, type CharacterFeatureEntry, type OptionPick } from '$lib/schemas/characterSchema';
 import type { CharacterSpellcasting } from '$lib/schemas/spellcasting';
 import { mod } from '$lib/schemas/abilities';
-import { choiceLabelsDe, type AnalysisChoice } from '../core/analysisTypes';
-import type { DeclaredAnswer } from '../core/declaredChoice';
+import { choiceLabelsDe, type AnalysisChoice } from '../../domain/core/analysisTypes';
+import type { DeclaredAnswer } from '../../domain/core/declaredChoice';
 import { cloneSpellcasting } from '../spellcasting/write';
-import type { GrantInput } from '../core/proficiencyGrants';
+import type { GrantInput } from '../../domain/core/proficiencyGrants';
 import { applyAsi, type AsiAllocation } from './backgroundAsi';
 import { ABILITY_KEYS, type AbilityScores } from './pointBuy';
 

@@ -5,7 +5,8 @@
  */
 import { invoke } from '@tauri-apps/api/core';
 import { FEAT_TEMPLATE, type Feat } from '$lib/schemas/types';
-import { getFeats, searchFeats, featDisplayName } from '$lib/libraries/featsLibrary';
+import { getFeats, searchFeats } from '$lib/libraries/featsLibrary';
+import { featDisplayName } from '$lib/domain/feats';
 import { parseFeat } from '$lib/schemas/schemaValidation';
 
 /** Leerer Talent-Entwurf mit gegebenem Namen. */

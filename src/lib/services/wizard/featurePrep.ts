@@ -3,21 +3,23 @@
  * von `characterWizard.svelte.ts`: die Eval-Strecke läuft ohne Svelte-Compiler und müsste den
  * Aufbau sonst abschreiben — und würde vom echten Wizard-Eingang wegdriften.
  */
-import { getProgressionByKey, featuresUpTo } from '../core/classProgression';
-import { traitsUpTo } from '../core/traitLevel';
+import { featuresUpTo } from '../../domain/core/classProgression';
+import { getProgressionByKey } from '../../libraries/classLibrary';
+import { traitsUpTo } from '../../domain/core/traitLevel';
 import type { ClassProgression } from '$lib/schemas/classProgression';
 import { getSpeciesByKey } from '$lib/libraries/speciesLibrary';
 import type { Trait } from '$lib/schemas/species';
 import { featSpecialisation, getBackgroundByKey } from '$lib/libraries/backgroundsLibrary';
 import type { Background } from '$lib/schemas/background';
-import { getFeats, featDesc, featDisplayName, type FeatEntry } from '$lib/libraries/featsLibrary';
+import { getFeats } from '$lib/libraries/featsLibrary';
+import { featDesc, featDisplayName, type FeatEntry } from '$lib/domain/feats';
 import { isFlowOwnedChoiceFeature } from '../levelUp';
 import { spellAccessGrantOf, type SpellAccessGrant } from '../spellcasting/access';
 import { isSpellAccessFeature } from '../declaration/casting';
 import { grantedInstanceId } from '../declaration/featInstances';
 import { sizeChoiceOf } from '../speciesSize';
-import type { AnalysisChoice } from '../core/analysisTypes';
-import type { FeatureClassContext, GainedFeature } from '../core/analysisTypes';
+import type { AnalysisChoice } from '../../domain/core/analysisTypes';
+import type { FeatureClassContext, GainedFeature } from '../../domain/core/analysisTypes';
 import type { SummaryFeature } from '../aiActions/fieldSummaryAction';
 import { declarationOf, declaredFeatures, ownsSheetLine, type DeclaredFeature } from '../../domain/declaredFeature';
 import { ABILITY_LABEL_BY_NAME } from '$lib/schemas/abilities';

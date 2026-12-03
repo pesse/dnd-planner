@@ -5,10 +5,12 @@
  */
 import type { ClassFeature, ClassProgression } from '$lib/schemas/classProgression';
 import type { WeaponMastery } from '$lib/schemas/vocabulary';
-import { columnValue, featuresUpTo, getProgressionByKey } from './core/classProgression';
-import { choiceGrants } from './core/declaredChoiceSource';
+import { columnValue, featuresUpTo } from '../domain/core/classProgression';
+import { getProgressionByKey } from '../libraries/classLibrary';
+import { choiceGrants } from '../domain/core/declaredChoiceSource';
 import { isProficientWithWeapon, type WeaponProficiencies } from './weaponProficiency';
-import { getItemsByDir, displayName, type ItemInfo } from '$lib/libraries/itemLibrary';
+import { getItemsByDir } from '$lib/libraries/itemLibrary';
+import { displayName, type ItemInfo } from '$lib/domain/items';
 import { getFeats } from '$lib/libraries/featsLibrary';
 
 /** Name der Tabellenspalte in Open5e v2 (Barbar/Kämpfer haben sie, die übrigen drei nicht). */

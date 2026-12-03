@@ -6,7 +6,7 @@
 import { SKILL_DEFS } from '../schemas/skills';
 import type { AbilityFlags, AbilityScores } from '../schemas/abilities';
 import { formatClassLevel, totalLevel } from '../schemas/classLevelText';
-import { effectiveProficiencyBonus } from './core/classProgression';
+import { effectiveProficiencyBonus } from '../domain/core/classProgression';
 import { attackForSave } from './attackCalc';
 import type { AttackCalcContext, SpellAttackContext } from './attackContext';
 import type { DeclaredAttackEffects } from './attackEffects';

@@ -7,14 +7,15 @@ import { ABILITY_ABBR_DE, type AbilityKey } from '../schemas/abilities';
 import type { SpellAttack } from '../schemas/spellAttack';
 import type { FeatureGrant } from '../schemas/grants';
 import { situationalLabelDe } from '../schemas/situationalBonus';
-import { buildItemIndex, displayName, getAllItemsByDir, matchItem, type ItemIndex, type ItemInfo } from '../libraries/itemLibrary';
+import { getAllItemsByDir } from '../libraries/itemLibrary';
+import { buildItemIndex, displayName, matchItem, type ItemIndex, type ItemInfo } from '../domain/items';
 import { featureIdOf, normName } from '../utils/text';
 import { DAMAGE_TYPE_LABELS, PROPERTY_LABELS, WEAPON_RANGE_LABELS } from '../libraries/itemLabels';
 import { formatDamageDice } from '../utils/dice';
 import { levelStep } from './resources/amount';
 import { sign } from '../utils/num';
 import type { Attack, Character, CharacterInventoryEntry } from '../schemas/characterSchema';
-import { wornItemsIn, type WornItem } from './core/wornItems';
+import { wornItemsIn, type WornItem } from '../domain/core/wornItems';
 import { ownedGrantFeatures, type OwnedLinks } from './hitPoints';
 
 export type AttackEffectOrigin = 'item' | 'feature' | 'spell';

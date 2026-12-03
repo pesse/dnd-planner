@@ -8,7 +8,8 @@ import type { CharacterInventoryEntry } from '$lib/schemas/characterSchema';
 import type { AbilityEffect } from '$lib/schemas/item';
 import { mod } from '../schemas/abilities';
 import { cappedScore } from './declaration/abilityIncrease';
-import { wornItems, type WornItem } from './core/wornItems';
+import { wornItemsIn, type WornItem } from '../domain/core/wornItems';
+import { getItemIndex } from '$lib/libraries/itemLibrary';
 
 export interface WornAbilityEffect {
   /** `WornItem.id` des Gegenstands, der die Wirkung trägt. */
@@ -68,5 +69,5 @@ export const effectiveMods = (base: AbilityScores, effects: readonly WornAbility
   abilityRecordOf((k) => mod(effectiveScore(base[k], effects, k)));
 
 export async function loadWornAbilityEffects(inventory: CharacterInventoryEntry[]): Promise<WornAbilityEffect[]> {
-  return wornAbilityEffects(await wornItems(inventory));
+  return wornAbilityEffects(wornItemsIn(await getItemIndex(), inventory));
 }

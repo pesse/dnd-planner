@@ -1,6 +1,5 @@
 /** Lese-Index der Spezies-Bibliothek (flach). */
-import { createLibrary } from '../platform/createLibrary';
-import { memoByKey } from '../platform/memo';
+import { createFullIndex, createLibrary } from '../platform/createLibrary';
 import { speciesSchema, migrateSpeciesLegacy, type Species } from '../schemas/species';
 
 export const SPECIES_PATH = './vault/species';
@@ -22,9 +21,9 @@ const library = createLibrary<SpeciesInfo>({
   key: (s) => s.key,
 });
 
-const fullByKey = memoByKey((key: string) =>
-  library.loadByKey(key, (data) => speciesSchema.safeParse(migrateSpeciesLegacy(data)).data ?? null),
-);
+const full = createFullIndex(SPECIES_PATH, (data) => speciesSchema.safeParse(migrateSpeciesLegacy(data)).data ?? null);
+
+export const getAllSpecies = full.get;
 
 export const getSpeciesList = library.list;
 export const searchSpecies = library.search;
@@ -32,8 +31,8 @@ export const searchSpeciesDrafts = library.searchWithParser;
 
 export function invalidateSpeciesCache(): void {
   library.invalidate();
-  fullByKey.invalidate();
+  full.invalidate();
 }
 
 /** Die volle Spezies (inkl. Traits) per Key; null = nicht lokal vorhanden/unparsebar. */
-export const getSpeciesByKey = fullByKey.get;
+export const getSpeciesByKey = async (key: string): Promise<Species | null> => (await full.get()).get(key) ?? null;

@@ -9,7 +9,8 @@ import { getFeats } from '../../src/lib/libraries/featsLibrary';
 import { loadTraitFeatOffers, traitFeatOffers, traitFeatQuota, traitFeatStatus } from '../../src/lib/services/traitFeat';
 import { buildFeaturePrep } from '../../src/lib/services/wizard/featurePrep';
 import { featLinks, wizardGrantInput } from '../../src/lib/services/wizard/castingDraft';
-import { collectGrants } from '../../src/lib/services/core/proficiencyGrants';
+import { collectGrants } from '../../src/lib/domain/core/proficiencyGrants';
+import { loadRulesContext } from '../../src/lib/libraries/loadRulesContext';
 import { featureChoiceGrantSchema } from '../../src/lib/schemas/featureChoice';
 import { featInstances, grantedInstanceId } from '../../src/lib/services/declaration/featInstances';
 import { previewFacts } from '../../src/lib/services/wizard/previewFacts';
@@ -105,7 +106,7 @@ describe('Talentwahl aus einem Speziesmerkmal', () => {
   });
 
   it('stellt die Fertigkeitswahl von Begabt im Übungsschritt', async () => {
-    const grants = await collectGrants(wizardGrantInput(draft));
+    const grants = collectGrants(wizardGrantInput(draft), await loadRulesContext());
     expect(grants.choices.find((c) => c.source.sourceKey === SKILLED)?.choose).toBe(3);
   });
 

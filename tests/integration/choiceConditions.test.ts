@@ -6,7 +6,8 @@
  */
 import { describe, expect, it } from 'vitest';
 import { characterSchema, type OptionPick } from '../../src/lib/schemas/characterSchema';
-import { featuresUpTo, getProgressionByKey } from '../../src/lib/services/core/classProgression';
+import { featuresUpTo } from '../../src/lib/domain/core/classProgression';
+import { getProgressionByKey } from '../../src/lib/libraries/classLibrary';
 import { featUnlocks, type UnlockState } from '../../src/lib/services/levelUp/featUnlocks';
 import { getFeats } from '../../src/lib/libraries/featsLibrary';
 import { featCategoryOptions, pickableFeats } from '../../src/lib/services/fightingStyle';

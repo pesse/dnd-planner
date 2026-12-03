@@ -13,8 +13,9 @@ import type {
 import type { ClassProgression } from '$lib/schemas/classProgression';
 import type { ResourceGrant } from '$lib/schemas/resource';
 import { getSpeciesByKey } from '$lib/libraries/speciesLibrary';
-import { featuresUpTo, getProgressionByKey } from '../core/classProgression';
-import { traitsUpTo } from '../core/traitLevel';
+import { featuresUpTo } from '../../domain/core/classProgression';
+import { getProgressionByKey } from '../../libraries/classLibrary';
+import { traitsUpTo } from '../../domain/core/traitLevel';
 import type { FeatureSource } from '../../domain/declaredFeature';
 import { featInstances, instanceIdOf } from './featInstances';
 import { ledgerAnswers } from './ledgerAnswers';

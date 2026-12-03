@@ -15,7 +15,7 @@ drifted apart. A second call site is the mistake, not a missing feature.
   `proficiencies.individualWeapons`, sharing its `weaponNameSet`/`coversWeapon` matcher with
   `character.masteries`. `proficiencies.otherWeapons` is free text with no mechanical effect
   („Martial weapons with Finesse" is prose, not a weapon list), so a `weaponsOther` GRANT may not
-  land there when it names a weapon: `matchWeaponName` (`itemLibrary.ts`) is the one arbiter, used
+  land there when it names a weapon: `matchWeaponName` (`domain/items.ts`) is the one arbiter, used
   by `applyChanges` (both flows, via `ApplyContext.resolveWeaponName`) and by the legacy fix
   `kind: 'weapons'`. Without a resolver the value stays prose — that is a silent loss of
   mechanics, so a new `applyChanges` call site passes one. No library schema names an individual
@@ -28,7 +28,7 @@ drifted apart. A second call site is the mistake, not a missing feature.
   (`declaredSpells` vs `charLevelSpells`) instead of over one merged list.
 - **A species trait can be gated by CHARACTER level** (`traitSchema.gainedAt`, Draconic Flight
   at 5). Every read that decides what a character HAS goes through `traitsUpTo`/`traitsBetween`
-  (`services/core/traitLevel.ts`) — which is why `resolveSpeciesTraits` and
+  (`domain/core/traitLevel.ts`) — which is why `resolveSpeciesTraits` and
   `declaredSpeciesFeatures` take a required `charLevel`. The level-up picks newly reached traits
   up in `base-delta`; their sheet line goes to `personal.rassenmerkmale` via `speciesTraitsText`,
   split off by `forClassFeaturesField` — never into the class features text.

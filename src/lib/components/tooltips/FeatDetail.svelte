@@ -1,6 +1,7 @@
 <script lang="ts">
   /** Talent-Steckbrief — im Tooltip wie im Detail-Popup derselbe. */
-  import { featDisplayName, featDesc, featPrereq, FEAT_CATEGORY_DE, type FeatEntry } from '../../libraries/featsLibrary';
+  import { FEAT_CATEGORY_DE } from '../../libraries/featsLibrary';
+import { featDisplayName, featDesc, featPrereq, type FeatEntry } from '../../domain/feats';
   import { featArtUrl } from '../../libraries/libraryArt';
   import Markdown from '../ui/Markdown.svelte';
   import ArtFrame from '../ui/ArtFrame.svelte';

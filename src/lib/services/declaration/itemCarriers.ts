@@ -1,10 +1,11 @@
 /** Angelegte (und, wo verlangt, eingestimmte) Gegenstände als Träger ihrer Deklarationen. */
 import type { CharacterInventoryEntry } from '$lib/schemas/characterSchema';
-import { wornItems } from '../core/wornItems';
+import { wornItemsIn } from '../../domain/core/wornItems';
+import { getItemIndex } from '$lib/libraries/itemLibrary';
 import { NO_ANSWERS, type Carrier } from './carriers';
 
 export async function itemCarriers(inventory: CharacterInventoryEntry[]): Promise<Carrier[]> {
-  return (await wornItems(inventory))
+  return wornItemsIn(await getItemIndex(), inventory)
     .filter(({ item }) => item.grantsResource || item.grantsCasting)
     .map(({ id, item, option, rolled }) => ({
       key: id,

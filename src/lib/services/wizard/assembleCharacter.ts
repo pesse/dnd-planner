@@ -7,11 +7,14 @@ import { SKILL_DEFS } from '$lib/schemas/skills';
 import { mod } from '$lib/schemas/abilities';
 import { abilityRecordOf, type AbilityKey } from '$lib/schemas/abilities';
 import { type SkillName } from '$lib/schemas/vocabulary';
-import { collectGrants, proficiencyGrantChanges } from '../core/proficiencyGrants';
+import { collectGrants, proficiencyGrantChanges } from '../../domain/core/proficiencyGrants';
 import { getSpeciesByKey } from '$lib/libraries/speciesLibrary';
 import type { Species } from '$lib/schemas/species';
-import { getFeats, featDisplayName } from '$lib/libraries/featsLibrary';
-import { effectiveProficiencyBonus, getProgressionByKey, spellSlotsAt } from '../core/classProgression';
+import { getFeats } from '$lib/libraries/featsLibrary';
+import { featDisplayName } from '$lib/domain/feats';
+import { effectiveProficiencyBonus, spellSlotsAt } from '../../domain/core/classProgression';
+import { getProgressionByKey } from '../../libraries/classLibrary';
+import { loadRulesContext } from '../../libraries/loadRulesContext';
 import type { ClassProgression } from '$lib/schemas/classProgression';
 import { getSpellLibrary, resolveSpell } from '$lib/libraries/spellLibrary';
 import { validateRiderSpells } from '../levelUp/spells';
@@ -25,13 +28,13 @@ import { declaredGrantChanges } from '../declaration/grants';
 import { abilityIncreasesOf, cappedScore } from '../declaration/abilityIncrease';
 import { optionListNoteLines } from '../declaration/optionList';
 import { ownSheetNote } from '../levelUp/sheetNotes';
-import { characterPropertyAnswerChanges } from '../core/characterProperties';
+import { characterPropertyAnswerChanges } from '../../domain/core/characterProperties';
 import { forClassFeaturesField } from '../../domain/declaredFeature';
 import { resolveSizeCat, sizeChoiceId } from '../speciesSize';
 import { applyFeatureLedger, applyLinks, applyScores, draftScores, featLinks, wizardGrantInput } from './castingDraft';
 import { equipmentIndex, startingItemName } from './startingEquipment';
 import { applyPersonal } from './personal';
-import { matchWeaponName } from '$lib/libraries/itemLibrary';
+import { matchWeaponName } from '$lib/domain/items';
 import { ABILITY_KEYS, type AbilityScores } from './pointBuy';
 import type { CharacterWizard } from './characterWizard.svelte';
 import { keySlug } from '$lib/utils/text';
@@ -69,7 +72,7 @@ function applyHitPoints(c: Character, prog: ClassProgression | null): void {
  */
 async function applyProficiencies(c: Character, w: CharacterWizard, answerOf: AnswerLookup): Promise<void> {
   const [grants, items] = await Promise.all([
-    collectGrants(wizardGrantInput(w)),
+    loadRulesContext().then((ctx) => collectGrants(wizardGrantInput(w), ctx)),
     equipmentIndex(),
   ]);
   // Die Zeilen müssen VOR dem Applier stehen: der setzt Häkchen an bestehenden Zeilen,

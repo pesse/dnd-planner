@@ -8,7 +8,7 @@ import { spellStepDone, spellStepRows, type SpellStepRow } from './spellRows';
 import { validateRiderSpells } from '../levelUp/spells';
 import { groupedSpellcasting, type GroupedSpellcasting } from '../spellcasting/grouped';
 import type { FormCasting } from '../characterFormCasting.svelte';
-import type { AnalysisChoice } from '../core/analysisTypes';
+import type { AnalysisChoice } from '../../domain/core/analysisTypes';
 import type { SpellInfo } from '../../libraries/spellLibrary';
 
 /**

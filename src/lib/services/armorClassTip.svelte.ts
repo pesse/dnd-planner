@@ -1,12 +1,12 @@
 /** Die RK-Herleitung zum aktuellen Stand — Editor (Formularstand) und Bogen (Draft) lesen dasselbe. */
 import { abilityRecordOf, type AbilityKey } from '../schemas/abilities';
 import type { Character } from '../schemas/characterSchema';
-import type { ItemIndex } from '../libraries/itemLibrary';
+import type { ItemIndex } from '../domain/items';
 import { mod } from '../schemas/abilities';
 import { armorClassDerivation, type ArmorClassFeature } from './armorClass';
 import { acTip } from './characterSheetTips';
 import type { AbilityResolution } from './effectiveAbilities';
-import { idleItemsIn, wornItemsIn } from './core/wornItems';
+import { idleItemsIn, wornItemsIn } from '../domain/core/wornItems';
 
 type AcInput = Pick<Character, 'ac' | 'inventory' | 'combatAdjustments'>;
 

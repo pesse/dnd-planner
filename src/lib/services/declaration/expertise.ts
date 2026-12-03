@@ -3,16 +3,16 @@
  * die Liste ist der Übungsstand DIESES Charakters, deklariert wird nur die Anzahl. Die KI
  * kennt ihn nicht (`buildFeatureEffectsInput` schickt keine Charakter-Zusammenfassung mit).
  */
-import type { AnalysisChoice } from '../core/analysisTypes';
+import type { AnalysisChoice } from '../../domain/core/analysisTypes';
 import type { FeatureRider } from '../../schemas/levelUp';
-import { declaredChoice } from '../core/declaredChoice';
+import { declaredChoice } from '../../domain/core/declaredChoice';
 import { SKILL_NAMES, type SkillName } from '../../schemas/vocabulary';
-import { skillLabelDe } from '../core/proficiencyGrants';
+import { skillLabelDe } from '../../domain/core/proficiencyGrants';
 import { emptyRider } from './rider';
 import {
   choiceIdSuffix, declaredChoicesOfKind, featureIdPart, splitChoiceAnswer,
   type DeclaredChoiceRef, type DeclaredChoiceSource,
-} from '../core/declaredChoiceSource';
+} from '../../domain/core/declaredChoiceSource';
 
 export const isExpertiseRef = (r: DeclaredChoiceRef): boolean => r.grant.kind === 'expertise';
 

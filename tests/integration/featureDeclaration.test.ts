@@ -12,7 +12,7 @@
 import { describe, expect, it } from 'vitest';
 import { getClasses } from '../../src/lib/libraries/classLibrary';
 import { libraryKey } from '../support/libraryKey';
-import { getProgressionByKey } from '../../src/lib/services/core/classProgression';
+import { getProgressionByKey } from '../../src/lib/libraries/classLibrary';
 import type { ClassFeature } from '../../src/lib/schemas/classProgression';
 import { chosenOption, declaredChoiceRefs, isOptionListFeature, optionChoiceId, optionListChoice, optionListChoices, optionListNoteLines, optionListRefs, optionListRiders } from '../../src/lib/services/declaration/optionList';
 import { expertiseChoice, expertiseChoiceId, expertiseChoices, expertiseRefs, expertiseRider, isExpertiseFeature } from '../../src/lib/services/declaration/expertise';
@@ -22,7 +22,7 @@ import {
 import { isLanguagesFeature, languageChoices, languageRiders } from '../../src/lib/services/declaration/languages';
 import { SKILL_NAMES } from '../../src/lib/schemas/vocabulary';
 import { buildFeatureChoices } from '../../src/lib/services/levelUp/questions';
-import type { DeclaredChoiceSource } from '../../src/lib/services/core/declaredChoiceSource';
+import type { DeclaredChoiceSource } from '../../src/lib/domain/core/declaredChoiceSource';
 import { riderChanges } from '../../src/lib/services/levelUp/changes';
 import { forClassFeaturesField } from '../../src/lib/domain/declaredFeature';
 import { classFeatureSchema } from '../../src/lib/schemas/classProgression';

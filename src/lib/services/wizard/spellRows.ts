@@ -2,7 +2,7 @@
  * Die Kontingente des Charakters als Zeilen des Wizard-Schritts — dieselbe Projektion, die
  * der Editor zeigt (`spellcasting/grouped.ts`), nur flach und mit einem Feld je Zeile.
  */
-import { CLASS_NAME_DE_BY_SLUG } from '../core/classProgression';
+import { CLASS_NAME_DE_BY_SLUG } from '../../domain/core/classProgression';
 import type { GroupedSpell, GroupedSpellcasting, SpellQuotaGroup, SpellSourceGroup } from '../spellcasting/grouped';
 
 export interface SpellStepRow {

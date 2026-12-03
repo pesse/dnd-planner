@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { suggestLanguages, suggestTools, toolSuggestions } from '../../src/lib/services/characterTagSuggestions';
-import type { ItemInfo } from '../../src/lib/libraries/itemLibrary';
+import type { ItemInfo } from '../../src/lib/domain/items';
 
 const tool = (index: string, name_de: string) => ({ index, name: index, name_de, path: index }) as ItemInfo;
 

@@ -5,7 +5,8 @@
  */
 import { describe, expect, it } from 'vitest';
 import { itemArtUrl, itemInfoArtUrl } from '../../src/lib/libraries/libraryArt';
-import { toHomebrewCopy, type ItemInfo } from '../../src/lib/libraries/itemLibrary';
+import { toHomebrewCopy } from '../../src/lib/libraries/itemLibrary';
+import { type ItemInfo } from '../../src/lib/domain/items';
 import type { Item } from '../../src/lib/schemas/types';
 
 const item = (over: Partial<Item>): Item => ({

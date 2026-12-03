@@ -1,7 +1,7 @@
 import { spellKeyOf, type Spell } from '../schemas/spell';
 import type { Monster } from '../schemas/monster';
 import { itemKeyOf, type Item } from '../schemas/item';
-import type { ItemInfo } from './itemLibrary';
+import type { ItemInfo } from '../domain/items';
 import type { SpellInfo } from './spellLibrary';
 import { keySlug, slugAscii } from '../utils/text';
 import { artUrl as artFileUrl } from './artUrl';

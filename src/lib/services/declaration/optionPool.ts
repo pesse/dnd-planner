@@ -6,8 +6,9 @@
 import type { ChoiceOption } from '../../schemas/featureChoice';
 import type { OptionPick } from '../../schemas/characterSchema';
 import type { ClassFeature, ClassProgression } from '../../schemas/classProgression';
-import { featuresUpTo, columnValueIn, levelTables, getProgressionByKey } from '../core/classProgression';
-import { declaredChoicesOfKind, type DeclaredChoiceRef, type DeclaredChoiceSource } from '../core/declaredChoiceSource';
+import { featuresUpTo, columnValueIn, levelTables } from '../../domain/core/classProgression';
+import { getProgressionByKey } from '../../libraries/classLibrary';
+import { declaredChoicesOfKind, type DeclaredChoiceRef, type DeclaredChoiceSource } from '../../domain/core/declaredChoiceSource';
 import { linkLabels } from '../../utils/text';
 
 /** Ohne Optionen gibt es nichts anzubieten — die Deklaration ist dann unvollständig. */

@@ -5,9 +5,9 @@
  *   npm run test -- effectiveAbilities
  */
 import { describe, expect, it } from 'vitest';
-import { buildItemIndex, type ItemInfo } from '../../src/lib/libraries/itemLibrary';
+import { buildItemIndex, type ItemInfo } from '../../src/lib/domain/items';
 import { effectiveScores, wornAbilityEffects } from '../../src/lib/services/effectiveAbilities';
-import { wornItemsIn } from '../../src/lib/services/core/wornItems';
+import { wornItemsIn } from '../../src/lib/domain/core/wornItems';
 import { mod } from '../../src/lib/schemas/abilities';
 import { abilityRecordOf } from '../../src/lib/schemas/abilities';
 import type { CharacterInventoryEntry } from '../../src/lib/schemas/characterSchema';

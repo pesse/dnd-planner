@@ -10,7 +10,7 @@ import { loadSpellcasting, type LoadedSpellcasting } from '$lib/services/spellca
 import { groupedSpellcasting } from '$lib/services/spellcasting/grouped';
 import { masteryOffer, type MasteryOffer } from '$lib/services/weaponMastery';
 import { optionPoolOffers, type OptionPoolOffer } from '$lib/services/declaration/optionPool';
-import { effectiveProficiencyBonus } from '$lib/services/core/classProgression';
+import { effectiveProficiencyBonus } from '$lib/domain/core/classProgression';
 import { loadClassValues, type ClassValues } from '$lib/services/classValues';
 import { resolveResources } from '$lib/services/resources/resolve';
 import { computeAttackBonus, computeAttackDamage } from '$lib/services/attackCalc';
@@ -28,7 +28,7 @@ import { SKILL_DEFS } from '$lib/schemas/skills';
 import { characterAuras } from '$lib/services/auras';
 import { characterDefenses } from '$lib/services/defenses';
 import { characterMovement } from '$lib/services/movement';
-import { declaredSpeed } from '$lib/services/core/characterProperties';
+import { declaredSpeed } from '$lib/domain/core/characterProperties';
 import {
   deathSaveAdvantage,
   loadSavingThrowInputs,

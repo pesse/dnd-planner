@@ -7,9 +7,10 @@
  * das Talent. Delta und Talent kommen über den ECHTEN Produktionspfad.
  */
 import { characterSchema } from '../../src/lib/schemas/characterSchema';
-import { getFeats, featDisplayName, type FeatEntry } from '../../src/lib/libraries/featsLibrary';
+import { getFeats } from '../../src/lib/libraries/featsLibrary';
+import { featDisplayName, type FeatEntry } from '../../src/lib/domain/feats';
 import { computeLevelUpDelta, type LevelUpDelta } from '../../src/lib/services/levelUp';
-import type { FeatureClassContext, GainedFeature } from '../../src/lib/services/core/analysisTypes';
+import type { FeatureClassContext, GainedFeature } from '../../src/lib/domain/core/analysisTypes';
 import { featToGainedFeature, gainedFeaturesFor } from '../../src/lib/services/levelUp/features';
 
 export const FIGHTER_KEY = 'srd-2024_fighter';

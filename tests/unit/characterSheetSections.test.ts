@@ -11,7 +11,7 @@ import type { CharacterPrintData } from '../../src/lib/print/character/pages/typ
 import { itemCardFacts } from '../../src/lib/print/itemCardFacts';
 import type { Item } from '../../src/lib/schemas/types';
 import { savingThrowDerivations } from '../../src/lib/services/savingThrows';
-import { effectiveProficiencyBonus } from '../../src/lib/services/core/classProgression';
+import { effectiveProficiencyBonus } from '../../src/lib/domain/core/classProgression';
 import { groupedSpell } from '../support/groupedSpell';
 
 const testfigur = characterSchema.parse({ name: 'Testfigur' });

@@ -1,5 +1,6 @@
 /** Lese-Index der Klassen-Bibliothek (flach) plus Subklassen-Baum. */
-import { createLibrary } from '../platform/createLibrary';
+import { createFullIndex, createLibrary } from '../platform/createLibrary';
+import { classProgressionSchema, migrateClassLegacy, type ClassProgression } from '../schemas/classProgression';
 
 export const CLASSES_PATH = './vault/classes';
 
@@ -35,11 +36,27 @@ const library = createLibrary<ClassInfo>({
   }),
 });
 
+/**
+ * Über den Migrator parsen — Altbestand trägt `savingThrows` noch in deutschen
+ * App-Schlüsseln am Klassenkopf statt englisch im `proficiencyGrant`.
+ */
+const full = createFullIndex(CLASSES_PATH, (data) => classProgressionSchema.safeParse(migrateClassLegacy(data)).data ?? null);
+
 export const getClasses = library.list;
-export const invalidateClassCache = library.invalidate;
 export const searchClasses = library.search;
-export const findClassByKey = library.loadByKey;
 export const searchClassDrafts = library.searchWithParser;
+export const getAllProgressions = full.get;
+
+export function invalidateClassCache(): void {
+  library.invalidate();
+  full.invalidate();
+}
+
+/** Fehlt die Klasse in der Bibliothek, degradiert der Aufrufer auf `null` (isHomebrew → die KI fragt ab). */
+export async function getProgressionByKey(key: string): Promise<ClassProgression | null> {
+  if (!key) return null;
+  return (await full.get()).get(key) ?? null;
+}
 
 /**
  * Zweistufige Hierarchie über `subclassOf` ↔ `key`. Eine Subklasse ohne vorhandene

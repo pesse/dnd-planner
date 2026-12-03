@@ -6,7 +6,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { getSpeciesByKey, getSpeciesList } from '../../src/lib/libraries/speciesLibrary';
-import { traitsBetween, traitsUpTo } from '../../src/lib/services/core/traitLevel';
+import { traitsBetween, traitsUpTo } from '../../src/lib/domain/core/traitLevel';
 import { resolveSpeciesTraits } from '../../src/lib/services/characterFeatures';
 import { speciesNoteFeatures } from '../../src/lib/services/levelUp/features';
 import { buildFeaturePrep } from '../../src/lib/services/wizard/featurePrep';

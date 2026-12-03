@@ -7,7 +7,7 @@
 import { classDisplayName, type ClassInfo } from '$lib/libraries/classLibrary';
 import { speciesDisplayName, type SpeciesInfo } from '$lib/libraries/speciesLibrary';
 import { backgroundDisplayName, type BackgroundInfo } from '$lib/libraries/backgroundsLibrary';
-import { displayName, matchItem, matchWeaponName, type ItemIndex } from '$lib/libraries/itemLibrary';
+import { displayName, matchItem, matchWeaponName, type ItemIndex } from '$lib/domain/items';
 import { parseClassLevelText, cleanClassName } from '$lib/schemas/classLevelText';
 import { normName } from '$lib/utils/text';
 import { holdsPoundWeight, libraryWeightKg } from '$lib/utils/inventoryWeight';

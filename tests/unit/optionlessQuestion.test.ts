@@ -6,7 +6,7 @@
  *   npm run test -- optionlessQuestion
  */
 import { describe, expect, it } from 'vitest';
-import type { AnalysisChoice } from '../../src/lib/services/core/analysisTypes';
+import type { AnalysisChoice } from '../../src/lib/domain/core/analysisTypes';
 import { buildFeatureChoices } from '../../src/lib/services/levelUp/questions';
 
 const choice = (over: Partial<AnalysisChoice>): AnalysisChoice => ({

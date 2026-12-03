@@ -3,7 +3,7 @@
  * über den jeweiligen Karten-Editor, nie hier.
  */
 import { invoke } from '@tauri-apps/api/core';
-import { memoOnce } from './memo';
+import { memoOnce, type Memo } from './memo';
 
 export interface FileContext {
   path: string;
@@ -42,6 +42,28 @@ export async function scanJsonFolder<T>(
     } catch {
       return fallback(ctx);
     }
+  });
+}
+
+/**
+ * Ein ganzer Ordner voll geparst, nach `key` — mit einem Invoke statt einem je Datei.
+ * Unparsebare Dateien und Einträge ohne Key fallen heraus.
+ */
+export function createFullIndex<R>(
+  path: string,
+  parse: (raw: Record<string, unknown>) => R | null,
+): Memo<ReadonlyMap<string, R>> {
+  return memoOnce(async () => {
+    const rows = await scanJsonFolder<[string, R][]>(
+      path,
+      (data) => {
+        const key = typeof data.key === 'string' ? data.key : '';
+        const value = key ? parse(data) : null;
+        return value === null ? [] : [[key, value]];
+      },
+      () => [],
+    ).catch(() => []);
+    return new Map(rows.flat());
   });
 }
 

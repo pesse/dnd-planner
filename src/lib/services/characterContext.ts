@@ -8,7 +8,7 @@ import { type Character, type PersonalData } from '../schemas/characterSchema';
 import { formatSpecies, formatClassLevel, totalLevel } from '../schemas/classLevelText';
 import { normalizeCharacter } from '../schemas/schemaValidation';
 import { sign } from '../utils/num';
-import { effectiveProficiencyBonus } from './core/classProgression';
+import { effectiveProficiencyBonus } from '../domain/core/classProgression';
 import { SKILL_DEFS } from '../schemas/skills';
 import { characterSummary, type SummarySectionId, type SummaryValue } from './characterSummary';
 import {

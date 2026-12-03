@@ -4,11 +4,11 @@
  */
 import { COMBAT_STATS, type CombatAdjustments, type CombatStat } from '../schemas/combatAdjustment';
 import type { Character } from '../schemas/characterSchema';
-import { displayName, matchItem, type ItemIndex } from '../libraries/itemLibrary';
+import { displayName, matchItem, type ItemIndex } from '../domain/items';
 import { mToFt } from '../utils/units';
 import { sign } from '../utils/num';
 import type { CombatFallbacks } from './combatFallbacks';
-import { idleItemsIn } from './core/wornItems';
+import { idleItemsIn } from '../domain/core/wornItems';
 
 export const COMBAT_STAT_LABEL_DE: Record<CombatStat, string> = {
   ac: 'RK',

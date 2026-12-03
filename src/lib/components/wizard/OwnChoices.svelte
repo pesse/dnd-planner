@@ -1,7 +1,7 @@
 <script lang="ts">
   /** Die Wahlen, die mit einer Auswahl kommen — über deren Karte, damit sie sofort ins Auge fallen. */
   import type { CharacterWizard } from '../../services/wizard/characterWizard.svelte';
-  import type { AnalysisChoice } from '../../services/core/analysisTypes';
+  import type { AnalysisChoice } from '../../domain/core/analysisTypes';
   import type { ChoiceOwner } from '../../services/wizard/choiceOwners';
   import FeatureChoiceFields from './FeatureChoiceFields.svelte';
 

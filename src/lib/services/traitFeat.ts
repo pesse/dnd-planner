@@ -3,10 +3,11 @@
  * wie `fightingStyle.ts`; gespeichert wird ein Talent-LINK in `character.features[]`.
  */
 import type { FeatCategory } from '$lib/schemas/vocabulary';
-import { getFeats, type FeatEntry } from '$lib/libraries/featsLibrary';
+import { getFeats } from '$lib/libraries/featsLibrary';
+import { type FeatEntry } from '$lib/domain/feats';
 import { getSpeciesByKey } from '$lib/libraries/speciesLibrary';
 import { getBackgroundByKey } from '$lib/libraries/backgroundsLibrary';
-import { choiceGrants, type DeclaredChoiceSource } from './core/declaredChoiceSource';
+import { choiceGrants, type DeclaredChoiceSource } from '../domain/core/declaredChoiceSource';
 import { FIGHTING_STYLE_CATEGORY, featCategoryOptions, pickableFeats, type FightingStyleOption } from './fightingStyle';
 
 export interface TraitFeatOffer {

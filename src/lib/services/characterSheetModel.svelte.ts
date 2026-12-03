@@ -1,12 +1,12 @@
 /** Alles, was der Bogen aus einem Charakter herleitet: einmal gerechnet für Bogenseite, Karten-Popup und Tisch-Block. */
-import { matchItem } from '../libraries/itemLibrary';
+import { matchItem } from '../domain/items';
 import { coversWeapon, weaponNameSet } from './weaponProficiency';
 import { createFormCasting } from './characterFormCasting.svelte';
 import { createCharacterAbilities } from './characterAbilities.svelte';
 import { createHpBasis } from './hitPointBasis.svelte';
 import { hpMaxTotal } from './hitPoints';
 import { combatFallbacks, withCombatFallbacks } from './combatFallbacks';
-import { effectiveProficiencyBonus } from './core/classProgression';
+import { effectiveProficiencyBonus } from '../domain/core/classProgression';
 import { createArmorClassTip } from './armorClassTip.svelte';
 import { createSavingThrows } from './savingThrows.svelte';
 import { createOwnedGrantFeatures } from './ownedGrantFeatures.svelte';
@@ -16,9 +16,9 @@ import { spellAttackSourceOf, spellRiderSources } from './spellAttacks';
 import { totalLevel } from '../schemas/classLevelText';
 import { checkSources } from './abilityChecks';
 import { characterDefenses } from './defenses';
-import { wornItemsIn } from './core/wornItems';
+import { wornItemsIn } from '../domain/core/wornItems';
 import { characterMovement } from './movement';
-import { declaredSpeed } from './core/characterProperties';
+import { declaredSpeed } from '../domain/core/characterProperties';
 import type { AttackCalcContext } from './attackContext';
 import { mod, abilityRecordOf } from '../schemas/abilities';
 import { hpDerivation } from './hitPointDerivation';

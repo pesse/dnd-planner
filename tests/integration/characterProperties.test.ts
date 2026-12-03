@@ -29,7 +29,7 @@ import {
   characterPropertyPickers,
   isCharacterPropertyFeature,
   propertyChoiceId,
-} from '../../src/lib/services/core/characterProperties';
+} from '../../src/lib/domain/core/characterProperties';
 import { withoutDeclaredChoiceFeatures } from '../../src/lib/services/declaration/optionList';
 import { buildFeaturePrep } from '../../src/lib/services/wizard/featurePrep';
 import { GNOME_SORCERER_BASICS } from '../fixtures/gnome-sorcerer-sage';

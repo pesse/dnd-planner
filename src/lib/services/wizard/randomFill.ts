@@ -8,7 +8,7 @@ import type { OriginCatalog } from './originCatalog';
 import { isComplete, primaryAbilityKeys, recommendedScores } from './pointBuy';
 import { allowedKeys, isValidAllocation, suggestAsi } from './backgroundAsi';
 import { ALIGNMENTS, STANDARD_LANGUAGE_PICKS } from './personal';
-import { STANDARD_LANGUAGES } from '../core/languages';
+import { STANDARD_LANGUAGES } from '../../domain/core/languages';
 import { wizardFightingStyleOffer, wizardMasteryOffer, wizardTraitFeatOffers } from './wizardOffers';
 import { traitFeatQuota } from '../traitFeat';
 import { pickableFeats } from '../fightingStyle';

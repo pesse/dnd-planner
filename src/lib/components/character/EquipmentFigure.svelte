@@ -1,6 +1,6 @@
 <script lang="ts">
   /** Figur mit den angelegten Gegenständen an ihrem Platz; die Häkchen im Inventar bleiben die Quelle. */
-  import { displayName, type ItemIndex, type ItemInfo } from '../../libraries/itemLibrary';
+  import { displayName, type ItemIndex, type ItemInfo } from '../../domain/items';
   import { itemInfoArtUrl } from '../../libraries/libraryArt';
   import { itemEntry } from '../../app/vaultLinks';
   import { peekEntry } from '../../services/entryPeek';

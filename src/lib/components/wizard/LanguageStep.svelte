@@ -2,7 +2,7 @@
   import './wizard.css';
   import type { CharacterWizard } from '../../services/wizard/characterWizard.svelte';
   import { STANDARD_LANGUAGE_PICKS } from '../../services/wizard/personal';
-import { COMMON_LANGUAGE } from '../../services/core/languages';
+import { COMMON_LANGUAGE } from '../../domain/core/languages';
   import LanguagePicker from '../pickers/LanguagePicker.svelte';
 
   let { w }: { w: CharacterWizard } = $props();

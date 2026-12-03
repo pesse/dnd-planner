@@ -3,9 +3,10 @@
   import { type Benefit, type BenefitType, BENEFIT_TYPES, BENEFIT_TYPE_LABELS } from '$lib/schemas/background';
   import LibraryCardFrame from '../ui/LibraryCardFrame.svelte';
   import Markdown from '../ui/Markdown.svelte';
-  import { getFeats, featDisplayName, type FeatEntry } from '$lib/libraries/featsLibrary';
+  import { getFeats } from '$lib/libraries/featsLibrary';
+import { featDisplayName, type FeatEntry } from '$lib/domain/feats';
   import { abilityKeyOf, ABILITY_LABEL } from '$lib/schemas/abilities';
-  import { skillLabelDe } from '$lib/services/core/proficiencyGrants';
+  import { skillLabelDe } from '$lib/domain/core/proficiencyGrants';
   import { navigateTo } from '$lib/app/navigation';
   import { featEntry } from '$lib/app/vaultLinks';
   import { createHoverTip } from '$lib/utils/hoverTip.svelte';

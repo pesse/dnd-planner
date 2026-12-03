@@ -17,8 +17,8 @@ import {
   computeAttackDamage,
 } from '../../src/lib/services/attackCalc';
 import type { AttackCalcContext } from '../../src/lib/services/attackContext';
-import type { ItemInfo } from '../../src/lib/libraries/itemLibrary';
-import type { WornItem } from '../../src/lib/services/core/wornItems';
+import type { ItemInfo } from '../../src/lib/domain/items';
+import type { WornItem } from '../../src/lib/domain/core/wornItems';
 import type { Attack } from '../../src/lib/schemas/characterSchema';
 import { featureGrantSchema, type FeatureGrant } from '../../src/lib/schemas/grants';
 

@@ -3,10 +3,10 @@
   import { sign } from '../../utils/num';
   import { SKILL_DEFS, type SkillDef } from '../../schemas/skills';
   import { skillCheckEffects, type CheckSource, type SkillCheckEffects } from '../../services/abilityChecks';
-  import { effectiveProficiencyBonus } from '../../services/core/classProgression';
+  import { effectiveProficiencyBonus } from '../../domain/core/classProgression';
   import { ABILITY_ABBR_DE, ABILITY_KEYS, type AbilityKey } from '../../schemas/abilities';
   import { attrModTip, skillTip } from '../../services/characterSheetTips';
-  import type { ItemIndex } from '../../libraries/itemLibrary';
+  import type { ItemIndex } from '../../domain/items';
   import type { SpellIndex } from '../../libraries/spellLibrary';
   import type { WeaponMastery } from '../../schemas/vocabulary';
   import type { Character } from '../../schemas/characterSchema';

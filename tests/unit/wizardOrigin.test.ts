@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { isStandardArray, isComplete, pointBuyStart, type AbilityScores } from '../../src/lib/services/wizard/pointBuy';
 import { suggestAsi, isValidAllocation } from '../../src/lib/services/wizard/backgroundAsi';
 import { applyPersonal } from '../../src/lib/services/wizard/personal';
-import { COMMON_LANGUAGE } from '../../src/lib/services/core/languages';
+import { COMMON_LANGUAGE } from '../../src/lib/domain/core/languages';
 import { characterSchema } from '../../src/lib/schemas/characterSchema';
 import { isMirroredArt, originArtCandidates } from '../../src/lib/services/art/originArt';
 

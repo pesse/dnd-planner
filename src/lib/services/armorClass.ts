@@ -6,12 +6,12 @@ import { ABILITY_ABBR_DE, ABILITY_KEYS, ABILITY_LABEL, ABILITY_NAMES, type Abili
 import type { ArmorClassCondition, ArmorClassEffect } from '../schemas/armorClass';
 import type { FeatureGrant } from '../schemas/grants';
 import { situationalLabelDe } from '../schemas/situationalBonus';
-import { displayName, type ItemInfo } from '../libraries/itemLibrary';
+import { displayName, type ItemInfo } from '../domain/items';
 import { featureIdOf } from '../utils/text';
 import { sign } from '../utils/num';
 import { adjustmentRows, type DerivationRow } from './hitPointDerivation';
 import type { CombatAdjustment } from '../schemas/combatAdjustment';
-import type { IdleItem, WornItem } from './core/wornItems';
+import type { IdleItem, WornItem } from '../domain/core/wornItems';
 
 type Unarmored = Extract<ArmorClassEffect, { kind: 'unarmored' }>;
 type Bonus = Extract<ArmorClassEffect, { kind: 'bonus' }>;

@@ -5,8 +5,8 @@
  */
 import type { Change, FeatureRider } from '../../schemas/levelUp';
 import { isEmptyProficiencyGrant, type FeatureGrant } from '../../schemas/grants';
-import { proficiencyGrantChanges } from '../core/proficiencyGrants';
-import { characterPropertyChanges, isEmptyCharacterProperties } from '../core/characterProperties';
+import { proficiencyGrantChanges } from '../../domain/core/proficiencyGrants';
+import { characterPropertyChanges, isEmptyCharacterProperties } from '../../domain/core/characterProperties';
 import { abilityRiderFields } from './abilityIncrease';
 import type { FeatureSource } from '../../domain/declaredFeature';
 import { featureIdOf } from '$lib/utils/text';

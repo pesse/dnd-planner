@@ -1,6 +1,7 @@
 <script lang="ts">
   import './levelUp.css';
-  import { FEAT_CATEGORY_DE, featDisplayName, featPrereq } from '$lib/libraries/featsLibrary';
+  import { FEAT_CATEGORY_DE } from '$lib/libraries/featsLibrary';
+import { featDisplayName, featPrereq } from '$lib/domain/feats';
   import { featArtUrl } from '$lib/libraries/libraryArt';
   import FeatPicker from '../pickers/FeatPicker.svelte';
   import ChoiceGroup from '../wizard/ChoiceGroup.svelte';

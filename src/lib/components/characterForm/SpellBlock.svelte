@@ -8,7 +8,7 @@
   import { sign } from '../../utils/num';
   import { ABILITY_LABEL_BY_NAME } from '../../schemas/abilities';
   import { SCHOOL_COLORS, type SpellInfo } from '../../libraries/spellLibrary';
-  import { CLASS_NAME_DE_BY_SLUG } from '../../services/core/classProgression';
+  import { CLASS_NAME_DE_BY_SLUG } from '../../domain/core/classProgression';
   import { groupedSpellcasting, type SpellQuotaGroup } from '../../services/spellcasting/grouped';
   import { NO_KNOWN_SPELLS } from '../../services/spellcasting/known';
   import { pickerKnown, pickLevels, pickLibrary } from '../../services/spellcasting/picker';

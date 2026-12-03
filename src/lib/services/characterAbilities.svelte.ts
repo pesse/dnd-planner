@@ -1,9 +1,9 @@
 /** Wirksame Attribute zum aktuellen Inventar — Editor (Formularstand) und Bogen (Draft) lesen dasselbe. */
 import { abilityRecordOf, type AbilityKey, type AbilityScores } from '../schemas/abilities';
 import type { CharacterInventoryEntry } from '../schemas/characterSchema';
-import type { ItemIndex } from '../libraries/itemLibrary';
+import type { ItemIndex } from '../domain/items';
 import { resolveScore, wornAbilityEffects, type AbilityResolution, type WornAbilityEffect } from './effectiveAbilities';
-import { wornItemsIn } from './core/wornItems';
+import { wornItemsIn } from '../domain/core/wornItems';
 
 export interface CharacterAbilities {
   /** null, solange die Item-Bibliothek lädt. */

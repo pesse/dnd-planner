@@ -3,10 +3,12 @@
  * Ein nicht auflösbarer Link wird als `unresolved` markiert statt verschluckt — nur so
  * kann die UI die Verlinkung anbieten.
  */
-import { getProgressionByKey, featuresUpTo } from './core/classProgression';
+import { featuresUpTo } from '../domain/core/classProgression';
+import { getProgressionByKey } from '../libraries/classLibrary';
 import { getSpeciesByKey } from '$lib/libraries/speciesLibrary';
-import { traitsUpTo, type LeveledTrait } from './core/traitLevel';
-import { getFeats, featDesc, featDisplayName, matchFeatEntry } from '$lib/libraries/featsLibrary';
+import { traitsUpTo, type LeveledTrait } from '../domain/core/traitLevel';
+import { getFeats } from '$lib/libraries/featsLibrary';
+import { featDesc, featDisplayName, matchFeatEntry } from '$lib/domain/feats';
 import { getBackgroundByKey } from '$lib/libraries/backgroundsLibrary';
 import { BENEFIT_TYPE_LABELS } from '$lib/schemas/background';
 import { spellAccessGrantOf, spellAccessValues, type SpellAccessValues } from './spellcasting/access';
