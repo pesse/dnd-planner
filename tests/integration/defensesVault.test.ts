@@ -4,8 +4,8 @@
  *   npm run test -- defensesVault
  */
 import { describe, expect, it } from 'vitest';
-import { characterDefenses } from '../../src/lib/services/defenses';
-import { ownedGrantFeatures } from '../../src/lib/services/hitPoints';
+import { characterDefenses } from '../../src/lib/domain/derived/defenses';
+import { ownedGrantFeatures } from '../../src/lib/domain/derived/hitPoints';
 import { characterSchema } from '../../src/lib/schemas/characterSchema';
 import { loadRulesContext } from '../../src/lib/libraries/loadRulesContext';
 

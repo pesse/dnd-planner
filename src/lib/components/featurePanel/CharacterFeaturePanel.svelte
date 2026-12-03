@@ -12,7 +12,7 @@
   import {
     choiceDisplay, keysOf, resolveBackground, resolveClassFeatures, resolveSpeciesTraits,
     type ResolvedFeatureGroup,
-  } from '../../services/characterFeatures';
+  } from '../../domain/derived/characterFeatures';
   import type { RulesContext } from '../../domain/rulesContext';
   import { createFeatureLedger, featLinkRows } from '../../services/featurePanel/featureLedger';
   import { characterLevel } from '../../domain/declaration/carriers';

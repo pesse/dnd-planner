@@ -8,7 +8,7 @@ import type { SpellAttack } from '../schemas/spellAttack';
 import { formatDamageDice } from '../utils/dice';
 import { DAMAGE_TYPE_LABELS, damageTypeShort } from '../domain/core/itemLabels';
 import { sign } from '../utils/num';
-import { attackEffectRows } from './attackEffects';
+import { attackEffectRows } from '../domain/derived/attackEffects';
 import type {
   AttackCalcContext,
   AttackPart,

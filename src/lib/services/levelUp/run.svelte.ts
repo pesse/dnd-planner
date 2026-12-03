@@ -5,7 +5,7 @@
  */
 import type { RulesContext } from '../../domain/rulesContext';
 import { computeLevelUpDelta, type LevelUpDelta } from '../levelUp';
-import { resolvePastChoices } from '../characterFeatures';
+import { resolvePastChoices } from '../../domain/derived/characterFeatures';
 import { type StepId, type AdvanceCtx, isCheckpoint, advance, plannedCheckpoints } from './steps';
 import { resolveDeclaredSpells, noDeclaredSpells } from './spells';
 import {
@@ -26,7 +26,7 @@ import { spellAccessGrantOf, type SpellAccessGrant } from '../../domain/spellcas
 import { isSpellAccessFeature } from '../../domain/declaration/casting';
 import { nextFeatSourceId } from '../../domain/declaration/featInstances';
 import type { LevelUpDoc } from '../../schemas/levelUp';
-import { inventoryAbilityEffects } from '../effectiveAbilities';
+import { inventoryAbilityEffects } from '../../domain/derived/effectiveAbilities';
 import type { Character } from '../../schemas/characterSchema';
 import { loadRulesContext } from '$lib/libraries/loadRulesContext';
 

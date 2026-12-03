@@ -3,20 +3,20 @@
  * Ein nicht auflösbarer Link wird als `unresolved` markiert statt verschluckt — nur so
  * kann die UI die Verlinkung anbieten.
  */
-import { featuresUpTo } from '../domain/core/classProgression';
-import { traitsUpTo, type LeveledTrait } from '../domain/core/traitLevel';
+import { featuresUpTo } from '../core/classProgression';
+import { traitsUpTo, type LeveledTrait } from '../core/traitLevel';
 import { featDesc, featDisplayName, matchFeatEntry } from '$lib/domain/feats';
 import { BENEFIT_TYPE_LABELS } from '$lib/schemas/background';
-import { spellAccessGrantOf, spellAccessValues, type SpellAccessValues } from '../domain/spellcasting/access';
-import { characterLevel } from '../domain/declaration/carriers';
-import { featInstances, type FeatContext } from '../domain/declaration/featInstances';
+import { spellAccessGrantOf, spellAccessValues, type SpellAccessValues } from '../spellcasting/access';
+import { characterLevel } from '../declaration/carriers';
+import { featInstances, type FeatContext } from '../declaration/featInstances';
 import type { AbilityKey } from '$lib/schemas/abilities';
 import type { CharacterClass, CharacterSpecies, CharacterBackground, CharacterFeatureEntry } from '$lib/schemas/characterSchema';
 import type { FeatureGrant } from '$lib/schemas/grants';
 import type { FeatureChoiceGrant } from '$lib/schemas/featureChoice';
 import type { Trait } from '$lib/schemas/species';
-import { declaredFeatures, type DeclaredFeature, type FeatureSource } from '../domain/declaredFeature';
-import { classOf, type RulesContext } from '../domain/rulesContext';
+import { declaredFeatures, type DeclaredFeature, type FeatureSource } from '../declaredFeature';
+import { classOf, type RulesContext } from '../rulesContext';
 
 /** Was die Merkmals-Auflösung aus der Bibliothek liest. */
 export type FeatureRules = Pick<RulesContext, 'classes' | 'species' | 'backgrounds' | 'feats'>;

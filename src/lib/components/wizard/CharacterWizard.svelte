@@ -13,7 +13,7 @@ import { type OriginKind } from '../../services/art/originArt';
   import { preloadSpeciesArt } from '../../services/art/originArt';
   import { STANDARD_LANGUAGE_PICKS } from '../../services/wizard/personal';
   import type { MasteryOffer } from '../../services/weaponMastery';
-  import type { FightingStyleOffer } from '../../services/fightingStyle';
+  import type { FightingStyleOffer } from '../../domain/derived/fightingStyle';
   import { traitFeatQuota, type TraitFeatOffer } from '../../services/traitFeat';
   import type { OptionPoolOffer } from '../../domain/declaration/optionPool';
   import { wizardFightingStyleOffer, wizardMasteryOffer, wizardOptionPools, wizardTraitFeatOffers } from '../../services/wizard/wizardOffers';

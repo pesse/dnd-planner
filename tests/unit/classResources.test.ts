@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { CLASS_RESOURCE_COLUMNS, valueTracks } from '../../src/lib/domain/classResources';
-import { classValuesOf } from '../../src/lib/services/classValues';
+import { classValuesOf } from '../../src/lib/domain/derived/classValues';
 import { classProgressionSchema } from '../../src/lib/schemas/classProgression';
 
 const byColumn = (columns: Record<string, string>): Record<string, { label: string; text: string }> =>

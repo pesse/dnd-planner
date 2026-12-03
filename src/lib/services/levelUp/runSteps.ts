@@ -3,16 +3,16 @@
  * ihre Projektionen. Sie schreiben in den Lauf-Zustand, angetrieben von `run.svelte.ts`.
  */
 import type { GainedFeature } from '../../domain/core/analysisTypes';
-import { hpPerLevelSources as computeHpPerLevel, hpPerLevelSum, type PerLevelFeature } from '../perLevelEffects';
-import { declaredSpeciesFeatures } from '../characterFeatures';
-import { maxDiceTotal, ownedGrantFeatures } from '../hitPoints';
+import { hpPerLevelSources as computeHpPerLevel, hpPerLevelSum, type PerLevelFeature } from '../../domain/derived/perLevelEffects';
+import { declaredSpeciesFeatures } from '../../domain/derived/characterFeatures';
+import { maxDiceTotal, ownedGrantFeatures } from '../../domain/derived/hitPoints';
 import { validateRiderSpells, resolveDeclaredSpells, resolveSpellNames } from './spells';
 import { featToGainedFeature, speciesNoteFeatures } from './features';
 import { buildDecisions } from './questions';
 import { featureChoiceChanges } from './changes';
 import { forClassFeaturesField } from '../../domain/declaredFeature';
 import { featUnlocks } from './featUnlocks';
-import { featCategoryOptions, FIGHTING_STYLE_CATEGORY } from '../fightingStyle';
+import { featCategoryOptions, FIGHTING_STYLE_CATEGORY } from '../../domain/derived/fightingStyle';
 import { featInstances } from '../../domain/declaration/featInstances';
 import { featuresUpTo } from '../../domain/core/classProgression';
 import { levelUpPools } from './pools';

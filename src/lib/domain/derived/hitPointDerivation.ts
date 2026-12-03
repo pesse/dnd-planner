@@ -2,9 +2,9 @@
  * Die Herleitung des TP-Maximums als Posten: Würfel, KON × Stufe, Boni je Stufe, feste Zuschläge. Daten, kein
  * Markup — Editor und Bogen zeigen dieselben Zeilen (`characterSheetTips.hpTip`).
  */
-import type { CombatAdjustment } from '../schemas/combatAdjustment';
-import { mod } from '../schemas/abilities';
-import { sign } from '../utils/num';
+import type { CombatAdjustment } from '../../schemas/combatAdjustment';
+import { mod } from '../../schemas/abilities';
+import { sign } from '../../utils/num';
 import type { AbilityResolution, AbilityStep } from './effectiveAbilities';
 import { hpDiceTotalOf, knownDiceTotal, type HpBasis, type HpInput } from './hitPoints';
 import type { PerLevelSource } from './perLevelEffects';

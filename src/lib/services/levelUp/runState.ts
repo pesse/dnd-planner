@@ -3,11 +3,11 @@
  * Stand der Maschine. Reine Datenform — gefüllt von `runSteps`, getrieben von `run`.
  */
 import type { GainedFeature } from '../../domain/core/analysisTypes';
-import type { PastChoice } from '../characterFeatures';
+import type { PastChoice } from '../../domain/derived/characterFeatures';
 import type { LevelUpDelta } from '../levelUp';
 import type { SpellAccessGrant } from '../../domain/spellcasting/access';
 import type { OptionPoolOffer } from '../../domain/declaration/optionPool';
-import type { WornAbilityEffect } from '../effectiveAbilities';
+import type { WornAbilityEffect } from '../../domain/derived/effectiveAbilities';
 import type { OptionPick } from '../../schemas/characterSchema';
 import type { Trait } from '../../schemas/species';
 import type { FeatureNote, FeatureRider, LevelUpQuestion } from '../../schemas/levelUp';
@@ -18,7 +18,7 @@ import type { ChosenFeat } from './features';
 import type { CategorySlot, LevelUpStyleOffer } from './featUnlocks';
 import { noDeclaredSpells, type DeclaredSpells, type ValidatedRiders } from './spells';
 import type { StepId } from './steps';
-import type { PerLevelSource } from '../perLevelEffects';
+import type { PerLevelSource } from '../../domain/derived/perLevelEffects';
 
 export interface HpPerLevelSource extends PerLevelSource {
   /** Trug der Charakter schon vor dem Aufstieg — dann deckt das TP-Maximum die alten Stufen ab. */

@@ -4,7 +4,7 @@
  * der das aufruft, hängt so an genau den Feldern, die das Angebot bestimmen.
  */
 import { masteryOffer, type MasteryOffer } from '../weaponMastery';
-import { fightingStyleOffer, type FightingStyleOffer } from '../fightingStyle';
+import { fightingStyleOffer, type FightingStyleOffer } from '../../domain/derived/fightingStyle';
 import { loadTraitFeatOffers, type TraitFeatOffer } from '../traitFeat';
 import { optionPoolOffers, type OptionPoolOffer } from '../../domain/declaration/optionPool';
 import type { CollectedGrants } from '../../domain/core/proficiencyGrants';

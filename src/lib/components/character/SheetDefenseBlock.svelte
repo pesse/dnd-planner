@@ -1,6 +1,6 @@
 <script lang="ts">
   import './sheet.css';
-  import { defenseWhenDe, type CharacterDefense } from '../../services/defenses';
+  import { defenseWhenDe, type CharacterDefense } from '../../domain/derived/defenses';
 
   let { defenses }: { defenses: CharacterDefense[] } = $props();
 </script>

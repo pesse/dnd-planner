@@ -4,8 +4,8 @@
  *   npm run test -- savingThrows
  */
 import { describe, expect, it } from 'vitest';
-import { savingThrowDerivations, savingThrowNotes, savingThrowSources, type SavingThrowFeature } from '../../src/lib/services/savingThrows';
-import { auraLinesDe, characterAuras } from '../../src/lib/services/auras';
+import { savingThrowDerivations, savingThrowNotes, savingThrowSources, type SavingThrowFeature } from '../../src/lib/domain/derived/savingThrows';
+import { auraLinesDe, characterAuras } from '../../src/lib/domain/derived/auras';
 import type { ItemInfo } from '../../src/lib/domain/items';
 import type { WornItem } from '../../src/lib/domain/core/wornItems';
 import { featureGrantSchema } from '../../src/lib/schemas/grants';

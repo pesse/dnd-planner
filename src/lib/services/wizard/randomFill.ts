@@ -12,7 +12,7 @@ import { ALIGNMENTS, STANDARD_LANGUAGE_PICKS } from './personal';
 import { STANDARD_LANGUAGES } from '../../domain/core/languages';
 import { wizardFightingStyleOffer, wizardMasteryOffer, wizardTraitFeatOffers } from './wizardOffers';
 import { traitFeatQuota } from '../traitFeat';
-import { pickableFeats } from '../fightingStyle';
+import { pickableFeats } from '../../domain/derived/fightingStyle';
 import { wizardCastingInput } from './castingDraft';
 import { spellStepRows } from './spellRows';
 import { toolPickKey } from './characterWizard.svelte';

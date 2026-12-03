@@ -6,7 +6,7 @@ import { PROFICIENCY_FLAGS } from '../domain/proficiencies';
 import type { ProficiencyFlags } from '../schemas/characterSchema';
 import type { ArmorTraining } from '../schemas/vocabulary';
 import type { ItemInfo } from '../domain/items';
-import { armorDexBonus } from './armorClass';
+import { armorDexBonus } from '../domain/derived/armorClass';
 import { isProficientWithWeapon, type WeaponLike } from './weaponProficiency';
 
 export type TrainingItem = WeaponLike & Pick<ItemInfo, 'armor_category' | 'armor_class'>;

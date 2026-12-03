@@ -5,7 +5,7 @@
  *   npm run test -- combatFallbacks
  */
 import { describe, expect, it } from 'vitest';
-import { combatFallbacks, withCombatFallbacks } from '../../src/lib/services/combatFallbacks';
+import { combatFallbacks, withCombatFallbacks } from '../../src/lib/domain/derived/combatFallbacks';
 import { effectiveProficiencyBonus } from '../../src/lib/domain/core/classProgression';
 import { combatTips } from '../../src/lib/services/characterSheetTips';
 import { featureGrantSchema } from '../../src/lib/schemas/grants';

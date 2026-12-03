@@ -1,7 +1,7 @@
 /** Der entstehende Charakter für die Vorschau — dieselbe Assembly wie „Charakter erstellen". */
 import type { CharacterWizard } from './characterWizard.svelte';
 import { buildWizardCharacter } from './assembleCharacter';
-import { withShownCombatValues } from '../combatFallbacks';
+import { withShownCombatValues } from '../../domain/derived/combatFallbacks';
 import type { Character } from '../../schemas/characterSchema';
 
 export function createWizardPreview(w: CharacterWizard) {

@@ -3,7 +3,7 @@
   import { sign } from '../../utils/num';
   import { mod } from '../../services/characterFormFields';
   import { attrModTip } from '../../services/characterSheetTips';
-  import type { AbilityResolution } from '../../services/effectiveAbilities';
+  import type { AbilityResolution } from '../../domain/derived/effectiveAbilities';
   import { ABILITY_ABBR_DE, ABILITY_KEYS, type AbilityFlags, type AbilityKey, type AbilityScores } from '../../schemas/abilities';
   import { diffMark, type DiffDir } from '../../utils/diffHighlight';
   import { textTip } from '../ui/textTip.svelte';

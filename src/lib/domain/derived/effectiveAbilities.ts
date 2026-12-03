@@ -6,10 +6,10 @@
 import { abilityRecordOf, type AbilityKey, type AbilityScores } from '$lib/schemas/abilities';
 import type { CharacterInventoryEntry } from '$lib/schemas/characterSchema';
 import type { AbilityEffect } from '$lib/schemas/item';
-import { mod } from '../schemas/abilities';
-import { cappedScore } from '../domain/declaration/abilityIncrease';
-import { wornItemsIn, type WornItem } from '../domain/core/wornItems';
-import type { RulesContext } from '../domain/rulesContext';
+import { mod } from '../../schemas/abilities';
+import { cappedScore } from '../declaration/abilityIncrease';
+import { wornItemsIn, type WornItem } from '../core/wornItems';
+import type { RulesContext } from '../rulesContext';
 
 export interface WornAbilityEffect {
   /** `WornItem.id` des Gegenstands, der die Wirkung trägt. */

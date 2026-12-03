@@ -1,7 +1,7 @@
 <script lang="ts">
   import './wizard.css';
   import type { CharacterWizard } from '../../services/wizard/characterWizard.svelte';
-  import { withShownCombatValues } from '../../services/combatFallbacks';
+  import { withShownCombatValues } from '../../domain/derived/combatFallbacks';
   import { buildWizardCharacter } from '../../services/wizard/assembleCharacter';
   import { buildCharacterProtocol } from '../../services/characterProtocol';
   import { choiceLabelsDe } from '../../domain/core/analysisTypes';

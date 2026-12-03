@@ -6,9 +6,9 @@ import type { LevelUpDelta } from '../levelUp';
 import type { Change } from '../../schemas/levelUp';
 import { mod } from '../../schemas/abilities';
 import { cappedScore } from '../../domain/declaration/abilityIncrease';
-import { effectiveScore, type WornAbilityEffect } from '../effectiveAbilities';
-import { hpDiceTotalOf, plausibleDiceTotal, type HpBasis, type HpInput } from '../hitPoints';
-import { hpFlatSum, hpPerLevelSum } from '../perLevelEffects';
+import { effectiveScore, type WornAbilityEffect } from '../../domain/derived/effectiveAbilities';
+import { hpDiceTotalOf, plausibleDiceTotal, type HpBasis, type HpInput } from '../../domain/derived/hitPoints';
+import { hpFlatSum, hpPerLevelSum } from '../../domain/derived/perLevelEffects';
 import type { HpPerLevelSource } from './runState';
 
 export interface HpBefore extends HpInput {

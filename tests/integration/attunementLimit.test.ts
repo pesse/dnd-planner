@@ -5,7 +5,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { attunementLimit } from '../../src/lib/domain/core/wornItems';
-import { ownedGrantFeatures } from '../../src/lib/services/hitPoints';
+import { ownedGrantFeatures } from '../../src/lib/domain/derived/hitPoints';
 import { characterSchema } from '../../src/lib/schemas/characterSchema';
 import { loadRulesContext } from '../../src/lib/libraries/loadRulesContext';
 

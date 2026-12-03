@@ -3,15 +3,15 @@
  * darunter ist synchron, damit ein Häkchen im Vorschau-Dialog kein Nachladen auslöst. Einzige
  * Ausnahme sind die Volltext-Karten: die messen im DOM und kommen erst beim Anhaken dazu.
  */
-import { armorClassForms, armorClassSituational, armorClassSources } from '$lib/services/armorClass';
+import { armorClassForms, armorClassSituational, armorClassSources } from '$lib/domain/derived/armorClass';
 import type { Character } from '$lib/schemas/characterSchema';
-import { resolveCharacterFeatures } from '$lib/services/characterFeatures';
+import { resolveCharacterFeatures } from '$lib/domain/derived/characterFeatures';
 import { spellcastingOf, type LoadedSpellcasting } from '$lib/domain/spellcasting/project';
 import { groupedSpellcasting } from '$lib/domain/spellcasting/grouped';
 import { masteryOffer, type MasteryOffer } from '$lib/services/weaponMastery';
 import { optionPoolOffers } from '$lib/domain/declaration/optionPool';
 import { effectiveProficiencyBonus } from '$lib/domain/core/classProgression';
-import { characterClassValues } from '$lib/services/classValues';
+import { characterClassValues } from '$lib/domain/derived/classValues';
 import { resolveResources } from '$lib/domain/resources/resolve';
 import { computeAttackBonus, computeAttackDamage } from '$lib/services/attackCalc';
 import {
@@ -20,13 +20,13 @@ import {
   characterAttackEffects,
   ownWeaponNotes,
   type DeclaredAttackEffects,
-} from '$lib/services/attackEffects';
+} from '$lib/domain/derived/attackEffects';
 import { attackOriginOf } from '$lib/services/attackOrigin';
-import { checkSources, conditionalCheckNotes, skillCheckEffects } from '$lib/services/abilityChecks';
+import { checkSources, conditionalCheckNotes, skillCheckEffects } from '$lib/domain/derived/abilityChecks';
 import { abilityRecordOf, type AbilityScores, mod } from '$lib/schemas/abilities';
 import { SKILL_DEFS } from '$lib/schemas/skills';
-import { characterAuras } from '$lib/services/auras';
-import { characterDefenses } from '$lib/services/defenses';
+import { characterAuras } from '$lib/domain/derived/auras';
+import { characterDefenses } from '$lib/domain/derived/defenses';
 import { characterMovement } from '$lib/services/movement';
 import { declaredSpeed } from '$lib/domain/core/characterProperties';
 import {
@@ -35,10 +35,10 @@ import {
   savingThrowDerivations,
   savingThrowNotes,
   savingThrowSources,
-} from '$lib/services/savingThrows';
-import { effectiveScores, inventoryAbilityEffects } from '$lib/services/effectiveAbilities';
-import { combatFallbacksFrom, withCombatFallbacks } from '$lib/services/combatFallbacks';
-import { hpLibraryParts } from '$lib/services/hitPoints';
+} from '$lib/domain/derived/savingThrows';
+import { effectiveScores, inventoryAbilityEffects } from '$lib/domain/derived/effectiveAbilities';
+import { combatFallbacksFrom, withCombatFallbacks } from '$lib/domain/derived/combatFallbacks';
+import { hpLibraryParts } from '$lib/domain/derived/hitPoints';
 import { cardItemInfos } from './pages/itemCards';
 import { loadPrintFigure } from './pages/figure';
 import type { PrintImage, CharacterPrintData } from './pages/types';

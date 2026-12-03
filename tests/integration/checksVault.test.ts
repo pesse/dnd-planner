@@ -4,8 +4,8 @@
  *   npm run test -- checksVault
  */
 import { describe, expect, it } from 'vitest';
-import { checkSources, skillCheckEffects } from '../../src/lib/services/abilityChecks';
-import { ownedGrantFeatures } from '../../src/lib/services/hitPoints';
+import { checkSources, skillCheckEffects } from '../../src/lib/domain/derived/abilityChecks';
+import { ownedGrantFeatures } from '../../src/lib/domain/derived/hitPoints';
 import { characterSchema } from '../../src/lib/schemas/characterSchema';
 import { SKILL_DEFS } from '../../src/lib/schemas/skills';
 import { loadRulesContext } from '../../src/lib/libraries/loadRulesContext';

@@ -11,7 +11,7 @@ import { matchWeaponName, type ItemIndex } from '../domain/items';
 import { matchSpell, type SpellIndex } from '../domain/spells';
 import { type ApplyContext } from '../services/applyChanges';
 import { characterWithChanges } from '../services/characterWithChanges';
-import { wornAbilityEffects } from '../services/effectiveAbilities';
+import { wornAbilityEffects } from '../domain/derived/effectiveAbilities';
 import { wornItemsIn } from '../domain/core/wornItems';
 import type { Character } from '../schemas/characterSchema';
 import type { Change, LevelUpChangeSet } from '../schemas/levelUp';

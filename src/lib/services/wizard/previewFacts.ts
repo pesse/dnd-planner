@@ -2,11 +2,11 @@
 import type { Character } from '$lib/schemas/characterSchema';
 import type { Fact, FactGroup } from '$lib/services/factList';
 import { spellInfoByKey } from '$lib/domain/spells';
-import { resolveCharacterFeatures, type ResolvedFeatureGroup } from '../characterFeatures';
+import { resolveCharacterFeatures, type ResolvedFeatureGroup } from '../../domain/derived/characterFeatures';
 import { featInstances } from '../../domain/declaration/featInstances';
-import { ownedGrantFeatures } from '../hitPoints';
+import { ownedGrantFeatures } from '../../domain/derived/hitPoints';
 import { characterMovement } from '../movement';
-import { characterDefenses } from '../defenses';
+import { characterDefenses } from '../../domain/derived/defenses';
 import { effectiveProficiencyBonus } from '../../domain/core/classProgression';
 import type { RulesContext } from '../../domain/rulesContext';
 

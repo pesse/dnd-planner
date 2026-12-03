@@ -3,7 +3,7 @@
  * auf `character.pinnedFeatures` und die eine Stelle, die Keys wieder zu Merkmalen macht.
  */
 import type { Character } from '$lib/schemas/characterSchema';
-import type { ResolvedCharacterFeatures, ResolvedFeature } from './characterFeatures';
+import type { ResolvedCharacterFeatures, ResolvedFeature } from '../domain/derived/characterFeatures';
 
 export interface FeaturePins {
   has(key: string | undefined): boolean;

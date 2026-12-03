@@ -13,7 +13,7 @@ import { openQuotas } from '../support/openQuotas';
 import { loadSpellcasting } from '$lib/services/loadSpellcasting';
 import { buildCharacterChoices, choiceIdOf, collectChoiceSlots } from '$lib/services/featurePanel/characterChoices';
 import { formatClassLevel } from '$lib/schemas/classLevelText';
-import { hpBasisOf, hpMaxTotal, hpLibraryParts } from '$lib/services/hitPoints';
+import { hpBasisOf, hpMaxTotal, hpLibraryParts } from '$lib/domain/derived/hitPoints';
 import { loadRulesContext } from '../../src/lib/libraries/loadRulesContext';
 
 const VAULT = 'vault';

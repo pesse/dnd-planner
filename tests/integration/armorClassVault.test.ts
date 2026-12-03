@@ -5,8 +5,8 @@
  *   npm run test -- armorClassVault
  */
 import { describe, expect, it } from 'vitest';
-import { armorClassDerivation } from '../../src/lib/services/armorClass';
-import { ownedGrantFeatures } from '../../src/lib/services/hitPoints';
+import { armorClassDerivation } from '../../src/lib/domain/derived/armorClass';
+import { ownedGrantFeatures } from '../../src/lib/domain/derived/hitPoints';
 import { wornItemsIn } from '../../src/lib/domain/core/wornItems';
 import { getItemIndex } from '../../src/lib/libraries/itemLibrary';
 import { characterSchema, type CharacterInventoryEntry } from '../../src/lib/schemas/characterSchema';

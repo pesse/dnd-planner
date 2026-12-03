@@ -12,7 +12,7 @@
   import { ABILITY_ABBR_DE, ABILITY_KEYS, type AbilityKey } from '../../schemas/abilities';
   import type { WeaponMastery } from '../../schemas/vocabulary';
   import type { Character } from '../../schemas/characterSchema';
-  import type { SavingThrowDerivation } from '../../services/savingThrows';
+  import type { SavingThrowDerivation } from '../../domain/derived/savingThrows';
 
   let { character, saves, deathSaveAdvantage, masteryChips }: {
     character: Character;

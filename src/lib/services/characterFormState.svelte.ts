@@ -6,9 +6,9 @@ import {
   formDraftPatch, initialFormCarry, initialFormFields, type CharacterFormFields,
 } from './characterFormFields';
 import type { Character } from '../schemas/characterSchema';
-import type { WornAbilityEffect } from './effectiveAbilities';
-import type { DeclaredAttackEffects } from './attackEffects';
-import type { CheckSource } from './abilityChecks';
+import type { WornAbilityEffect } from '../domain/derived/effectiveAbilities';
+import type { DeclaredAttackEffects } from '../domain/derived/attackEffects';
+import type { CheckSource } from '../domain/derived/abilityChecks';
 import type { SpellAttackContext } from './attackContext';
 
 export interface CharacterFormState {

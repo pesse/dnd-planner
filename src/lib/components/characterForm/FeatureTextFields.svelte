@@ -9,7 +9,7 @@
   import {
     buildFieldSummaryAction, buildFieldSummaryInput, SHEET_FIELDS, type SummaryFeature,
   } from '../../services/aiActions/fieldSummaryAction';
-  import { resolveCharacterFeatures, type ResolvedFeatureGroup } from '../../services/characterFeatures';
+  import { resolveCharacterFeatures, type ResolvedFeatureGroup } from '../../domain/derived/characterFeatures';
   import { diffMark, type DiffDir } from '../../utils/diffHighlight';
   import type { Character } from '../../schemas/characterSchema';
   import type { RulesContext } from '../../domain/rulesContext';

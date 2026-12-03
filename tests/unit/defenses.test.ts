@@ -4,7 +4,7 @@
  *   npm run test -- defenses
  */
 import { describe, expect, it } from 'vitest';
-import { characterDefenses, defenseWhenDe, type DefenseFeature } from '../../src/lib/services/defenses';
+import { characterDefenses, defenseWhenDe, type DefenseFeature } from '../../src/lib/domain/derived/defenses';
 import { featureGrantSchema } from '../../src/lib/schemas/grants';
 
 const feature = (key: string, name: string, grants: unknown): DefenseFeature =>

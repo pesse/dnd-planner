@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { itemTraining, itemTrainingNote } from '../../src/lib/services/itemProficiency';
-import { armorDexBonus } from '../../src/lib/services/armorClass';
+import { armorDexBonus } from '../../src/lib/domain/derived/armorClass';
 import { emptyProficiencies } from '../../src/lib/schemas/characterSchema';
 import type { ItemInfo } from '../../src/lib/domain/items';
 

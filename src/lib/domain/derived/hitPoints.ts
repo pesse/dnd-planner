@@ -3,15 +3,15 @@
  * Stufe) × Charakterstufe + feste Zuschläge. Beide Boni je Stufe gelten rückwirkend für alle Stufen.
  */
 import { resolveClassFeatures, resolveFeatLinks, resolveSpeciesTraits, type FeatureRules, type ResolvedFeature } from './characterFeatures';
-import { chosenOption } from '../domain/declaration/optionList';
-import { chosenPoolOption } from '../domain/declaration/optionPool';
-import { ledgerAnswers } from '../domain/declaration/ledgerAnswers';
-import { classOf, type RulesContext } from '../domain/rulesContext';
-import { characterLevel } from '../domain/declaration/carriers';
+import { chosenOption } from '../declaration/optionList';
+import { chosenPoolOption } from '../declaration/optionPool';
+import { ledgerAnswers } from '../declaration/ledgerAnswers';
+import { classOf, type RulesContext } from '../rulesContext';
+import { characterLevel } from '../declaration/carriers';
 import { hpFlatSum, hpPerLevelSources, hpPerLevelSum, type PerLevelFeature, type PerLevelSource } from './perLevelEffects';
-import type { Character } from '../schemas/characterSchema';
-import type { ChoiceOption } from '../schemas/featureChoice';
-import { adjustmentSum } from '../schemas/combatAdjustment';
+import type { Character } from '../../schemas/characterSchema';
+import type { ChoiceOption } from '../../schemas/featureChoice';
+import { adjustmentSum } from '../../schemas/combatAdjustment';
 
 export interface HpBasis {
   conMod: number;

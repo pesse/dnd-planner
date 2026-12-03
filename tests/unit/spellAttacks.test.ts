@@ -5,7 +5,7 @@
  *   npm run test -- spellAttacks
  */
 import { describe, expect, it } from 'vitest';
-import { attackEffectSources, attackFootnotes, type DeclaredAttackEffects } from '../../src/lib/services/attackEffects';
+import { attackEffectSources, attackFootnotes, type DeclaredAttackEffects } from '../../src/lib/domain/derived/attackEffects';
 import {
   attackBonusParts,
   attackDamageParts,

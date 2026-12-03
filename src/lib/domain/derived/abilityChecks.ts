@@ -1,12 +1,12 @@
 /** Deklarierte Zuschläge und Vorteil auf Fertigkeitswürfe; Editor, Bogen und Druck rechnen damit. */
-import type { CheckEffect } from '../schemas/abilityCheck';
-import { ABILITY_ABBR_DE, type AbilityScores } from '../schemas/abilities';
-import type { FeatureGrant } from '../schemas/grants';
-import { SKILL_DEFS, type SkillDef } from '../schemas/skills';
-import type { Character } from '../schemas/characterSchema';
-import { featureIdOf } from '../utils/text';
+import type { CheckEffect } from '../../schemas/abilityCheck';
+import { ABILITY_ABBR_DE, type AbilityScores } from '../../schemas/abilities';
+import type { FeatureGrant } from '../../schemas/grants';
+import { SKILL_DEFS, type SkillDef } from '../../schemas/skills';
+import type { Character } from '../../schemas/characterSchema';
+import { featureIdOf } from '../../utils/text';
 import { resolveSaveBonus } from './saveBonus';
-import { situationalLabelDe } from '../schemas/situationalBonus';
+import { situationalLabelDe } from '../../schemas/situationalBonus';
 
 export interface CheckSource {
   labelDe: string;

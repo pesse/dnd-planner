@@ -2,7 +2,7 @@
 import { abilityRecordOf, type AbilityKey, type AbilityScores } from '../schemas/abilities';
 import type { CharacterInventoryEntry } from '../schemas/characterSchema';
 import type { RulesContext } from '../domain/rulesContext';
-import { resolveScore, wornAbilityEffects, type AbilityResolution, type WornAbilityEffect } from './effectiveAbilities';
+import { resolveScore, wornAbilityEffects, type AbilityResolution, type WornAbilityEffect } from '../domain/derived/effectiveAbilities';
 import { wornItemsIn } from '../domain/core/wornItems';
 
 export interface CharacterAbilities {

@@ -5,7 +5,7 @@
  *   npm run test -- abilityItems
  */
 import { describe, expect, it } from 'vitest';
-import { effectiveScores, inventoryAbilityEffects } from '../../src/lib/services/effectiveAbilities';
+import { effectiveScores, inventoryAbilityEffects } from '../../src/lib/domain/derived/effectiveAbilities';
 import { abilityRecordOf } from '../../src/lib/schemas/abilities';
 import type { CharacterInventoryEntry } from '../../src/lib/schemas/characterSchema';
 import { loadRulesContext } from '../../src/lib/libraries/loadRulesContext';

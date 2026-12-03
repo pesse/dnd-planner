@@ -6,7 +6,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { ABILITY_KEYS } from '../../src/lib/schemas/abilities';
-import { deathSaveAdvantage, savingThrowDerivations, type SavingThrowSource } from '../../src/lib/services/savingThrows';
+import { deathSaveAdvantage, savingThrowDerivations, type SavingThrowSource } from '../../src/lib/domain/derived/savingThrows';
 
 const SOURCES: SavingThrowSource[] = [
   { labelDe: 'Widerstandsfähig', effect: { kind: 'advantage', abilities: [], deathSave: true } },

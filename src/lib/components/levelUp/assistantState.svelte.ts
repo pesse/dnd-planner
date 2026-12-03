@@ -19,7 +19,7 @@ import { type Change, type LevelUpQuestion, type LevelUpChangeSet } from '$lib/s
 import { FEAT_CATEGORY_DE, searchFeats } from '$lib/libraries/featsLibrary';
 import { featDesc, featDisplayName, type FeatEntry } from '$lib/domain/feats';
 import type { FeatCategory } from '$lib/schemas/vocabulary';
-import { FIGHTING_STYLE_CATEGORY, featCategoryOptions, pickableFeats, type FightingStyleOption } from '$lib/services/fightingStyle';
+import { FIGHTING_STYLE_CATEGORY, featCategoryOptions, pickableFeats, type FightingStyleOption } from '$lib/domain/derived/fightingStyle';
 import { featPrereqMet, type FeatPrereqContext } from '$lib/services/featPrerequisites';
 import { slotTotal, type CategorySlot } from '$lib/services/levelUp/featUnlocks';
 import { type Character } from '$lib/schemas/characterSchema';

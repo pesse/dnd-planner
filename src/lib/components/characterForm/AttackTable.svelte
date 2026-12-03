@@ -10,7 +10,7 @@
   } from '../../services/attackCalc';
   import {
     attackCountOf, attackCountTip, hasPactWeaponEffects, ownWeaponNotes, staleMagicBonus, type AttackFootnote,
-  } from '../../services/attackEffects';
+  } from '../../domain/derived/attackEffects';
   import { attackFootnoteHtml } from '../../services/attackOrigin';
   import { ABILITY_ABBR_DE, ABILITY_KEYS } from '../../schemas/abilities';
   import { classifyChange, diffMark } from '../../utils/diffHighlight';

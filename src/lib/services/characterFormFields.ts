@@ -9,9 +9,9 @@ import { formatClassLevel, totalLevel } from '../schemas/classLevelText';
 import { effectiveProficiencyBonus } from '../domain/core/classProgression';
 import { attackForSave } from './attackCalc';
 import type { AttackCalcContext, SpellAttackContext } from './attackContext';
-import type { DeclaredAttackEffects } from './attackEffects';
-import { skillValues, type CheckSource } from './abilityChecks';
-import { effectiveMods, type WornAbilityEffect } from './effectiveAbilities';
+import type { DeclaredAttackEffects } from '../domain/derived/attackEffects';
+import { skillValues, type CheckSource } from '../domain/derived/abilityChecks';
+import { effectiveMods, type WornAbilityEffect } from '../domain/derived/effectiveAbilities';
 import {
   emptyPersonal, emptyProficiencies,
   type Attack, type Character, type CharacterBackground, type CharacterClass,

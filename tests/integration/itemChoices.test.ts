@@ -9,7 +9,7 @@ import { loadRulesContext } from '../../src/lib/libraries/loadRulesContext';
 import type { Character, CharacterInventoryEntry } from '../../src/lib/schemas/characterSchema';
 import { getAllItemsByDir } from '../../src/lib/libraries/itemLibrary';
 import { buildItemIndex } from '../../src/lib/domain/items';
-import { characterDefenses } from '../../src/lib/services/defenses';
+import { characterDefenses } from '../../src/lib/domain/derived/defenses';
 import { resolveResources } from '../../src/lib/domain/resources/resolve';
 import { loadSpellcasting } from '../../src/lib/services/loadSpellcasting';
 import { wornItemsIn } from '../../src/lib/domain/core/wornItems';

@@ -5,7 +5,7 @@
  *   npm run test -- hitPointBasis
  */
 import { describe, expect, it } from 'vitest';
-import { maxDiceTotal, ownedGrantFeatures, ownedHpPerLevel, hpDiceTotalOf } from '../../src/lib/services/hitPoints';
+import { maxDiceTotal, ownedGrantFeatures, ownedHpPerLevel, hpDiceTotalOf } from '../../src/lib/domain/derived/hitPoints';
 import { mod } from '../../src/lib/schemas/abilities';
 import { testCharacter } from '../support/testCharacter';
 import { loadRulesContext } from '../../src/lib/libraries/loadRulesContext';

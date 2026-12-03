@@ -13,7 +13,7 @@ import { type AttackCalcContext } from '../../services/attackContext';
   import type { WeaponMastery } from '../../schemas/vocabulary';
   import type { Character } from '../../schemas/characterSchema';
   import type { CombatTips } from '../../services/characterSheetTips';
-  import { attackCountOf, attackCountTip, ownWeaponNotes, type AttackFootnote } from '../../services/attackEffects';
+  import { attackCountOf, attackCountTip, ownWeaponNotes, type AttackFootnote } from '../../domain/derived/attackEffects';
   import { attackFootnoteHtml, attackOriginIcon, attackOriginLegend, attackOriginOf } from '../../services/attackOrigin';
 
   let { character, tips, masteryOf, hpTipHtml, acTipHtml, attackCtx, attackNotes }: {

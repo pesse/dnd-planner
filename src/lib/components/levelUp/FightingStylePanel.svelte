@@ -2,7 +2,7 @@
   import './levelUp.css';
   import FeatPicker from '../pickers/FeatPicker.svelte';
   import TooltipSelect, { type TooltipOption } from '../ui/TooltipSelect.svelte';
-  import { pickableFeats, type FightingStyleOption } from '$lib/services/fightingStyle';
+  import { pickableFeats, type FightingStyleOption } from '$lib/domain/derived/fightingStyle';
   import type { LevelUpAssistantUi } from './assistantState.svelte';
 
   let { ui }: { ui: LevelUpAssistantUi } = $props();

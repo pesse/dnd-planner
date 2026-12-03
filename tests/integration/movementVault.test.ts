@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { characterMovement } from '../../src/lib/services/movement';
 import { declaredSpeed } from '../../src/lib/domain/core/characterProperties';
-import { ownedGrantFeatures } from '../../src/lib/services/hitPoints';
+import { ownedGrantFeatures } from '../../src/lib/domain/derived/hitPoints';
 import { characterSchema } from '../../src/lib/schemas/characterSchema';
 import { loadRulesContext } from '../../src/lib/libraries/loadRulesContext';
 

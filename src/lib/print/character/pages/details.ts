@@ -4,7 +4,7 @@
  * spalten sich innen (`cols`).
  */
 import { renderMarkdown, ruleText } from '$lib/utils/markdown';
-import type { ResolvedFeature } from '$lib/services/characterFeatures';
+import type { ResolvedFeature } from '$lib/domain/derived/characterFeatures';
 import { pinnedFeatures } from '$lib/services/featurePins';
 import type { CharacterPrintData } from './types';
 import { block, row } from './html';

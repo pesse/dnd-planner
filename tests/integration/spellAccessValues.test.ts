@@ -10,7 +10,7 @@
 import { describe, expect, it } from 'vitest';
 import { characterSchema } from '../../src/lib/schemas/characterSchema';
 import { SHEET_NOTE_MAX_CHARS } from '../../src/lib/schemas/levelUp';
-import { resolveSpellAccess } from '../../src/lib/services/characterFeatures';
+import { resolveSpellAccess } from '../../src/lib/domain/derived/characterFeatures';
 import {
   answeredAbility,
   spellAbilityChoiceId,

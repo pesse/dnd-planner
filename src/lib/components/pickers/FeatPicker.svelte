@@ -5,7 +5,7 @@
    * über `onToggle` — so bleibt die Quelle des Aufrufers die einzige Wahrheit und es
    * entsteht kein zweiter, driftender Zustand.
    */
-  import { pickableFeats, type FightingStyleOption } from '../../services/fightingStyle';
+  import { pickableFeats, type FightingStyleOption } from '../../domain/derived/fightingStyle';
   import type { DiffDir } from '../../utils/diffHighlight';
   import { textTip } from '../ui/textTip.svelte';
 

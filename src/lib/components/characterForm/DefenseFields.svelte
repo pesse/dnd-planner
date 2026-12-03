@@ -3,7 +3,7 @@
   import { CONDITIONS, CONDITION_KEYS, DAMAGE_TYPES } from '../../schemas/vocabulary';
   import type { ManualDefense } from '../../schemas/defense';
   import { DAMAGE_TYPE_LABELS } from '../../domain/core/itemLabels';
-  import { defenseWhenDe, type CharacterDefense } from '../../services/defenses';
+  import { defenseWhenDe, type CharacterDefense } from '../../domain/derived/defenses';
   import './form.css';
 
   let { derived, entries }: {

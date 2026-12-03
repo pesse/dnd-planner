@@ -12,7 +12,7 @@
 import { describe, expect, it } from 'vitest';
 import { getSpeciesByKey, getSpeciesList } from '../../src/lib/libraries/speciesLibrary';
 import { getFeats } from '../../src/lib/libraries/featsLibrary';
-import { hpFlatSum, hpPerLevelSources, hpPerLevelSum } from '../../src/lib/services/perLevelEffects';
+import { hpFlatSum, hpPerLevelSources, hpPerLevelSum } from '../../src/lib/domain/derived/perLevelEffects';
 import { featureGrantSchema } from '../../src/lib/schemas/grants';
 import { libraryKey } from '../support/libraryKey';
 

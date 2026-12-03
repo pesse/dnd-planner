@@ -1,7 +1,7 @@
 <script lang="ts">
   import './sheet.css';
   import { ftToM } from '../../utils/units';
-  import { auraLinesDe, type CharacterAura } from '../../services/auras';
+  import { auraLinesDe, type CharacterAura } from '../../domain/derived/auras';
 
   let { auras }: { auras: CharacterAura[] } = $props();
 </script>

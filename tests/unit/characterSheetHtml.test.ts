@@ -9,7 +9,7 @@ import { characterSchema } from '../../src/lib/schemas/characterSchema';
 import { buildCharacterSheetHtml } from '../../src/lib/print/character/document';
 import { defaultSelection, sheetSections } from '../../src/lib/print/character/sections';
 import type { CharacterPrintData } from '../../src/lib/print/character/pages/types';
-import { savingThrowDerivations } from '../../src/lib/services/savingThrows';
+import { savingThrowDerivations } from '../../src/lib/domain/derived/savingThrows';
 import type { SpellQuotaGroup } from '../../src/lib/domain/spellcasting/grouped';
 import { allProficienciesCharacter } from '../fixtures/character-all-proficiencies';
 import { effectiveProficiencyBonus } from '../../src/lib/domain/core/classProgression';

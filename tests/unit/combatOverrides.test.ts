@@ -9,7 +9,7 @@ import {
   adoptOverride, armorClassHints, clearOverride, combatOverrides, deltaLabel, type OverrideTarget,
 } from '../../src/lib/services/combatOverrides';
 import { emptyCombatAdjustments } from '../../src/lib/schemas/combatAdjustment';
-import type { CombatFallbacks } from '../../src/lib/services/combatFallbacks';
+import type { CombatFallbacks } from '../../src/lib/domain/derived/combatFallbacks';
 import { buildItemIndex, type ItemInfo } from '../../src/lib/domain/items';
 
 const FB: CombatFallbacks = {

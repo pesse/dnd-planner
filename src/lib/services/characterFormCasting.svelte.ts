@@ -8,7 +8,7 @@ import { spellcastingOf, type LoadedSpellcasting } from '../domain/spellcasting/
 import type { RulesContext } from '../domain/rulesContext';
 import { cloneSpellcasting } from '../domain/spellcasting/write';
 import { abilityMods, type CharacterFormFields } from './characterFormFields';
-import type { WornAbilityEffect } from './effectiveAbilities';
+import type { WornAbilityEffect } from '../domain/derived/effectiveAbilities';
 
 export function castingInput(
   form: CharacterFormFields,

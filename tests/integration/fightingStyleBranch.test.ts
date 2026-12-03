@@ -7,7 +7,7 @@
 import { loadRulesContext } from '../../src/lib/libraries/loadRulesContext';
 import { describe, expect, it } from 'vitest';
 import { characterSchema, type Character } from '../../src/lib/schemas/characterSchema';
-import { fightingStyleOffer } from '../../src/lib/services/fightingStyle';
+import { fightingStyleOffer } from '../../src/lib/domain/derived/fightingStyle';
 import { resolveCasting } from '../../src/lib/domain/spellcasting/resolve';
 import { activeQuotas } from '../../src/lib/domain/spellcasting/quota';
 

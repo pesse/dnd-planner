@@ -1,6 +1,6 @@
 /** Die Merkmale des aktuellen Stands, gerechnet gegen den Regelstand der Ansicht. */
 import type { RulesContext } from '../domain/rulesContext';
-import { ownedGrantFeatures, type OwnedGrantFeature, type OwnedLinks as Links } from './hitPoints';
+import { ownedGrantFeatures, type OwnedGrantFeature, type OwnedLinks as Links } from '../domain/derived/hitPoints';
 
 export interface OwnedGrantFeatures {
   /** null, solange der Regelstand lädt — oder wenn die Auflösung scheitert. */

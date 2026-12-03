@@ -5,7 +5,7 @@
    */
   import { untrack } from 'svelte';
   import type { Character } from '../../schemas/characterSchema';
-  import { resolveCharacterFeatures, type ResolvedCharacterFeatures } from '../../services/characterFeatures';
+  import { resolveCharacterFeatures, type ResolvedCharacterFeatures } from '../../domain/derived/characterFeatures';
   import { createFeaturePins, pinnedFeatures } from '../../services/featurePins';
   import type { RulesContext } from '../../domain/rulesContext';
   import Markdown from '../ui/Markdown.svelte';

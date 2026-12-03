@@ -7,7 +7,7 @@
   import Markdown from '../ui/Markdown.svelte';
   import ArtFrame from '../ui/ArtFrame.svelte';
   import { spellAttackSummary } from '../../services/spellAttackCalc';
-  import { attackFootnotes } from '../../services/attackEffects';
+  import { attackFootnotes } from '../../domain/derived/attackEffects';
 
   let { spell }: { spell: Spell } = $props();
 

@@ -15,7 +15,7 @@ import { loadSpellcasting } from '../../src/lib/services/loadSpellcasting';
 import {
   buildAttackFromSpell, spellAttackOptions, spellAttackSourceOf, spellRiderOptions, spellRiderSources,
 } from '../../src/lib/services/spellAttacks';
-import { attackFootnotes } from '../../src/lib/services/attackEffects';
+import { attackFootnotes } from '../../src/lib/domain/derived/attackEffects';
 import type { AttackCalcContext } from '../../src/lib/services/attackContext';
 import { testCharacter } from '../support/testCharacter';
 

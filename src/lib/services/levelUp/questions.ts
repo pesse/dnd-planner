@@ -3,7 +3,7 @@
  * abgeleitet. Keine KI: was hier gefragt wird, steht in Regeln oder Bibliothek.
  */
 import { isFlowOwnedChoiceFeature, type LevelUpDelta } from '../levelUp';
-import { FIGHTING_STYLE_CATEGORY } from '../fightingStyle';
+import { FIGHTING_STYLE_CATEGORY } from '../../domain/derived/fightingStyle';
 import { choiceGrants } from '../../domain/core/declaredChoiceSource';
 import { skillLabelDe, abilityLabelDe } from '../../domain/core/proficiencyGrants';
 import { withoutDeclaredChoiceFeatures, type DeclaredChoiceSource } from '../../domain/declaration/optionList';

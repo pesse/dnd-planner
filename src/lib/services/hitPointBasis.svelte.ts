@@ -1,9 +1,9 @@
 /** KON, Stufe und TP-Boni zum aktuellen Stand — für `hitPointsFix` und die TP-Herleitung, in Editor und Bogen. */
 import { mod } from '../schemas/abilities';
 import type { RulesContext } from '../domain/rulesContext';
-import type { AbilityResolution } from './effectiveAbilities';
-import { hpBasisOf, hpLibraryParts, type HpBasis, type OwnedLinks } from './hitPoints';
-import type { PerLevelSource } from './perLevelEffects';
+import type { AbilityResolution } from '../domain/derived/effectiveAbilities';
+import { hpBasisOf, hpLibraryParts, type HpBasis, type OwnedLinks } from '../domain/derived/hitPoints';
+import type { PerLevelSource } from '../domain/derived/perLevelEffects';
 
 export interface CharacterHpBasis {
   /** null, solange der Regelstand lädt. */

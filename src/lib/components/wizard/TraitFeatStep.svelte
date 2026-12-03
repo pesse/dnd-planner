@@ -2,7 +2,7 @@
   import { FEAT_CATEGORY_DE } from '$lib/libraries/featsLibrary';
   import { featArtUrl } from '$lib/libraries/libraryArt';
   import { traitFeatStatus, type TraitFeatOffer } from '../../services/traitFeat';
-  import type { FightingStyleOption } from '../../services/fightingStyle';
+  import type { FightingStyleOption } from '../../domain/derived/fightingStyle';
   import type { CharacterWizard } from '../../services/wizard/characterWizard.svelte';
   import GlossaryTerm from '../ui/GlossaryTerm.svelte';
   import ChoiceGroup from './ChoiceGroup.svelte';

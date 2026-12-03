@@ -8,7 +8,7 @@ import { describe, expect, it } from 'vitest';
 import {
   attackCountOf, attackEffectSources, attackFootnoteLines, attackFootnotes, criticalRange, criticalRangeDe, ownWeaponNotes,
   type AttackEffectFeature, type DeclaredAttackEffects,
-} from '../../src/lib/services/attackEffects';
+} from '../../src/lib/domain/derived/attackEffects';
 import {
   attackBonusParts,
   attackDamageParts,

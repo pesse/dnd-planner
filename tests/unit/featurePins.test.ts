@@ -6,7 +6,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { characterSchema } from '../../src/lib/schemas/characterSchema';
-import type { ResolvedCharacterFeatures } from '../../src/lib/services/characterFeatures';
+import type { ResolvedCharacterFeatures } from '../../src/lib/domain/derived/characterFeatures';
 import { createFeaturePins, pinnedFeatures } from '../../src/lib/services/featurePins';
 
 const character = (over: Record<string, unknown> = {}) =>

@@ -14,7 +14,7 @@ import { sign } from '$lib/utils/num';
 import { linkLabels } from '$lib/utils/text';
 import { effectiveProficiencyBonus } from '$lib/domain/core/classProgression';
 import { attackFootnoteHtml, attackOriginIcon, attackOriginLegend } from '$lib/services/attackOrigin';
-import type { AttackFootnote } from '$lib/services/attackEffects';
+import type { AttackFootnote } from '$lib/domain/derived/attackEffects';
 import type { PrintAttack } from './types';
 import type { CharacterPrintData } from './types';
 import { chainCircles } from './html';

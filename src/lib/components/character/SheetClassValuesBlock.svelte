@@ -1,6 +1,6 @@
 <script lang="ts">
   import './sheet.css';
-  import type { ClassValues } from '../../services/classValues';
+  import type { ClassValues } from '../../domain/derived/classValues';
 
   let { values }: { values: ClassValues[] } = $props();
   const classes = $derived([...new Set(values.map((v) => v.className))]);

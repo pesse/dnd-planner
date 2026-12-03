@@ -12,7 +12,7 @@ import type { SpellInfo } from '$lib/domain/spells';
 import { choiceLabelsDe, type AnalysisChoice } from '../../domain/core/analysisTypes';
 import type { CoverageBadge } from '../declarationCoverage';
 import type { DeclaredFeature } from '../../domain/declaredFeature';
-import { declaredClassFeatures, declaredFeatFeatures, declaredSpeciesFeatures, type DeclaredSlotSource, type FeatureRules } from '../characterFeatures';
+import { declaredClassFeatures, declaredFeatFeatures, declaredSpeciesFeatures, type DeclaredSlotSource, type FeatureRules } from '../../domain/derived/characterFeatures';
 import { chosenOptionOf, declaredChoiceRefs, optionActivatesQuota, optionChoiceId, optionListChoice, optionListRider } from '../../domain/declaration/optionList';
 import { splitChoiceAnswer, type DeclaredChoiceRef } from '../../domain/core/declaredChoiceSource';
 import { spellAccessFacts, spellAccessGrantOf, spellAccessOptions, spellAccessPartChoice, spellAccessPartId, spellAccessParts, type SpellAccessFact, type SpellAccessGrant, type SpellAccessPart } from '../../domain/spellcasting/access';

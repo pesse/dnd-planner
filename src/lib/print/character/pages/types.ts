@@ -1,23 +1,23 @@
 /** Die Daten, aus denen alle Seiten des Charakterbogens rendern. */
-import type { ArmorClassForm } from '$lib/services/armorClass';
+import type { ArmorClassForm } from '$lib/domain/derived/armorClass';
 import type { Character } from '$lib/schemas/characterSchema';
-import type { ResolvedCharacterFeatures } from '$lib/services/characterFeatures';
+import type { ResolvedCharacterFeatures } from '$lib/domain/derived/characterFeatures';
 import type { GroupedSpellcasting } from '$lib/domain/spellcasting/grouped';
 import type { MasteryOffer } from '$lib/services/weaponMastery';
 import type { OptionPoolOffer } from '$lib/domain/declaration/optionPool';
-import type { ClassValues } from '$lib/services/classValues';
+import type { ClassValues } from '$lib/domain/derived/classValues';
 import type { ResolvedResource } from '$lib/domain/resources/resolve';
-import type { AttackFootnote } from '$lib/services/attackEffects';
-import type { CheckNote } from '$lib/services/abilityChecks';
+import type { AttackFootnote } from '$lib/domain/derived/attackEffects';
+import type { CheckNote } from '$lib/domain/derived/abilityChecks';
 import type { AbilityKey, AbilityScores } from '$lib/schemas/abilities';
-import type { CharacterAura } from '$lib/services/auras';
-import type { CharacterDefense } from '$lib/services/defenses';
+import type { CharacterAura } from '$lib/domain/derived/auras';
+import type { CharacterDefense } from '$lib/domain/derived/defenses';
 import type { MovementLine } from '$lib/services/movement';
 import {
   deathSaveAdvantage,
   type SavingThrowDerivation,
   type SavingThrowNote,
-} from '$lib/services/savingThrows';
+} from '$lib/domain/derived/savingThrows';
 import type { CardItem } from './itemCards';
 import type { EquipmentSlot } from '$lib/schemas/equipmentSlot';
 import type { SlotFill } from '$lib/services/equipmentSlots';

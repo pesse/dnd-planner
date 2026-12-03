@@ -1,7 +1,7 @@
 <script lang="ts">
   import { diffMark, type DiffDir } from '../../utils/diffHighlight';
   import type { Character } from '../../schemas/characterSchema';
-  import type { CombatFallbacks } from '../../services/combatFallbacks';
+  import type { CombatFallbacks } from '../../domain/derived/combatFallbacks';
   import type { CombatTips } from '../../services/characterSheetTips';
   import type { CharacterFormFields } from '../../services/characterFormFields';
   import { adjustmentSum, type CombatStat } from '../../schemas/combatAdjustment';

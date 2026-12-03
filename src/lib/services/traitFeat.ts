@@ -8,7 +8,7 @@ import { type FeatEntry } from '$lib/domain/feats';
 import { getSpeciesByKey } from '$lib/libraries/speciesLibrary';
 import { getBackgroundByKey } from '$lib/libraries/backgroundsLibrary';
 import { choiceGrants, type DeclaredChoiceSource } from '../domain/core/declaredChoiceSource';
-import { FIGHTING_STYLE_CATEGORY, featCategoryOptions, pickableFeats, type FightingStyleOption } from './fightingStyle';
+import { FIGHTING_STYLE_CATEGORY, featCategoryOptions, pickableFeats, type FightingStyleOption } from '../domain/derived/fightingStyle';
 
 export interface TraitFeatOffer {
   featureKey: string;

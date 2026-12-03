@@ -12,7 +12,7 @@ import { SLOT_LABEL_DE } from '$lib/schemas/equipmentSlot';
 import { DAMAGE_TYPE_LABELS, PROPERTY_LABELS, damageTypeShort } from '$lib/domain/core/itemLabels';
 import { formatDamageDice } from '$lib/utils/dice';
 import { sign } from '$lib/utils/num';
-import { CONDITION_DE } from './armorClass';
+import { CONDITION_DE } from '../domain/derived/armorClass';
 import { RECHARGE_DE } from '../domain/resources/project';
 
 /** Volle Datei und Bibliotheks-Index (`ItemInfo`) tragen dieselben Felder. */

@@ -17,7 +17,7 @@ import { addIndividualWeapon } from './weaponProficiency';
 import { int } from '$lib/utils/num';
 import { addExtra, addPick } from '../domain/spellcasting/write';
 import { cappedScore } from '../domain/declaration/abilityIncrease';
-import { effectiveScore, type WornAbilityEffect } from './effectiveAbilities';
+import { effectiveScore, type WornAbilityEffect } from '../domain/derived/effectiveAbilities';
 import { createFeaturePins } from './featurePins';
 
 export interface ApplyContext {

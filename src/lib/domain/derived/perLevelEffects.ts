@@ -3,7 +3,7 @@
  * Der Schub beim Erwerb („Zäh": zweifache Charakterstufe) ist derselbe Betrag rückwirkend —
  * `levelUp/hitPoints.ts` rechnet ein neues Merkmal über alle Stufen.
  */
-import type { FeatureGrant } from '../schemas/grants';
+import type { FeatureGrant } from '../../schemas/grants';
 import { featureIdOf } from '$lib/utils/text';
 
 export interface PerLevelFeature {

@@ -7,14 +7,14 @@ import { linkLabels } from '../utils/text';
 import { effectiveProficiencyBonus } from '../domain/core/classProgression';
 import { esc } from '../utils/html';
 import { mod, ABILITY_ABBR_DE, type AbilityKey } from '../schemas/abilities';
-import type { AbilityResolution } from './effectiveAbilities';
-import { abilityStepNotes, type HpDerivation } from './hitPointDerivation';
-import type { ArmorClassDerivation } from './armorClass';
+import type { AbilityResolution } from '../domain/derived/effectiveAbilities';
+import { abilityStepNotes, type HpDerivation } from '../domain/derived/hitPointDerivation';
+import type { ArmorClassDerivation } from '../domain/derived/armorClass';
 import type { AttackParts } from './attackContext';
-import type { SavingThrowDerivation } from './savingThrows';
+import type { SavingThrowDerivation } from '../domain/derived/savingThrows';
 import type { Character } from '../schemas/characterSchema';
-import type { CombatFallbacks } from './combatFallbacks';
-import type { SkillCheckEffects } from './abilityChecks';
+import type { CombatFallbacks } from '../domain/derived/combatFallbacks';
+import type { SkillCheckEffects } from '../domain/derived/abilityChecks';
 
 function row(label: string, val: string | number): string {
   const v = typeof val === 'number' ? sign(val) : val;

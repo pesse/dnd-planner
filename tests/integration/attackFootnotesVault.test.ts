@@ -4,8 +4,8 @@
  *   npm run test -- attackFootnotesVault
  */
 import { describe, expect, it } from 'vitest';
-import { attackFootnotes } from '../../src/lib/services/attackEffects';
-import { ownedGrantFeatures } from '../../src/lib/services/hitPoints';
+import { attackFootnotes } from '../../src/lib/domain/derived/attackEffects';
+import { ownedGrantFeatures } from '../../src/lib/domain/derived/hitPoints';
 import { characterSchema } from '../../src/lib/schemas/characterSchema';
 import { loadRulesContext } from '../../src/lib/libraries/loadRulesContext';
 

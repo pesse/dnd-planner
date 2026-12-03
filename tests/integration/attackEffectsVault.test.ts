@@ -6,8 +6,8 @@
  *   npm run test -- attackEffectsVault
  */
 import { describe, expect, it } from 'vitest';
-import { attackCountOf, attackFootnotes, characterAttackEffects } from '../../src/lib/services/attackEffects';
-import { ownedGrantFeatures } from '../../src/lib/services/hitPoints';
+import { attackCountOf, attackFootnotes, characterAttackEffects } from '../../src/lib/domain/derived/attackEffects';
+import { ownedGrantFeatures } from '../../src/lib/domain/derived/hitPoints';
 import { buildAttackFromWeapon, computeAttackBonus, computeAttackDamage } from '../../src/lib/services/attackCalc';
 import { getAllItemsByDir } from '../../src/lib/libraries/itemLibrary';
 import { buildItemIndex, matchItem } from '../../src/lib/domain/items';

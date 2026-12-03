@@ -11,7 +11,7 @@ import { featuresUpTo } from '../../src/lib/domain/core/classProgression';
 import { getProgressionByKey } from '../../src/lib/libraries/classLibrary';
 import { featUnlocks, type UnlockState } from '../../src/lib/services/levelUp/featUnlocks';
 import { getFeats } from '../../src/lib/libraries/featsLibrary';
-import { featCategoryOptions, pickableFeats } from '../../src/lib/services/fightingStyle';
+import { featCategoryOptions, pickableFeats } from '../../src/lib/domain/derived/fightingStyle';
 import { activeQuotas } from '../../src/lib/domain/spellcasting/quota';
 import { resolveCasting } from '../../src/lib/domain/spellcasting/resolve';
 import { vaultFeatures } from '../support/vaultFeatures';

@@ -1,13 +1,13 @@
 /** Resistenzen und Immunitäten eines Charakters: `grants.defenses` seiner Merkmale, die angelegter Gegenstände und Einträge von Hand. */
-import type { DefenseEffect, ManualDefense } from '../schemas/defense';
-import type { FeatureGrant } from '../schemas/grants';
-import { CONDITIONS } from '../schemas/vocabulary';
-import { DAMAGE_TYPE_LABELS } from '../domain/core/itemLabels';
-import { displayName, type ItemInfo } from '../domain/items';
-import { featureIdOf } from '../utils/text';
-import type { WornItem } from '../domain/core/wornItems';
-import { branchMatch } from '../domain/declaration/branch';
-import { situationalLabelDe } from '../schemas/situationalBonus';
+import type { DefenseEffect, ManualDefense } from '../../schemas/defense';
+import type { FeatureGrant } from '../../schemas/grants';
+import { CONDITIONS } from '../../schemas/vocabulary';
+import { DAMAGE_TYPE_LABELS } from '../core/itemLabels';
+import { displayName, type ItemInfo } from '../items';
+import { featureIdOf } from '../../utils/text';
+import type { WornItem } from '../core/wornItems';
+import { branchMatch } from '../declaration/branch';
+import { situationalLabelDe } from '../../schemas/situationalBonus';
 
 export interface DefenseFeature {
   key?: string;

@@ -1,6 +1,6 @@
 /** Was die Angriffsrechnung von außen braucht, und die Form ihrer Herleitung. */
 import type { AbilityScores } from '../schemas/abilities';
-import type { DeclaredAttackEffects } from './attackEffects';
+import type { DeclaredAttackEffects } from '../domain/derived/attackEffects';
 import type { SpellAttack } from '../schemas/spellAttack';
 
 export interface AttackCalcContext {

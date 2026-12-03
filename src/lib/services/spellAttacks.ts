@@ -9,7 +9,7 @@ import { spellAttackSchema, type SpellAttack } from '../schemas/spellAttack';
 import type { Attack } from '../schemas/characterSchema';
 import type { SpellInfo, SpellIndex } from '../domain/spells';
 import type { SpellcastingState } from '../domain/spellcasting/state';
-import type { AttackEffectSpell } from './attackEffects';
+import type { AttackEffectSpell } from '../domain/derived/attackEffects';
 import { computeAttackBonus, computeAttackDamage } from './attackCalc';
 import type { AttackCalcContext, SpellAttackContext, SpellAttackSource } from './attackContext';
 import { spellDamageTypes } from './spellAttackCalc';

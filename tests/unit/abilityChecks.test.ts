@@ -4,7 +4,7 @@
  *   npm run test -- abilityChecks
  */
 import { describe, expect, it } from 'vitest';
-import { checkSources, skillCheckEffects } from '../../src/lib/services/abilityChecks';
+import { checkSources, skillCheckEffects } from '../../src/lib/domain/derived/abilityChecks';
 import { featureGrantSchema } from '../../src/lib/schemas/grants';
 import { SKILL_DEFS } from '../../src/lib/schemas/skills';
 

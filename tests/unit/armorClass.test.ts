@@ -4,7 +4,7 @@
  *   npm run test -- armorClass
  */
 import { describe, expect, it } from 'vitest';
-import { armorClassDerivation, type ArmorClassFeature } from '../../src/lib/services/armorClass';
+import { armorClassDerivation, type ArmorClassFeature } from '../../src/lib/domain/derived/armorClass';
 import { acTip } from '../../src/lib/services/characterSheetTips';
 import type { ItemInfo } from '../../src/lib/domain/items';
 import type { WornItem } from '../../src/lib/domain/core/wornItems';

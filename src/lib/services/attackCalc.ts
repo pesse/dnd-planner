@@ -12,7 +12,7 @@ import { itemKeyOf } from '../schemas/item';
 import { ABILITY_ABBR_DE } from '../schemas/abilities';
 import type { Attack } from '../schemas/characterSchema';
 import type { Item } from '../schemas/types';
-import { attackEffectRows, type AppliedAttackEffects } from './attackEffects';
+import { attackEffectRows, type AppliedAttackEffects } from '../domain/derived/attackEffects';
 import { castLevel, spellBonusText, spellDamageText, spellHit, spellParts } from './spellAttackCalc';
 import type {
   SpellAttackContext,

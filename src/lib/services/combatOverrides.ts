@@ -7,7 +7,7 @@ import type { Character } from '../schemas/characterSchema';
 import { displayName, matchItem, type ItemIndex } from '../domain/items';
 import { mToFt } from '../utils/units';
 import { sign } from '../utils/num';
-import type { CombatFallbacks } from './combatFallbacks';
+import type { CombatFallbacks } from '../domain/derived/combatFallbacks';
 import { idleItemsIn } from '../domain/core/wornItems';
 
 export const COMBAT_STAT_LABEL_DE: Record<CombatStat, string> = {

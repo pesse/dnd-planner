@@ -3,11 +3,11 @@ import { abilityRecordOf, type AbilityKey } from '../schemas/abilities';
 import type { Character } from '../schemas/characterSchema';
 import type { RulesContext } from '../domain/rulesContext';
 import { mod } from '../schemas/abilities';
-import { characterAuras, type CharacterAura } from './auras';
+import { characterAuras, type CharacterAura } from '../domain/derived/auras';
 import { effectiveProficiencyBonus } from '../domain/core/classProgression';
-import type { AbilityResolution } from './effectiveAbilities';
-import type { OwnedGrantFeature } from './hitPoints';
-import { deathSaveAdvantage, savingThrowDerivations, savingThrowSources, type SavingThrowDerivation } from './savingThrows';
+import type { AbilityResolution } from '../domain/derived/effectiveAbilities';
+import type { OwnedGrantFeature } from '../domain/derived/hitPoints';
+import { deathSaveAdvantage, savingThrowDerivations, savingThrowSources, type SavingThrowDerivation } from '../domain/derived/savingThrows';
 import { idleItemsIn, wornItemsIn } from '../domain/core/wornItems';
 
 type SaveInput = Pick<Character, 'saveProfs' | 'proficiencyBonus' | 'combatAdjustments' | 'classes' | 'inventory'>;

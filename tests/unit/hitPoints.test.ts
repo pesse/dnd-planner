@@ -6,14 +6,14 @@
  */
 import { describe, expect, it } from 'vitest';
 import { hitPointChanges, type HitPointParams } from '../../src/lib/services/levelUp/hitPoints';
-import { hpDiceTotalOf } from '../../src/lib/services/hitPoints';
+import { hpDiceTotalOf } from '../../src/lib/domain/derived/hitPoints';
 import { hitPointsFix, type LegacyLinkLibraries, type LegacyLinkTarget } from '../../src/lib/services/characterLegacyLinks';
 import { applyChanges } from '../../src/lib/services/applyChanges';
 import { characterSchema } from '../../src/lib/schemas/characterSchema';
 import type { LevelUpDelta } from '../../src/lib/services/levelUp';
 import type { HpPerLevelSource } from '../../src/lib/services/levelUp/runState';
 import type { Change } from '../../src/lib/schemas/levelUp';
-import type { WornAbilityEffect } from '../../src/lib/services/effectiveAbilities';
+import type { WornAbilityEffect } from '../../src/lib/domain/derived/effectiveAbilities';
 
 const AMULET: WornAbilityEffect[] = [{ itemId: 'srd-2024_amulet-of-health', labelDe: 'Amulett der Gesundheit', effect: { kind: 'set', ability: 'con', value: 19 } }];
 

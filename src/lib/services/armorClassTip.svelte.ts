@@ -3,9 +3,9 @@ import { abilityRecordOf, type AbilityKey } from '../schemas/abilities';
 import type { Character } from '../schemas/characterSchema';
 import type { RulesContext } from '../domain/rulesContext';
 import { mod } from '../schemas/abilities';
-import { armorClassDerivation, type ArmorClassFeature } from './armorClass';
+import { armorClassDerivation, type ArmorClassFeature } from '../domain/derived/armorClass';
 import { acTip } from './characterSheetTips';
-import type { AbilityResolution } from './effectiveAbilities';
+import type { AbilityResolution } from '../domain/derived/effectiveAbilities';
 import { idleItemsIn, wornItemsIn } from '../domain/core/wornItems';
 
 type AcInput = Pick<Character, 'ac' | 'inventory' | 'combatAdjustments'>;

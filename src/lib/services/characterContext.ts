@@ -15,9 +15,9 @@ import {
   resolveCharacterFeatures,
   type ResolvedFeatureGroup,
   type ResolvedFeature,
-} from './characterFeatures';
+} from '../domain/derived/characterFeatures';
 import { contextLines, sheetSpellcasting, spellcastingOf } from '../domain/spellcasting/project';
-import { withShownCombatValues } from './combatFallbacks';
+import { withShownCombatValues } from '../domain/derived/combatFallbacks';
 import type { RulesContext } from '../domain/rulesContext';
 import { loadRulesContext } from '../libraries/loadRulesContext';
 

@@ -8,10 +8,10 @@ import { describe, expect, it } from 'vitest';
 import { characterSchema } from '../../src/lib/schemas/characterSchema';
 import { formDraftPatch, initialFormCarry, initialFormFields } from '../../src/lib/services/characterFormFields';
 import { applyChanges } from '../../src/lib/services/applyChanges';
-import { resolveScore, type WornAbilityEffect } from '../../src/lib/services/effectiveAbilities';
-import { hpDerivation } from '../../src/lib/services/hitPointDerivation';
+import { resolveScore, type WornAbilityEffect } from '../../src/lib/domain/derived/effectiveAbilities';
+import { hpDerivation } from '../../src/lib/domain/derived/hitPointDerivation';
 import { emptyCombatAdjustments } from '../../src/lib/schemas/combatAdjustment';
-import { hpDiceTotalOf } from '../../src/lib/services/hitPoints';
+import { hpDiceTotalOf } from '../../src/lib/domain/derived/hitPoints';
 import { attrModTip, hpTip } from '../../src/lib/services/characterSheetTips';
 import type { Change } from '../../src/lib/schemas/levelUp';
 

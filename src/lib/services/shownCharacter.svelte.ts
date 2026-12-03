@@ -1,7 +1,7 @@
 /** Ein Charakter mit gerechneten Kampfwerten, wie Bogen und Druck ihn zeigen — für Vorschauen. */
 import type { Character } from '../schemas/characterSchema';
 import type { RulesContext } from '../domain/rulesContext';
-import { withShownCombatValues } from './combatFallbacks';
+import { withShownCombatValues } from '../domain/derived/combatFallbacks';
 
 export function createShownCharacter(
   source: () => Character | null,

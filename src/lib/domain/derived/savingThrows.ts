@@ -2,20 +2,20 @@
  * Rettungswürfe als Posten wie die RK-Herleitung: Mod, Übung und deklarierte Zuschläge aus
  * angelegten Gegenständen, Merkmalen und den eigenen Auren.
  */
-import { ABILITY_ABBR_DE, ABILITY_KEYS, abilityRecordOf, type AbilityKey, type AbilityScores } from '../schemas/abilities';
-import type { Character } from '../schemas/characterSchema';
-import type { FeatureGrant } from '../schemas/grants';
-import type { SavingThrowEffect } from '../schemas/savingThrow';
-import { situationalLabelDe } from '../schemas/situationalBonus';
-import { displayName } from '../domain/items';
-import type { RulesContext } from '../domain/rulesContext';
-import { featureIdOf } from '../utils/text';
-import { sign } from '../utils/num';
+import { ABILITY_ABBR_DE, ABILITY_KEYS, abilityRecordOf, type AbilityKey, type AbilityScores } from '../../schemas/abilities';
+import type { Character } from '../../schemas/characterSchema';
+import type { FeatureGrant } from '../../schemas/grants';
+import type { SavingThrowEffect } from '../../schemas/savingThrow';
+import { situationalLabelDe } from '../../schemas/situationalBonus';
+import { displayName } from '../items';
+import type { RulesContext } from '../rulesContext';
+import { featureIdOf } from '../../utils/text';
+import { sign } from '../../utils/num';
 import type { CharacterAura } from './auras';
 import type { DerivationRow } from './hitPointDerivation';
 import { ownedGrantFeatures, type OwnedGrantFeature, type OwnedLinks } from './hitPoints';
 import type { FeatureRules } from './characterFeatures';
-import { idleItemsIn, wornItemsIn, type IdleItem, type WornItem } from '../domain/core/wornItems';
+import { idleItemsIn, wornItemsIn, type IdleItem, type WornItem } from '../core/wornItems';
 import { resolveSaveBonus } from './saveBonus';
 
 export interface SavingThrowSource {

@@ -2,20 +2,20 @@
  * Welche deklarierten Wirkungen ein Angriff bekommt: angelegte Gegenstände und Merkmale,
  * gefiltert über die verknüpfte Waffe. `attackCalc` rechnet damit.
  */
-import type { AttackEffect } from '../schemas/attackEffect';
-import { ABILITY_ABBR_DE, type AbilityKey } from '../schemas/abilities';
-import type { SpellAttack } from '../schemas/spellAttack';
-import type { FeatureGrant } from '../schemas/grants';
-import { situationalLabelDe } from '../schemas/situationalBonus';
-import { displayName, matchItem, type ItemIndex, type ItemInfo } from '../domain/items';
-import type { RulesContext } from '../domain/rulesContext';
-import { featureIdOf, normName } from '../utils/text';
-import { DAMAGE_TYPE_LABELS, PROPERTY_LABELS, WEAPON_RANGE_LABELS } from '../domain/core/itemLabels';
-import { formatDamageDice } from '../utils/dice';
-import { levelStep } from '../domain/resources/amount';
-import { sign } from '../utils/num';
-import type { Attack, Character, CharacterInventoryEntry } from '../schemas/characterSchema';
-import { wornItemsIn, type WornItem } from '../domain/core/wornItems';
+import type { AttackEffect } from '../../schemas/attackEffect';
+import { ABILITY_ABBR_DE, type AbilityKey } from '../../schemas/abilities';
+import type { SpellAttack } from '../../schemas/spellAttack';
+import type { FeatureGrant } from '../../schemas/grants';
+import { situationalLabelDe } from '../../schemas/situationalBonus';
+import { displayName, matchItem, type ItemIndex, type ItemInfo } from '../items';
+import type { RulesContext } from '../rulesContext';
+import { featureIdOf, normName } from '../../utils/text';
+import { DAMAGE_TYPE_LABELS, PROPERTY_LABELS, WEAPON_RANGE_LABELS } from '../core/itemLabels';
+import { formatDamageDice } from '../../utils/dice';
+import { levelStep } from '../resources/amount';
+import { sign } from '../../utils/num';
+import type { Attack, Character, CharacterInventoryEntry } from '../../schemas/characterSchema';
+import { wornItemsIn, type WornItem } from '../core/wornItems';
 import { ownedGrantFeatures, type OwnedLinks } from './hitPoints';
 import type { FeatureRules } from './characterFeatures';
 
