@@ -10,6 +10,7 @@ the source.
 |---|---|---|
 | Everything below in one go — **the** gate before a commit | `npm run verify` | WSL |
 | Typecheck + lint | `npm run check` | WSL |
+| Layer order + directory cycles (needs `enola` on the PATH) | `npm run check:arch` | WSL |
 | Unit + integration tests (LLM-free, no API key) | `npm run test` | WSL |
 | Browser-only dev server (UI work without Tauri commands) | `npm run dev` → `:1420` | WSL |
 | Browser dev server **with the repo vault** (Tauri file commands over HTTP, `tests/support/vaultBridge.ts`) — click through and screenshot with Playwright | `npm run dev:vault` → `:1420` | WSL |
@@ -29,7 +30,8 @@ lives in `tests/fixtures/` and is used by both. Characters a test reads are the 
 those get played and drift.
 
 `npm run verify` is what verifies a change: `check` + `check:evals` (the eval track only
-typechecks, it never runs here) + `test` + `schema:examples:check`. When the check reports stale
+typechecks, it never runs here) + `check:arch` (`.claude/rules/architecture.md`) + `test` +
+`schema:examples:check`. When the check reports stale
 examples after a schema change, `npm run schema:examples` regenerates them.
 
 ## Environment: Windows runs the app, WSL edits it

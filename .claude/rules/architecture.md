@@ -22,7 +22,9 @@ session hooks in `.claude/settings.json` and the `enola` MCP server in `.mcp.jso
 
 ## Hooks and tools
 
-- **A reported regression is the user's decision**: show it, do not revert or "fix" it unasked.
+- **Layer and cycle breaches are fixed in the change that causes them** — `npm run check:arch`
+  (part of `verify`) fails on them, and the fix is the move-down/inversion above. Other Enola
+  findings (god class, dead code, hotspots, …) have no policy: report them, the user decides.
 - `pre-tool` refuses the first two file searches of a session (Grep/Glob/grep-like Bash) with a
   pointer to the enola tools; a repeated search goes through.
 - `.claude/settings.json` deliberately differs from what `enola install` writes: plain
