@@ -26,14 +26,12 @@ import { spellAccessGrantOf, type SpellAccessGrant } from '../../domain/spellcas
 import { isSpellAccessFeature } from '../../domain/declaration/casting';
 import { nextFeatSourceId } from '../../domain/declaration/featInstances';
 import type { LevelUpDoc } from '../../schemas/levelUp';
-import { loadWornAbilityEffects } from '../effectiveAbilities';
+import { inventoryAbilityEffects } from '../effectiveAbilities';
 import type { Character } from '../../schemas/characterSchema';
 import { loadRulesContext } from '$lib/libraries/loadRulesContext';
 
 export function createLevelUpRun(ctx: { character: Character }) {
   const st = $state<LevelUpRunState>(emptyRunState());
-  $effect(() => { resolvePastChoices(ctx.character).then((p) => { st.pastChoices = p; }); });
-  $effect(() => { loadWornAbilityEffects(ctx.character.inventory ?? []).then((e) => { st.abilityEffects = e; }); });
 
   const choices = createLevelUpChoices({
     get delta() { return st.delta; },
@@ -68,6 +66,21 @@ export function createLevelUpRun(ctx: { character: Character }) {
   // Ein Lauf rechnet gegen EINEN Stand der Bibliotheken; neu gelesen wird beim Start und nach
   // einer Inline-Anlage, sonst rechneten spätere Schritte gegen andere Daten als frühere.
   let rules: Promise<RulesContext> = loadRulesContext();
+  /** Derselbe Stand, aufgelöst — die Vorschau rechnet gegen ihn. */
+  let resolvedRules = $state<RulesContext | null>(null);
+  void rules.then((r) => { resolvedRules = r; });
+  function reloadRules() {
+    const next = (rules = loadRulesContext());
+    void next.then((r) => { if (rules === next) resolvedRules = r; });
+  }
+  $effect(() => {
+    const c = ctx.character;
+    const inventory = c.inventory ?? [];
+    void rules.then((r) => {
+      st.pastChoices = resolvePastChoices(c, r);
+      st.abilityEffects = inventoryAbilityEffects(inventory, r);
+    });
+  });
 
   async function ensureSpellLib() {
     if (!st.spellLib.length) st.spellLib = (await rules).spells;
@@ -75,7 +88,7 @@ export function createLevelUpRun(ctx: { character: Character }) {
   }
 
   async function refreshRules() {
-    rules = loadRulesContext();
+    reloadRules();
     st.spellLib = (await rules).spells;
   }
 
@@ -272,6 +285,7 @@ export function createLevelUpRun(ctx: { character: Character }) {
     get plannedSteps(): StepId[] { return st.delta ? plannedCheckpoints(advCtx()) : ['choose-class']; },
     ensureSpellLib,
     refreshRules,
+    get rules() { return resolvedRules; },
 
     start(classIndex: number, targetLevel: number, newClass?: { sourceKey: string; name: string }) {
       if (st.run.kind === 'running') return;
@@ -288,7 +302,7 @@ export function createLevelUpRun(ctx: { character: Character }) {
       runSegment('choose-class', async (alive) => {
         st.steps = [];
         pushStep('Progression & Aufstiegs-Delta werden berechnet…');
-        rules = loadRulesContext();
+        reloadRules();
         st.spellLib = [];
         const d = computeLevelUpDelta(ctx.character, classIndex, await rules, targetLevel, newClass);
         if (!alive()) return;

@@ -5,12 +5,13 @@
  *   npm run test -- abilityItems
  */
 import { describe, expect, it } from 'vitest';
-import { effectiveScores, loadWornAbilityEffects } from '../../src/lib/services/effectiveAbilities';
+import { effectiveScores, inventoryAbilityEffects } from '../../src/lib/services/effectiveAbilities';
 import { abilityRecordOf } from '../../src/lib/schemas/abilities';
 import type { CharacterInventoryEntry } from '../../src/lib/schemas/characterSchema';
+import { loadRulesContext } from '../../src/lib/libraries/loadRulesContext';
 
 const BASE = abilityRecordOf(() => 10);
-const effective = async (lines: CharacterInventoryEntry[]) => effectiveScores(BASE, await loadWornAbilityEffects(lines));
+const effective = async (lines: CharacterInventoryEntry[]) => effectiveScores(BASE, inventoryAbilityEffects(lines, await loadRulesContext()));
 
 const worn = (name: string, attuned = true): CharacterInventoryEntry =>
   ({ name, count: '1', weight: '', equipped: true, attuned });

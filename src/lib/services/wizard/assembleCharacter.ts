@@ -2,7 +2,7 @@
  * Setzt aus dem Wizard-Zustand einen vollständigen `Character` zusammen. Bewusst OHNE
  * Tauri/Dateizugriff: das Schreiben bleibt am Aufrufer, so bleibt das hier testbar.
  */
-import { classOf } from '../../domain/rulesContext';
+import { classOf, type RulesContext } from '../../domain/rulesContext';
 import { characterSchema, type Character } from '$lib/schemas/characterSchema';
 import { SKILL_DEFS } from '$lib/schemas/skills';
 import { mod } from '$lib/schemas/abilities';
@@ -106,8 +106,8 @@ async function applyProficiencies(c: Character, w: CharacterWizard, answerOf: An
 }
 
 /** Braucht Ledger und Talent-Links: deklarierte Zuschläge (Thaumaturg auf Religion) hängen an ihnen. */
-async function applySkillValues(c: Character, scores: AbilityScores): Promise<void> {
-  const checks = checkSources(await ownedGrantFeatures(c));
+function applySkillValues(c: Character, scores: AbilityScores, rules: RulesContext): void {
+  const checks = checkSources(ownedGrantFeatures(c, rules));
   c.skills = skillValues(c, checks, { mods: abilityRecordOf((k) => mod(scores[k])), profBonus: effectiveProficiencyBonus(c) });
 }
 
@@ -199,7 +199,7 @@ export async function buildWizardCharacter(w: CharacterWizard): Promise<Characte
   c.masteries = [...w.masteries]; // Waffenmeisterschaft: im Wizard gewählt, nichts zu rechnen
   c.optionPicks = w.optionPicks.map((p) => ({ ...p }));
   await applyFeatLinks(c, w);
-  await applySkillValues(c, scores);
+  applySkillValues(c, scores, rules);
   applyFeatureText(c, w, answerOf);
   await applyEquipment(c, w);
 

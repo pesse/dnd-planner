@@ -12,14 +12,16 @@
   import { resolveCharacterFeatures, type ResolvedFeatureGroup } from '../../services/characterFeatures';
   import { diffMark, type DiffDir } from '../../utils/diffHighlight';
   import type { Character } from '../../schemas/characterSchema';
+  import type { RulesContext } from '../../domain/rulesContext';
   import './form.css';
 
-  let { character, classFeatures = $bindable(), speciesTraits = $bindable(), saved, dirOf }: {
+  let { character, classFeatures = $bindable(), speciesTraits = $bindable(), saved, dirOf, rules }: {
     character: Character;
     classFeatures: string;
     speciesTraits: string;
     saved?: Character | null;
     dirOf: (old: unknown, now: unknown) => DiffDir;
+    rules: RulesContext | null;
   } = $props();
 
   type SummaryField = keyof typeof SHEET_FIELDS;
@@ -44,13 +46,13 @@
   }
 
   async function summarize(field: SummaryField) {
-    if (busy) return;
+    if (busy || !rules) return;
     busy = field;
     error = '';
     try {
       // Einmal auflösen statt stehender Derived — hier braucht es die Merkmale nur im
       // Augenblick des Klicks.
-      const resolved = await resolveCharacterFeatures($state.snapshot(character) as Character);
+      const resolved = resolveCharacterFeatures($state.snapshot(character) as Character, rules);
       const features = [
         ...featuresOf(resolved.classGroups, 'class'),
         ...featuresOf(resolved.speciesGroups, 'species'),

@@ -22,6 +22,7 @@ import {
 } from '../../src/lib/domain/spellcasting/access';
 import { spellSaveDC } from '../../src/lib/domain/spellcasting/state';
 import { CHOSEN_LIST, loadMagicInitiate, MAGIC_INITIATE_KEY } from '../fixtures/fighter-l4-magic-initiate';
+import { loadRulesContext } from '../../src/lib/libraries/loadRulesContext';
 
 /** Attributs-Modifikatoren wie am Charakter (`intMod` …): CHA +3 ist der Prüfwert. */
 const MODS = { str: 1, dex: 2, con: 1, int: 0, wis: -1, cha: 3 } as const;
@@ -130,11 +131,11 @@ describe('Zauberwerte eines deklarierten Zauber-Zugangs', () => {
       ],
     });
 
-    const rows = await resolveSpellAccess({
+    const rows = resolveSpellAccess({
       features: c.features,
       proficiencyBonus: c.proficiencyBonus,
       mods: c.mods,
-    });
+    }, await loadRulesContext());
 
     expect(rows).toHaveLength(1);
     expect(rows[0].featureKey).toBe(MAGIC_INITIATE_KEY);
@@ -147,11 +148,11 @@ describe('Zauberwerte eines deklarierten Zauber-Zugangs', () => {
 
   it('liefert nichts für einen Charakter ohne Talent mit Zauber-Zugang', async () => {
     const c = characterSchema.parse({ name: 'Ohne Magie' });
-    const rows = await resolveSpellAccess({
+    const rows = resolveSpellAccess({
       features: c.features,
       proficiencyBonus: c.proficiencyBonus,
       mods: { str: 0, dex: 0, con: 0, int: 0, wis: 0, cha: 0 },
-    });
+    }, await loadRulesContext());
     expect(rows).toEqual([]);
   });
 });

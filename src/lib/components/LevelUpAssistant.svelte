@@ -109,8 +109,8 @@
   const previewCharacter = $derived(
     previewDelta ? characterWithChanges(baseline, ui.shownChanges, applyContext, previewDelta) : baseline,
   );
-  const shownBaseline = createShownCharacter(() => baseline);
-  const shownPreview = createShownCharacter(() => previewCharacter);
+  const shownBaseline = createShownCharacter(() => baseline, () => run.rules);
+  const shownPreview = createShownCharacter(() => previewCharacter, () => run.rules);
 </script>
 
 {#snippet progression()}

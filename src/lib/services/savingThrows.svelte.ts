@@ -1,7 +1,7 @@
-/** Rettungswürfe und Auren zum aktuellen Stand; bis Bibliothek und Merkmale geladen sind, ohne deklarierte Zuschläge. */
+/** Rettungswürfe und Auren zum aktuellen Stand; bis Regelstand und Merkmale geladen sind, ohne deklarierte Zuschläge. */
 import { abilityRecordOf, type AbilityKey } from '../schemas/abilities';
 import type { Character } from '../schemas/characterSchema';
-import type { ItemIndex } from '../domain/items';
+import type { RulesContext } from '../domain/rulesContext';
 import { mod } from '../schemas/abilities';
 import { characterAuras, type CharacterAura } from './auras';
 import { effectiveProficiencyBonus } from '../domain/core/classProgression';
@@ -14,7 +14,7 @@ type SaveInput = Pick<Character, 'saveProfs' | 'proficiencyBonus' | 'combatAdjus
 
 export function createSavingThrows(
   input: () => SaveInput | null,
-  items: () => { readonly itemIndex: ItemIndex; readonly itemsLoaded: boolean },
+  rules: () => Pick<RulesContext, 'items'> | null,
   abilities: () => Record<AbilityKey, AbilityResolution>,
   /** `createOwnedGrantFeatures`; null, solange sie laden. */
   features: () => readonly OwnedGrantFeature[] | null,
@@ -28,17 +28,16 @@ export function createSavingThrows(
     if (!c) return { saves: null, auras: [], deathSaveAdvantage: [] };
     const resolved = abilities();
     const mods = abilityRecordOf((k) => mod(resolved[k].score));
-    const lib = items();
+    const ctx = rules();
     const owned = features();
     const auras = owned ? characterAuras(owned, { mods, profBonus: effectiveProficiencyBonus(c) }) : [];
-    const ready = lib.itemsLoaded && !!owned;
-    const sources = ready ? savingThrowSources(wornItemsIn(lib.itemIndex, c.inventory ?? []), owned, auras) : [];
+    const sources = ctx && owned ? savingThrowSources(wornItemsIn(ctx.items, c.inventory ?? []), owned, auras) : [];
     const saves = savingThrowDerivations({
       mods,
       profBonus: effectiveProficiencyBonus(c),
       saveProfs: c.saveProfs,
       sources,
-      idle: ready ? idleItemsIn(lib.itemIndex, c.inventory ?? []) : [],
+      idle: ctx && owned ? idleItemsIn(ctx.items, c.inventory ?? []) : [],
     });
     return { saves, auras, deathSaveAdvantage: deathSaveAdvantage(sources) };
   });

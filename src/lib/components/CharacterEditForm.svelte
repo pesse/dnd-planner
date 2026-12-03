@@ -9,11 +9,12 @@ import { mod } from '../schemas/abilities';
     type LegacyFix, type LegacyFixKind, type LegacyLinkTarget, type LegacyLinkLibraries,
   } from '../services/characterLegacyLinks';
   import { collectGrants, type CollectedGrants } from '../domain/core/proficiencyGrants';
-  import { loadRulesContext } from '../libraries/loadRulesContext';
+  import type { RulesContext } from '../domain/rulesContext';
+  import { buildSpellIndex } from '../domain/spells';
   import { masteryOffer, type MasteryOffer } from '../services/weaponMastery';
   import { attunementLimit } from '../domain/core/wornItems';
   import { optionPoolOffers, type OptionPoolOffer } from '../domain/declaration/optionPool';
-  import { matchItem } from '../domain/items';
+  import { buildItemIndex, matchItem } from '../domain/items';
   import { abilityMods, attackContext, computeSkills } from '../services/characterFormFields';
   import { createHpBasis } from '../services/hitPointBasis.svelte';
   import { hpDerivation } from '../services/hitPointDerivation';
@@ -66,13 +67,16 @@ import { mod } from '../schemas/abilities';
   // `character.features` spiegelt das Formular NICHT zurück: das Ledger gehört der
   // Merkmals-Seitenleiste. Genau ein Schreiber — sonst überschriebe der nächste
   // Tastendruck hier jede Leisten-Änderung.
-  let { character = $bindable(), section = $bindable('general'), dirPath, libs, saved, pendingUpgrade, upgradeAccepted = false, onAcceptUpgrade }: {
+  let { character = $bindable(), section = $bindable('general'), dirPath, libs, rules, onrulesreload, saved, pendingUpgrade, upgradeAccepted = false, onAcceptUpgrade }: {
     character: Character;
     /** Vom Bogen gehalten: übersteht den Remount bei `editor.apply`. */
     section?: EditSectionId;
     dirPath: string;
     /** Vom Bogen gehalten, nicht hier erzeugt: das Formular wird bei jedem Draft-Swap neu montiert. */
     libs: FormLibraries;
+    /** Der Regelstand des Bogens, gegen den jede Ableitung hier rechnet; null, solange er lädt. */
+    rules: RulesContext | null;
+    onrulesreload?: () => Promise<void>;
     saved?: Character | null;
     /** Schema-Rückstand der DATEI, nicht des Drafts. */
     pendingUpgrade?: PendingCharacterUpgrade | null;
@@ -85,21 +89,23 @@ import { mod } from '../schemas/abilities';
   const form = mirror.fields;
   const figureUrl = characterAssetUrl(() => dirPath, () => form.figureFile);
 
-  const abilities = createCharacterAbilities(() => form, () => libs);
-  const owned = createOwnedGrantFeatures(() => ({ species: form.species, classes: form.classes, features: character.features, backgroundRef: form.backgroundRef, optionPicks: form.optionPicks }));
+  const itemIndex = $derived(rules?.items ?? buildItemIndex({}));
+  const spellIndex = $derived(buildSpellIndex(rules?.spells ?? []));
+  const abilities = createCharacterAbilities(() => form, () => rules);
+  const owned = createOwnedGrantFeatures(() => ({ species: form.species, classes: form.classes, features: character.features, backgroundRef: form.backgroundRef, optionPicks: form.optionPicks }), () => rules);
   const toolTags = $derived(toolSuggestions(libs.itemsByDir.tools ?? []));
   // Der Zauberblock UND der Umzug der Altform lesen dieselbe Auflösung.
-  const casting = createFormCasting(() => castingInput(form, character.features ?? [], character.spells, abilities.effects));
-  const spellRiders = $derived(casting.current ? spellRiderSources(casting.current.state, libs.spellIndex, form.attackRiderSpells) : []);
-  const derivedDefenses = $derived(characterDefenses(owned.current ?? [], effectiveProficiencyBonus(form), wornItemsIn(libs.itemIndex, form.inventory)));
-  const attackNotes = $derived(attackFootnoteLines(wornItemsIn(libs.itemIndex, form.inventory), owned.current ?? [], spellRiders));
-  const riderChoices = $derived(casting.current ? spellRiderOptions(casting.current.state, libs.spellIndex) : []);
-  const spellAttackChoices = $derived(casting.current ? spellAttackOptions(casting.current.state, libs.spellIndex) : []);
+  const casting = createFormCasting(() => castingInput(form, character.features ?? [], character.spells, abilities.effects), () => rules);
+  const spellRiders = $derived(casting.current ? spellRiderSources(casting.current.state, spellIndex, form.attackRiderSpells) : []);
+  const derivedDefenses = $derived(characterDefenses(owned.current ?? [], effectiveProficiencyBonus(form), wornItemsIn(itemIndex, form.inventory)));
+  const attackNotes = $derived(attackFootnoteLines(wornItemsIn(itemIndex, form.inventory), owned.current ?? [], spellRiders));
+  const riderChoices = $derived(casting.current ? spellRiderOptions(casting.current.state, spellIndex) : []);
+  const spellAttackChoices = $derived(casting.current ? spellAttackOptions(casting.current.state, spellIndex) : []);
   // Scheitert das Laden der Merkmale, rechnen die Angriffe ohne sie, statt den Draft nie zu füllen.
-  const declared = $derived(libs.itemsLoaded && (owned.current || owned.failed)
-    ? declaredAttackEffects(libs.itemIndex, form.inventory, owned.current ?? [], spellRiders)
+  const declared = $derived(rules && (owned.current || owned.failed)
+    ? declaredAttackEffects(itemIndex, form.inventory, owned.current ?? [], spellRiders)
     : null);
-  const spellOf = $derived(spellAttackSourceOf(libs.spellIndex));
+  const spellOf = $derived(spellAttackSourceOf(spellIndex));
   const mods = $derived(abilityMods(form, abilities.effects));
   const checks = $derived(checkSources(owned.current ?? []));
   const skills = $derived(computeSkills(form, abilities.effects, checks));
@@ -109,7 +115,7 @@ import { mod } from '../schemas/abilities';
   const weaponCtx = $derived({
     ...attackContext(form, abilities.effects, declared ?? undefined, spellOf),
     proficiencies: form.proficiencies,
-    weaponByName: (n: string) => matchItem(libs.itemIndex, { name: n }),
+    weaponByName: (n: string) => matchItem(itemIndex, { name: n }),
   });
 
   const dirOf = (o: unknown, n: unknown): DiffDir => (saved ? classifyChange(o, n) : 'none');
@@ -121,7 +127,6 @@ import { mod } from '../schemas/abilities';
 
   // Im Editor NUR Herkunfts-ANZEIGE (◆) — das aktive „Übernehmen" gehört in
   // Erstellung und Level-Up.
-  let grants = $state<CollectedGrants | null>(null);
 
   // Nur die LINKS sind Abhängigkeit — nicht die Häkchen, sonst lüde es bei jedem Klick neu.
   // Die Talent-Links kommen aus dem Draft, damit die ◆-Marker nachziehen, sobald die
@@ -133,15 +138,7 @@ import { mod } from '../schemas/abilities';
     features: character.features.filter((e) => !e.choice.trim()).map((f) => ({ sourceKey: f.sourceKey, name: f.name })),
   }));
 
-  $effect(() => {
-    const input = grantLinks;
-    let cancelled = false;
-    void loadRulesContext()
-      .then((ctx) => collectGrants(input, ctx))
-      .then((g) => { if (!cancelled) grants = g; })
-      .catch(() => { if (!cancelled) grants = null; });
-    return () => { cancelled = true; };
-  });
+  const grants = $derived.by<CollectedGrants | null>(() => (rules ? collectGrants(grantLinks, rules) : null));
 
   const grantMarks = $derived.by(() => {
     const marks = new Map<string, string[]>();
@@ -184,27 +181,18 @@ import { mod } from '../schemas/abilities';
     return () => { cancelled = true; };
   });
 
-  let pools = $state<OptionPoolOffer[]>([]);
-
   const poolInput = $derived.by(() => ({
     classes: form.classes.map((c) => ({
       sourceKey: c.sourceKey, subclassKey: c.subclassKey, name: c.name, level: c.level,
     })),
   }));
 
-  $effect(() => {
-    const input = poolInput;
-    let cancelled = false;
-    void loadRulesContext()
-      .then((rules) => optionPoolOffers(input, rules))
-      .then((o) => { if (!cancelled) pools = o; })
-      .catch(() => { if (!cancelled) pools = []; });
-    return () => { cancelled = true; };
-  });
+  const pools = $derived<OptionPoolOffer[]>(rules ? optionPoolOffers(poolInput, rules) : []);
 
   const hpBasis = createHpBasis(
     () => ({ species: form.species, classes: form.classes, features: character.features, backgroundRef: form.backgroundRef }),
     () => abilities.resolved.con,
+    () => rules,
   );
   const hpInput = $derived({ hpMax: form.hpMax, hpDiceTotal: form.hpDiceTotal ?? undefined, combatAdjustments: form.combatAdjustments });
   const hpTipHtml = $derived(
@@ -213,7 +201,7 @@ import { mod } from '../schemas/abilities';
 
   const acTip = createArmorClassTip(
     () => ({ ac: form.ac, inventory: form.inventory, combatAdjustments: form.combatAdjustments }),
-    () => libs,
+    () => rules,
     () => abilities.resolved,
     () => owned.current,
   );
@@ -226,12 +214,12 @@ import { mod } from '../schemas/abilities';
   }));
   const tips = $derived(combatTips(form, fallbacks));
   // Erst mit allen Bibliotheken: ein halb gerechneter Wert böte die falsche Abweichung an.
-  const overrides = $derived(libs.itemsLoaded && owned.current && hpBasis.current
+  const overrides = $derived(rules && owned.current && hpBasis.current
     ? combatOverrides({
       stored: storedCombatValues(form),
       fb: fallbacks,
       hpDiceTotal: form.hpDiceTotal ?? undefined,
-      acHints: armorClassHints(libs.itemIndex, form.inventory),
+      acHints: armorClassHints(itemIndex, form.inventory),
     })
     : []);
 
@@ -259,7 +247,7 @@ import { mod } from '../schemas/abilities';
   });
   const legacyLibraries = $derived<LegacyLinkLibraries>({
     classes: libs.classes, species: libs.species, backgrounds: libs.backgrounds,
-    items: libs.itemIndex, casting: casting.current, spells: libs.spellIndex, pools,
+    items: itemIndex, casting: casting.current, spells: spellIndex, pools,
     hpBasis: hpBasis.current,
   });
   const legacyFixes = $derived(collectLegacyFixes(legacyTarget, legacyLibraries));
@@ -406,12 +394,12 @@ import { mod } from '../schemas/abilities';
         {character}
         bind:classFeatures={form.classFeatures}
         bind:speciesTraits={form.personal.rassenmerkmale}
-        {saved} {dirOf}
+        {saved} {dirOf} {rules}
       />
     </section>
 
     <section>
-      <PinnedFeatureList {character} />
+      <PinnedFeatureList {character} {rules} />
     </section>
 
   {:else if section === 'spells'}
@@ -425,7 +413,7 @@ import { mod } from '../schemas/abilities';
         {saved}
         fixLabel={fixOf('spells')?.label}
         onfix={() => applyFix(fixOf('spells'))}
-        onlibraryreload={() => libs.reloadSpells()}
+        onlibraryreload={async () => { await Promise.all([libs.reloadSpells(), onrulesreload?.()]); }}
         attacks={form.attacks}
         attackCtx={weaponCtx}
         spellAttacks={spellAttackChoices}

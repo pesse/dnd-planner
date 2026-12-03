@@ -8,12 +8,13 @@ import { checkSources, skillCheckEffects } from '../../src/lib/services/abilityC
 import { ownedGrantFeatures } from '../../src/lib/services/hitPoints';
 import { characterSchema } from '../../src/lib/schemas/characterSchema';
 import { SKILL_DEFS } from '../../src/lib/schemas/skills';
+import { loadRulesContext } from '../../src/lib/libraries/loadRulesContext';
 
 const mods = { str: 3, dex: 1, con: 2, int: 0, wis: 3, cha: -1 };
 
 async function effectsOf(c: Record<string, unknown>, en: string) {
   const character = characterSchema.parse({ name: 'Prüfling', ...c });
-  const sources = checkSources(await ownedGrantFeatures(character));
+  const sources = checkSources(ownedGrantFeatures(character, await loadRulesContext()));
   return skillCheckEffects(SKILL_DEFS.find((d) => d.en === en)!, sources, { mods, profBonus: 2 });
 }
 

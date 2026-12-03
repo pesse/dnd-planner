@@ -1,7 +1,6 @@
 /** Was der entstehende Charakter mitbringt, als Gruppen der Wizard-Seitenleiste — dieselben Auflöser wie der Bogen. */
 import type { Character } from '$lib/schemas/characterSchema';
 import type { Fact, FactGroup } from '$lib/services/factList';
-import { getSpellLibrary } from '$lib/libraries/spellLibrary';
 import { spellInfoByKey } from '$lib/domain/spells';
 import { resolveCharacterFeatures, type ResolvedFeatureGroup } from '../characterFeatures';
 import { featInstances } from '../../domain/declaration/featInstances';
@@ -9,7 +8,7 @@ import { ownedGrantFeatures } from '../hitPoints';
 import { characterMovement } from '../movement';
 import { characterDefenses } from '../defenses';
 import { effectiveProficiencyBonus } from '../../domain/core/classProgression';
-import { loadRulesContext } from '$lib/libraries/loadRulesContext';
+import type { RulesContext } from '../../domain/rulesContext';
 
 const text = (t: string): Fact => ({ kind: 'text', text: t });
 const group = (heading: string, facts: Fact[]): FactGroup[] => (facts.length ? [{ heading, facts }] : []);
@@ -26,8 +25,7 @@ function origin(c: Character): Fact[] {
   ];
 }
 
-async function feats(c: Character): Promise<Fact[]> {
-  const rules = await loadRulesContext();
+function feats(c: Character, rules: RulesContext): Fact[] {
   const instances = featInstances(c.features, c.backgroundRef, rules);
   const bg = rules.backgrounds.get(c.backgroundRef.sourceKey ?? '');
   return instances.map((i) => ({
@@ -43,13 +41,13 @@ const featureGroups = (groups: ResolvedFeatureGroup[]): FactGroup[] =>
     .filter((f) => f.name.trim())
     .map((f) => ({ kind: 'feature', name: f.name, text: f.desc, choice: f.choice }))));
 
-async function spells(c: Character): Promise<Fact[]> {
+function spells(c: Character, rules: Pick<RulesContext, 'spells'>): Fact[] {
   const keys = [
     ...Object.values(c.spellcasting.sources).flatMap((s) => Object.values(s.picks).flat()),
     ...(c.spellcasting.manual?.extra ?? []),
   ];
   if (!keys.length) return [];
-  const lib = await getSpellLibrary();
+  const lib = rules.spells;
   return [...new Set(keys)]
     .map((key) => ({ key, info: spellInfoByKey(lib, key) }))
     .sort((a, b) => (a.info?.level ?? 0) - (b.info?.level ?? 0))
@@ -61,10 +59,11 @@ async function spells(c: Character): Promise<Fact[]> {
     }));
 }
 
-export async function previewFacts(c: Character): Promise<FactGroup[]> {
-  const [featFacts, resolved, spellFacts, owned] = await Promise.all([
-    feats(c), resolveCharacterFeatures(c), spells(c), ownedGrantFeatures(c),
-  ]);
+export function previewFacts(c: Character, rules: RulesContext): FactGroup[] {
+  const featFacts = feats(c, rules);
+  const resolved = resolveCharacterFeatures(c, rules);
+  const spellFacts = spells(c, rules);
+  const owned = ownedGrantFeatures(c, rules);
   const movement = characterMovement(owned, null)
     .filter((l) => l.valueDe !== '+0 m')
     .map((l) => text(`${l.labelDe} ${l.valueDe}${l.whenDe ? ` – ${l.whenDe}` : ''} (${l.sourcesDe.join(', ')})`));

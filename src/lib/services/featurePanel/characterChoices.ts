@@ -12,7 +12,7 @@ import type { SpellInfo } from '$lib/domain/spells';
 import { choiceLabelsDe, type AnalysisChoice } from '../../domain/core/analysisTypes';
 import type { CoverageBadge } from '../declarationCoverage';
 import type { DeclaredFeature } from '../../domain/declaredFeature';
-import { declaredClassFeatures, declaredFeatFeatures, declaredSpeciesFeatures, type DeclaredSlotSource } from '../characterFeatures';
+import { declaredClassFeatures, declaredFeatFeatures, declaredSpeciesFeatures, type DeclaredSlotSource, type FeatureRules } from '../characterFeatures';
 import { chosenOptionOf, declaredChoiceRefs, optionActivatesQuota, optionChoiceId, optionListChoice, optionListRider } from '../../domain/declaration/optionList';
 import { splitChoiceAnswer, type DeclaredChoiceRef } from '../../domain/core/declaredChoiceSource';
 import { spellAccessFacts, spellAccessGrantOf, spellAccessOptions, spellAccessPartChoice, spellAccessPartId, spellAccessParts, type SpellAccessFact, type SpellAccessGrant, type SpellAccessPart } from '../../domain/spellcasting/access';
@@ -148,22 +148,20 @@ export interface CharacterChoice {
 const keyOf = (slot: ChoiceSlot): string => slot.feature.key?.trim() ?? '';
 
 /**
- * Async und getrennt von `buildCharacterChoices`: läge beides in einem Effekt, löste jede
+ * Getrennt von `buildCharacterChoices`: läge beides in einem Effekt, löste jede
  * Antwort eine neue Bibliotheksauflösung aus. `declaredChoiceRefs` lässt nur die Arten
  * durch, deren Antwort im Merkmals-Ledger landet (Waffenmeisterschaft hat eigenen Picker).
  */
-export async function collectChoiceSlots(c: {
+export function collectChoiceSlots(c: {
   classes?: CharacterClass[];
   species?: CharacterSpecies;
   backgroundRef?: CharacterBackground;
   features?: CharacterFeatureEntry[];
-}): Promise<ChoiceCollection> {
+}, ctx: FeatureRules): ChoiceCollection {
   const charLevel = totalLevel(c.classes ?? []) || 1;
-  const [cls, species, feats] = await Promise.all([
-    declaredClassFeatures(c.classes ?? []),
-    declaredSpeciesFeatures(c.species, charLevel),
-    declaredFeatFeatures(c.features, c.backgroundRef, charLevel),
-  ]);
+  const cls = declaredClassFeatures(c.classes ?? [], ctx);
+  const species = declaredSpeciesFeatures(c.species, charLevel, ctx);
+  const feats = declaredFeatFeatures(c.features, c.backgroundRef, charLevel, ctx);
   const speciesGroup = c.species?.name?.trim() || 'Volk';
   const sources: DeclaredSlotSource[] = [
     ...cls,

@@ -7,10 +7,11 @@ import { describe, expect, it } from 'vitest';
 import { characterDefenses } from '../../src/lib/services/defenses';
 import { ownedGrantFeatures } from '../../src/lib/services/hitPoints';
 import { characterSchema } from '../../src/lib/schemas/characterSchema';
+import { loadRulesContext } from '../../src/lib/libraries/loadRulesContext';
 
 async function defensesOf(c: Record<string, unknown>) {
   const character = characterSchema.parse({ name: 'Prüfling', ...c });
-  return characterDefenses(await ownedGrantFeatures(character), 2)
+  return characterDefenses(ownedGrantFeatures(character, await loadRulesContext()), 2)
     .map((d) => [d.labelDe, d.textDe, d.effect.conditionDe ?? '']);
 }
 

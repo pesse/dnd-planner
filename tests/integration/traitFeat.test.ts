@@ -116,7 +116,7 @@ describe('Talentwahl aus einem Speziesmerkmal', () => {
       backgroundRef: { sourceKey: 'phb-2024_noble', name: 'Adliger' },
       features: featLinks({ ...draft, fightingStyles: [], traitFeats: { [VERSATILE]: [SKILLED] } } as typeof draft),
     });
-    const talents = (await previewFacts(c)).find((g) => g.heading === 'Talente')?.facts ?? [];
+    const talents = previewFacts(c, await loadRulesContext()).find((g) => g.heading === 'Talente')?.facts ?? [];
     expect(talents.map((f) => ('prefix' in f ? f.prefix : ''))).toEqual(['Herkunftstalent: ', '']);
   });
 });

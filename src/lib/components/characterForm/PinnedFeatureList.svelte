@@ -7,11 +7,12 @@
   import type { Character } from '../../schemas/characterSchema';
   import { resolveCharacterFeatures, type ResolvedCharacterFeatures } from '../../services/characterFeatures';
   import { createFeaturePins, pinnedFeatures } from '../../services/featurePins';
+  import type { RulesContext } from '../../domain/rulesContext';
   import Markdown from '../ui/Markdown.svelte';
   import PinToggle from '../featurePanel/PinToggle.svelte';
   import './form.css';
 
-  let { character }: { character: Character } = $props();
+  let { character, rules }: { character: Character; rules: RulesContext | null } = $props();
 
   const pins = createFeaturePins(() => character);
 
@@ -21,13 +22,11 @@
     (character.features ?? []).map((e) => [e.sourceKey, e.name, e.gainedAt]),
   ]));
 
-  let resolved = $state<ResolvedCharacterFeatures | null>(null);
-  $effect(() => {
+  const resolved = $derived.by<ResolvedCharacterFeatures | null>(() => {
     void linkKey;
+    if (!rules) return null;
     const c = untrack(() => $state.snapshot(character)) as Character;
-    let cancelled = false;
-    void resolveCharacterFeatures(c).then((r) => { if (!cancelled) resolved = r; });
-    return () => { cancelled = true; };
+    return resolveCharacterFeatures(c, rules);
   });
 
   const entries = $derived(resolved ? pinnedFeatures(resolved, character.pinnedFeatures) : []);

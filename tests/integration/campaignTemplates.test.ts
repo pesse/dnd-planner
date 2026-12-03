@@ -13,7 +13,8 @@ import { openQuotas } from '../support/openQuotas';
 import { loadSpellcasting } from '$lib/services/loadSpellcasting';
 import { buildCharacterChoices, choiceIdOf, collectChoiceSlots } from '$lib/services/featurePanel/characterChoices';
 import { formatClassLevel } from '$lib/schemas/classLevelText';
-import { hpBasisOf, hpMaxTotal, loadHpLibraryParts } from '$lib/services/hitPoints';
+import { hpBasisOf, hpMaxTotal, hpLibraryParts } from '$lib/services/hitPoints';
+import { loadRulesContext } from '../../src/lib/libraries/loadRulesContext';
 
 const VAULT = 'vault';
 const TEMPLATES = join(VAULT, 'templates/campaigns');
@@ -136,7 +137,7 @@ describe.each(characterFiles)('Charakter-Vorlage %s', (_label, id, file) => {
   it('hat die TP des offiziellen Bogens', async () => {
     const official = OFFICIAL_HP[id]?.[level - 1];
     if (official === undefined) return;
-    const basis = hpBasisOf(c.classes, c.mods.con, await loadHpLibraryParts(c));
+    const basis = hpBasisOf(c.classes, c.mods.con, hpLibraryParts(c, await loadRulesContext()));
     expect(hpMaxTotal(c, basis)).toBe(official);
   });
 
@@ -148,7 +149,7 @@ describe.each(characterFiles)('Charakter-Vorlage %s', (_label, id, file) => {
   });
 
   it('hat alle Merkmalswahlen getroffen', async () => {
-    const { slots } = await collectChoiceSlots(c);
+    const { slots } = collectChoiceSlots(c, await loadRulesContext());
     const open = buildCharacterChoices(slots, { proficient: [], ledger: c.features }).filter((ch) => ch.open);
     expect(open.map((ch) => choiceIdOf(ch.slot))).toEqual([]);
   });

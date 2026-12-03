@@ -5,20 +5,19 @@
  */
 import { armorClassForms, armorClassSituational, armorClassSources } from '$lib/services/armorClass';
 import type { Character } from '$lib/schemas/characterSchema';
-import { resolveCharacterFeatures, type ResolvedCharacterFeatures } from '$lib/services/characterFeatures';
-import { type LoadedSpellcasting } from '$lib/domain/spellcasting/project';
-import { loadSpellcasting } from '$lib/services/loadSpellcasting';
+import { resolveCharacterFeatures } from '$lib/services/characterFeatures';
+import { spellcastingOf, type LoadedSpellcasting } from '$lib/domain/spellcasting/project';
 import { groupedSpellcasting } from '$lib/domain/spellcasting/grouped';
 import { masteryOffer, type MasteryOffer } from '$lib/services/weaponMastery';
-import { optionPoolOffers, type OptionPoolOffer } from '$lib/domain/declaration/optionPool';
+import { optionPoolOffers } from '$lib/domain/declaration/optionPool';
 import { effectiveProficiencyBonus } from '$lib/domain/core/classProgression';
-import { loadClassValues, type ClassValues } from '$lib/services/classValues';
+import { characterClassValues } from '$lib/services/classValues';
 import { resolveResources } from '$lib/domain/resources/resolve';
 import { computeAttackBonus, computeAttackDamage } from '$lib/services/attackCalc';
 import {
   attackCountOf,
   attackFootnoteLines,
-  loadDeclaredAttackEffects,
+  characterAttackEffects,
   ownWeaponNotes,
   type DeclaredAttackEffects,
 } from '$lib/services/attackEffects';
@@ -32,24 +31,24 @@ import { characterMovement } from '$lib/services/movement';
 import { declaredSpeed } from '$lib/domain/core/characterProperties';
 import {
   deathSaveAdvantage,
-  loadSavingThrowInputs,
+  savingThrowInputs,
   savingThrowDerivations,
   savingThrowNotes,
   savingThrowSources,
 } from '$lib/services/savingThrows';
-import { effectiveScores, loadWornAbilityEffects, type WornAbilityEffect } from '$lib/services/effectiveAbilities';
+import { effectiveScores, inventoryAbilityEffects } from '$lib/services/effectiveAbilities';
 import { combatFallbacksFrom, withCombatFallbacks } from '$lib/services/combatFallbacks';
-import { loadHpLibraryParts } from '$lib/services/hitPoints';
-import { cardItemInfos, type CardItem } from './pages/itemCards';
+import { hpLibraryParts } from '$lib/services/hitPoints';
+import { cardItemInfos } from './pages/itemCards';
 import { loadPrintFigure } from './pages/figure';
 import type { PrintImage, CharacterPrintData } from './pages/types';
 import { formatDamageDice } from '$lib/utils/dice';
-import { getSpellLibrary } from '$lib/libraries/spellLibrary';
 import { buildSpellIndex } from '$lib/domain/spells';
 import { spellAttackSourceOf, spellRiderSources } from '$lib/services/spellAttacks';
 import type { SpellAttackContext } from '$lib/services/attackContext';
 import { totalLevel } from '$lib/schemas/classLevelText';
 import { type PrintAttack } from './pages/types';
+import type { RulesContext } from '$lib/domain/rulesContext';
 import { loadRulesContext } from '$lib/libraries/loadRulesContext';
 
 export interface PrintDataInput {
@@ -63,14 +62,20 @@ export interface PrintDataInput {
   masteryOf?: (attackName: string) => string | undefined;
   /** Schon geladen (CharacterSheet hält es); sonst wird nachgeladen. */
   loaded?: LoadedSpellcasting | null;
+  /** Der Regelstand des Bogens, damit Druck und Bildschirm dieselben Werte zeigen; sonst wird geladen. */
+  rules?: RulesContext | null;
 }
-
-const EMPTY_FEATURES: ResolvedCharacterFeatures = {
-  speciesGroups: [], classGroups: [], backgroundGroups: [], featEntries: [], orphanChoices: [],
-};
 
 /** Ein Fehlschlag darf den Bogen nicht verhindern — er druckt dann weniger. */
 const safe = <T>(p: Promise<T>, fallback: T): Promise<T> => p.catch(() => fallback);
+
+function tryOr<T>(f: () => T, fallback: T): T {
+  try {
+    return f();
+  } catch {
+    return fallback;
+  }
+}
 
 function printAttacks(
   c: Character,
@@ -100,26 +105,23 @@ function printAttacks(
 
 export async function loadCharacterPrintData(input: PrintDataInput): Promise<CharacterPrintData> {
   const c = input.character;
-  const loadedP = input.loaded ? Promise.resolve(input.loaded) : safe(loadSpellcasting(c), null);
-  const spellIndexP = safe(getSpellLibrary().then(buildSpellIndex), null);
-  // Zusatzwürfel aus Zaubern hängen am Zauberwirken — erst danach stehen die Angriffseffekte.
-  const riders = Promise.all([loadedP, spellIndexP])
-    .then(([l, idx]) => (l && idx ? spellRiderSources(l.state, idx, c.attackRiderSpells ?? []) : []));
-  const [features, loaded, spellIndex, spellRiders, mastery, pools, values, cardItems, abilityEffects, declared, figure, saveInputs, hpParts] = await Promise.all([
-    safe(resolveCharacterFeatures(c), EMPTY_FEATURES),
-    loadedP,
-    spellIndexP,
-    riders,
+  const rules = input.rules ?? (await loadRulesContext());
+  const [mastery, figure] = await Promise.all([
     safe(masteryOffer(c), { allowance: 0, className: '', meleeOnly: false, weapons: [] } as MasteryOffer),
-    safe(loadRulesContext().then((rules) => optionPoolOffers(c, rules)), [] as OptionPoolOffer[]),
-    safe(loadClassValues(c), [] as ClassValues[]),
-    safe(cardItemInfos(c), [] as CardItem[]),
-    safe(loadWornAbilityEffects(c.inventory ?? []), [] as WornAbilityEffect[]),
-    safe(riders.then((r) => loadDeclaredAttackEffects(c, r)), undefined),
-    safe(loadPrintFigure(c, input.figureUrl), null),
-    safe(loadSavingThrowInputs(c), { worn: [], idle: [], features: [] }),
-    safe(loadHpLibraryParts(c), null),
+    safe(loadPrintFigure(c, rules.items, input.figureUrl), null),
   ]);
+  const loaded = input.loaded ?? tryOr(() => spellcastingOf(c, rules), null);
+  const spellIndex = buildSpellIndex(rules.spells);
+  // Zusatzwürfel aus Zaubern hängen am Zauberwirken — erst danach stehen die Angriffseffekte.
+  const spellRiders = loaded ? spellRiderSources(loaded.state, spellIndex, c.attackRiderSpells ?? []) : [];
+  const features = resolveCharacterFeatures(c, rules);
+  const pools = optionPoolOffers(c, rules);
+  const values = characterClassValues(c, rules);
+  const cardItems = cardItemInfos(c, rules.items);
+  const abilityEffects = inventoryAbilityEffects(c.inventory ?? [], rules);
+  const declared = characterAttackEffects(c, rules, spellRiders);
+  const saveInputs = savingThrowInputs(c, rules);
+  const hpParts = hpLibraryParts(c, rules);
 
   // Die Vorräte kommen aus demselben Lauf wie die Zauber: ein zweites `resolveResources` liefe
   // ein zweites Mal durch Klassen, Talente und Gegenstandsbibliothek.
@@ -155,9 +157,8 @@ export async function loadCharacterPrintData(input: PrintDataInput): Promise<Cha
     portraitUrl: input.portraitUrl ?? '',
     companionImageUrl: input.companionImageUrl ?? '',
     freetext: input.freetext ?? '',
-    attacks: printAttacks(shown, mods, declared, spellIndex
-      ? { spellOf: spellAttackSourceOf(spellIndex), characterLevel: totalLevel(c.classes ?? []) || 1 }
-      : undefined, input.masteryOf),
+    attacks: printAttacks(shown, mods, declared,
+      { spellOf: spellAttackSourceOf(spellIndex), characterLevel: totalLevel(c.classes ?? []) || 1 }, input.masteryOf),
     saves,
     saveNotes: savingThrowNotes(saveSources, mods, effectiveProficiencyBonus(c)),
     acForms: armorClassForms(acSources, mods),

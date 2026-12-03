@@ -19,6 +19,7 @@ import {
 import { classFeatureSchema } from '../../src/lib/schemas/classProgression';
 import { declaredChoiceRefs, optionChoiceId } from '../../src/lib/domain/declaration/optionList';
 import { declaredFeatures } from '../../src/lib/domain/declaredFeature';
+import { loadRulesContext } from '../../src/lib/libraries/loadRulesContext';
 
 const MAGIC_INITIATE_KEY = 'srd-2024_magic-initiate';
 const ELF_LINEAGE_KEY = 'srd-2024_elf_elven-lineage';
@@ -27,11 +28,11 @@ const ELF_LINEAGE_KEY = 'srd-2024_elf_elven-lineage';
 type TestCharacter = Parameters<typeof collectChoiceSlots>[0] & { skills?: Character['skills'] };
 
 async function choicesOf(c: TestCharacter): Promise<CharacterChoice[]> {
-  const { slots } = await collectChoiceSlots(c);
+  const { slots } = collectChoiceSlots(c, await loadRulesContext());
   return buildCharacterChoices(slots, { proficient: [], ledger: c.features ?? [] });
 }
 
-const factsOf = async (c: TestCharacter): Promise<ChoiceFact[]> => (await collectChoiceSlots(c)).facts;
+const factsOf = async (c: TestCharacter): Promise<ChoiceFact[]> => collectChoiceSlots(c, await loadRulesContext()).facts;
 
 /** Kurzform: Merkmal + Frage + Antwort, damit die Erwartung als Ganzes lesbar bleibt. */
 const shape = (list: CharacterChoice[]) =>
@@ -157,7 +158,7 @@ describe('Der Anker einer Antwort', () => {
   };
 
   const listSlotsOf = async (): Promise<{ slots: ChoiceSlot[]; lists: ChoiceSlot[] }> => {
-    const { slots } = await collectChoiceSlots(twiceTaken);
+    const { slots } = collectChoiceSlots(twiceTaken, await loadRulesContext());
     return { slots, lists: slots.filter((s) => s.access?.part === 'list') };
   };
 
@@ -192,7 +193,7 @@ describe('Der Anker einer Antwort', () => {
   };
 
   const branchSlot = async (): Promise<{ slots: ChoiceSlot[]; branch: ChoiceSlot }> => {
-    const { slots } = await collectChoiceSlots(elf);
+    const { slots } = collectChoiceSlots(elf, await loadRulesContext());
     return { slots, branch: slots.find((s) => !s.access && s.feature.key === ELF_LINEAGE_KEY)! };
   };
 

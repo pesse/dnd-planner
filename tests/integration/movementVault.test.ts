@@ -8,9 +8,10 @@ import { characterMovement } from '../../src/lib/services/movement';
 import { declaredSpeed } from '../../src/lib/domain/core/characterProperties';
 import { ownedGrantFeatures } from '../../src/lib/services/hitPoints';
 import { characterSchema } from '../../src/lib/schemas/characterSchema';
+import { loadRulesContext } from '../../src/lib/libraries/loadRulesContext';
 
 async function movementOf(c: Record<string, unknown>) {
-  const features = await ownedGrantFeatures(characterSchema.parse({ name: 'Prüfling', ...c }));
+  const features = ownedGrantFeatures(characterSchema.parse({ name: 'Prüfling', ...c }), await loadRulesContext());
   return {
     speedFeet: declaredSpeed(features)?.feet,
     lines: characterMovement(features, declaredSpeed(features)?.feet ?? null).map((l) => [l.labelDe, l.valueDe, l.whenDe]),

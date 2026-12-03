@@ -14,11 +14,13 @@ import { declaredSpeed, speedMeters } from '../domain/core/characterProperties';
 import { effectiveProficiencyBonus, proficiencyBonus } from '../domain/core/classProgression';
 import { sign } from '../utils/num';
 import { featureIdOf } from '../utils/text';
-import { effectiveScores, loadWornAbilityEffects } from './effectiveAbilities';
+import { effectiveScores, inventoryAbilityEffects } from './effectiveAbilities';
 import { adjustmentRows } from './hitPointDerivation';
 import { checkSources, skillCheckEffects, skillValues, type CheckSource } from './abilityChecks';
-import { hpBasisOf, hpMaxTotal, loadHpLibraryParts, type HpLibraryParts } from './hitPoints';
-import { loadSavingThrowInputs } from './savingThrows';
+import { hpBasisOf, hpLibraryParts, hpMaxTotal, type HpLibraryParts } from './hitPoints';
+import { savingThrowInputs } from './savingThrows';
+import type { FeatureRules } from './characterFeatures';
+import type { RulesContext } from '../domain/rulesContext';
 import { resolveSaveBonus } from './saveBonus';
 import type { IdleItem, WornItem } from '../domain/core/wornItems';
 
@@ -134,11 +136,11 @@ export function combatFallbacksFrom(
   return combatFallbacks({ ...c, acTotal: ac.total, hpTotal, features: loaded.features, mods });
 }
 
-export async function loadCombatFallbacks(c: Character): Promise<CombatFallbacks> {
-  const [loaded, effects, hp] = await Promise.all([
-    loadSavingThrowInputs(c), loadWornAbilityEffects(c.inventory ?? []), loadHpLibraryParts(c),
-  ]);
-  return combatFallbacksFrom(c, loaded, effectiveScores(c.abilities, effects), hp);
+export type CombatRules = FeatureRules & Pick<RulesContext, 'items'>;
+
+export function characterCombatFallbacks(c: Character, ctx: CombatRules): CombatFallbacks {
+  const effects = inventoryAbilityEffects(c.inventory ?? [], ctx);
+  return combatFallbacksFrom(c, savingThrowInputs(c, ctx), effectiveScores(c.abilities, effects), hpLibraryParts(c, ctx));
 }
 
 export function withCombatFallbacks(c: Character, fb: CombatFallbacks): Character {
@@ -156,6 +158,6 @@ export function withCombatFallbacks(c: Character, fb: CombatFallbacks): Characte
   };
 }
 
-/** Für Vorschauen ohne eigene Herleitung; scheitert das Laden, bleibt der Charakter wie er ist. */
-export const withShownCombatValues = (c: Character): Promise<Character> =>
-  loadCombatFallbacks(c).then((fb) => withCombatFallbacks(c, fb), () => c);
+/** Für Vorschauen ohne eigene Herleitung. */
+export const withShownCombatValues = (c: Character, ctx: CombatRules): Character =>
+  withCombatFallbacks(c, characterCombatFallbacks(c, ctx));

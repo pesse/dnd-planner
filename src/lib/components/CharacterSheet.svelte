@@ -4,6 +4,7 @@
   import { createCharacterPortrait } from '../services/characterPortrait.svelte';
   import { createCharacterGallery } from '../services/characterGallery.svelte';
   import { createFormLibraries } from '../services/characterFormLibraries.svelte';
+  import { createRulesView } from '../stores/rulesContext.svelte';
   import { createPanelLayout } from '../utils/panelLayout.svelte';
   import { masteryLabel } from '../libraries/itemLabels';
   import { deleteActiveEntry } from '../app/deleteEntry';
@@ -29,6 +30,7 @@
   let { dirPath }: Props = $props();
 
   const libs = createFormLibraries();
+  const rules = createRulesView();
   const editor = createCharacterEditor({
     itemIndex: () => libs.itemIndex,
     spellIndex: () => libs.spellIndex,
@@ -36,7 +38,7 @@
   const ed = editor.card;
   const character = $derived(editor.character);
 
-  const model = createCharacterSheetModel(() => character ?? null, libs);
+  const model = createCharacterSheetModel(() => character ?? null, () => rules.current);
   const spellcasting = $derived(model.spellcasting);
 
   const side = createCharacterSideFiles({
@@ -83,6 +85,7 @@
           images: gallery.printed,
           masteryOf: (n) => { const m = model.masteryOf(n); return m ? masteryLabel(m) : undefined; },
           loaded: spellcasting,
+          rules: rules.current,
         }} />
     {/if}
 
@@ -115,7 +118,7 @@
           {#if ed.draft}
             {#key ed.draft}
               <div class="edit-wrapper" style="width:100%">
-                <CharacterEditForm bind:character={ed.draft} bind:section={editSection} {dirPath} {libs} saved={editor.saved}
+                <CharacterEditForm bind:character={ed.draft} bind:section={editSection} {dirPath} {libs} rules={rules.current} onrulesreload={rules.reload} saved={editor.saved}
                   pendingUpgrade={editor.pendingUpgrade} upgradeAccepted={editor.upgradeAccepted}
                   onAcceptUpgrade={editor.acceptUpgrade} />
               </div>
@@ -138,7 +141,7 @@
         {/snippet}
       </EditorPanel>
 
-      <SheetFeatureSidebar {feats} {dirPath} draft={ed.draft} saved={editor.saved}
+      <SheetFeatureSidebar {feats} {dirPath} draft={ed.draft} rules={rules.current} saved={editor.saved}
         applyContext={editor.applyContext} onApplyChanges={editor.apply}
         bind:badge={featBadge} bind:openCount={featOpenCount} />
     </div>

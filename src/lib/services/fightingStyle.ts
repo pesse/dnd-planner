@@ -11,8 +11,7 @@ import { choiceGrants } from '../domain/core/declaredChoiceSource';
 import { choiceActive, choiceBranchState, type BranchState } from '../domain/declaration/branch';
 import type { LedgerAnswerEntry } from '../domain/declaration/ledgerAnswers';
 import { featuresUpTo } from '../domain/core/classProgression';
-import { getProgressionByKey } from '../libraries/classLibrary';
-import { getFeats } from '$lib/libraries/featsLibrary';
+import { classOf, type RulesContext } from '../domain/rulesContext';
 import { featDisplayName, featDesc, featPrereq, type FeatEntry } from '$lib/domain/feats';
 
 export const FIGHTING_STYLE_CATEGORY: FeatCategory = 'Fighting Style';
@@ -58,7 +57,7 @@ function styleCountUpTo(prog: ClassProgression, level: number, input: FightingSt
  * jede Klasse eigenständig, das Kontingent summiert über alle. Die Optionsliste ist bewusst
  * NICHT gefiltert — ein Kampfstil hat keine Übungs-Voraussetzung.
  */
-export async function fightingStyleOffer(input: FightingStyleInput): Promise<FightingStyleOffer> {
+export function fightingStyleOffer(input: FightingStyleInput, ctx: Pick<RulesContext, 'classes' | 'feats'>): FightingStyleOffer {
   const classes = input.classes?.filter((c) => c?.sourceKey) ?? [];
   if (!classes.length) return emptyOffer();
 
@@ -66,10 +65,8 @@ export async function fightingStyleOffer(input: FightingStyleInput): Promise<Fig
   const classNames: string[] = [];
   for (const c of classes) {
     const level = Math.min(20, Math.max(1, c.level ?? 1));
-    const [prog, subProg] = await Promise.all([
-      getProgressionByKey(c.sourceKey!),
-      c.subclassKey ? getProgressionByKey(c.subclassKey) : Promise.resolve(null),
-    ]);
+    const prog = classOf(ctx, c.sourceKey);
+    const subProg = classOf(ctx, c.subclassKey);
     if (!prog) continue;
     const n = styleCountUpTo(prog, level, input) + (subProg ? styleCountUpTo(subProg, level, input) : 0);
     if (n > 0) {
@@ -80,7 +77,7 @@ export async function fightingStyleOffer(input: FightingStyleInput): Promise<Fig
   }
   if (allowance <= 0) return emptyOffer();
 
-  return { allowance, className: classNames.join(' / '), options: await fightingStyleOptions() };
+  return { allowance, className: classNames.join(' / '), options: fightingStyleOptions(ctx) };
 }
 
 export const featCategoryOptions = (feats: readonly FeatEntry[], category: FeatCategory): FightingStyleOption[] =>
@@ -93,6 +90,5 @@ export const featCategoryOptions = (feats: readonly FeatEntry[], category: FeatC
 export const pickableFeats = (options: readonly FightingStyleOption[], owned: readonly string[]): FightingStyleOption[] =>
   options.filter((o) => o.repeatable || !owned.includes(o.sourceKey));
 
-export async function fightingStyleOptions(): Promise<FightingStyleOption[]> {
-  return featCategoryOptions(await getFeats(), FIGHTING_STYLE_CATEGORY);
-}
+export const fightingStyleOptions = (ctx: Pick<RulesContext, 'feats'>): FightingStyleOption[] =>
+  featCategoryOptions(ctx.feats, FIGHTING_STYLE_CATEGORY);

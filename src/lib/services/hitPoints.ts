@@ -2,17 +2,16 @@
  * Trefferpunkte als Würfelsumme plus Ableitung: TP-Maximum = Würfel + (KON-Mod + Boni je
  * Stufe) × Charakterstufe + feste Zuschläge. Beide Boni je Stufe gelten rückwirkend für alle Stufen.
  */
-import { resolveClassFeatures, resolveFeatLinks, resolveSpeciesTraits, type ResolvedFeature } from './characterFeatures';
+import { resolveClassFeatures, resolveFeatLinks, resolveSpeciesTraits, type FeatureRules, type ResolvedFeature } from './characterFeatures';
 import { chosenOption } from '../domain/declaration/optionList';
 import { chosenPoolOption } from '../domain/declaration/optionPool';
 import { ledgerAnswers } from '../domain/declaration/ledgerAnswers';
-import { getProgressionByKey } from '../libraries/classLibrary';
+import { classOf, type RulesContext } from '../domain/rulesContext';
 import { characterLevel } from '../domain/declaration/carriers';
 import { hpFlatSum, hpPerLevelSources, hpPerLevelSum, type PerLevelFeature, type PerLevelSource } from './perLevelEffects';
 import type { Character } from '../schemas/characterSchema';
 import type { ChoiceOption } from '../schemas/featureChoice';
 import { adjustmentSum } from '../schemas/combatAdjustment';
-import { getBackgroundByKey } from '$lib/libraries/backgroundsLibrary';
 
 export interface HpBasis {
   conMod: number;
@@ -63,19 +62,19 @@ export interface OwnedGrantFeature extends PerLevelFeature {
 export type OwnedLinks = Pick<Character, 'species' | 'classes' | 'features' | 'backgroundRef'> & Partial<Pick<Character, 'optionPicks'>>;
 
 /** Die Merkmale, die der Charakter JETZT trägt: Volk, Klassen bis zur Stufe, Talent-Links, Herkunftstalent. */
-export async function ownedGrantFeatures(c: OwnedLinks): Promise<OwnedGrantFeature[]> {
+export function ownedGrantFeatures(c: OwnedLinks, ctx: FeatureRules): OwnedGrantFeature[] {
   const charLevel = characterLevel(c.classes);
   const groups = [
-    ...((await resolveSpeciesTraits(c.species, charLevel)) ?? []),
-    ...(await resolveClassFeatures(c.classes)),
+    ...(resolveSpeciesTraits(c.species, charLevel, ctx) ?? []),
+    ...resolveClassFeatures(c.classes, ctx),
   ];
   // Nur die Talent-Links: Wahl-Annotationen bringen keinen eigenen Merkmalstext mit,
   // ihr Merkmal steckt schon in `groups`.
   const links = (c.features ?? []).filter((f) => !f.choice?.trim());
-  const originKey = c.backgroundRef?.sourceKey ? (await getBackgroundByKey(c.backgroundRef.sourceKey))?.featKey : '';
+  const originKey = c.backgroundRef?.sourceKey ? ctx.backgrounds.get(c.backgroundRef.sourceKey)?.featKey : '';
   // Älterer Bestand führt das Herkunftstalent zusätzlich als Link — doppelt zählte es zweimal.
   if (originKey && !links.some((f) => f.sourceKey === originKey && !f.grantedBy)) links.push({ sourceKey: originKey, name: '', choice: '', choiceDe: '', choiceId: '', desc: '' });
-  const featLinks = await resolveFeatLinks(links);
+  const featLinks = resolveFeatLinks(links, ctx);
   const owned = [
     ...groups.flatMap((g) => g.features.map((f) => ({ f, level: g.level ?? charLevel }))),
     ...featLinks.map((f) => ({ f, level: charLevel })),
@@ -120,13 +119,10 @@ function chosenOptionGrants(
   return out;
 }
 
-export async function ownedHpPerLevelSources(c: OwnedLinks): Promise<PerLevelSource[]> {
-  return hpPerLevelSources(await ownedGrantFeatures(c));
-}
+export const ownedHpPerLevelSources = (c: OwnedLinks, ctx: FeatureRules): PerLevelSource[] =>
+  hpPerLevelSources(ownedGrantFeatures(c, ctx));
 
-export async function ownedHpPerLevel(c: OwnedLinks): Promise<number> {
-  return hpPerLevelSum(await ownedHpPerLevelSources(c));
-}
+export const ownedHpPerLevel = (c: OwnedLinks, ctx: FeatureRules): number => hpPerLevelSum(ownedHpPerLevelSources(c, ctx));
 
 /** Was zur TP-Basis aus der Bibliothek kommt; KON und Stufe rechnet `hpBasisOf` dazu. */
 export interface HpLibraryParts {
@@ -134,10 +130,10 @@ export interface HpLibraryParts {
   maxDice?: number;
 }
 
-export async function loadHpLibraryParts(c: OwnedLinks): Promise<HpLibraryParts> {
-  const [sources, maxDice] = await Promise.all([ownedHpPerLevelSources(c), maxDiceTotal(c.classes)]);
-  return { sources, maxDice };
-}
+export const hpLibraryParts = (c: OwnedLinks, ctx: FeatureRules): HpLibraryParts => ({
+  sources: ownedHpPerLevelSources(c, ctx),
+  maxDice: maxDiceTotal(c.classes, ctx),
+});
 
 export const hpBasisOf = (classes: Character['classes'], conMod: number, parts: HpLibraryParts): HpBasis => ({
   conMod,
@@ -147,10 +143,10 @@ export const hpBasisOf = (classes: Character['classes'], conMod: number, parts: 
   maxDice: parts.maxDice,
 });
 
-export async function maxDiceTotal(classes: Character['classes']): Promise<number | undefined> {
+export function maxDiceTotal(classes: Character['classes'], ctx: Pick<RulesContext, 'classes'>): number | undefined {
   let max = 0;
   for (const cls of classes) {
-    const die = (await getProgressionByKey(cls.sourceKey))?.hitDie ?? 0;
+    const die = classOf(ctx, cls.sourceKey)?.hitDie ?? 0;
     if (!die) return undefined;
     max += die * (cls.level || 1);
   }

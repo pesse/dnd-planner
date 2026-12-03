@@ -3,8 +3,7 @@
  * über die Bibliothek. Wie die Zauberkarten messen sie im DOM und entstehen erst auf Anforderung.
  */
 import type { Character } from '$lib/schemas/characterSchema';
-import { getAllItemsByDir } from '$lib/libraries/itemLibrary';
-import { buildItemIndex, matchItem, type ItemInfo } from '$lib/domain/items';
+import { matchItem, type ItemIndex, type ItemInfo } from '$lib/domain/items';
 import type { DamageType } from '$lib/schemas/vocabulary';
 import { withChosenResistance } from '$lib/libraries/chosenResistance';
 import { invoke } from '@tauri-apps/api/core';
@@ -19,11 +18,10 @@ export interface CardItem {
 }
 
 /** Die angehakten Zeilen mit Bibliothekseintrag, in Inventar-Reihenfolge und jede Karte einmal. */
-export async function cardItemInfos(c: Character): Promise<CardItem[]> {
+export function cardItemInfos(c: Character, index: ItemIndex): CardItem[] {
   const marked = (c.inventory ?? []).filter((line) => line.printCard);
   if (!marked.length) return [];
 
-  const index = buildItemIndex(await getAllItemsByDir());
   const out: CardItem[] = [];
   const seen = new Set<string>();
   for (const line of marked) {

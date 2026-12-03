@@ -3,15 +3,16 @@
   import { previewFacts } from '../../services/wizard/previewFacts';
   import FactList from '../tooltips/FactList.svelte';
   import type { FactGroup } from '../../services/factList';
+  import type { RulesContext } from '../../domain/rulesContext';
 
-  let { character }: { character: Character | null } = $props();
+  let { character, rules }: { character: Character | null; rules: Promise<RulesContext> } = $props();
 
   let groups = $state<FactGroup[]>([]);
   $effect(() => {
     const c = character;
     if (!c) { groups = []; return; }
     let cancelled = false;
-    void previewFacts(c).then((g) => { if (!cancelled) groups = g; }, () => {});
+    void rules.then((r) => previewFacts(c, r)).then((g) => { if (!cancelled) groups = g; }, () => {});
     return () => { cancelled = true; };
   });
 </script>

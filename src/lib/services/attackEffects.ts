@@ -7,8 +7,8 @@ import { ABILITY_ABBR_DE, type AbilityKey } from '../schemas/abilities';
 import type { SpellAttack } from '../schemas/spellAttack';
 import type { FeatureGrant } from '../schemas/grants';
 import { situationalLabelDe } from '../schemas/situationalBonus';
-import { getAllItemsByDir } from '../libraries/itemLibrary';
-import { buildItemIndex, displayName, matchItem, type ItemIndex, type ItemInfo } from '../domain/items';
+import { displayName, matchItem, type ItemIndex, type ItemInfo } from '../domain/items';
+import type { RulesContext } from '../domain/rulesContext';
 import { featureIdOf, normName } from '../utils/text';
 import { DAMAGE_TYPE_LABELS, PROPERTY_LABELS, WEAPON_RANGE_LABELS } from '../libraries/itemLabels';
 import { formatDamageDice } from '../utils/dice';
@@ -17,6 +17,7 @@ import { sign } from '../utils/num';
 import type { Attack, Character, CharacterInventoryEntry } from '../schemas/characterSchema';
 import { wornItemsIn, type WornItem } from '../domain/core/wornItems';
 import { ownedGrantFeatures, type OwnedLinks } from './hitPoints';
+import type { FeatureRules } from './characterFeatures';
 
 export type AttackEffectOrigin = 'item' | 'feature' | 'spell';
 
@@ -100,14 +101,11 @@ export function declaredAttackEffects(
   };
 }
 
-/** Für Aufrufer ohne reaktive Bibliotheken (Druck). */
-export async function loadDeclaredAttackEffects(
+export const characterAttackEffects = (
   c: OwnedLinks & Pick<Character, 'inventory'>,
+  ctx: FeatureRules & Pick<RulesContext, 'items'>,
   spells: readonly AttackEffectSpell[] = [],
-): Promise<DeclaredAttackEffects> {
-  const [index, features] = await Promise.all([getAllItemsByDir().then(buildItemIndex), ownedGrantFeatures(c)]);
-  return declaredAttackEffects(index, c.inventory ?? [], features, spells);
-}
+): DeclaredAttackEffects => declaredAttackEffects(ctx.items, c.inventory ?? [], ownedGrantFeatures(c, ctx), spells);
 
 export interface CriticalRange {
   minRoll: number;

@@ -24,7 +24,7 @@ const warrior = (classKey: string, answer = ''): Character =>
   });
 
 const styleAllowance = async (c: Character) =>
-  (await fightingStyleOffer({ classes: c.classes, features: c.features, optionPicks: c.optionPicks })).allowance;
+  fightingStyleOffer({ classes: c.classes, features: c.features, optionPicks: c.optionPicks }, await loadRulesContext()).allowance;
 
 const branchQuotas = async (c: Character, classKey: string) => {
   const source = resolveCasting(c, await loadRulesContext()).sources.find((s) => s.featureKey === `${classKey}_fighting-style`);

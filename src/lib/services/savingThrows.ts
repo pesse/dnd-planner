@@ -7,13 +7,14 @@ import type { Character } from '../schemas/characterSchema';
 import type { FeatureGrant } from '../schemas/grants';
 import type { SavingThrowEffect } from '../schemas/savingThrow';
 import { situationalLabelDe } from '../schemas/situationalBonus';
-import { getAllItemsByDir } from '../libraries/itemLibrary';
-import { buildItemIndex, displayName } from '../domain/items';
+import { displayName } from '../domain/items';
+import type { RulesContext } from '../domain/rulesContext';
 import { featureIdOf } from '../utils/text';
 import { sign } from '../utils/num';
 import type { CharacterAura } from './auras';
 import type { DerivationRow } from './hitPointDerivation';
 import { ownedGrantFeatures, type OwnedGrantFeature, type OwnedLinks } from './hitPoints';
+import type { FeatureRules } from './characterFeatures';
 import { idleItemsIn, wornItemsIn, type IdleItem, type WornItem } from '../domain/core/wornItems';
 import { resolveSaveBonus } from './saveBonus';
 
@@ -128,10 +129,19 @@ export function savingThrowDerivations(input: {
   return out;
 }
 
-/** Für Aufrufer ohne reaktive Bibliotheken (Druck). */
-export async function loadSavingThrowInputs(
+export interface SavingThrowInputs {
+  worn: WornItem[];
+  idle: IdleItem[];
+  features: OwnedGrantFeature[];
+}
+
+export function savingThrowInputs(
   c: OwnedLinks & Pick<Character, 'inventory'>,
-): Promise<{ worn: WornItem[]; idle: IdleItem[]; features: OwnedGrantFeature[] }> {
-  const [index, features] = await Promise.all([getAllItemsByDir().then(buildItemIndex), ownedGrantFeatures(c)]);
-  return { worn: wornItemsIn(index, c.inventory ?? []), idle: idleItemsIn(index, c.inventory ?? []), features };
+  ctx: FeatureRules & Pick<RulesContext, 'items'>,
+): SavingThrowInputs {
+  return {
+    worn: wornItemsIn(ctx.items, c.inventory ?? []),
+    idle: idleItemsIn(ctx.items, c.inventory ?? []),
+    features: ownedGrantFeatures(c, ctx),
+  };
 }

@@ -2,8 +2,7 @@
  * Die Figur mit den angelegten Gegenständen, daneben was wo sitzt. Die Kommentare der Figur
  * stehen als nummerierte Marke am Platz und darunter ausgeschrieben — Papier kennt kein Hover.
  */
-import { getAllItemsByDir } from '$lib/libraries/itemLibrary';
-import { buildItemIndex, displayName } from '$lib/domain/items';
+import { displayName, type ItemIndex } from '$lib/domain/items';
 import { itemInfoArtUrl } from '$lib/libraries/libraryArt';
 import type { Character } from '$lib/schemas/characterSchema';
 import { SLOT_LABEL_DE } from '$lib/schemas/equipmentSlot';
@@ -18,9 +17,9 @@ import { loadItem } from './itemCards';
 import { block, row } from './html';
 import { esc } from '../../../utils/html';
 
-export async function loadPrintFigure(c: Character, ownUrl = ''): Promise<PrintFigure | null> {
+export async function loadPrintFigure(c: Character, index: ItemIndex, ownUrl = ''): Promise<PrintFigure | null> {
   if (!c.inventory?.some((e) => e.equipped)) return null;
-  const fills = placeEquipment(figureLinesIn(buildItemIndex(await getAllItemsByDir()), c.inventory));
+  const fills = placeEquipment(figureLinesIn(index, c.inventory));
   const urls = [...new Set([...fills.values()].flatMap((f) => f.items.map((p) => itemInfoArtUrl(p.item) ?? '')).filter(Boolean))];
   const found = await Promise.all(urls.map((u) => resolveOriginArt([u])));
   const paths = [...new Set([...fills.values()].flatMap((f) => f.items.map((p) => p.item.path)))];

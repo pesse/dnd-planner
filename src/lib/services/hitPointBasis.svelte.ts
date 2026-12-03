@@ -1,11 +1,12 @@
 /** KON, Stufe und TP-Boni zum aktuellen Stand — für `hitPointsFix` und die TP-Herleitung, in Editor und Bogen. */
 import { mod } from '../schemas/abilities';
+import type { RulesContext } from '../domain/rulesContext';
 import type { AbilityResolution } from './effectiveAbilities';
-import { hpBasisOf, loadHpLibraryParts, type HpBasis, type HpLibraryParts, type OwnedLinks } from './hitPoints';
+import { hpBasisOf, hpLibraryParts, type HpBasis, type OwnedLinks } from './hitPoints';
 import type { PerLevelSource } from './perLevelEffects';
 
 export interface CharacterHpBasis {
-  /** null, solange die Bibliothek lädt — oder wenn sie nicht geladen werden konnte. */
+  /** null, solange der Regelstand lädt. */
   readonly current: HpBasis | null;
   readonly sources: PerLevelSource[];
 }
@@ -13,30 +14,16 @@ export interface CharacterHpBasis {
 export function createHpBasis(
   links: () => OwnedLinks,
   con: () => AbilityResolution,
+  rules: () => RulesContext | null,
 ): CharacterHpBasis {
-  let resolved = $state<HpLibraryParts | null>(null);
-  // Nur die Links sind Abhängigkeit; KON und Stufe rechnet `current` synchron dazu.
-  const input = $derived.by(() => {
-    const c = links();
-    return {
-      species: { ...c.species },
-      classes: c.classes.map((k) => ({ ...k })),
-      features: (c.features ?? []).map((f) => ({ ...f })),
-      backgroundRef: { ...c.backgroundRef },
-    };
-  });
-  $effect(() => {
-    const c = input;
-    let cancelled = false;
-    void loadHpLibraryParts(c)
-      .then((parts) => { if (!cancelled) resolved = parts; })
-      .catch(() => { if (!cancelled) resolved = null; });
-    return () => { cancelled = true; };
+  const parts = $derived.by(() => {
+    const ctx = rules();
+    return ctx && hpLibraryParts(links(), ctx);
   });
   return {
     get current() {
-      return resolved && hpBasisOf(input.classes, mod(con().score), resolved);
+      return parts && hpBasisOf(links().classes, mod(con().score), parts);
     },
-    get sources() { return resolved?.sources ?? []; },
+    get sources() { return parts?.sources ?? []; },
   };
 }

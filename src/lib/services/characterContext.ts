@@ -16,9 +16,10 @@ import {
   type ResolvedFeatureGroup,
   type ResolvedFeature,
 } from './characterFeatures';
-import { contextLines } from '../domain/spellcasting/project';
-import { loadSheetSpellcasting } from './loadSpellcasting';
-import { loadCombatFallbacks, withCombatFallbacks } from './combatFallbacks';
+import { contextLines, sheetSpellcasting, spellcastingOf } from '../domain/spellcasting/project';
+import { withShownCombatValues } from './combatFallbacks';
+import type { RulesContext } from '../domain/rulesContext';
+import { loadRulesContext } from '../libraries/loadRulesContext';
 
 export type CharacterContextLevel = 'minimum' | 'character' | 'full';
 
@@ -161,8 +162,9 @@ function attacksBlock(c: Character): string | null {
   return section('Attacks', lines);
 }
 
-async function spellcastingBlock(c: Character): Promise<string | null> {
-  const view = await loadSheetSpellcasting(c);
+function spellcastingBlock(c: Character, rules: RulesContext): string | null {
+  const { state, lookup, legacy } = spellcastingOf(c, rules);
+  const view = sheetSpellcasting(state, lookup, legacy);
   return view.hasContent ? section('Spellcasting', contextLines(view)) : null;
 }
 
@@ -238,8 +240,8 @@ function renderGroup(g: ResolvedFeatureGroup): string {
   return lines.join('\n');
 }
 
-async function featuresBlock(c: Character): Promise<string | null> {
-  const r = await resolveCharacterFeatures(c);
+function featuresBlock(c: Character, rules: RulesContext): string | null {
+  const r = resolveCharacterFeatures(c, rules);
   const groups = [...r.speciesGroups, ...r.classGroups, ...r.backgroundGroups];
   if (!groups.length && !r.featEntries.length && !r.orphanChoices.length) return null;
 
@@ -278,9 +280,8 @@ export async function buildCharacterContext(
   const m = characterMinimum(stored);
   if (level === 'minimum') return headerBlock(m, stored.xp);
 
-  const c = await loadCombatFallbacks(stored)
-    .then((fb) => withCombatFallbacks(stored, fb))
-    .catch(() => stored);
+  const rules = await loadRulesContext();
+  const c = withShownCombatValues(stored, rules);
 
   const s = summaryValues(c);
   const parts: string[] = [headerBlock(m, c.xp)];
@@ -290,11 +291,11 @@ export async function buildCharacterContext(
     skillsBlock(s),
     proficienciesBlock(c, s),
     attacksBlock(c),
-    await spellcastingBlock(c),
+    spellcastingBlock(c, rules),
     equipmentBlock(c),
     personalityBlock(c),
     personalBlock(c),
-    await featuresBlock(c),
+    featuresBlock(c, rules),
     classFeaturesBlock(c),
   ].filter((s): s is string => !!s);
   parts.push(...sections);

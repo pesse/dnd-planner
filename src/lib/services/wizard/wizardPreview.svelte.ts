@@ -18,7 +18,7 @@ export function createWizardPreview(w: CharacterWizard) {
     if (!w.species.sourceKey) { character = null; return; }
     let cancelled = false;
     const timer = setTimeout(() => {
-      void buildWizardCharacter(w).then(withShownCombatValues).then(
+      void Promise.all([buildWizardCharacter(w), w.rules]).then(([built, rules]) => withShownCombatValues(built, rules)).then(
         (c) => { if (!cancelled) character = c; },
         () => { if (!cancelled) character = null; },
       );

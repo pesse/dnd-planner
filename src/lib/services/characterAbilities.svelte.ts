@@ -1,12 +1,12 @@
 /** Wirksame Attribute zum aktuellen Inventar — Editor (Formularstand) und Bogen (Draft) lesen dasselbe. */
 import { abilityRecordOf, type AbilityKey, type AbilityScores } from '../schemas/abilities';
 import type { CharacterInventoryEntry } from '../schemas/characterSchema';
-import type { ItemIndex } from '../domain/items';
+import type { RulesContext } from '../domain/rulesContext';
 import { resolveScore, wornAbilityEffects, type AbilityResolution, type WornAbilityEffect } from './effectiveAbilities';
 import { wornItemsIn } from '../domain/core/wornItems';
 
 export interface CharacterAbilities {
-  /** null, solange die Item-Bibliothek lädt. */
+  /** null, solange der Regelstand lädt. */
   readonly loadedEffects: readonly WornAbilityEffect[] | null;
   readonly effects: readonly WornAbilityEffect[];
   readonly resolved: Record<AbilityKey, AbilityResolution>;
@@ -14,12 +14,12 @@ export interface CharacterAbilities {
 
 export function createCharacterAbilities(
   input: () => { abilities: AbilityScores; inventory: CharacterInventoryEntry[] } | null,
-  items: () => { readonly itemIndex: ItemIndex; readonly itemsLoaded: boolean },
+  rules: () => Pick<RulesContext, 'items'> | null,
 ): CharacterAbilities {
   const loadedEffects = $derived.by(() => {
     const c = input();
-    const lib = items();
-    return lib.itemsLoaded && c ? wornAbilityEffects(wornItemsIn(lib.itemIndex, c.inventory)) : null;
+    const ctx = rules();
+    return ctx && c ? wornAbilityEffects(wornItemsIn(ctx.items, c.inventory)) : null;
   });
   const effects = $derived(loadedEffects ?? []);
   const resolved = $derived.by(() => {

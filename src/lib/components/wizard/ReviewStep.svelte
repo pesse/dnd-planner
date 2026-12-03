@@ -19,7 +19,7 @@ import { loadSheetSpellcasting } from '../../services/loadSpellcasting';
   let preview = $state<Character | null>(null);
   $effect(() => {
     let cancelled = false;
-    buildWizardCharacter(w).then(withShownCombatValues).then((c) => { if (!cancelled) preview = c; }).catch(() => {});
+    Promise.all([buildWizardCharacter(w), w.rules]).then(([built, rules]) => withShownCombatValues(built, rules)).then((c) => { if (!cancelled) preview = c; }).catch(() => {});
     return () => { cancelled = true; };
   });
 

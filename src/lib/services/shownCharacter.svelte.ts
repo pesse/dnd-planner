@@ -1,18 +1,24 @@
 /** Ein Charakter mit gerechneten Kampfwerten, wie Bogen und Druck ihn zeigen — für Vorschauen. */
 import type { Character } from '../schemas/characterSchema';
+import type { RulesContext } from '../domain/rulesContext';
 import { withShownCombatValues } from './combatFallbacks';
 
-export function createShownCharacter(source: () => Character | null): { readonly current: Character | null } {
-  let shown = $state<Character | null>(null);
-  $effect(() => {
+export function createShownCharacter(
+  source: () => Character | null,
+  rules: () => RulesContext | null,
+): { readonly current: Character | null } {
+  const shown = $derived.by(() => {
     const c = source();
-    if (!c) { shown = null; return; }
-    let cancelled = false;
-    void withShownCombatValues(c).then((v) => { if (!cancelled) shown = v; });
-    return () => { cancelled = true; };
+    const ctx = rules();
+    if (!c || !ctx) return c;
+    try {
+      return withShownCombatValues(c, ctx);
+    } catch {
+      return c;
+    }
   });
   return {
-    /** Bis zur ersten Rechnung der Charakter selbst. */
-    get current() { return shown ?? source(); },
+    /** Bis der Regelstand geladen ist, der Charakter selbst. */
+    get current() { return shown; },
   };
 }

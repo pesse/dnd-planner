@@ -11,6 +11,7 @@ import { wornItemsIn } from '../../src/lib/domain/core/wornItems';
 import { getItemIndex } from '../../src/lib/libraries/itemLibrary';
 import { characterSchema, type CharacterInventoryEntry } from '../../src/lib/schemas/characterSchema';
 import type { AbilityScores } from '../../src/lib/schemas/abilities';
+import { loadRulesContext } from '../../src/lib/libraries/loadRulesContext';
 
 const worn = (sourceKey: string, attuned = true): CharacterInventoryEntry =>
   ({ name: '', sourceKey, count: '1', weight: '', equipped: true, attuned });
@@ -22,7 +23,7 @@ async function acOf(c: Record<string, unknown>, m: Partial<AbilityScores>) {
   return armorClassDerivation({
     ac: character.ac,
     worn: wornItemsIn(await getItemIndex(), character.inventory),
-    features: await ownedGrantFeatures(character),
+    features: ownedGrantFeatures(character, await loadRulesContext()),
     mods: mods(m),
   });
 }

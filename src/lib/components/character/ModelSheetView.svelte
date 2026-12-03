@@ -6,7 +6,7 @@
 </script>
 
 {#if m.saves && m.shown}
-  <CharacterSheetView character={m.shown} itemIndex={m.libs.itemIndex} spellIndex={m.libs.spellIndex}
+  <CharacterSheetView character={m.shown} itemIndex={m.itemIndex} spellIndex={m.spellIndex}
     spellcasting={m.spellcasting} masteryOf={m.masteryOf} masteryChips={m.masteryChips} {companionImageUrl} {figureUrl}
     abilities={m.abilities} combatTips={m.tips} hpTipHtml={m.hpTipHtml} acTipHtml={m.acTipHtml} attackCtx={m.attackCtx}
     saves={m.saves} deathSaveAdvantage={m.deathSaveAdvantage} auras={m.auras} defenses={m.defenses} movement={m.movement}

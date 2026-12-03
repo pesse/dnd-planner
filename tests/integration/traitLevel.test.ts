@@ -51,7 +51,7 @@ describe('Charakterstufen-Tor an Speziesmerkmalen', () => {
   it('zeigt am Charakter nur die Merkmale bis zu seiner Stufe', async () => {
     const species = { sourceKey: DRAGONBORN, name: 'Drachenblütiger' };
     const at = async (level: number) =>
-      ((await resolveSpeciesTraits(species, level)) ?? []).flatMap((g) => keys(g.features));
+      (resolveSpeciesTraits(species, level, await loadRulesContext()) ?? []).flatMap((g) => keys(g.features));
     expect(await at(4)).not.toContain(FLIGHT);
     expect(await at(5)).toContain(FLIGHT);
   });

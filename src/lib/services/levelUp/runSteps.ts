@@ -272,7 +272,7 @@ export function createRunSteps(ctx: RunStepsDeps) {
    */
   async function resolveCharLevelSpells() {
     const charLevel = newCharLevel();
-    const species = await declaredSpeciesFeatures(ctx.character.species, charLevel);
+    const species = declaredSpeciesFeatures(ctx.character.species, charLevel, await ctx.rules());
     const sources = [...species, ...choices.featDeclared];
     const lib = await ensureSpellLib();
     // Dazu die Zeilen einer bei der ERSCHAFFUNG getroffenen Zweigwahl (Elfenabstammung 3/5):
@@ -292,8 +292,9 @@ export function createRunSteps(ctx: RunStepsDeps) {
     st.hpPerLevelSources = [];
     st.hpMaxDiceBefore = undefined;
     try {
-      const owned = await ownedGrantFeatures(ctx.character);
-      const maxDice = await maxDiceTotal(ctx.character.classes);
+      const rules = await ctx.rules();
+      const owned = ownedGrantFeatures(ctx.character, rules);
+      const maxDice = maxDiceTotal(ctx.character.classes, rules);
       const gained: PerLevelFeature[] = [...st.gainedFeatures, ...st.speciesTraits, ...st.chosenFeats]
         .map((f) => ({ key: f.key ?? '', name: f.name, grants: f.grants }));
       if (!alive()) return;

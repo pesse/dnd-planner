@@ -1,5 +1,7 @@
 /** Alles, was der Bogen aus einem Charakter herleitet: einmal gerechnet für Bogenseite, Karten-Popup und Tisch-Block. */
-import { matchItem } from '../domain/items';
+import { buildItemIndex, matchItem } from '../domain/items';
+import { buildSpellIndex } from '../domain/spells';
+import type { RulesContext } from '../domain/rulesContext';
 import { coversWeapon, weaponNameSet } from './weaponProficiency';
 import { createFormCasting } from './characterFormCasting.svelte';
 import { createCharacterAbilities } from './characterAbilities.svelte';
@@ -23,11 +25,16 @@ import type { AttackCalcContext } from './attackContext';
 import { mod, abilityRecordOf } from '../schemas/abilities';
 import { hpDerivation } from './hitPointDerivation';
 import { combatTips, hpTip, NO_COMBAT_TIPS } from './characterSheetTips';
-import type { createFormLibraries } from './characterFormLibraries.svelte';
 import type { Character } from '../schemas/characterSchema';
 import type { WeaponMastery } from '../schemas/vocabulary';
 
-export function createCharacterSheetModel(read: () => Character | null, libs: ReturnType<typeof createFormLibraries>) {
+const NO_ITEMS = buildItemIndex({});
+
+/** `rules` ist der Regelstand der Ansicht: jeder Wert des Bogens rechnet gegen ihn. */
+export function createCharacterSheetModel(read: () => Character | null, rules: () => RulesContext | null) {
+  const itemIndex = $derived(rules()?.items ?? NO_ITEMS);
+  const spellIndex = $derived(buildSpellIndex(rules()?.spells ?? []));
+
   /**
    * Der Schnappschuss ist die Abhängigkeit: das Formular schreibt mit `Object.assign` IN den
    * Draft, ein Lesen der bloßen Referenz bliebe damit auf dem Ladestand stehen — Karte und
@@ -36,21 +43,22 @@ export function createCharacterSheetModel(read: () => Character | null, libs: Re
   const casting = createFormCasting(() => {
     const c = read();
     return c ? ($state.snapshot(c) as Character) : null;
-  });
+  }, rules);
   const spellcasting = $derived(casting.current);
 
-  const abilities = createCharacterAbilities(() => read(), () => libs);
+  const abilities = createCharacterAbilities(() => read(), rules);
   const hpBasis = createHpBasis(
     () => read() ?? { species: { sourceKey: '', name: '' }, classes: [], features: [], backgroundRef: { sourceKey: '', name: '' } },
     () => abilities.resolved.con,
+    rules,
   );
   const hpTipHtml = $derived.by(() => {
     const c = read();
     return c && hpBasis.current ? hpTip(hpDerivation(c, hpBasis.current, abilities.resolved.con, hpBasis.sources)) : '';
   });
 
-  const owned = createOwnedGrantFeatures(() => read());
-  const acTip = createArmorClassTip(() => read(), () => libs, () => abilities.resolved, () => owned.current);
+  const owned = createOwnedGrantFeatures(() => read(), rules);
+  const acTip = createArmorClassTip(() => read(), rules, () => abilities.resolved, () => owned.current);
   const fallbacks = $derived.by(() => {
     const c = read();
     return c && combatFallbacks({
@@ -72,23 +80,23 @@ export function createCharacterSheetModel(read: () => Character | null, libs: Re
   const defenses = $derived.by(() => {
     const c = read();
     return owned.current && c
-      ? characterDefenses(owned.current, effectiveProficiencyBonus(c), wornItemsIn(libs.itemIndex, c.inventory ?? []), c.manualDefenses)
+      ? characterDefenses(owned.current, effectiveProficiencyBonus(c), wornItemsIn(itemIndex, c.inventory ?? []), c.manualDefenses)
       : [];
   });
-  const spellRiders = $derived(spellcasting ? spellRiderSources(spellcasting.state, libs.spellIndex, read()?.attackRiderSpells ?? []) : []);
-  const attackNotes = $derived(attackFootnoteLines(wornItemsIn(libs.itemIndex, read()?.inventory ?? []), owned.current ?? [], spellRiders));
+  const spellRiders = $derived(spellcasting ? spellRiderSources(spellcasting.state, spellIndex, read()?.attackRiderSpells ?? []) : []);
+  const attackNotes = $derived(attackFootnoteLines(wornItemsIn(itemIndex, read()?.inventory ?? []), owned.current ?? [], spellRiders));
   const checks = $derived(checkSources(owned.current ?? []));
-  const classExtras = createClassSheetExtras(() => read());
+  const classExtras = createClassSheetExtras(() => read(), rules);
   const movement = $derived(owned.current ? characterMovement(owned.current, declaredSpeed(owned.current)?.feet ?? null) : []);
-  const saving = createSavingThrows(() => read(), () => libs, () => abilities.resolved, () => owned.current);
+  const saving = createSavingThrows(() => read(), rules, () => abilities.resolved, () => owned.current);
   const attackCtx = $derived.by<AttackCalcContext | null>(() => {
     const c = read();
-    return c && libs.itemsLoaded && owned.current ? {
+    return c && rules() && owned.current ? {
       mods: abilityRecordOf((k) => mod(abilities.resolved[k].score)),
       proficiencyBonus: effectiveProficiencyBonus(c),
-      declared: declaredAttackEffects(libs.itemIndex, c.inventory ?? [], owned.current, spellRiders),
+      declared: declaredAttackEffects(itemIndex, c.inventory ?? [], owned.current, spellRiders),
       spells: {
-        spellOf: spellAttackSourceOf(libs.spellIndex),
+        spellOf: spellAttackSourceOf(spellIndex),
         characterLevel: totalLevel(c.classes ?? []) || 1,
       },
     } : null;
@@ -99,10 +107,10 @@ export function createCharacterSheetModel(read: () => Character | null, libs: Re
    * Name und Waffenart: ein Waffentausch wirkt sofort auf alle Angriffe, ohne dass in
    * `attacks[]` etwas zurückgeschrieben werden müsste.
    */
-  const masteredWeaponKinds = $derived(weaponNameSet(read()?.masteries ?? [], (n) => matchItem(libs.itemIndex, { name: n })));
+  const masteredWeaponKinds = $derived(weaponNameSet(read()?.masteries ?? [], (n) => matchItem(itemIndex, { name: n })));
 
   function masteryOf(name: string): WeaponMastery | undefined {
-    const lib = matchItem(libs.itemIndex, { name });
+    const lib = matchItem(itemIndex, { name });
     if (!lib?.mastery) return undefined;
     return coversWeapon(masteredWeaponKinds, lib) ? lib.mastery : undefined;
   }
@@ -111,10 +119,11 @@ export function createCharacterSheetModel(read: () => Character | null, libs: Re
    * Namen, die die Bibliothek nicht (mehr) kennt, bleiben bewusst STEHEN — sonst zeigte
    * der Bogen weniger als die Datei enthält; der Editor markiert sie als Überhang.
    */
-  const masteryChips = $derived((read()?.masteries ?? []).map((n) => ({ name: n, mastery: matchItem(libs.itemIndex, { name: n })?.mastery })));
+  const masteryChips = $derived((read()?.masteries ?? []).map((n) => ({ name: n, mastery: matchItem(itemIndex, { name: n })?.mastery })));
 
   return {
-    libs,
+    get itemIndex() { return itemIndex; },
+    get spellIndex() { return spellIndex; },
     masteryOf,
     get spellcasting() { return spellcasting; },
     get abilities() { return abilities.resolved; },

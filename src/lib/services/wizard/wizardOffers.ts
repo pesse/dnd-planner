@@ -27,8 +27,8 @@ export const wizardMasteryOffer = (w: CharacterWizard): Promise<MasteryOffer> =>
   masteryOffer({ classes: [classRef(w)], proficiencies: weaponProfsOf(w.grants) });
 
 /** Nach den Merkmalen: eine Talentwahl mit `when` hängt an deren Antwort. */
-export const wizardFightingStyleOffer = (w: CharacterWizard): Promise<FightingStyleOffer> =>
-  fightingStyleOffer({ classes: [classRef(w)], features: featureLedger(w), optionPicks: optionPicksCopy(w) });
+export const wizardFightingStyleOffer = async (w: CharacterWizard): Promise<FightingStyleOffer> =>
+  fightingStyleOffer({ classes: [classRef(w)], features: featureLedger(w), optionPicks: optionPicksCopy(w) }, await w.rules);
 
 export const wizardTraitFeatOffers = (w: CharacterWizard): Promise<TraitFeatOffer[]> =>
   loadTraitFeatOffers(w.species.sourceKey, w.background.sourceKey);

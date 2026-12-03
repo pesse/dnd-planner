@@ -7,12 +7,13 @@
 import { describe, expect, it } from 'vitest';
 import { characterSchema, type Character } from '../../src/lib/schemas/characterSchema';
 import { cardItemInfos } from '../../src/lib/print/character/pages/itemCards';
+import { loadRulesContext } from '../../src/lib/libraries/loadRulesContext';
 
 const withInventory = (inventory: Character['inventory']): Character =>
   characterSchema.parse({ name: 'Prüfling Kartendruck', inventory });
 
 const keys = async (inventory: Character['inventory']): Promise<(string | undefined)[]> =>
-  (await cardItemInfos(withInventory(inventory))).map((i) => i.info.key);
+  cardItemInfos(withInventory(inventory), (await loadRulesContext()).items).map((i) => i.info.key);
 
 describe('Auswahl der Gegenstandskarten', () => {
   it('nimmt nur angehakte Zeilen, in Inventar-Reihenfolge', async () => {

@@ -13,6 +13,7 @@
     choiceDisplay, keysOf, resolveBackground, resolveClassFeatures, resolveSpeciesTraits,
     type ResolvedFeatureGroup,
   } from '../../services/characterFeatures';
+  import type { RulesContext } from '../../domain/rulesContext';
   import { createFeatureLedger, featLinkRows } from '../../services/featurePanel/featureLedger';
   import { characterLevel } from '../../domain/declaration/carriers';
   import { createFeaturePins } from '../../services/featurePins';
@@ -27,9 +28,11 @@
   import { createChoiceState } from './choiceState.svelte';
   import './featurePanel.css';
 
-  let { character, saved = null, applyContext, onApplyChanges, badge = $bindable(null), openCount = $bindable(0) }: {
+  let { character, rules, saved = null, applyContext, onApplyChanges, badge = $bindable(null), openCount = $bindable(0) }: {
     /** Der `ed.draft`-Proxy — wird IN PLACE mutiert (immutabel je Feld, siehe `featureLedger`). */
     character: Character;
+    /** Der Regelstand der Ansicht; null, solange er lädt. */
+    rules: RulesContext | null;
     /** Baseline des Diff-Highlightings. */
     saved?: Character | null;
     /** Derselbe Kontext, mit dem `onApplyChanges` anwendet — sonst lügt die Vorschau. */
@@ -59,31 +62,25 @@
     ]),
   );
 
-  let classGroups = $state<ResolvedFeatureGroup[]>([]);
-  let speciesGroups = $state<ResolvedFeatureGroup[]>([]);
-  let backgroundGroups = $state<ResolvedFeatureGroup[]>([]);
-  let choiceSlots = $state<ChoiceSlot[]>([]);
-  let choiceFacts = $state<ChoiceFact[]>([]);
-  $effect(() => {
+  const resolved = $derived.by(() => {
     void linkKey;
+    const ctx = rules;
+    if (!ctx) return null;
     const c = untrack(() => $state.snapshot(character)) as Character;
-    let cancelled = false;
-    void (async () => {
-      const [cls, spec, bg, declared] = await Promise.all([
-        resolveClassFeatures(c.classes ?? []),
-        resolveSpeciesTraits(c.species, characterLevel(c.classes)),
-        resolveBackground(c.backgroundRef),
-        collectChoiceSlots(c),
-      ]);
-      if (cancelled) return;
-      classGroups = cls;
-      speciesGroups = spec ?? [];
-      backgroundGroups = bg ? [bg] : [];
-      choiceSlots = declared.slots;
-      choiceFacts = declared.facts;
-    })();
-    return () => { cancelled = true; };
+    const spec = resolveSpeciesTraits(c.species, characterLevel(c.classes), ctx);
+    const bg = resolveBackground(c.backgroundRef, ctx);
+    return {
+      classGroups: resolveClassFeatures(c.classes ?? [], ctx),
+      speciesGroups: spec ?? [],
+      backgroundGroups: bg ? [bg] : [],
+      declared: collectChoiceSlots(c, ctx),
+    };
   });
+  const classGroups = $derived<ResolvedFeatureGroup[]>(resolved?.classGroups ?? []);
+  const speciesGroups = $derived<ResolvedFeatureGroup[]>(resolved?.speciesGroups ?? []);
+  const backgroundGroups = $derived<ResolvedFeatureGroup[]>(resolved?.backgroundGroups ?? []);
+  const choiceSlots = $derived<ChoiceSlot[]>(resolved?.declared.slots ?? []);
+  const choiceFacts = $derived<ChoiceFact[]>(resolved?.declared.facts ?? []);
 
   /**
    * Ein von Hand verlinktes Herkunftstalent steht in BEIDEN Abschnitten — im Talent-Abschnitt

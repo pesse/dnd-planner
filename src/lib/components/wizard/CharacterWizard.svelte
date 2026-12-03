@@ -18,6 +18,7 @@ import { type OriginKind } from '../../services/art/originArt';
   import type { OptionPoolOffer } from '../../domain/declaration/optionPool';
   import { wizardFightingStyleOffer, wizardMasteryOffer, wizardOptionPools, wizardTraitFeatOffers } from '../../services/wizard/wizardOffers';
   import { createFormCasting } from '../../services/characterFormCasting.svelte';
+  import type { RulesContext } from '../../domain/rulesContext';
   import { wizardCastingInput } from '../../services/wizard/castingDraft';
   import { fillRandom } from '../../services/wizard/randomFill';
   import type { Character } from '../../schemas/characterSchema';
@@ -124,7 +125,8 @@ import { type OriginKind } from '../../services/art/originArt';
     ready = true;
     if (random) void randomize();
   });
-  void w.rules.then((r) => (w.spellLib = r.spells));
+  let rules = $state<RulesContext | null>(null);
+  void w.rules.then((r) => { rules = r; w.spellLib = r.spells; });
 
   const selectedClass = $derived(catalog?.classes.find((c) => c.key === w.klass.sourceKey) ?? null);
   const primaryAbilities = $derived(primaryAbilityKeys(selectedClass));
@@ -201,7 +203,7 @@ import { type OriginKind } from '../../services/art/originArt';
 
   // Die Zauberquellen des ENTSTEHENDEN Charakters, dieselbe Auflösung wie im Editor. Der
   // Schritt erscheint auch ohne Zauberwirker-Klasse, wenn ein Merkmal eine Wahl erzwingt.
-  const spellCasting = createFormCasting(() => wizardCastingInput(w));
+  const spellCasting = createFormCasting(() => wizardCastingInput(w), () => rules);
   const spellValues = createSpellStepValues(w, spellCasting, () => w.spellLib);
   // Der Fehlschlag gehört mit in die Bedingung: sonst hätte er dieselbe Wirkung wie „wirkt
   // keine Zauber" und der Schritt verschwände, statt den Grund zu nennen.
@@ -292,7 +294,7 @@ import { type OriginKind } from '../../services/art/originArt';
     emptyText="Noch unvollständig — wähle zuerst ein Volk."
     note={preview.pending ? `Zwischenstand — noch offen: ${preview.pending}.` : ''}
   >
-    <WizardFacts character={preview.character} />
+    <WizardFacts character={preview.character} rules={w.rules} />
   </CharacterPreview>
 {/snippet}
 

@@ -63,7 +63,7 @@ describe('Wizard stellt jede Wahl, die die Merkmalsleiste erwartet', () => {
     applyLinks(c, source);
     applyFeatureLedger(c, source);
 
-    const { slots } = await collectChoiceSlots(c);
+    const { slots } = collectChoiceSlots(c, await loadRulesContext());
     const open = buildCharacterChoices(slots, { proficient: [], ledger: c.features })
       .filter((ch) => ch.open)
       .map((ch) => `${ch.choice.featureDe}: ${ch.choice.questionDe}`);

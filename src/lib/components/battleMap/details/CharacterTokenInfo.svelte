@@ -3,7 +3,7 @@
   import { invoke } from '@tauri-apps/api/core';
   import type { Character } from '../../../schemas/characterSchema';
   import { parseCharacter } from '../../../schemas/schemaValidation';
-  import { createFormLibraries } from '../../../services/characterFormLibraries.svelte';
+  import { createRulesView } from '../../../stores/rulesContext.svelte';
   import { createCharacterSheetModel } from '../../../services/characterSheetModel.svelte';
   import { createCharacterSideFiles } from '../../../services/characterSideFiles.svelte';
   import { characterEntry } from '../../../services/battleMap/tokenDetails';
@@ -34,8 +34,8 @@
     return () => { live = false; };
   });
 
-  const libs = createFormLibraries();
-  const model = createCharacterSheetModel(() => character, libs);
+  const rules = createRulesView();
+  const model = createCharacterSheetModel(() => character, () => rules.current);
   const side = createCharacterSideFiles({
     dirPath: () => entry.dirPath!,
     characterName: () => character?.name ?? '',

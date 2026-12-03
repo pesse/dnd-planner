@@ -7,9 +7,10 @@ import { describe, expect, it } from 'vitest';
 import { attackFootnotes } from '../../src/lib/services/attackEffects';
 import { ownedGrantFeatures } from '../../src/lib/services/hitPoints';
 import { characterSchema } from '../../src/lib/schemas/characterSchema';
+import { loadRulesContext } from '../../src/lib/libraries/loadRulesContext';
 
 async function footnotes(c: Record<string, unknown>): Promise<string[]> {
-  return attackFootnotes(await ownedGrantFeatures(characterSchema.parse({ name: 'Prüfling', ...c })));
+  return attackFootnotes(ownedGrantFeatures(characterSchema.parse({ name: 'Prüfling', ...c }), await loadRulesContext()));
 }
 
 describe('Zusatzwürfel aus dem Vault', () => {

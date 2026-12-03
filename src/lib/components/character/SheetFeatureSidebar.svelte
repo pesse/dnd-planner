@@ -4,15 +4,17 @@
   import type { ApplyContext } from '../../services/applyChanges';
   import type { CoverageBadge } from '../../services/declarationCoverage';
   import type { PanelLayout } from '../../utils/panelLayout.svelte';
+  import type { RulesContext } from '../../domain/rulesContext';
   import CharacterFeaturePanel from '../featurePanel/CharacterFeaturePanel.svelte';
 
   let {
-    feats, dirPath, draft, saved, applyContext, onApplyChanges,
+    feats, dirPath, draft, rules, saved, applyContext, onApplyChanges,
     badge = $bindable(null), openCount = $bindable(0),
   }: {
     feats: PanelLayout;
     dirPath: string;
     draft: Character | null;
+    rules: RulesContext | null;
     saved: Character | null;
     applyContext: ApplyContext;
     onApplyChanges(changes: Change[]): void;
@@ -36,7 +38,7 @@
        Wahl-Platz der alten Auflösung gegen das neue Ledger „1 offene Entscheidung". -->
   {#key dirPath}
     {#if draft}
-      <CharacterFeaturePanel character={draft} {saved} {applyContext} {onApplyChanges}
+      <CharacterFeaturePanel character={draft} {rules} {saved} {applyContext} {onApplyChanges}
         bind:badge bind:openCount />
     {/if}
   {/key}

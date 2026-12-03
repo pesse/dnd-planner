@@ -4,8 +4,8 @@
  * jeder Eingabe her.
  */
 import type { Character, CharacterFeatureEntry, CharacterSpells } from '../schemas/characterSchema';
-import { type LoadedSpellcasting } from '../domain/spellcasting/project';
-import { loadSpellcasting } from './loadSpellcasting';
+import { spellcastingOf, type LoadedSpellcasting } from '../domain/spellcasting/project';
+import type { RulesContext } from '../domain/rulesContext';
 import { cloneSpellcasting } from '../domain/spellcasting/write';
 import { abilityMods, type CharacterFormFields } from './characterFormFields';
 import type { WornAbilityEffect } from './effectiveAbilities';
@@ -33,30 +33,25 @@ export function castingInput(
 }
 
 export interface FormCasting {
-  /** null, solange die Bibliothek lädt — oder wenn sie nicht geladen werden konnte. */
+  /** null, solange der Regelstand lädt — oder wenn die Projektion scheitert. */
   readonly current: LoadedSpellcasting | null;
   /** Der Grund des Fehlschlags; ohne ihn bleibt der Ladehinweis für immer stehen. */
   readonly error: string;
 }
 
-export function createFormCasting(input: () => Character | null): FormCasting {
-  let current = $state<LoadedSpellcasting | null>(null);
-  let error = $state('');
-  $effect(() => {
+export function createFormCasting(input: () => Character | null, rules: () => RulesContext | null): FormCasting {
+  const result = $derived.by(() => {
     const c = input();
-    if (!c) {
-      current = null;
-      error = '';
-      return;
+    const ctx = rules();
+    if (!c || !ctx) return { current: null, error: '' };
+    try {
+      return { current: spellcastingOf(c, ctx), error: '' };
+    } catch (e) {
+      return { current: null, error: `${e}` };
     }
-    let cancelled = false;
-    void loadSpellcasting(c)
-      .then((loaded) => { if (!cancelled) { current = loaded; error = ''; } })
-      .catch((e) => { if (!cancelled) { current = null; error = `${e}`; } });
-    return () => { cancelled = true; };
   });
   return {
-    get current() { return current; },
-    get error() { return error; },
+    get current() { return result.current; },
+    get error() { return result.error; },
   };
 }

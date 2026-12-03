@@ -2,7 +2,7 @@
 import type { ClassProgression } from '../schemas/classProgression';
 import { valueTracks, type ValueTrack } from '../domain/classResources';
 import { levelColumns, levelTables } from '../domain/core/classProgression';
-import { getProgressionByKey } from '../libraries/classLibrary';
+import { classOf, type RulesContext } from '../domain/rulesContext';
 
 /** Ein Werte-Block trägt seine Klasse, weil zwei Klassen gleichnamige Spalten führen. */
 export interface ClassValues {
@@ -27,13 +27,12 @@ export interface ClassValuesInput {
   classes?: readonly { sourceKey?: string; subclassKey?: string; name?: string; level: number }[];
 }
 
-export async function loadClassValues(c: ClassValuesInput): Promise<ClassValues[]> {
+export function characterClassValues(c: ClassValuesInput, ctx: Pick<RulesContext, 'classes'>): ClassValues[] {
   const out: ClassValues[] = [];
   for (const cls of c.classes ?? []) {
-    if (!cls.sourceKey) continue;
-    const prog = await getProgressionByKey(cls.sourceKey).catch(() => null);
+    const prog = classOf(ctx, cls.sourceKey);
     if (!prog) continue;
-    const sub = cls.subclassKey ? await getProgressionByKey(cls.subclassKey).catch(() => null) : null;
+    const sub = classOf(ctx, cls.subclassKey);
     const values = classValuesOf(cls.name || prog.nameDe || prog.name, prog, sub, cls.level);
     if (values) out.push(values);
   }

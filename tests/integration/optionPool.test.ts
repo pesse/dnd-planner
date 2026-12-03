@@ -44,7 +44,7 @@ describe('Metamagie als deklarierter Options-Pool', () => {
   });
 
   it('stellt keinen Wahl-Platz in der Merkmalsleiste', async () => {
-    const { slots } = await collectChoiceSlots(sorcerer(17));
+    const { slots } = collectChoiceSlots(sorcerer(17), await loadRulesContext());
     expect(slots.filter((s) => s.feature.key === METAMAGIC_KEY)).toEqual([]);
   });
 });
@@ -122,7 +122,7 @@ describe('Beute des Jägers und Defensive Taktiken als Options-Pools', () => {
   });
 
   it('stellt keinen Wahl-Platz mehr in der Merkmalsleiste', async () => {
-    const { slots } = await collectChoiceSlots(hunter(7));
+    const { slots } = collectChoiceSlots(hunter(7), await loadRulesContext());
     expect(slots.filter((s) => s.feature.key === PREY_KEY || s.feature.key === TACTICS_KEY)).toEqual([]);
   });
 

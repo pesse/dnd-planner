@@ -4,23 +4,22 @@
  * kann die UI die Verlinkung anbieten.
  */
 import { featuresUpTo } from '../domain/core/classProgression';
-import { getProgressionByKey } from '../libraries/classLibrary';
-import { getSpeciesByKey } from '$lib/libraries/speciesLibrary';
 import { traitsUpTo, type LeveledTrait } from '../domain/core/traitLevel';
-import { getFeats } from '$lib/libraries/featsLibrary';
 import { featDesc, featDisplayName, matchFeatEntry } from '$lib/domain/feats';
-import { getBackgroundByKey } from '$lib/libraries/backgroundsLibrary';
 import { BENEFIT_TYPE_LABELS } from '$lib/schemas/background';
 import { spellAccessGrantOf, spellAccessValues, type SpellAccessValues } from '../domain/spellcasting/access';
 import { characterLevel } from '../domain/declaration/carriers';
-import { featInstances } from '../domain/declaration/featInstances';
+import { featInstances, type FeatContext } from '../domain/declaration/featInstances';
 import type { AbilityKey } from '$lib/schemas/abilities';
 import type { CharacterClass, CharacterSpecies, CharacterBackground, CharacterFeatureEntry } from '$lib/schemas/characterSchema';
 import type { FeatureGrant } from '$lib/schemas/grants';
 import type { FeatureChoiceGrant } from '$lib/schemas/featureChoice';
 import type { Trait } from '$lib/schemas/species';
 import { declaredFeatures, type DeclaredFeature, type FeatureSource } from '../domain/declaredFeature';
-import { loadRulesContext } from '$lib/libraries/loadRulesContext';
+import { classOf, type RulesContext } from '../domain/rulesContext';
+
+/** Was die Merkmals-Auflösung aus der Bibliothek liest. */
+export type FeatureRules = Pick<RulesContext, 'classes' | 'species' | 'backgrounds' | 'feats'>;
 
 /** Name und Beschreibung DE-bevorzugt — das ist die Anzeigeform, nicht die KI-Eingabe. */
 export interface ResolvedFeature {
@@ -52,13 +51,13 @@ function firstGainedAt(gainedAt: number[], level: number): number | undefined {
 }
 
 /** Eine Gruppe je Klasse UND je verlinkter Subklasse, jeweils bis zur Klassenstufe. */
-export async function resolveClassFeatures(classes: CharacterClass[]): Promise<ResolvedFeatureGroup[]> {
+export function resolveClassFeatures(classes: CharacterClass[], ctx: Pick<RulesContext, 'classes'>): ResolvedFeatureGroup[] {
   const groups: ResolvedFeatureGroup[] = [];
   for (const cls of classes ?? []) {
     if (!cls.name.trim() && !cls.sourceKey) continue;
     const level = cls.level || 1;
 
-    const prog = cls.sourceKey ? await getProgressionByKey(cls.sourceKey) : null;
+    const prog = classOf(ctx, cls.sourceKey);
     groups.push({
       title: cls.name.trim() || cls.sourceKey,
       sourceKey: cls.sourceKey,
@@ -77,7 +76,7 @@ export async function resolveClassFeatures(classes: CharacterClass[]): Promise<R
     });
 
     if (cls.subclassKey) {
-      const sub = await getProgressionByKey(cls.subclassKey);
+      const sub = classOf(ctx, cls.subclassKey);
       groups.push({
         title: (cls.subclassName?.trim() || sub?.nameDe || sub?.name || cls.subclassKey),
         sourceKey: cls.subclassKey,
@@ -100,10 +99,11 @@ export async function resolveClassFeatures(classes: CharacterClass[]): Promise<R
 }
 
 /** Nur die Merkmale bis `charLevel` — Drachenflug kommt erst mit Charakterstufe 5. */
-export async function resolveSpeciesTraits(
+export function resolveSpeciesTraits(
   species: CharacterSpecies | undefined,
   charLevel: number,
-): Promise<ResolvedFeatureGroup[] | null> {
+  ctx: Pick<RulesContext, 'species'>,
+): ResolvedFeatureGroup[] | null {
   if (!species || (!species.sourceKey && !species.name.trim())) return null;
   const groups: ResolvedFeatureGroup[] = [];
   const shown = (traits: Trait[]): ResolvedFeature[] =>
@@ -112,7 +112,7 @@ export async function resolveSpeciesTraits(
       ...(t.gainedAt ? { gainedAt: t.gainedAt } : {}),
     }));
 
-  const base = species.sourceKey ? await getSpeciesByKey(species.sourceKey) : null;
+  const base = (species.sourceKey && ctx.species.get(species.sourceKey)) || null;
   groups.push({
     title: species.name.trim() || base?.nameDe || base?.name || species.sourceKey,
     sourceKey: species.sourceKey,
@@ -121,7 +121,7 @@ export async function resolveSpeciesTraits(
   });
 
   if (species.subspeciesKey) {
-    const sub = await getSpeciesByKey(species.subspeciesKey);
+    const sub = ctx.species.get(species.subspeciesKey) ?? null;
     groups.push({
       title: species.subspeciesName?.trim() || sub?.nameDe || sub?.name || species.subspeciesKey,
       sourceKey: species.subspeciesKey,
@@ -136,14 +136,14 @@ export async function resolveSpeciesTraits(
  * Das Herkunftstalent ersetzt den `feat`-Vorteil des Hintergrunds, der nur den Namen führt: im
  * Charakter steht es NICHT in `features`, es kommt allein aus dem Hintergrund.
  */
-export async function resolveBackground(background: CharacterBackground | undefined): Promise<ResolvedFeatureGroup | null> {
+export function resolveBackground(background: CharacterBackground | undefined, ctx: FeatContext): ResolvedFeatureGroup | null {
   if (!background || (!background.sourceKey && !background.name.trim())) return null;
 
-  const base = background.sourceKey ? await getBackgroundByKey(background.sourceKey) : null;
+  const base = (background.sourceKey && ctx.backgrounds.get(background.sourceKey)) || null;
   const title = background.name.trim() || base?.nameDe || base?.name || background.sourceKey;
   if (!base) return { title, sourceKey: background.sourceKey, unresolved: true, features: [] };
 
-  const originFeat = base.featKey ? await resolveOriginFeat(base.featKey) : null;
+  const originFeat = base.featKey ? resolveOriginFeat(base.featKey, ctx) : null;
   const features: ResolvedFeature[] = [];
   for (const b of base.benefits) {
     if (originFeat && b.type === 'feat') continue;
@@ -162,8 +162,8 @@ export async function resolveBackground(background: CharacterBackground | undefi
   return { title, sourceKey: background.sourceKey, unresolved: false, features };
 }
 
-async function resolveOriginFeat(featKey: string): Promise<ResolvedFeature> {
-  const entry = (await getFeats()).find((f) => f.sourceKey === featKey);
+function resolveOriginFeat(featKey: string, ctx: Pick<RulesContext, 'feats'>): ResolvedFeature {
+  const entry = ctx.feats.find((f) => f.sourceKey === featKey);
   return {
     name: `Herkunftstalent: ${entry ? featDisplayName(entry) : featKey}`,
     desc: entry ? featDesc(entry) : '',
@@ -224,10 +224,10 @@ export function withChoices(groups: ResolvedFeatureGroup[], annotations: Map<str
  * Erwartet die von `splitFeatureEntries` NICHT zugeordneten Einträge. Ein auch im
  * Wörterbuch unbekannter Eintrag behält seinen `key` — sonst verschwände er still.
  */
-export async function resolveFeatLinks(feats: CharacterFeatureEntry[] | undefined): Promise<ResolvedFeature[]> {
+export function resolveFeatLinks(feats: CharacterFeatureEntry[] | undefined, ctx: Pick<RulesContext, 'feats'>): ResolvedFeature[] {
   const links = feats ?? [];
   if (!links.length) return [];
-  const lib = await getFeats();
+  const lib = ctx.feats;
   return links.map((ref) => {
     const entry = matchFeatEntry(lib, ref);
     return {
@@ -257,20 +257,18 @@ export interface ResolvedCharacterFeatures {
  * Keys — nur so trennen sich Entscheidung und Talent-Link. Aufrufer mit anderem
  * Zwischenbedarf (Editor, LevelUp) nutzen bewusst die Einzelfunktionen.
  */
-export async function resolveCharacterFeatures(c: {
+export function resolveCharacterFeatures(c: {
   classes?: CharacterClass[];
   species?: CharacterSpecies;
   backgroundRef?: CharacterBackground;
   features?: CharacterFeatureEntry[];
-}): Promise<ResolvedCharacterFeatures> {
-  const [cls, spec, bg] = await Promise.all([
-    resolveClassFeatures(c.classes ?? []),
-    resolveSpeciesTraits(c.species, characterLevel(c.classes)),
-    resolveBackground(c.backgroundRef),
-  ]);
+}, ctx: FeatureRules): ResolvedCharacterFeatures {
+  const cls = resolveClassFeatures(c.classes ?? [], ctx);
+  const spec = resolveSpeciesTraits(c.species, characterLevel(c.classes), ctx);
+  const bg = resolveBackground(c.backgroundRef, ctx);
   const groups = [...cls, ...(spec ?? []), ...(bg ? [bg] : [])];
   const { annotations, unmatched } = splitFeatureEntries(c.features, keysOf(groups));
-  const featLinks = await resolveFeatLinks(unmatched);
+  const featLinks = resolveFeatLinks(unmatched, ctx);
   return {
     speciesGroups: withChoices(spec ?? [], annotations),
     classGroups: withChoices(cls, annotations),
@@ -284,17 +282,17 @@ export async function resolveCharacterFeatures(c: {
  * Zur Anzeigezeit gerechnet, nichts wird zurückgeschrieben: der Übungsbonus steigt, ein
  * gespeicherter SG würde altern. Ohne beantwortetes Attribut fällt der Zugang heraus.
  */
-export async function resolveSpellAccess(c: {
+export function resolveSpellAccess(c: {
   classes?: CharacterClass[];
   species?: CharacterSpecies;
   backgroundRef?: CharacterBackground;
   features?: CharacterFeatureEntry[];
   proficiencyBonus?: number;
   mods: Record<AbilityKey, number>;
-}): Promise<SpellAccessValues[]> {
+}, ctx: FeatContext): SpellAccessValues[] {
   const level = characterLevel(c.classes);
   const out: SpellAccessValues[] = [];
-  for (const inst of featInstances(c.features, c.backgroundRef, await loadRulesContext())) {
+  for (const inst of featInstances(c.features, c.backgroundRef, ctx)) {
     const grant = spellAccessGrantOf(
       {
         key: inst.featureKey,
@@ -324,20 +322,18 @@ export interface PastChoice {
  * Bewusst ohne Regelprosa: die Merkmalstexte kommen im Prompt ohnehin aus der Bibliothek,
  * hier zählt allein „zu diesem Merkmal steht die Wahl schon fest".
  */
-export async function resolvePastChoices(c: {
+export function resolvePastChoices(c: {
   classes?: CharacterClass[];
   species?: CharacterSpecies;
   backgroundRef?: CharacterBackground;
   features?: CharacterFeatureEntry[];
-}): Promise<PastChoice[]> {
+}, ctx: FeatureRules): PastChoice[] {
   const withChoice = (c.features ?? []).filter((e) => e.choice.trim() && e.sourceKey);
   if (!withChoice.length) return [];
 
-  const [cls, spec, bg] = await Promise.all([
-    resolveClassFeatures(c.classes ?? []),
-    resolveSpeciesTraits(c.species, characterLevel(c.classes)),
-    resolveBackground(c.backgroundRef),
-  ]);
+  const cls = resolveClassFeatures(c.classes ?? [], ctx);
+  const spec = resolveSpeciesTraits(c.species, characterLevel(c.classes), ctx);
+  const bg = resolveBackground(c.backgroundRef, ctx);
   const nameByKey = new Map<string, string>();
   for (const g of [...cls, ...(spec ?? []), ...(bg ? [bg] : [])])
     for (const f of g.features) if (f.key) nameByKey.set(f.key, f.name);
@@ -361,12 +357,13 @@ export function isOrphanChoice(f: ResolvedFeature): boolean {
  * Nicht `resolveSpeciesTraits`: das liefert `descDe || desc` fürs Anzeigen, hier braucht es
  * den ENGLISCHEN Text — die Zauber-Stufentabelle wird daraus gelesen (`grantedSpells.ts`).
  */
-export async function declaredSpeciesFeatures(
+export function declaredSpeciesFeatures(
   species: CharacterSpecies | undefined,
   charLevel: number,
-): Promise<(DeclaredFeature & LeveledTrait)[]> {
+  ctx: Pick<RulesContext, 'species'>,
+): (DeclaredFeature & LeveledTrait)[] {
   const keys = [species?.sourceKey, species?.subspeciesKey].filter((k): k is string => !!k?.trim());
-  const specs = await Promise.all(keys.map((k) => getSpeciesByKey(k)));
+  const specs = keys.map((k) => ctx.species.get(k));
   // `declaredFeatures` spreizt das Trait, `gainedAt` reist also mit — nur der Typ verliert es.
   return specs.flatMap((spec) =>
     spec ? (declaredFeatures('species', traitsUpTo(spec.traits, charLevel)) as (DeclaredFeature & LeveledTrait)[]) : [],
@@ -401,7 +398,7 @@ export interface DeclaredSlotSource {
  * und liefert Anzeigetext. Hier braucht es die VOLLE `gainedAt`-Liste (sonst schuldet ein
  * Schurke der Stufe 6 nur eine Expertise statt zwei) und den englischen Text.
  */
-export async function declaredClassFeatures(classes: CharacterClass[]): Promise<DeclaredSlotSource[]> {
+export function declaredClassFeatures(classes: CharacterClass[], ctx: Pick<RulesContext, 'classes'>): DeclaredSlotSource[] {
   const out: DeclaredSlotSource[] = [];
   for (const cls of classes ?? []) {
     const level = cls.level || 1;
@@ -409,7 +406,7 @@ export async function declaredClassFeatures(classes: CharacterClass[]): Promise<
     if (cls.sourceKey) carriers.push({ key: cls.sourceKey, source: 'class', name: cls.name.trim() });
     if (cls.subclassKey) carriers.push({ key: cls.subclassKey, source: 'subclass', name: cls.subclassName?.trim() ?? '' });
     for (const carrier of carriers) {
-      const prog = await getProgressionByKey(carrier.key);
+      const prog = classOf(ctx, carrier.key);
       if (!prog) continue;
       const group = `${carrier.name || prog.nameDe || prog.name || carrier.key} ${level}`;
       const raw = featuresUpTo(prog, level);
@@ -428,13 +425,14 @@ export async function declaredClassFeatures(classes: CharacterClass[]): Promise<
  * Hintergrund zusammen. `spellAccess` trägt zusätzlich Vorgabe und Quellen-Id, weil beide
  * seine Frage bestimmen.
  */
-export async function declaredFeatFeatures(
+export function declaredFeatFeatures(
   features: CharacterFeatureEntry[] | undefined,
   background: CharacterBackground | undefined,
   charLevel: number,
-): Promise<DeclaredSlotSource[]> {
+  ctx: FeatContext,
+): DeclaredSlotSource[] {
   const out: DeclaredSlotSource[] = [];
-  for (const inst of featInstances(features, background, await loadRulesContext())) {
+  for (const inst of featInstances(features, background, ctx)) {
     const [feature] = declaredFeatures('feat', [{
       key: inst.featureKey,
       name: inst.entry.name,
