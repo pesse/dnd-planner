@@ -11,6 +11,7 @@
  * im `subclass-delta`-Schritt des Assistenten. Der Barde selbst gewinnt auf Stufe 6 kein
  * Klassenmerkmal, der Eingang ist also genau dieses eine Merkmal.
  */
+import { loadRulesContext } from '../../src/lib/libraries/loadRulesContext';
 import type { FeatureClassContext, GainedFeature } from '../../src/lib/domain/core/analysisTypes';
 import { computeSubclassFeatures } from '../../src/lib/services/levelUp/features';
 
@@ -29,7 +30,7 @@ export const ALLOWED_SPELL_LEVELS = [0, 1, 2, 3];
 export const EXPECTED_PICK_COUNT = 2;
 
 export async function loadMagicalDiscoveries(): Promise<GainedFeature[]> {
-  return computeSubclassFeatures(COLLEGE_OF_LORE_KEY, FROM_LEVEL, TO_LEVEL);
+  return computeSubclassFeatures(COLLEGE_OF_LORE_KEY, FROM_LEVEL, TO_LEVEL, await loadRulesContext());
 }
 
 export const bardClassContext: FeatureClassContext = {

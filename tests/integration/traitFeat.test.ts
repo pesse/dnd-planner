@@ -64,10 +64,10 @@ describe('Talentwahl aus einem Speziesmerkmal', () => {
   });
 
   it('bringt die Deklaration des gewählten Talents in den Wizard-Eingang', async () => {
-    const prep = await buildFeaturePrep({ ...HUMAN_SAGE, traitFeats: [{ key: SKILLED, grantedBy: VERSATILE }] });
+    const prep = buildFeaturePrep({ ...HUMAN_SAGE, traitFeats: [{ key: SKILLED, grantedBy: VERSATILE }] }, await loadRulesContext());
     expect(prep.declared.some((f) => f.key === SKILLED && f.source === 'feat')).toBe(true);
     expect(prep.summaryClass.find((s) => s.name === 'Skilled')?.group).toBe('Mensch');
-    expect((await buildFeaturePrep(HUMAN_SAGE)).declared.some((f) => f.key === SKILLED)).toBe(false);
+    expect(buildFeaturePrep(HUMAN_SAGE, await loadRulesContext()).declared.some((f) => f.key === SKILLED)).toBe(false);
   });
 
   const draft = {
@@ -91,7 +91,7 @@ describe('Talentwahl aus einem Speziesmerkmal', () => {
     expect(mi[0].specialisation, 'nur das des Hintergrunds trägt dessen Vorgabe').not.toBe('');
     expect(mi[1].specialisation).toBe('');
 
-    const prep = await buildFeaturePrep({ ...HUMAN_SAGE, traitFeats: [{ key: MAGIC_INITIATE, grantedBy: VERSATILE }] });
+    const prep = buildFeaturePrep({ ...HUMAN_SAGE, traitFeats: [{ key: MAGIC_INITIATE, grantedBy: VERSATILE }] }, await loadRulesContext());
     const grants = prep.spellAccess.filter((g) => g.featureKey === MAGIC_INITIATE);
     expect(grants.map((g) => g.sourceId), 'Wizard und Charakter vergeben dieselben Ids')
       .toEqual(mi.map((i) => i.sourceId));

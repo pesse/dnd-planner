@@ -37,7 +37,7 @@ export const noDeclaredSpells = (): DeclaredSpells => ({ cantrips: [], prepared:
 export function resolveDeclaredSpells(
   features: (SpellGrantSource & { name?: string; nameDe?: string })[],
   classLevel: number,
-  library: SpellInfo[],
+  library: readonly SpellInfo[],
   klasseName = '',
 ): DeclaredSpells {
   // Liest eine Quota dieselbe Tabelle, gewährt die QUELLE — daneben gewährt, läge derselbe
@@ -60,7 +60,7 @@ export function resolveDeclaredSpells(
  */
 export function resolveSpellNames(
   names: readonly string[],
-  library: SpellInfo[],
+  library: readonly SpellInfo[],
   klasseName = '',
   into: DeclaredSpells = noDeclaredSpells(),
 ): DeclaredSpells {
@@ -86,7 +86,7 @@ export function declaredSpellChanges(g: DeclaredSpells, step: StepId = 'subclass
   ];
 }
 
-export function validateRiderSpells(riders: FeatureRider[], library: SpellInfo[], klasseName = ''): ValidatedRiders {
+export function validateRiderSpells(riders: FeatureRider[], library: readonly SpellInfo[], klasseName = ''): ValidatedRiders {
   const flagged: string[] = [];
   const grantedCantrips: string[] = [];
   const grantedPrepared: { level: number; name: string }[] = [];

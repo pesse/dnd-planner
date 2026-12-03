@@ -4,6 +4,7 @@
  *
  *   npm run test -- traitLevel
  */
+import { loadRulesContext } from '../../src/lib/libraries/loadRulesContext';
 import { describe, expect, it } from 'vitest';
 import { getSpeciesByKey, getSpeciesList } from '../../src/lib/libraries/speciesLibrary';
 import { traitsBetween, traitsUpTo } from '../../src/lib/domain/core/traitLevel';
@@ -56,11 +57,11 @@ describe('Charakterstufen-Tor an Speziesmerkmalen', () => {
   });
 
   it('führt Drachenflug im Stufe-1-Wizard nicht', async () => {
-    const prep = await buildFeaturePrep({
+    const prep = buildFeaturePrep({
       species: { sourceKey: DRAGONBORN, name: 'Drachenblütiger' },
       klass: { sourceKey: 'srd-2024_fighter', name: 'Kämpfer' },
       background: { sourceKey: 'srd-2024_soldier', name: 'Soldat' },
-    });
+    }, await loadRulesContext());
     expect(keys(prep.speciesFeatures)).toContain(BREATH);
     expect(keys(prep.speciesFeatures)).not.toContain(FLIGHT);
     expect(keys(prep.declared)).not.toContain(FLIGHT);

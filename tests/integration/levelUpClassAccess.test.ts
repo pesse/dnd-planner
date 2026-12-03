@@ -6,6 +6,7 @@
  *
  *   npm run test -- levelUpClassAccess
  */
+import { loadRulesContext } from '../../src/lib/libraries/loadRulesContext';
 import { describe, expect, it } from 'vitest';
 import { classAccessGrants } from '../../src/lib/services/levelUp/features';
 
@@ -13,8 +14,8 @@ const WIZARD = 'srd-2024_wizard';
 const EVOKER = 'srd-2024_evoker';
 const SAVANT = 'srd-2024_wizard_evoker_evocation-savant';
 
-const spanTo = (fromLevel: number, toLevel: number) =>
-  classAccessGrants({ sourceKey: WIZARD, subclassKey: EVOKER, fromLevel, toLevel });
+const spanTo = async (fromLevel: number, toLevel: number) =>
+  classAccessGrants({ sourceKey: WIZARD, subclassKey: EVOKER, fromLevel, toLevel }, await loadRulesContext());
 
 describe('Zauber-Zugang eines Klassenmerkmals im Aufstieg (Magier/Hervorrufer)', () => {
   it('fragt beim Erwerb das ganze Kontingent', async () => {
@@ -46,15 +47,16 @@ describe('Zauber-Zugang eines Klassenmerkmals im Aufstieg (Magier/Hervorrufer)',
 
   /** Vor der Subklassen-Wahl trägt das Delta sie noch nicht — sie kommt als Argument. */
   it('nimmt die JETZT gewählte Subklasse entgegen', async () => {
-    const grants = await classAccessGrants(
+    const grants = classAccessGrants(
       { sourceKey: WIZARD, subclassKey: '', fromLevel: 2, toLevel: 3 },
+      await loadRulesContext(),
       EVOKER,
     );
     expect(grants.map((g) => g.featureKey)).toEqual([SAVANT]);
   });
 
   it('bleibt beim Magier ohne Subklasse stumm', async () => {
-    expect(await classAccessGrants({ sourceKey: WIZARD, subclassKey: '', fromLevel: 4, toLevel: 5 })).toEqual([]);
+    expect(classAccessGrants({ sourceKey: WIZARD, subclassKey: '', fromLevel: 4, toLevel: 5 }, await loadRulesContext())).toEqual([]);
   });
 });
 
@@ -62,8 +64,8 @@ describe('Zauber-Zugang eines Klassenmerkmals im Aufstieg (Magier/Hervorrufer)',
 describe('Zauber-Zugang hinter einer Zweigwahl (Waldläufer/Druidischer Krieger)', () => {
   const RANGER = 'srd-2024_ranger';
   const STYLE = 'srd-2024_ranger_fighting-style';
-  const rangerSpan = (fromLevel: number, toLevel: number) =>
-    classAccessGrants({ sourceKey: RANGER, subclassKey: '', fromLevel, toLevel });
+  const rangerSpan = async (fromLevel: number, toLevel: number) =>
+    classAccessGrants({ sourceKey: RANGER, subclassKey: '', fromLevel, toLevel }, await loadRulesContext());
 
   it('bietet beim Erwerb zwei Druiden-Zaubertricks an, gebunden an die Option', async () => {
     const grants = await rangerSpan(1, 2);

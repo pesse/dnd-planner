@@ -7,6 +7,7 @@
  *
  *   npm run test -- levelUpFeatAccess
  */
+import { loadRulesContext } from '../../src/lib/libraries/loadRulesContext';
 import { describe, expect, it } from 'vitest';
 import { getClasses } from '../../src/lib/libraries/classLibrary';
 import { getFeats } from '../../src/lib/libraries/featsLibrary';
@@ -196,7 +197,7 @@ describe('deklarierter Zauber-Zugang im Aufstieg (Kämpfer 3→4 nimmt Eingeweih
    * `grantsCasting` entsteht auch keine Frage.
    */
   it('trägt die Kontingent-Deklaration durch das Nachladen der Subklasse', async () => {
-    const gained = await computeSubclassFeatures('srd-2024_evoker', 2, 3);
+    const gained = computeSubclassFeatures('srd-2024_evoker', 2, 3, await loadRulesContext());
     const declared = declaredFeatures('subclass', gained).filter(isSpellAccessFeature);
     expect(declared.map((f) => f.name)).toEqual(['Evocation Savant']);
 

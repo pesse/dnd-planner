@@ -13,7 +13,8 @@ import type { Trait } from '$lib/schemas/species';
 import { hitPointChanges } from '$lib/services/levelUp/hitPoints';
 import { loadBaseClasses } from '$lib/services/wizard/originCatalog';
 import type { ClassProgression } from '$lib/schemas/types';
-import { blankSpell, getSpellLibrary, createSpellInline } from '$lib/libraries/spellLibrary';
+import { blankSpell, createSpellInline } from '$lib/libraries/spellLibrary';
+import { loadRulesContext } from '$lib/libraries/loadRulesContext';
 import { type Change, type LevelUpQuestion, type LevelUpChangeSet } from '$lib/schemas/levelUp';
 import { FEAT_CATEGORY_DE, searchFeats } from '$lib/libraries/featsLibrary';
 import { featDesc, featDisplayName, type FeatEntry } from '$lib/domain/feats';
@@ -83,10 +84,11 @@ export class LevelUpAssistantUi {
       }
       let cancelled = false;
       const c = this.#getCharacter();
-      computeLevelUpDelta(c, this.classIndex, this.targetLevel, newClass)
-        .then(async (d) => {
+      loadRulesContext()
+        .then((rules) => {
+          const d = computeLevelUpDelta(c, this.classIndex, rules, this.targetLevel, newClass);
           const from = totalLevel(c.classes);
-          const traits = await speciesTraitsGained(c.species, from, from + (d.toLevel - d.fromLevel));
+          const traits = speciesTraitsGained(c.species, from, from + (d.toLevel - d.fromLevel), rules);
           if (cancelled) return;
           this.classPreview = d.atLevelCap || d.isHomebrew ? null : d;
           this.previewSpeciesTraits = this.classPreview ? traits : [];
@@ -198,7 +200,7 @@ export class LevelUpAssistantUi {
     const s = this.spellCreator;
     try {
       const canonical = await createSpellInline(blankSpell(s.name, s.level, s.school, s.nameEn));
-      st.spellLib = await getSpellLibrary();
+      await this.#run.refreshRules();
       if (s.targetQ) {
         const key = st.spellLib.find((sp) => sp.name === canonical)?.key;
         if (key) {

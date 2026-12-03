@@ -2,6 +2,7 @@
  * Zustand des Charakter-Erstell-Wizards (Stufe 1). Alles kommt aus der Deklaration — die
  * Bogentexte fasst erst der Bearbeiten-Modus zusammen.
  */
+import type { RulesContext } from '../../domain/rulesContext';
 import { type AnalysisChoice } from '../../domain/core/analysisTypes';
 import type { DeclaredAnswer } from '../../domain/core/declaredChoice';
 import type { SpellAccessGrant } from '../../domain/spellcasting/access';
@@ -110,7 +111,9 @@ export class CharacterWizard {
   /** Rohantworten des Merkmals-Schritts je Wahl-`id`; was davon gilt, sagt `declaredAnswers`. */
   choiceAnswers = $state<Record<string, string[]>>({});
   /** Für den Antworttext einer Zauber-Wahl ohne Quota (Namen statt Keys). */
-  spellLib = $state<SpellInfo[]>([]);
+  spellLib = $state<readonly SpellInfo[]>([]);
+  /** Der Stand der Bibliotheken, gegen den dieser Wizard von Anfang bis Ende rechnet. */
+  readonly rules: Promise<RulesContext> = loadRulesContext();
 
   /**
    * Die vier folgenden Felder kommen aus `buildFeaturePrep`;
@@ -265,12 +268,13 @@ export class CharacterWizard {
 
   /** Der Guard gegen die eigene Promise verwirft ein verspätetes Settle nach einem Neuladen. */
   #loadPrep(): void {
-    const pending = buildFeaturePrep({
+    const basics = {
       species: this.species,
       klass: this.klass,
       background: this.background,
       traitFeats: traitFeatPicks(this.traitFeats),
-    });
+    };
+    const pending = this.rules.then((rules) => buildFeaturePrep(basics, rules));
     this.#prep = pending;
     void pending.then((prep) => {
       if (this.#prep !== pending) return;
@@ -283,7 +287,7 @@ export class CharacterWizard {
 
   /** Übungsschritt und Montage fragen dieselben Quellen — Talent-Links eingeschlossen (Begabt). */
   #loadGrants(): void {
-    const pending = loadRulesContext().then((ctx) => collectGrants(wizardGrantInput(this), ctx));
+    const pending = this.rules.then((ctx) => collectGrants(wizardGrantInput(this), ctx));
     this.#grantsLoad = pending;
     void pending.then((g) => {
       if (this.#grantsLoad === pending) this.grants = g;
@@ -311,7 +315,9 @@ export class CharacterWizard {
     this.#loadGrants();
     if (!this.basicsComplete) return;
 
-    const pending = gatherStartingEquipment(this.klass.sourceKey, this.background.sourceKey);
+    const { sourceKey: classKey } = this.klass;
+    const { sourceKey: backgroundKey } = this.background;
+    const pending = this.rules.then((rules) => gatherStartingEquipment(classKey, backgroundKey, rules));
     this.#equipmentLoad = pending;
     void pending.then((groups) => {
       if (this.#equipmentLoad === pending) this.equipmentGroups = groups;

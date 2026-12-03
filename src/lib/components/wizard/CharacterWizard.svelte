@@ -19,7 +19,6 @@ import { type OriginKind } from '../../services/art/originArt';
   import { wizardFightingStyleOffer, wizardMasteryOffer, wizardOptionPools, wizardTraitFeatOffers } from '../../services/wizard/wizardOffers';
   import { createFormCasting } from '../../services/characterFormCasting.svelte';
   import { wizardCastingInput } from '../../services/wizard/castingDraft';
-  import { getSpellLibrary } from '../../libraries/spellLibrary';
   import { fillRandom } from '../../services/wizard/randomFill';
   import type { Character } from '../../schemas/characterSchema';
   import WeaponMasteryPicker from '../pickers/WeaponMasteryPicker.svelte';
@@ -125,7 +124,7 @@ import { type OriginKind } from '../../services/art/originArt';
     ready = true;
     if (random) void randomize();
   });
-  void getSpellLibrary().then((s) => (w.spellLib = s));
+  void w.rules.then((r) => (w.spellLib = r.spells));
 
   const selectedClass = $derived(catalog?.classes.find((c) => c.key === w.klass.sourceKey) ?? null);
   const primaryAbilities = $derived(primaryAbilityKeys(selectedClass));

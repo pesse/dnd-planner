@@ -108,8 +108,8 @@ export interface LevelUpRunState {
   steps: string[];
   // Pro Schritt hochgezählt, damit Teilschritte im Dokument erscheinen, bevor der Lauf endet.
   reachedStep: StepId;
-  spellLib: SpellInfo[];
-  featLib: FeatEntry[];
+  spellLib: readonly SpellInfo[];
+  featLib: readonly FeatEntry[];
   /** Die Optionen der Werkzeug-Wahl; leer lässt sie auf Freitext zurückfallen. */
   toolLib: ToolItem[];
   // Wahlen früherer Stufen: die Zauberliste einer damals gewählten Option hängt daran

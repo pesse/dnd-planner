@@ -2,8 +2,7 @@
  * Startausrüstung aus Klasse und Hintergrund: je Herkunft eine Wahlgruppe aus der
  * Deklaration `startingEquipmentOptions`, die Prosa nur als Anzeige daneben.
  */
-import { getProgressionByKey } from '../../libraries/classLibrary';
-import { getBackgroundByKey } from '$lib/libraries/backgroundsLibrary';
+import { classOf, type RulesContext } from '../../domain/rulesContext';
 import { getItemsByDir } from '$lib/libraries/itemLibrary';
 import { buildItemIndex, displayName, type ItemIndex } from '$lib/domain/items';
 import type { StartingEquipmentOption, StartingItem } from '$lib/schemas/startingEquipment';
@@ -20,11 +19,13 @@ export interface EquipmentGroup {
   options: StartingEquipmentOption[];
 }
 
-export async function gatherStartingEquipment(classKey: string, backgroundKey: string): Promise<EquipmentGroup[]> {
-  const [prog, bg] = await Promise.all([
-    classKey ? getProgressionByKey(classKey) : Promise.resolve(null),
-    backgroundKey ? getBackgroundByKey(backgroundKey) : Promise.resolve(null),
-  ]);
+export function gatherStartingEquipment(
+  classKey: string,
+  backgroundKey: string,
+  rules: Pick<RulesContext, 'classes' | 'backgrounds'>,
+): EquipmentGroup[] {
+  const prog = classOf(rules, classKey);
+  const bg = rules.backgrounds.get(backgroundKey) ?? null;
   const bgEquip = bg?.benefits.find((b) => b.type === 'equipment');
   const groups: EquipmentGroup[] = [
     {

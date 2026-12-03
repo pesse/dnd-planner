@@ -4,7 +4,7 @@
  */
 import { optionPoolOffers, poolPicks, type OptionPoolOffer } from '../../domain/declaration/optionPool';
 import type { OptionPick } from '../../schemas/characterSchema';
-import { loadRulesContext } from '$lib/libraries/loadRulesContext';
+import type { RulesContext } from '../../domain/rulesContext';
 
 export interface PoolClass {
   sourceKey: string;
@@ -17,14 +17,14 @@ export interface PoolClass {
  * eine dort offene Lücke gehört an den Bogen, nicht in diesen Checkpoint. `fromLevel < 1` ist
  * die neue Klasse — sie hatte vorher gar keinen Pool.
  */
-export async function levelUpPools(
+export function levelUpPools(
   cls: PoolClass,
   picks: readonly OptionPick[],
   fromLevel: number,
   toLevel: number,
-): Promise<OptionPoolOffer[]> {
+  rules: Pick<RulesContext, 'classes'>,
+): OptionPoolOffer[] {
   if (!cls.sourceKey) return [];
-  const rules = await loadRulesContext();
   const at = (level: number) => optionPoolOffers({ classes: [{ ...cls, level }] }, rules);
   const before = fromLevel >= 1 ? at(fromLevel) : [];
   const after = at(toLevel);

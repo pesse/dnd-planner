@@ -3,6 +3,7 @@
  * selbst. Die Übergänge kommen aus `advance()` (steps.ts), das Dokument ist eine reine
  * Projektion des Zustands (`buildDoc`) — deterministische Schritte brauchen keine Aktion.
  */
+import type { RulesContext } from '../../domain/rulesContext';
 import { computeLevelUpDelta, type LevelUpDelta } from '../levelUp';
 import { resolvePastChoices } from '../characterFeatures';
 import { type StepId, type AdvanceCtx, isCheckpoint, advance, plannedCheckpoints } from './steps';
@@ -25,8 +26,6 @@ import { spellAccessGrantOf, type SpellAccessGrant } from '../../domain/spellcas
 import { isSpellAccessFeature } from '../../domain/declaration/casting';
 import { nextFeatSourceId } from '../../domain/declaration/featInstances';
 import type { LevelUpDoc } from '../../schemas/levelUp';
-import { getSpellLibrary } from '../../libraries/spellLibrary';
-import { getFeats } from '../../libraries/featsLibrary';
 import { loadWornAbilityEffects } from '../effectiveAbilities';
 import type { Character } from '../../schemas/characterSchema';
 import { loadRulesContext } from '$lib/libraries/loadRulesContext';
@@ -66,13 +65,23 @@ export function createLevelUpRun(ctx: { character: Character }) {
       pushStep(`„${name}" kündigt eine Zauberliste an, die nicht als Tabelle lesbar ist — Zauber nicht automatisch übernommen.`);
   };
 
+  // Ein Lauf rechnet gegen EINEN Stand der Bibliotheken; neu gelesen wird beim Start und nach
+  // einer Inline-Anlage, sonst rechneten spätere Schritte gegen andere Daten als frühere.
+  let rules: Promise<RulesContext> = loadRulesContext();
+
   async function ensureSpellLib() {
-    if (!st.spellLib.length) st.spellLib = await getSpellLibrary();
+    if (!st.spellLib.length) st.spellLib = (await rules).spells;
     return st.spellLib;
+  }
+
+  async function refreshRules() {
+    rules = loadRulesContext();
+    st.spellLib = (await rules).spells;
   }
 
   const steps = createRunSteps({
     st, choices, pushStep, ensureSpellLib,
+    rules: () => rules,
     get character() { return ctx.character; },
   });
 
@@ -137,8 +146,8 @@ export function createLevelUpRun(ctx: { character: Character }) {
     switch (step) {
       case 'base-delta':
         st.gainedFeatures = gainedFeaturesFor(st.delta!);
-        st.baseAccess = await classAccessGrants(st.delta!);
-        st.speciesTraits = await speciesTraitsGained(ctx.character.species, ...charLevelSpan(st.delta!));
+        st.baseAccess = classAccessGrants(st.delta!, await rules);
+        st.speciesTraits = speciesTraitsGained(ctx.character.species, ...charLevelSpan(st.delta!), await rules);
         // Schon bekannte Subklasse: ihre Merkmale stehen bereits im Delta. Wird die Subklasse
         // erst in diesem Aufstieg gewählt, ergänzt `subclass-delta` unten.
         st.declaredSpells = resolveDeclaredSpells(
@@ -154,12 +163,12 @@ export function createLevelUpRun(ctx: { character: Character }) {
         break;
       case 'subclass-delta':
         pushStep(`Subklasse „${st.chosenSubclass?.name}" — Merkmale werden geladen…`);
-        st.subFeatures = await computeSubclassFeatures(st.chosenSubclass!.key, st.delta!.fromLevel, st.delta!.toLevel);
+        st.subFeatures = computeSubclassFeatures(st.chosenSubclass!.key, st.delta!.fromLevel, st.delta!.toLevel, await rules);
         if (!alive()) return;
         // `subFeatures` bleibt vollständig (Info-Einträge), die Merkmalsstrecke nicht — derselbe
         // Filter, den `gainedFeaturesFor` auf die Subklassen-Merkmale des Deltas legt.
         st.gainedFeatures = [...gainedFeaturesFor(st.delta!), ...subclassFeaturesForFlow(st.subFeatures)];
-        st.baseAccess = await classAccessGrants(st.delta!, st.chosenSubclass!.key);
+        st.baseAccess = classAccessGrants(st.delta!, await rules, st.chosenSubclass!.key);
         st.declaredSpells = resolveDeclaredSpells(
           [...st.delta!.featuresGained, ...st.delta!.subclassFeaturesGained, ...st.subFeatures],
           st.delta!.toLevel,
@@ -193,13 +202,13 @@ export function createLevelUpRun(ctx: { character: Character }) {
         // Deklarierter Zauber-Zugang der Talente: Liste, Attribut und Kontingent stehen im Vault.
         // Die Instanz-Id kommt aus dem BESTAND — ein zweites Eingeweihter der Magie ist eine
         // eigene Quelle, und seine Zauber dürfen nicht in die Kontingente des ersten fallen.
-        const rules = await loadRulesContext();
+        const ctxRules = await rules;
         st.featAccess = st.chosenFeats
           .filter(isSpellAccessFeature)
           .map((f) =>
             spellAccessGrantOf(f, {
               gainedAt: f.gainedAt,
-              sourceId: nextFeatSourceId(ctx.character, f.key, f.gainedAt, rules),
+              sourceId: nextFeatSourceId(ctx.character, f.key, f.gainedAt, ctxRules),
             }),
           )
           .filter((g): g is SpellAccessGrant => g !== null);
@@ -220,7 +229,7 @@ export function createLevelUpRun(ctx: { character: Character }) {
     if (step === 'feat-choice') {
       st.featsToPick = countFeatsToPick(st.delta!, slotTotal(st.featSlots));
       st.chosenFeats = [];
-      getFeats().then((f) => { st.featLib = f; });
+      void rules.then((r) => { st.featLib = r.feats; });
     }
   }
 
@@ -262,6 +271,7 @@ export function createLevelUpRun(ctx: { character: Character }) {
     get doc() { return doc; },
     get plannedSteps(): StepId[] { return st.delta ? plannedCheckpoints(advCtx()) : ['choose-class']; },
     ensureSpellLib,
+    refreshRules,
 
     start(classIndex: number, targetLevel: number, newClass?: { sourceKey: string; name: string }) {
       if (st.run.kind === 'running') return;
@@ -278,7 +288,9 @@ export function createLevelUpRun(ctx: { character: Character }) {
       runSegment('choose-class', async (alive) => {
         st.steps = [];
         pushStep('Progression & Aufstiegs-Delta werden berechnet…');
-        const d = await computeLevelUpDelta(ctx.character, classIndex, targetLevel, newClass);
+        rules = loadRulesContext();
+        st.spellLib = [];
+        const d = computeLevelUpDelta(ctx.character, classIndex, await rules, targetLevel, newClass);
         if (!alive()) return;
         st.delta = d;
         if (d.atLevelCap) {
@@ -307,7 +319,7 @@ export function createLevelUpRun(ctx: { character: Character }) {
       if (!st.delta) return;
       st.chosenSubclass = { key, name };
       st.subFeatures = [];
-      void computeSubclassFeatures(key, st.delta.fromLevel, st.delta.toLevel).then((f) => {
+      void rules.then((r) => computeSubclassFeatures(key, st.delta!.fromLevel, st.delta!.toLevel, r)).then((f) => {
         if (st.chosenSubclass?.key === key) st.subFeatures = f;
       });
     },

@@ -2,6 +2,7 @@
  * Deklarierte Zuschläge auf Fertigkeitswürfe landen schon beim Zusammenbau im Wert — über den
  * echten Vault, ohne LLM. Thaumaturg legt den WEI-Mod (mind. +1) auf Arkane Kunde und Religion.
  */
+import { loadRulesContext } from '../../src/lib/libraries/loadRulesContext';
 import { describe, expect, it } from 'vitest';
 import { buildFeaturePrep } from '../../src/lib/services/wizard/featurePrep';
 import { wizardDeclaredChoices } from '../../src/lib/services/wizard/wizardChoices';
@@ -18,7 +19,7 @@ const BASICS = {
 };
 
 async function clericWith(order: string) {
-  const prep = await buildFeaturePrep(BASICS);
+  const prep = buildFeaturePrep(BASICS, await loadRulesContext());
   const params = {
     spellAccess: prep.spellAccess, declared: prep.declared, proficientSkills: [], proficientSaves: [],
     sizeChoice: prep.sizeChoice, tools: [],
@@ -38,6 +39,7 @@ async function clericWith(order: string) {
     declaredChoices, declaredAnswers, spellPickChoices: [],
     hpBonusAtLevelOne: () => 0,
     selectedEquipment: () => ({ items: [], goldPieces: 0 }),
+    rules: loadRulesContext(),
   } as unknown as CharacterWizard);
 }
 

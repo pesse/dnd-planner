@@ -10,7 +10,6 @@ import { optionPoolOffers, type OptionPoolOffer } from '../../domain/declaration
 import type { CollectedGrants } from '../../domain/core/proficiencyGrants';
 import type { CharacterWizard } from './characterWizard.svelte';
 import { featureLedger } from './castingDraft';
-import { loadRulesContext } from '$lib/libraries/loadRulesContext';
 
 const classRef = (w: CharacterWizard) => ({
   sourceKey: w.klass.sourceKey,
@@ -36,7 +35,7 @@ export const wizardTraitFeatOffers = (w: CharacterWizard): Promise<TraitFeatOffe
 
 export const wizardOptionPools = async (w: CharacterWizard): Promise<OptionPoolOffer[]> => {
   const classes = [classRef(w)];
-  return optionPoolOffers({ classes }, await loadRulesContext());
+  return optionPoolOffers({ classes }, await w.rules);
 };
 
 /** Ein Proxy-freier Abzug: das Angebot läuft async weiter, während der Wizard sich ändert. */

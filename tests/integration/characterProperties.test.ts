@@ -10,6 +10,7 @@
  *
  *   npm run test -- characterProperties
  */
+import { loadRulesContext } from '../../src/lib/libraries/loadRulesContext';
 import { describe, expect, it } from 'vitest';
 import { getSpeciesByKey, getSpeciesList } from '../../src/lib/libraries/speciesLibrary';
 import { libraryKey } from '../support/libraryKey';
@@ -119,10 +120,10 @@ describe('die Wahl einer Grundeigenschaft', () => {
   });
 
   it('steht im echten Wizard-Eingang — genau einmal', async () => {
-    const prep = await buildFeaturePrep({
+    const prep = buildFeaturePrep({
       ...GNOME_SORCERER_BASICS,
       species: { sourceKey: 'homebrew-sam_fairy', name: 'Feenwesen' },
-    });
+    }, await loadRulesContext());
     const choices = characterPropertyChoices(prep.declared);
     expect(choices.map((c) => c.featureKey)).toEqual(['homebrew-sam_fairy_size']);
     // Der Parser-Fallback schweigt daneben, sonst stünde die Größenfrage zweimal.

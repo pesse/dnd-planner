@@ -23,7 +23,7 @@ describe('Werkzeug-Übung aus dem Hintergrund', () => {
   });
 
   it('fragt die Werkzeug-Wahl des Hintergrunds mit den Spielsets der Bibliothek ab', async () => {
-    const prep = await buildFeaturePrep(soldierBasics);
+    const prep = buildFeaturePrep(soldierBasics, await loadRulesContext());
     const declared = prep.declared.filter((f) => f.source === 'background');
     expect(declared.map((f) => [f.key, f.nameDe])).toEqual([['srd-2024_soldier', 'Soldat']]);
 
@@ -44,10 +44,10 @@ describe('Werkzeug-Übung aus dem Hintergrund', () => {
   it('deklariert die Wahl an genau den Hintergründen, deren Werkzeug offen ist', async () => {
     const keys = ['phb-2024_artisan', 'phb-2024_entertainer', 'phb-2024_guard', 'phb-2024_noble', 'srd-2024_soldier'];
     for (const key of keys) {
-      const prep = await buildFeaturePrep({ ...soldierBasics, background: { sourceKey: key, name: key } });
+      const prep = buildFeaturePrep({ ...soldierBasics, background: { sourceKey: key, name: key } }, await loadRulesContext());
       expect(prep.declared.some((f) => f.source === 'background'), key).toBe(true);
     }
-    const sage = await buildFeaturePrep({ ...soldierBasics, background: { sourceKey: 'srd-2024_sage', name: 'Weiser' } });
+    const sage = buildFeaturePrep({ ...soldierBasics, background: { sourceKey: 'srd-2024_sage', name: 'Weiser' } }, await loadRulesContext());
     expect(sage.declared.some((f) => f.source === 'background')).toBe(false);
   });
 });

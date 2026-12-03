@@ -3,6 +3,7 @@
  * Fertigkeiten nach den hohen Attributen, empfohlene Talente zuerst. Getroffene Wahlen bleiben.
  * Prosa (Name, Persönlichkeit) bleibt beim Spieler — der Bogen erfindet keine Texte.
  */
+import { spellcastingOf } from '../../domain/spellcasting/project';
 import type { CharacterWizard } from './characterWizard.svelte';
 import type { OriginCatalog } from './originCatalog';
 import { isComplete, primaryAbilityKeys, recommendedScores } from './pointBuy';
@@ -19,10 +20,8 @@ import { pickOne, preferring, randomChoiceAnswer, rankSkills, shuffled, topUp, t
 import { PRESENTATIONS } from '$lib/schemas/characterSchema';
 import { SKILL_NAMES } from '$lib/schemas/vocabulary';
 import { getToolChoices } from '$lib/libraries/itemLibrary';
-import { getSpellLibrary } from '$lib/libraries/spellLibrary';
 import { type SpellInfo } from '$lib/domain/spells';
 import { masteryName } from '../weaponMastery';
-import { loadSpellcasting } from '../loadSpellcasting';
 import { groupedSpellcasting } from '../../domain/spellcasting/grouped';
 import { pickedKeys, setPicks } from '../../domain/spellcasting/write';
 import { isLanguageChoice } from '../../domain/declaration/languages';
@@ -146,10 +145,11 @@ async function fillTools(w: CharacterWizard, rng: Rng): Promise<void> {
  * hat erst Kandidaten, wenn das gefüllt ist.
  */
 async function fillSpells(w: CharacterWizard, rng: Rng): Promise<void> {
-  if (!w.spellLib.length) w.spellLib = await getSpellLibrary();
+  const rules = await w.rules;
+  if (!w.spellLib.length) w.spellLib = rules.spells;
   const lib = w.spellLib;
   for (let round = 0; round < MAX_ROUNDS; round++) {
-    const { state, lookup } = await loadSpellcasting(wizardCastingInput(w));
+    const { state, lookup } = spellcastingOf(wizardCastingInput(w), rules);
     const view = groupedSpellcasting(state, lookup);
     let changed = false;
     for (const row of spellStepRows(view)) {

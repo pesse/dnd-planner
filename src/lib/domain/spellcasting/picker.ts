@@ -16,7 +16,7 @@ export const pickLevels = (quota: SpellQuotaGroup): number[] =>
  * deren Zauber anbieten — die Klassenliste wäre die falsche Menge. Der Schul-Filter gilt
  * zusätzlich: „Hervorrufungszauber" ist eine Schranke des Pools, keine Empfehlung.
  */
-export function pickLibrary(quota: SpellQuotaGroup, library: SpellInfo[]): SpellInfo[] {
+export function pickLibrary(quota: SpellQuotaGroup, library: readonly SpellInfo[]): readonly SpellInfo[] {
   let out = library;
   if (quota.from) {
     const keys = new Set(quota.from.spells.map((s) => s.key));
@@ -43,7 +43,7 @@ export function pickerKnown(view: GroupedSpellcasting, quota: SpellQuotaGroup): 
 
 /** Was ein Picker anbietet: Grad, Klassenliste (deutsch oder Key, leer = alle), Schule (leer = alle). */
 export function spellCandidates(
-  library: SpellInfo[],
+  library: readonly SpellInfo[],
   filter: { levels: number[]; spellClass?: string; schools?: readonly SpellSchool[] },
 ): SpellInfo[] {
   const englishClass = filter.spellClass ? resolveClass(filter.spellClass) : null;

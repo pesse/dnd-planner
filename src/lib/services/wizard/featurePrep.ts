@@ -3,16 +3,13 @@
  * von `characterWizard.svelte.ts`: die Eval-Strecke läuft ohne Svelte-Compiler und müsste den
  * Aufbau sonst abschreiben — und würde vom echten Wizard-Eingang wegdriften.
  */
+import { classOf, type RulesContext } from '../../domain/rulesContext';
 import { featuresUpTo } from '../../domain/core/classProgression';
-import { getProgressionByKey } from '../../libraries/classLibrary';
 import { traitsUpTo } from '../../domain/core/traitLevel';
 import type { ClassProgression } from '$lib/schemas/classProgression';
-import { getSpeciesByKey } from '$lib/libraries/speciesLibrary';
 import type { Trait } from '$lib/schemas/species';
-import { getBackgroundByKey } from '$lib/libraries/backgroundsLibrary';
 import { featSpecialisation } from '$lib/domain/feats';
 import type { Background } from '$lib/schemas/background';
-import { getFeats } from '$lib/libraries/featsLibrary';
 import { featDesc, featDisplayName, type FeatEntry } from '$lib/domain/feats';
 import { isFlowOwnedChoiceFeature } from '../levelUp';
 import { spellAccessGrantOf, type SpellAccessGrant } from '../../domain/spellcasting/access';
@@ -85,7 +82,7 @@ function level1Features(p: ClassProgression | null, source: 'class' | 'subclass'
  * Talente kommen aus Hintergrund und Speziesmerkmal und nur über `gained` in die Listen —
  * ohne ihre Deklaration hier wäre sie unsichtbar.
  */
-function featGained(feats: FeatEntry[], key: string, choice = ''): GainedFeature | null {
+function featGained(feats: readonly FeatEntry[], key: string, choice = ''): GainedFeature | null {
   const feat = feats.find((f) => f.sourceKey === key);
   if (!feat) return null;
   return {
@@ -101,7 +98,7 @@ function featGained(feats: FeatEntry[], key: string, choice = ''): GainedFeature
   };
 }
 
-const originFeat = (bg: Background | null, feats: FeatEntry[]): GainedFeature | null =>
+const originFeat = (bg: Background | null, feats: readonly FeatEntry[]): GainedFeature | null =>
   bg?.featKey ? featGained(feats, bg.featKey, featSpecialisation(bg)) : null;
 
 /**
@@ -184,15 +181,13 @@ function classContextOf(klass: FeatureBasics['klass'], prog: ClassProgression | 
   };
 }
 
-export async function buildFeaturePrep(basics: FeatureBasics): Promise<FeaturePrep> {
+export function buildFeaturePrep(basics: FeatureBasics, rules: RulesContext): FeaturePrep {
   const { species, klass, background } = basics;
-  const [prog, sub, spec, bg, feats] = await Promise.all([
-    getProgressionByKey(klass.sourceKey),
-    klass.subclassKey ? getProgressionByKey(klass.subclassKey) : Promise.resolve(null),
-    getSpeciesByKey(species.sourceKey),
-    getBackgroundByKey(background.sourceKey),
-    getFeats(),
-  ]);
+  const prog = classOf(rules, klass.sourceKey);
+  const sub = classOf(rules, klass.subclassKey);
+  const spec = rules.species.get(species.sourceKey) ?? null;
+  const bg = rules.backgrounds.get(background.sourceKey) ?? null;
+  const feats = rules.feats;
 
   // Englisch geführt: `name`/`desc` sind kanonisch (so liest sie jeder Deutungs-Call),
   // `nameDe`/`descDe` reisen als Quelle der Übersetzungs-Calls mit.

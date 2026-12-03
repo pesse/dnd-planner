@@ -1,7 +1,6 @@
 /** Was der entstehende Charakter mitbringt, als Gruppen der Wizard-Seitenleiste — dieselben Auflöser wie der Bogen. */
 import type { Character } from '$lib/schemas/characterSchema';
 import type { Fact, FactGroup } from '$lib/services/factList';
-import { getBackgroundByKey } from '$lib/libraries/backgroundsLibrary';
 import { getSpellLibrary } from '$lib/libraries/spellLibrary';
 import { spellInfoByKey } from '$lib/domain/spells';
 import { resolveCharacterFeatures, type ResolvedFeatureGroup } from '../characterFeatures';

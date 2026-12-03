@@ -9,6 +9,7 @@
  *
  *   npm run test -- featureDeclaration
  */
+import { loadRulesContext } from '../../src/lib/libraries/loadRulesContext';
 import { describe, expect, it } from 'vitest';
 import { getClasses } from '../../src/lib/libraries/classLibrary';
 import { libraryKey } from '../support/libraryKey';
@@ -282,11 +283,11 @@ describe('deklarierte Zweigwahlen', () => {
 
   it('hält die deklarierten Merkmale aus dem KI-Eingang des Wizards heraus', async () => {
     const { buildFeaturePrep } = await import('../../src/lib/services/wizard/featurePrep');
-    const prep = await buildFeaturePrep({
+    const prep = buildFeaturePrep({
       species: { sourceKey: 'srd-2024_dwarf', name: 'Zwerg' },
       klass: { sourceKey: 'srd-2024_druid', name: 'Druide' },
       background: { sourceKey: 'srd-2024_sage', name: 'Weiser' },
-    });
+    }, await loadRulesContext());
     // EINE getaggte Liste, gefiltert nach Deklarations-Art — nicht zwei Felder je Art.
     expect(prep.declared.filter(isOptionListFeature).map((f) => f.key)).toEqual([
       'srd-2024_druid_primal-order',

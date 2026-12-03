@@ -6,6 +6,7 @@
  * einzige KI-Arbeit. Der Kämpfer ist Nicht-Zauberwirker, also ist alles Magische am Bogen
  * das Talent. Delta und Talent kommen über den ECHTEN Produktionspfad.
  */
+import { loadRulesContext } from '../../src/lib/libraries/loadRulesContext';
 import { characterSchema } from '../../src/lib/schemas/characterSchema';
 import { getFeats } from '../../src/lib/libraries/featsLibrary';
 import { featDisplayName, type FeatEntry } from '../../src/lib/domain/feats';
@@ -41,8 +42,8 @@ const fighterBefore = characterSchema.parse({
   ],
 });
 
-export function loadFighterDelta(): Promise<LevelUpDelta> {
-  return computeLevelUpDelta(fighterBefore, 0, TO_LEVEL);
+export async function loadFighterDelta(): Promise<LevelUpDelta> {
+  return computeLevelUpDelta(fighterBefore, 0, await loadRulesContext(), TO_LEVEL);
 }
 
 /** Der Talent-Eintrag aus der Bibliothek — Quelle der Prosa UND der Deklaration. */

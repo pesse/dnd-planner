@@ -4,6 +4,7 @@
  *
  *   npm run test -- wizardChoiceCoverage
  */
+import { loadRulesContext } from '../../src/lib/libraries/loadRulesContext';
 import { describe, expect, it } from 'vitest';
 import { characterSchema } from '../../src/lib/schemas/characterSchema';
 import { buildFeaturePrep, type FeatureBasics } from '../../src/lib/services/wizard/featurePrep';
@@ -43,7 +44,7 @@ function answerEverything(params: Omit<Parameters<typeof wizardDeclaredChoices>[
 describe('Wizard stellt jede Wahl, die die Merkmalsleiste erwartet', () => {
   it.each(SPECIES)('%s: nach dem Wizard ist nichts mehr offen', async (species) => {
     const basics = basicsOf(species);
-    const prep = await buildFeaturePrep(basics);
+    const prep = buildFeaturePrep(basics, await loadRulesContext());
     const { choices, answers } = answerEverything({
       spellAccess: prep.spellAccess,
       declared: prep.declared,

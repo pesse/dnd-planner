@@ -8,6 +8,7 @@
  *
  *   npm run test -- speciesSize
  */
+import { loadRulesContext } from '../../src/lib/libraries/loadRulesContext';
 import { describe, expect, it } from 'vitest';
 import { getSpeciesByKey, getSpeciesList } from '../../src/lib/libraries/speciesLibrary';
 import { isSheetValueTrait } from '../../src/lib/services/sheetValueTraits';
@@ -81,6 +82,7 @@ function wizardStub(over: Partial<CharacterWizard> = {}): CharacterWizard {
     hpBonusAtLevelOne: () => 0,
     selectedEquipment: () => ({ items: [], goldPieces: 0 }),
     ...over,
+    rules: loadRulesContext(),
   } as unknown as CharacterWizard;
 }
 
@@ -163,11 +165,11 @@ describe('Größenkategorie der Spezies', () => {
   });
 
   it('liefert dem echten Wizard-Eingang nichts mehr, solange der Bestand redigiert ist', async () => {
-    expect((await buildFeaturePrep(GNOME_SORCERER_BASICS)).sizeChoice).toBeNull();
-    const human = await buildFeaturePrep({
+    expect(buildFeaturePrep(GNOME_SORCERER_BASICS, await loadRulesContext()).sizeChoice).toBeNull();
+    const human = buildFeaturePrep({
       ...GNOME_SORCERER_BASICS,
       species: { sourceKey: 'srd-2024_human', name: 'Mensch' },
-    });
+    }, await loadRulesContext());
     // Die Frage stellt jetzt der Eigenschafts-Pfad (`declaredChoices`) — hier nur die
     // Zusicherung, dass sie nicht ZUSÄTZLICH aus dem Parser kommt.
     expect(human.sizeChoice).toBeNull();

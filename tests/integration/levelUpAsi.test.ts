@@ -3,6 +3,7 @@
  *
  *   npm run test -- levelUpAsi
  */
+import { loadRulesContext } from '../../src/lib/libraries/loadRulesContext';
 import { describe, expect, it } from 'vitest';
 import { characterSchema } from '../../src/lib/schemas/characterSchema';
 import { computeLevelUpDelta } from '../../src/lib/services/levelUp';
@@ -11,7 +12,7 @@ import { countFeatsToPick } from '../../src/lib/services/levelUp/questions';
 const at = (sourceKey: string, level: number) =>
   characterSchema.parse({ name: 'Testfigur', classes: [{ sourceKey, name: sourceKey, level }] });
 const picks = async (sourceKey: string, from: number, to: number) =>
-  countFeatsToPick(await computeLevelUpDelta(at(sourceKey, from), 0, to));
+  countFeatsToPick(computeLevelUpDelta(at(sourceKey, from), 0, await loadRulesContext(), to));
 
 describe('Attributswerterhöhung im Aufstieg', () => {
   it('stellt auf Stufe 4 eine Talentwahl', async () => {

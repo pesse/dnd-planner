@@ -8,6 +8,7 @@
  *
  *   npm run test -- spellAccess
  */
+import { loadRulesContext } from '../../src/lib/libraries/loadRulesContext';
 import { describe, expect, it } from 'vitest';
 import { getFeats } from '../../src/lib/libraries/featsLibrary';
 import { buildFeaturePrep } from '../../src/lib/services/wizard/featurePrep';
@@ -41,7 +42,7 @@ const magicInitiateDe = async (): Promise<string> => {
 
 describe('deklarierter Zauber-Zugang (Eingeweihter der Magie)', () => {
   it('liest Liste, Attribut und Kontingent aus dem Vault', async () => {
-    const prep = await buildFeaturePrep(GNOME_SORCERER_BASICS);
+    const prep = buildFeaturePrep(GNOME_SORCERER_BASICS, await loadRulesContext());
     expect(prep.spellAccess).toHaveLength(1);
     const grant = prep.spellAccess[0];
     expect(grant.featureKey).toBe(MAGIC_INITIATE_KEY);
@@ -56,7 +57,7 @@ describe('deklarierter Zauber-Zugang (Eingeweihter der Magie)', () => {
   });
 
   it('hält das Talent aus dem Notiz-Eingang, aber im Merkmalsbestand', async () => {
-    const prep = await buildFeaturePrep(GNOME_SORCERER_BASICS);
+    const prep = buildFeaturePrep(GNOME_SORCERER_BASICS, await loadRulesContext());
     const keys = (fs: { key?: string }[]) => fs.map((f) => f.key ?? '');
     expect(keys(prep.gained)).toContain(MAGIC_INITIATE_KEY);
     // Derselbe Filter, den der Aufstieg vor dem Notiz-Pass fährt.
@@ -69,7 +70,7 @@ describe('deklarierter Zauber-Zugang (Eingeweihter der Magie)', () => {
   });
 
   it('erzeugt bei festgelegter Liste nur Attributsfrage und Zauber-Wahlen', async () => {
-    const prep = await buildFeaturePrep(GNOME_SORCERER_BASICS);
+    const prep = buildFeaturePrep(GNOME_SORCERER_BASICS, await loadRulesContext());
     const choices = spellAccessChoices(prep.spellAccess[0]);
     expect(choices.map((c) => c.type)).toEqual(['choice', 'spell-pick', 'spell-pick']);
 
@@ -119,7 +120,7 @@ describe('deklarierter Zauber-Zugang (Eingeweihter der Magie)', () => {
   });
 
   it('gilt auch für einen Nicht-Zauberwirker (Kämpfer/Akolyth → Klerikerliste)', async () => {
-    const prep = await buildFeaturePrep(FIGHTER_ACOLYTE);
+    const prep = buildFeaturePrep(FIGHTER_ACOLYTE, await loadRulesContext());
     expect(prep.spellAccess).toHaveLength(1);
     expect(prep.spellAccess[0].lists).toEqual(['cleric']);
     expect(spellAccessChoices(prep.spellAccess[0]).filter((c) => c.type === 'spell-pick')).toHaveLength(2);

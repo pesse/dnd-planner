@@ -13,7 +13,7 @@
 
   let { w, library, v }: {
     w: CharacterWizard;
-    library: SpellInfo[];
+    library: readonly SpellInfo[];
     v: SpellStepValues;
   } = $props();
 

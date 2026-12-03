@@ -2,21 +2,17 @@
  * Setzt aus dem Wizard-Zustand einen vollständigen `Character` zusammen. Bewusst OHNE
  * Tauri/Dateizugriff: das Schreiben bleibt am Aufrufer, so bleibt das hier testbar.
  */
+import { classOf } from '../../domain/rulesContext';
 import { characterSchema, type Character } from '$lib/schemas/characterSchema';
 import { SKILL_DEFS } from '$lib/schemas/skills';
 import { mod } from '$lib/schemas/abilities';
 import { abilityRecordOf, type AbilityKey } from '$lib/schemas/abilities';
 import { type SkillName } from '$lib/schemas/vocabulary';
 import { collectGrants, proficiencyGrantChanges } from '../../domain/core/proficiencyGrants';
-import { getSpeciesByKey } from '$lib/libraries/speciesLibrary';
 import type { Species } from '$lib/schemas/species';
-import { getFeats } from '$lib/libraries/featsLibrary';
 import { featDisplayName } from '$lib/domain/feats';
 import { effectiveProficiencyBonus, spellSlotsAt } from '../../domain/core/classProgression';
-import { getProgressionByKey } from '../../libraries/classLibrary';
-import { loadRulesContext } from '../../libraries/loadRulesContext';
 import type { ClassProgression } from '$lib/schemas/classProgression';
-import { getSpellLibrary } from '$lib/libraries/spellLibrary';
 import { resolveSpell } from '$lib/domain/spells';
 import { validateRiderSpells } from '../levelUp/spells';
 import { addExtra, cloneSpellcasting, pruneSpellcasting } from '../../domain/spellcasting/write';
@@ -73,7 +69,7 @@ function applyHitPoints(c: Character, prog: ClassProgression | null): void {
  */
 async function applyProficiencies(c: Character, w: CharacterWizard, answerOf: AnswerLookup): Promise<void> {
   const [grants, items] = await Promise.all([
-    loadRulesContext().then((ctx) => collectGrants(wizardGrantInput(w), ctx)),
+    w.rules.then((ctx) => collectGrants(wizardGrantInput(w), ctx)),
     equipmentIndex(),
   ]);
   // Die Zeilen müssen VOR dem Applier stehen: der setzt Häkchen an bestehenden Zeilen,
@@ -130,7 +126,7 @@ async function applySpellPicks(c: Character, w: CharacterWizard): Promise<void> 
   for (const key of looseKeys) addExtra(c.spellcasting, key);
 
   if (!w.riders.length) return;
-  const spellLib = await getSpellLibrary();
+  const spellLib = (await w.rules).spells;
   const validated = validateRiderSpells(w.riders, spellLib, w.klass.name);
   for (const name of [...validated.grantedCantrips, ...validated.grantedPrepared.map((p) => p.name)]) {
     const key = resolveSpell(spellLib, name, w.klass.name)?.key;
@@ -146,7 +142,7 @@ async function applySpellPicks(c: Character, w: CharacterWizard): Promise<void> 
 async function applyFeatLinks(c: Character, w: CharacterWizard): Promise<void> {
   const links = featLinks(w);
   if (!links.length) return;
-  const feats = await getFeats();
+  const { feats } = await w.rules;
   for (const link of links) {
     const feat = feats.find((f) => f.sourceKey === link.sourceKey);
     c.features.push({ ...link, name: feat ? featDisplayName(feat) : '' });
@@ -185,10 +181,9 @@ async function applyEquipment(c: Character, w: CharacterWizard): Promise<void> {
 
 export async function buildWizardCharacter(w: CharacterWizard): Promise<Character> {
   const c = characterSchema.parse({ name: w.name.trim() || 'Neuer Charakter' });
-  const [prog, spec] = await Promise.all([
-    getProgressionByKey(w.klass.sourceKey),
-    w.species.sourceKey ? getSpeciesByKey(w.species.sourceKey) : Promise.resolve(null),
-  ]);
+  const rules = await w.rules;
+  const prog = classOf(rules, w.klass.sourceKey);
+  const spec = rules.species.get(w.species.sourceKey) ?? null;
   const answerOf: AnswerLookup = (id) => w.declaredAnswers.find((a) => a.id === id)?.choice ?? '';
   const scores = finalScores(w);
 

@@ -4,6 +4,7 @@
  *
  *   npm run test -- wizardChoiceOwners
  */
+import { loadRulesContext } from '../../src/lib/libraries/loadRulesContext';
 import { describe, expect, it } from 'vitest';
 import { buildFeaturePrep, type FeatureBasics } from '../../src/lib/services/wizard/featurePrep';
 import { wizardDeclaredChoices } from '../../src/lib/services/wizard/wizardChoices';
@@ -13,7 +14,7 @@ const VERSATILE = 'srd-2024_human_versatile';
 const MAGIC_INITIATE = 'srd-2024_magic-initiate';
 
 async function owners(basics: FeatureBasics): Promise<Record<string, string[]>> {
-  const prep = await buildFeaturePrep(basics);
+  const prep = buildFeaturePrep(basics, await loadRulesContext());
   const choices = wizardDeclaredChoices({
     spellAccess: prep.spellAccess, declaredAnswers: [], declared: prep.declared,
     proficientSkills: [], proficientSaves: [], sizeChoice: prep.sizeChoice, tools: [],
@@ -52,7 +53,7 @@ describe('Wizard-Schritt einer Merkmalswahl', () => {
   });
 
   it('nennt die Zauberliste, die der Akolyth festlegt, statt sie zu verschweigen', async () => {
-    const prep = await buildFeaturePrep({ species: human, klass: noClass, background: { sourceKey: 'srd-2024_acolyte', name: 'Akolyth' } });
+    const prep = buildFeaturePrep({ species: human, klass: noClass, background: { sourceKey: 'srd-2024_acolyte', name: 'Akolyth' } }, await loadRulesContext());
     const facts = ownedSpellAccessFacts(BACKGROUND_OWNER, prep.featOwners, prep.spellAccess);
     expect(facts.map((f) => [f.part, f.valueDe, f.fromSource])).toEqual([['list', 'Kleriker', true]]);
   });

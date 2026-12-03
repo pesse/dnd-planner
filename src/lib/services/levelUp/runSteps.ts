@@ -12,10 +12,9 @@ import { buildDecisions } from './questions';
 import { featureChoiceChanges } from './changes';
 import { forClassFeaturesField } from '../../domain/declaredFeature';
 import { featUnlocks } from './featUnlocks';
-import { fightingStyleOptions } from '../fightingStyle';
+import { featCategoryOptions, FIGHTING_STYLE_CATEGORY } from '../fightingStyle';
 import { featInstances } from '../../domain/declaration/featInstances';
 import { featuresUpTo } from '../../domain/core/classProgression';
-import { getProgressionByKey } from '../../libraries/classLibrary';
 import { levelUpPools } from './pools';
 import { getItemsByDir } from '../../libraries/itemLibrary';
 import { sheetNoteLines, fallbackSheetNotes } from './sheetNotes';
@@ -38,7 +37,7 @@ import { totalLevel } from '../../schemas/classLevelText';
 import type { Character } from '../../schemas/characterSchema';
 import type { LevelUpChoices } from './choices.svelte';
 import type { LevelUpRunState } from './runState';
-import { loadRulesContext } from '$lib/libraries/loadRulesContext';
+import { classOf, type RulesContext } from '../../domain/rulesContext';
 
 export interface RunStepsDeps {
   st: LevelUpRunState;
@@ -46,7 +45,9 @@ export interface RunStepsDeps {
   character: Character;
   /** Meldet eine Aktivität ins Schritt-Log und stupst die Uhr an. */
   pushStep: (text: string) => void;
-  ensureSpellLib: () => Promise<SpellInfo[]>;
+  ensureSpellLib: () => Promise<readonly SpellInfo[]>;
+  /** Der Stand, gegen den dieser Lauf rechnet. */
+  rules: () => Promise<RulesContext>;
 }
 
 export function createRunSteps(ctx: RunStepsDeps) {
@@ -115,7 +116,8 @@ export function createRunSteps(ctx: RunStepsDeps) {
 
     const d = st.delta!;
     st.optionPicks = [...(ctx.character.optionPicks ?? [])];
-    st.optionPools = await levelUpPools(
+    const rules = await ctx.rules();
+    st.optionPools = levelUpPools(
       {
         sourceKey: d.sourceKey,
         subclassKey: st.chosenSubclass?.key || d.subclassKey,
@@ -124,7 +126,8 @@ export function createRunSteps(ctx: RunStepsDeps) {
       st.optionPicks,
       d.fromLevel,
       d.toLevel,
-    ).catch(() => []);
+      rules,
+    );
     if (st.optionPools.length)
       pushStep(`${st.optionPools.length} Options-Pool/Pools zur Auswahl (Kontingent aus der Stufentabelle).`);
   }
@@ -137,10 +140,9 @@ export function createRunSteps(ctx: RunStepsDeps) {
   async function runFeatUnlocks() {
     const d = st.delta!;
     const subKey = st.chosenSubclass?.key || d.subclassKey;
-    const [prog, sub] = await Promise.all([
-      getProgressionByKey(d.sourceKey),
-      subKey ? getProgressionByKey(subKey) : Promise.resolve(null),
-    ]);
+    const rules = await ctx.rules();
+    const prog = classOf(rules, d.sourceKey);
+    const sub = classOf(rules, subKey);
     const features = [...(prog ? featuresUpTo(prog, d.toLevel) : []), ...(sub ? featuresUpTo(sub, d.toLevel) : [])];
     const ledger = ctx.character.features ?? [];
     // Die Antworten DIESES Laufs zuerst: `pickAnswer` nimmt die erste passende.
@@ -153,12 +155,12 @@ export function createRunSteps(ctx: RunStepsDeps) {
       { ledger: [...answered, ...ledger], picks: st.optionPicks },
     );
     st.featSlots = unlocks.conditional;
-    st.ownedFeats = featInstances(ctx.character.features, ctx.character.backgroundRef, await loadRulesContext()).map((i) => i.featureKey);
+    st.ownedFeats = featInstances(ctx.character.features, ctx.character.backgroundRef, rules).map((i) => i.featureKey);
     st.chosenStyles = [];
     st.styleSwaps = [];
     st.styleOffer = null;
     if (!unlocks.fightingStyle && !unlocks.styleSwaps) return;
-    const all = await fightingStyleOptions();
+    const all = featCategoryOptions(rules.feats, FIGHTING_STYLE_CATEGORY);
     const owned = all.filter((o) => st.ownedFeats.includes(o.sourceKey));
     st.styleOffer = {
       allowance: unlocks.fightingStyle,

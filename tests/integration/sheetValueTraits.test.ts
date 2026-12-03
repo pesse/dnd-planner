@@ -7,6 +7,7 @@
  *
  *   npm run test -- sheetValueTraits
  */
+import { loadRulesContext } from '../../src/lib/libraries/loadRulesContext';
 import { describe, expect, it } from 'vitest';
 import { getSpeciesByKey, getSpeciesList } from '../../src/lib/libraries/speciesLibrary';
 import type { Trait } from '../../src/lib/schemas/species';
@@ -115,7 +116,7 @@ describe('reine Bogenwerte (Größe, Bewegungsrate)', () => {
 
   /** Am ECHTEN Wizard-Pfad: die Bogenwerte bleiben in der Liste, die den Speziestext schreibt. */
   it('trägt die Bogenwerte durch bis in den Speziestext', async () => {
-    const prep = await buildFeaturePrep(GNOME_SORCERER_BASICS);
+    const prep = buildFeaturePrep(GNOME_SORCERER_BASICS, await loadRulesContext());
     expect(prep.speciesFeatures.map((f) => f.name)).toEqual([
       'Size',
       'Speed',

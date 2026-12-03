@@ -27,7 +27,7 @@
     onCreate = undefined,
   }: {
     title: string;
-    library: SpellInfo[];
+    library: readonly SpellInfo[];
     spellLevels: number[];
     /** Deutsch oder englischer Key; leer = alle Klassen. */
     spellClass?: string;

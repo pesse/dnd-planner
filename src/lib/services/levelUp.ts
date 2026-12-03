@@ -3,13 +3,11 @@
  * nie Absolutwerte — nur additiv angewandt bleiben item-gewährte Slots erhalten. Ohne
  * Progression (Homebrew, Netzfehler) degradiert er auf `isHomebrew`, und die KI fragt alles ab.
  */
-import { loadRulesContext } from '$lib/libraries/loadRulesContext';
+import { classOf, type RulesContext } from '../domain/rulesContext';
 import type { Character } from '../schemas/characterSchema';
 import { totalLevel } from '../schemas/classLevelText';
 import type { ClassFeature, ClassProgression } from '../schemas/classProgression';
 import { proficiencyBonus, spellSlotsAt } from '../domain/core/classProgression';
-import { getProgressionByKey } from '../libraries/classLibrary';
-import { getClasses, classDisplayName } from '$lib/libraries/classLibrary';
 import { isWeaponMasteryFeature, masteryAllowanceFor } from './weaponMastery';
 import { swapCadences } from '../schemas/casting';
 import { isSpellcastingFeature } from '../domain/declaration/casting';
@@ -170,12 +168,11 @@ type SpellcastingDelta = Pick<LevelUpDelta, 'casterType' | 'casterKind' | 'spell
  * Spaltenname je Klasse) zur Quota-Struktur statt zu `cantripCount`/`preparedOrKnownCount`. Nur
  * die Plätze bleiben Tabellenspalten — kein Quota trägt sie, sie sind kein Kontingent.
  */
-async function spellcastingDelta(prog: ClassProgression, span: LevelSpan): Promise<SpellcastingDelta> {
+function spellcastingDelta(prog: ClassProgression, span: LevelSpan, rules: RulesContext): SpellcastingDelta {
   const { fromLevel, toLevel } = span;
   const slotsFrom = fromLevel <= 0 ? Array<number>(9).fill(0) : spellSlotsAt(prog, fromLevel);
   const slotsTo = spellSlotsAt(prog, toLevel);
 
-  const rules = await loadRulesContext();
   const at = (level: number): ClassCastingOffer =>
     level <= 0
       ? emptyClassCastingOffer(span.klasseName)
@@ -227,21 +224,17 @@ type SubclassDelta = Pick<LevelUpDelta, 'subclassFeaturesGained' | 'subclassOpti
  * Die Optionen kommen NUR aus der lokalen Bibliothek (kein Open5e-Zugriff zur Laufzeit) —
  * eine fehlende Subklasse muss zuvor lokal angelegt werden.
  */
-async function subclassDelta(span: LevelSpan, featuresGained: ClassFeature[]): Promise<SubclassDelta> {
+function subclassDelta(span: LevelSpan, featuresGained: ClassFeature[], rules: Pick<RulesContext, 'classes'>): SubclassDelta {
   const empty = { subclassFeaturesGained: [], subclassOptions: [], triggersSubclassChoice: false };
   if (span.subclassKey) {
-    const subProg = await getProgressionByKey(span.subclassKey);
+    const subProg = classOf(rules, span.subclassKey);
     if (!subProg) return empty;
     return { ...empty, subclassFeaturesGained: featuresBetween(subProg, span.fromLevel, span.toLevel) };
   }
 
   const options = new Map<string, SubclassOption>();
-  try {
-    for (const c of await getClasses()) {
-      if (c.subclassOf === span.sourceKey && c.key) options.set(c.key, { key: c.key, name: classDisplayName(c) });
-    }
-  } catch {
-    /* lokale Bibliothek nicht lesbar → keine Optionen, kein Blocker */
+  for (const c of rules.classes.values()) {
+    if (c.subclassOf === span.sourceKey && c.key) options.set(c.key, { key: c.key, name: c.nameDe ?? c.name });
   }
   const subclassOptions = [...options.values()];
   const gainsSubclassFeature = featuresGained.some((f) => f.grantsSubclass);
@@ -253,14 +246,15 @@ async function subclassDelta(span: LevelSpan, featuresGained: ClassFeature[]): P
 }
 
 /** Kumulativ bis `targetLevel` (Default: +1) — auch über übersprungene Stufen hinweg. */
-export async function computeLevelUpDelta(
+export function computeLevelUpDelta(
   character: Character,
   classIndex: number,
+  rules: RulesContext,
   targetLevel?: number,
   newClass?: { sourceKey: string; name: string },
-): Promise<LevelUpDelta> {
+): LevelUpDelta {
   const span = levelSpan(character, classIndex, targetLevel, newClass);
-  const prog = await getProgressionByKey(span.sourceKey);
+  const prog = classOf(rules, span.sourceKey);
   const delta = homebrewDelta(span);
   if (!prog) return delta;
 
@@ -269,9 +263,9 @@ export async function computeLevelUpDelta(
     ...delta,
     isHomebrew: false,
     hitDie: prog.hitDie,
-    ...(await spellcastingDelta(prog, span)),
+    ...spellcastingDelta(prog, span, rules),
     ...masteryDelta(prog, span),
     ...features,
-    ...(await subclassDelta(span, features.featuresGained)),
+    ...subclassDelta(span, features.featuresGained, rules),
   };
 }

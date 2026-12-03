@@ -2,7 +2,7 @@
  * Neu gewonnene Merkmale und Talente auf `GainedFeature` normalisiert — die Einheit, in der
  * Deutungs- und Deklarations-Strecke beide lesen.
  */
-import { getProgressionByKey } from '../../libraries/classLibrary';
+import { classOf, type RulesContext } from '../../domain/rulesContext';
 import { isFlowOwnedChoiceFeature, type LevelUpDelta } from '../levelUp';
 import { quotaBranches, withoutDeclaredChoiceFeatures, type DeclaredChoiceSource } from '../../domain/declaration/optionList';
 import { isSpellAccessFeature } from '../../domain/declaration/casting';
@@ -12,7 +12,6 @@ import { spellAccessGrantOf, type SpellAccessGrant } from '../../domain/spellcas
 import type { ClassFeature } from '../../schemas/classProgression';
 import type { CharacterSpecies } from '../../schemas/characterSchema';
 import type { Trait } from '../../schemas/species';
-import { getSpeciesByKey } from '../../libraries/speciesLibrary';
 import { traitsBetween } from '../../domain/core/traitLevel';
 import { withoutSheetValueTraits } from '../sheetValueTraits';
 import type { GainedFeature } from '../../domain/core/analysisTypes';
@@ -85,13 +84,12 @@ export function gainedFeaturesFor(delta: LevelUpDelta): GainedFeature[] {
  * wächst mit der Stufe („whenever you gain access to a new level of spell slots"), und der
  * Zuwachs fiele sonst aus. `fromLevel` sorgt dafür, dass nur er gefragt wird.
  */
-export async function classAccessGrants(
+export function classAccessGrants(
   delta: Pick<LevelUpDelta, 'sourceKey' | 'subclassKey' | 'fromLevel' | 'toLevel'>,
+  rules: Pick<RulesContext, 'classes'>,
   subclassKey = '',
-): Promise<SpellAccessGrant[]> {
-  const progs = await Promise.all(
-    [delta.sourceKey, subclassKey || delta.subclassKey].filter(Boolean).map(getProgressionByKey),
-  );
+): SpellAccessGrant[] {
+  const progs = [delta.sourceKey, subclassKey || delta.subclassKey].filter(Boolean).map((k) => classOf(rules, k));
   const grants: SpellAccessGrant[] = [];
   for (const prog of progs) {
     for (const f of prog?.features ?? []) {
@@ -116,8 +114,13 @@ export async function classAccessGrants(
  * Subklassen-Merkmale NACH der Wahl nachladen, VOLLSTÄNDIG: der Aufrufer braucht sie so für
  * Info-Einträge und deklarierte Wahlen und siebt für die Merkmalsstrecke selbst.
  */
-export async function computeSubclassFeatures(subclassKey: string, from: number, to: number): Promise<GainedFeature[]> {
-  const prog = await getProgressionByKey(subclassKey);
+export function computeSubclassFeatures(
+  subclassKey: string,
+  from: number,
+  to: number,
+  rules: Pick<RulesContext, 'classes'>,
+): GainedFeature[] {
+  const prog = classOf(rules, subclassKey);
   if (!prog) return [];
   return featuresBetween(prog.features, from, to).map((f) => featureToGained(f, 'subclass', from, to));
 }
@@ -139,13 +142,14 @@ export function featToGainedFeature(
 }
 
 /** Volk und Unter-Volk, halboffen `(fromCharLevel, toCharLevel]` — CHARAKTER-, nicht Klassenstufe. */
-export async function speciesTraitsGained(
+export function speciesTraitsGained(
   species: CharacterSpecies | undefined,
   fromCharLevel: number,
   toCharLevel: number,
-): Promise<Trait[]> {
+  rules: Pick<RulesContext, 'species'>,
+): Trait[] {
   const keys = [species?.sourceKey, species?.subspeciesKey].filter((k): k is string => !!k?.trim());
-  const specs = await Promise.all(keys.map((k) => getSpeciesByKey(k)));
+  const specs = keys.map((k) => rules.species.get(k));
   return specs.flatMap((spec) => (spec ? traitsBetween(spec.traits, fromCharLevel, toCharLevel) : []));
 }
 

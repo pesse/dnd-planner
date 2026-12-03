@@ -36,7 +36,7 @@ export interface SpellStepValues {
 export function createSpellStepValues(
   w: CharacterWizard,
   casting: FormCasting,
-  library: () => SpellInfo[],
+  library: () => readonly SpellInfo[],
 ): SpellStepValues {
   const view = $derived.by(() => {
     const loaded = casting.current;
