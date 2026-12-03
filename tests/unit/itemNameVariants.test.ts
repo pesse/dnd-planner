@@ -2,7 +2,7 @@
  *   npm run test -- itemNameVariants
  */
 import { describe, expect, it } from 'vitest';
-import { buildNameIndex } from '../../src/lib/platform/nameIndex';
+import { buildNameIndex } from '../../src/lib/utils/nameIndex';
 import { itemNameVariants } from '../../src/lib/domain/items';
 
 describe('Schreibvarianten im Item-Index', () => {

@@ -5,7 +5,7 @@ import type { WeaponMastery } from '../schemas/vocabulary';
 import type { EquipmentChoiceCategory } from '../schemas/startingEquipment';
 import type { CastingGrant } from '../schemas/casting';
 import type { ResourceGrant } from '../schemas/resource';
-import { buildNameIndex, matchByRef, type NameIndex } from '../platform/nameIndex';
+import { buildNameIndex, matchByRef, type NameIndex } from '../utils/nameIndex';
 
 export interface ItemInfo {
   name: string;

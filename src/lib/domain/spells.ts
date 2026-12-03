@@ -1,6 +1,6 @@
 /** Zauber-Einträge der Bibliothek und wie Namen, Klassen und Verweise auf sie treffen. */
 import { normName } from '../utils/text';
-import { buildNameIndex, matchByRef, type NameIndex } from '../platform/nameIndex';
+import { buildNameIndex, matchByRef, type NameIndex } from '../utils/nameIndex';
 
 export interface SpellInfo {
   name: string;

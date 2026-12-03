@@ -7,9 +7,13 @@ session hooks in `.claude/settings.json` and the `enola` MCP server in `.mcp.jso
 ## Layers
 
 `enola-intent.yaml` declares the layer order of `src/`, outermost first: `routes` › `components` ›
-`editor` › `app` › `stores` › `print` › `services` › `libraries` › `domain` › `schemas` ›
-`platform` › `utils` › `content` (`data`, `help`, `templates`). Every layer is one directory under
+`editor` › `app` › `stores` › `print` › `services` › `libraries` › `platform` › `domain` ›
+`schemas` › `utils` › `content` (`data`, `help`, `templates`). Every layer is one directory under
 `src/lib/`; a module imports only its own layer and those below.
+
+- **`domain` is the rules core and sits below `platform`**, so it cannot reach Tauri or a loader.
+  Rule functions take a `RulesContext` (or a `Pick` of it); `libraries/loadRulesContext.ts` loads
+  it, and the calling flow passes one context through all its steps.
 
 - **No accepted breaches.** A wrong-way import is fixed by moving the code down or inverting the
   dependency — never by an `exempt:`, a suppression, or a file list in a rule.

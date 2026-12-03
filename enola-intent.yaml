@@ -15,11 +15,13 @@ layers:
   - {name: services, paths: ["src/lib/services/**"]}
   # Bibliotheks-Lader und ihre Anzeigeformate.
   - {name: libraries, paths: ["src/lib/libraries/**"]}
+  # Infrastruktur und Ausgabekanäle: Transport, Log, Debug, Toasts, Dialoge, Bibliotheks-Fabrik.
+  # Über domain, damit der Regelkern keine Datei lesen kann (#93: gleiche Eingaben, gleiches Ergebnis).
+  - {name: platform, paths: ["src/lib/platform/**"]}
+  # Regelkern: rechnet gegen einen übergebenen RulesContext, lädt nichts selbst.
   - {name: domain, paths: ["src/lib/domain/**"]}
   # Zod-Schemas sind die einzige Quelle für Typ, Validator und LLM-JSON-Schema.
   - {name: schemas, paths: ["src/lib/schemas/**"]}
-  # Infrastruktur und Ausgabekanäle: Transport, Log, Debug, Toasts, Dialoge, Bibliotheks-Fabrik.
-  - {name: platform, paths: ["src/lib/platform/**"]}
   - {name: utils, paths: ["src/lib/utils/**"]}
   # Statische Inhalte ohne Importe.
   - {name: content, paths: ["src/lib/data/**", "src/lib/help/**", "src/lib/templates/**"]}
