@@ -5,7 +5,7 @@ import type { FeatureGrant } from '../schemas/grants';
 import { SKILL_DEFS, type SkillDef } from '../schemas/skills';
 import type { Character } from '../schemas/characterSchema';
 import { featureIdOf } from '../utils/text';
-import { resolveSaveBonus } from './savingThrows';
+import { resolveSaveBonus } from './saveBonus';
 import { situationalLabelDe } from '../schemas/situationalBonus';
 
 export interface CheckSource {

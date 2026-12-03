@@ -9,7 +9,6 @@ import type {
   CharacterClass,
   CharacterFeatureEntry,
   CharacterSpecies,
-  OptionPick,
 } from '$lib/schemas/characterSchema';
 import type { ClassProgression } from '$lib/schemas/classProgression';
 import type { ResourceGrant } from '$lib/schemas/resource';
@@ -20,6 +19,7 @@ import type { FeatureSource } from '../../domain/declaredFeature';
 import { featInstances, instanceIdOf } from './featInstances';
 import { ledgerAnswers } from './ledgerAnswers';
 import { poolPicks } from './optionPool';
+import type { DeclaringCharacter } from './declaringCharacter';
 
 /**
  * Deklarationsfehler des Vaults; ohne Meldung gewährt das Merkmal einfach nichts. Der Parameter
@@ -104,14 +104,6 @@ export interface CarrierWalk {
   classes: CarrierClass[];
   issues: DeclarationIssue<CarrierIssueKind>[];
   characterLevel: number;
-}
-
-export interface DeclaringCharacter {
-  classes?: CharacterClass[];
-  species?: CharacterSpecies;
-  backgroundRef?: CharacterBackground;
-  features?: CharacterFeatureEntry[];
-  optionPicks?: OptionPick[];
 }
 
 /** Altbestand ohne unterscheidbare Vergabe-Stufe: dann trennt nur noch die Position. */

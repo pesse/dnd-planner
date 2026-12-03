@@ -1,17 +1,10 @@
 <script module lang="ts">
   import { type FeatureChoiceGrant } from '$lib/schemas/featureChoice';
   import { type FeatureGrant, type SpellGrant } from '$lib/schemas/grants';
-  import { type CastingGrant, type Quota } from '$lib/schemas/casting';
+  import { type CastingGrant } from '$lib/schemas/casting';
+  import type { CastingOps } from './castingOps';
   import { type ResourceGrant } from '$lib/schemas/resource';
   export { kindOptions, type DeclarationCarrier } from './FeatureChoiceEditForm.svelte';
-
-  /** Änderungen am Zauberwirken, die von einer Option ausgehen; geschrieben wird nur hier. */
-  export interface CastingOps {
-    add(pick: string): void;
-    remove(id: string): void;
-    rename(from: string, to: string): void;
-    update(id: string, next: Quota): void;
-  }
 
   export interface DeclarationTarget {
     grants?: FeatureGrant;

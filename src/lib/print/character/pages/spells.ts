@@ -8,7 +8,7 @@ import { resourceViews } from '$lib/services/resources/project';
 import type { CastOption } from '$lib/schemas/casting';
 import type { GroupedSpell, SpellQuotaGroup, SpellSourceGroup } from '$lib/services/spellcasting/grouped';
 import { sign } from '$lib/utils/num';
-import type { CharacterPrintData } from '../data';
+import type { CharacterPrintData } from '../types';
 import { block, checkbox, slotCircles, tickBoxes } from '../html';
 import { esc } from '../../../utils/html';
 import { renderOptionPools } from './extras';

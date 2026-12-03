@@ -7,8 +7,13 @@
 import { describe, expect, it } from 'vitest';
 import { attackEffectSources, attackFootnotes, type DeclaredAttackEffects } from '../../src/lib/services/attackEffects';
 import {
-  attackBonusParts, attackDamageParts, blankAttack, computeAttackBonus, computeAttackDamage, type AttackCalcContext,
+  attackBonusParts,
+  attackDamageParts,
+  blankAttack,
+  computeAttackBonus,
+  computeAttackDamage,
 } from '../../src/lib/services/attackCalc';
+import type { AttackCalcContext } from '../../src/lib/services/attackContext';
 import { buildAttackFromSpell, spellAttackSourceOf, spellRidersOf, toggleSpellAttack } from '../../src/lib/services/spellAttacks';
 import { spellAttackSummary } from '../../src/lib/services/spellAttackCalc';
 import { buildSpellIndex, type SpellInfo } from '../../src/lib/libraries/spellLibrary';

@@ -11,7 +11,7 @@
    */
   import { SvelteSet } from 'svelte/reactivity';
   import type { CastingGrant } from '$lib/schemas/casting';
-  import type { CastingOps } from './DeclarationEditForm.svelte';
+  import type { CastingOps } from './castingOps';
   import { type ChoiceOption } from '$lib/schemas/featureChoice';
   import ChoiceOptionRow from './ChoiceOptionRow.svelte';
 

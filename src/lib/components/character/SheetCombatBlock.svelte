@@ -8,9 +8,8 @@
   import {
     attackBonusPartsTip, attackBonusTip, attackDamagePartsTip, attackDamageTip,
   } from '../../services/characterSheetTips';
-  import {
-    attackBaseDice, attackBonusParts, attackDamageParts, computeAttackBonus, computeAttackDamage, type AttackCalcContext,
-  } from '../../services/attackCalc';
+  import { attackBaseDice, attackBonusParts, attackDamageParts, computeAttackBonus, computeAttackDamage } from '../../services/attackCalc';
+import { type AttackCalcContext } from '../../services/attackContext';
   import type { WeaponMastery } from '../../schemas/vocabulary';
   import type { Character } from '../../schemas/characterSchema';
   import type { CombatTips } from '../../services/characterSheetTips';

@@ -160,7 +160,8 @@ no app change; labels go through `sourceLabel` there, never a table of their own
 ## Character files are versioned
 
 They outlive every program version, so `schemas/characterUpgrades.ts` owns an ordered pipeline
-(`CHARACTER_VERSION`, `CHARACTER_UPGRADES`, `upgradeCharacter`) rather than ad-hoc field repairs.
+(`CHARACTER_UPGRADES`, `upgradeCharacter`) rather than ad-hoc field repairs; `CHARACTER_VERSION` sits
+in `characterSchema.ts`, the version the schema describes.
 
 A schema change means: bump `CHARACTER_VERSION` and add **exactly one** step with that `to`. Keep
 `apply` idempotent *and* content-guarded — legacy files often carry no `_version` (or a stale one)

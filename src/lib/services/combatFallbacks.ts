@@ -4,12 +4,11 @@
  */
 import type { Character, CharacterClass } from '../schemas/characterSchema';
 import { totalLevel } from '../schemas/classLevelText';
-import { abilityRecordOf, type AbilityScores } from '../schemas/abilities';
+import { abilityRecordOf, type AbilityScores, mod } from '../schemas/abilities';
 import { adjustmentSum, type CombatAdjustments } from '../schemas/combatAdjustment';
 import type { FeatureGrant } from '../schemas/grants';
 import type { InitiativeEffect } from '../schemas/initiative';
 import { SKILL_DEFS } from '../schemas/skills';
-import { mod } from '../schemas/abilities';
 import { armorClassDerivation, type ArmorClassFeature } from './armorClass';
 import { declaredSpeed, speedMeters } from './characterProperties';
 import { effectiveProficiencyBonus, proficiencyBonus } from './classProgression';
@@ -19,7 +18,8 @@ import { effectiveScores, loadWornAbilityEffects } from './effectiveAbilities';
 import { adjustmentRows } from './hitPointDerivation';
 import { checkSources, skillCheckEffects, skillValues, type CheckSource } from './abilityChecks';
 import { hpBasisOf, hpMaxTotal, loadHpLibraryParts, type HpLibraryParts } from './hitPoints';
-import { loadSavingThrowInputs, resolveSaveBonus } from './savingThrows';
+import { loadSavingThrowInputs } from './savingThrows';
+import { resolveSaveBonus } from './saveBonus';
 import type { IdleItem, WornItem } from './wornItems';
 
 export interface CombatFallbacks {

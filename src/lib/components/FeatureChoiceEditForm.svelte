@@ -33,7 +33,7 @@
   /** EINE Wahl eines Merkmals; die Liste darüber führt `DeclarationEditForm`. */
   import { ABILITY_LABEL_BY_NAME, ABILITY_NAMES, type AbilityName } from '$lib/schemas/abilities';
   import type { CastingGrant } from '$lib/schemas/casting';
-  import type { CastingOps } from './DeclarationEditForm.svelte';
+  import type { CastingOps } from './castingOps';
   import CharacterPropertyEditForm from './CharacterPropertyEditForm.svelte';
   import ChoiceOptionEditForm from './ChoiceOptionEditForm.svelte';
   import SpellAccessEditForm from './SpellAccessEditForm.svelte';

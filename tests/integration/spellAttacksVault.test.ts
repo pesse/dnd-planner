@@ -15,7 +15,7 @@ import {
   buildAttackFromSpell, spellAttackOptions, spellAttackSourceOf, spellRiderOptions, spellRiderSources,
 } from '../../src/lib/services/spellAttacks';
 import { attackFootnotes } from '../../src/lib/services/attackEffects';
-import type { AttackCalcContext } from '../../src/lib/services/attackCalc';
+import type { AttackCalcContext } from '../../src/lib/services/attackContext';
 import { testCharacter } from '../support/testCharacter';
 
 const index = async () => buildSpellIndex(await getSpellLibrary());

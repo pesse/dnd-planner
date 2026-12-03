@@ -5,7 +5,7 @@
 import { ABILITY_ABBR_DE, ABILITY_KEYS, abilityRecordOf, type AbilityKey, type AbilityScores } from '../schemas/abilities';
 import type { Character } from '../schemas/characterSchema';
 import type { FeatureGrant } from '../schemas/grants';
-import type { SaveBonusValue, SavingThrowEffect } from '../schemas/savingThrow';
+import type { SavingThrowEffect } from '../schemas/savingThrow';
 import { situationalLabelDe } from '../schemas/situationalBonus';
 import { buildItemIndex, displayName, getAllItemsByDir } from '../libraries/itemLibrary';
 import { featureIdOf } from '../utils/text';
@@ -13,8 +13,8 @@ import { sign } from '../utils/num';
 import type { CharacterAura } from './auras';
 import type { DerivationRow } from './hitPointDerivation';
 import { ownedGrantFeatures, type OwnedGrantFeature, type OwnedLinks } from './hitPoints';
-import { resolveAmount } from './resources/amount';
 import { idleItemsIn, wornItemsIn, type IdleItem, type WornItem } from './wornItems';
+import { resolveSaveBonus } from './saveBonus';
 
 export interface SavingThrowSource {
   labelDe: string;
@@ -31,10 +31,6 @@ export interface SavingThrowDerivation {
   rows: DerivationRow[];
   total: number;
   notes: string[];
-}
-
-export function resolveSaveBonus(value: SaveBonusValue, mods: AbilityScores, profBonus: number): number {
-  return resolveAmount(value, { level: 0, profBonus, mods, column: () => undefined });
 }
 
 export function savingThrowSources(

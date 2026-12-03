@@ -5,28 +5,17 @@
 import { buildItemIndex, displayName, getAllItemsByDir } from '$lib/libraries/itemLibrary';
 import { itemInfoArtUrl } from '$lib/libraries/libraryArt';
 import type { Character } from '$lib/schemas/characterSchema';
-import { SLOT_LABEL_DE, type EquipmentSlot } from '$lib/schemas/equipmentSlot';
-import { FIGURE_SOCKETS, figureLinesIn, placeEquipment, type Placed, type SlotFill } from '$lib/services/equipmentSlots';
+import { SLOT_LABEL_DE } from '$lib/schemas/equipmentSlot';
+import { FIGURE_SOCKETS, figureLinesIn, placeEquipment, type Placed } from '$lib/services/equipmentSlots';
 import { equipmentQuips } from '$lib/services/equipmentQuips';
 import { paperdollCandidates, resolveOriginArt } from '$lib/services/wizard/originArt';
 import { itemCardFacts } from '$lib/print/itemCardFacts';
 import { withChosenResistance } from '$lib/libraries/chosenResistance';
-import type { Item } from '$lib/schemas/types';
 import { renderMarkdown } from '$lib/utils/markdown';
-import type { CharacterPrintData } from '../data';
+import type { CharacterPrintData, PrintFigure } from '../types';
 import { loadItem } from '../itemCards';
 import { block, row } from '../html';
 import { esc } from '../../../utils/html';
-
-export interface PrintFigure {
-  dollUrl: string;
-  fills: Map<EquipmentSlot, SlotFill>;
-  /** Item-Bilder, die es gibt; für die übrigen steht der Anfangsbuchstabe. */
-  art: Set<string>;
-  quips: Map<EquipmentSlot, string>;
-  /** Bibliothekspfad → Eintrag; fehlt die Datei, steht nur der Name. */
-  items: Map<string, Item>;
-}
 
 export async function loadPrintFigure(c: Character, ownUrl = ''): Promise<PrintFigure | null> {
   if (!c.inventory?.some((e) => e.equipped)) return null;

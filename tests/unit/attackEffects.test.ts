@@ -10,8 +10,13 @@ import {
   type AttackEffectFeature, type DeclaredAttackEffects,
 } from '../../src/lib/services/attackEffects';
 import {
-  attackBonusParts, attackDamageParts, blankAttack, computeAttackBonus, computeAttackDamage, type AttackCalcContext,
+  attackBonusParts,
+  attackDamageParts,
+  blankAttack,
+  computeAttackBonus,
+  computeAttackDamage,
 } from '../../src/lib/services/attackCalc';
+import type { AttackCalcContext } from '../../src/lib/services/attackContext';
 import type { ItemInfo } from '../../src/lib/libraries/itemLibrary';
 import type { WornItem } from '../../src/lib/services/wornItems';
 import type { Attack } from '../../src/lib/schemas/characterSchema';

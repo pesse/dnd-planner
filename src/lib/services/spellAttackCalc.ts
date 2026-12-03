@@ -2,24 +2,20 @@
  * Zauberzeilen der Angriffstabelle: Bonus bzw. SG und Schaden aus dem `attack`-Block des
  * verlinkten Zaubers, auf Charakterstufe und gewähltem Grad.
  */
-import { ABILITY_ABBR_DE, type AbilityKey } from '../schemas/abilities';
+import { ABILITY_ABBR_DE } from '../schemas/abilities';
 import type { Attack } from '../schemas/characterSchema';
 import type { SpellAttack } from '../schemas/spellAttack';
 import { formatDamageDice } from '../utils/dice';
 import { DAMAGE_TYPE_LABELS, damageTypeShort } from '../libraries/itemLabels';
 import { sign } from '../utils/num';
 import { attackEffectRows } from './attackEffects';
-import type { AttackCalcContext, AttackPart, AttackParts } from './attackCalc';
-
-export interface SpellAttackSource {
-  level: number;
-  attack: SpellAttack;
-}
-
-export interface SpellAttackContext {
-  spellOf: (key: string) => SpellAttackSource | undefined;
-  characterLevel: number;
-}
+import type {
+  AttackCalcContext,
+  AttackPart,
+  AttackParts,
+  SpellAttackSource,
+  SpellAttackContext,
+} from './attackContext';
 
 /** Zaubertricks wachsen auf Charakterstufe 5, 11 und 17. */
 export const cantripTier = (characterLevel: number): number =>

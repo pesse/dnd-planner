@@ -1,14 +1,12 @@
 /**
  * `SpellcastingState` → Bogen-Sicht, KI-Kontext und offene Wahlen.
  */
-import type { AbilityName } from '$lib/schemas/abilities';
-import { abilityKeyOf, ABILITY_LABEL } from '$lib/schemas/abilities';
-import type { Character, CharacterFeatureEntry, CharacterSpells } from '$lib/schemas/characterSchema';
+import { type AbilityName, abilityKeyOf, ABILITY_LABEL } from '$lib/schemas/abilities';
+import type { Character } from '$lib/schemas/characterSchema';
 import type { CharacterSpellcasting } from '$lib/schemas/spellcasting';
-import { getSpellLibrary, resolveSpell, type SpellInfo } from '$lib/libraries/spellLibrary';
+import { getSpellLibrary, resolveSpell } from '$lib/libraries/spellLibrary';
 import { sign } from '$lib/utils/num';
 import { effectiveProficiencyBonus } from '../classProgression';
-import type { ResourceRef } from '$lib/schemas/resource';
 import { spellPools } from '../resources/project';
 import { applyManualSlots, findResource, resolveResources } from '../resources/resolve';
 import { legacySpellcasting } from './legacy';
@@ -16,17 +14,7 @@ import { resolveCasting } from './resolve';
 import type { ResolvedPool } from './quota';
 import { originCountsClassLevel, type CastingSource } from './source';
 import { spellcastingState, type SpellcastingState } from './state';
-
-export interface ProjectionLookup {
-  /** `spell.key` → Bibliothekseintrag. */
-  spell: (key: string) => SpellInfo | undefined;
-  /** Anzeigename (deutsch oder englisch) → Bibliothekseintrag. */
-  spellByName: (name: string) => SpellInfo | undefined;
-  /** Klassen-Key → deutscher Klassenname. */
-  className: (classKey: string) => string;
-  /** `cast.resource` → Label des Vorrats; leer, wenn keiner deklariert ist. */
-  resourceLabel: (ref: ResourceRef, featureKey: string) => string;
-}
+import type { ProjectionLookup, LegacySheetInput, SheetSourceRow } from './projectionInput';
 
 export interface SheetSpell {
   /** Leer nur bei Altbestand ohne Bibliotheks-Treffer. */
@@ -43,18 +31,6 @@ export interface SheetLevel {
   /** Anzahl der Plätze dieses Grades; null = die Figur hat keine. */
   slots: number | null;
   spells: SheetSpell[];
-}
-
-export interface SheetSourceRow {
-  id: string;
-  /** Entscheidet nur die Beschriftung der ersten Zelle. */
-  kind: 'class' | 'feature';
-  label: string;
-  abilityDe: string;
-  saveDC: number | null;
-  attackBonus: number | null;
-  /** Offene Attributwahl, deutsch. */
-  abilityOptionsDe: string[];
 }
 
 export interface SheetSpellcasting {
@@ -92,21 +68,6 @@ function sourceRows(state: SpellcastingState, lookup: ProjectionLookup): SheetSo
       attackBonus: s.attackBonus,
       abilityOptionsDe: s.abilityOptions.map(abilityDe),
     }));
-}
-
-/** Zauber, die keiner Quota zugeordnet sind (`manual.extra`, Altbestand). */
-export interface LooseSpell {
-  key: string;
-  label: string;
-  level: number;
-  prepared: boolean;
-}
-
-/** Was `services/spellcasting/legacy.ts` bis Stufe 4 beisteuert. */
-export interface LegacySheetInput {
-  /** Greift nur, wenn keine aufgelöste Quelle ein Attribut trägt. */
-  row: SheetSourceRow | null;
-  spells: LooseSpell[];
 }
 
 const NO_LEGACY: LegacySheetInput = { row: null, spells: [] };

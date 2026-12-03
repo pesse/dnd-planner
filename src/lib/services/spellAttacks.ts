@@ -10,8 +10,9 @@ import type { Attack } from '../schemas/characterSchema';
 import type { SpellInfo, SpellIndex } from '../libraries/spellLibrary';
 import type { SpellcastingState } from './spellcasting/state';
 import type { AttackEffectSpell } from './attackEffects';
-import { computeAttackBonus, computeAttackDamage, type AttackCalcContext } from './attackCalc';
-import { spellDamageTypes, type SpellAttackContext, type SpellAttackSource } from './spellAttackCalc';
+import { computeAttackBonus, computeAttackDamage } from './attackCalc';
+import type { AttackCalcContext, SpellAttackContext, SpellAttackSource } from './attackContext';
+import { spellDamageTypes } from './spellAttackCalc';
 
 // Der Index reicht die Felder roh durch; geparst wird einmal je Eintrag.
 const attacks = new WeakMap<object, SpellAttack | null>();

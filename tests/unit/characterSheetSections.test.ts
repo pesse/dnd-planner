@@ -7,7 +7,7 @@ import { characterSchema } from '../../src/lib/schemas/characterSchema';
 import {
   defaultSelection, sheetSections, SHEET_PAGES, STATIC_SECTION_IDS,
 } from '../../src/lib/print/character/sections';
-import type { CharacterPrintData } from '../../src/lib/print/character/data';
+import type { CharacterPrintData } from '../../src/lib/print/character/types';
 import { itemCardFacts } from '../../src/lib/print/itemCardFacts';
 import type { Item } from '../../src/lib/schemas/types';
 import { savingThrowDerivations } from '../../src/lib/services/savingThrows';

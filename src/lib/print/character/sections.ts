@@ -4,7 +4,7 @@
  * (`spellTop`). `available` liest ausschließlich das fertige Bündel — ein Häkchen im
  * Vorschau-Dialog baut damit nur neu, es lädt nichts nach.
  */
-import type { CharacterPrintData } from './data';
+import type { CharacterPrintData } from './types';
 import { renderOverview } from './pages/overview';
 import { renderInventory } from './pages/extras';
 import { renderFigure } from './pages/figure';

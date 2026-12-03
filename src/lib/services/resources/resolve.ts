@@ -17,8 +17,8 @@ import {
   type CarrierIssueKind,
   type CarrierOrigin,
   type DeclarationIssue,
-  type DeclaringCharacter,
 } from '../declaration/carriers';
+import type { DeclaringCharacter } from '../declaration/declaringCharacter';
 import { itemCarriers } from '../declaration/itemCarriers';
 import { levelStep, resolveAmount, type AmountContext } from './amount';
 import { combineSlots, NINE, SLOT_POOL, type SlotFeeder } from './slots';

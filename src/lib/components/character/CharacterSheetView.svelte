@@ -12,7 +12,7 @@
   import type { Character } from '../../schemas/characterSchema';
   import type { LoadedSpellcasting } from '../../services/spellcasting/project';
   import type { AbilityResolution } from '../../services/effectiveAbilities';
-  import type { AttackCalcContext } from '../../services/attackCalc';
+  import type { AttackCalcContext } from '../../services/attackContext';
   import type { SavingThrowDerivation } from '../../services/savingThrows';
   import type { CharacterAura } from '../../services/auras';
   import type { CharacterDefense } from '../../services/defenses';

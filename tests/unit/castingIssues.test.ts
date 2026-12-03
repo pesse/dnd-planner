@@ -7,7 +7,7 @@
 import { describe, expect, it } from 'vitest';
 import { groupedIssue } from '../../src/lib/services/spellcasting/grouped';
 import { castingIssue, type CastingIssueKind } from '../../src/lib/services/spellcasting/source';
-import type { ProjectionLookup } from '../../src/lib/services/spellcasting/project';
+import type { ProjectionLookup } from '../../src/lib/services/spellcasting/projectionInput';
 
 const KINDS: CastingIssueKind[] = [
   'unlinkedClass',

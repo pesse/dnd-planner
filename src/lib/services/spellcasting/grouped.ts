@@ -3,8 +3,7 @@
  * abgeleiteten Plätze, der quellenlose Bestand. Editor UND Charakter-Karte lesen diese eine
  * Form — nur der Editor schreibt, dafür trägt jedes Kontingent seine Ids.
  */
-import type { AbilityName } from '$lib/schemas/abilities';
-import { ABILITY_LABEL_BY_NAME } from '$lib/schemas/abilities';
+import { type AbilityName, ABILITY_LABEL_BY_NAME } from '$lib/schemas/abilities';
 import {
   swapCadences,
   type CastableIn,
@@ -16,7 +15,8 @@ import {
 import type { ResourceRef } from '$lib/schemas/resource';
 import type { SpellSchool } from '$lib/schemas/vocabulary';
 import type { ResolvedResource } from '../resources/resolve';
-import { sourceLabel, type ProjectionLookup } from './project';
+import { sourceLabel } from './project';
+import type { ProjectionLookup } from './projectionInput';
 import type { BlockedState } from './resolve';
 import { castTimeOf, costlyMaterial, type CastTime } from './spellTraits';
 import { poolQuotas, type QuotaState, type SheetIssue, type SpellcastingState } from './state';

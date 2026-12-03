@@ -2,7 +2,7 @@
   /** Eine Option einer Zweigwahl; eingeklappt eine Zeile mit allem, was sie bewirkt. */
   import { featureGrantSchema } from '$lib/schemas/grants';
   import type { CastingGrant } from '$lib/schemas/casting';
-  import type { CastingOps } from './DeclarationEditForm.svelte';
+  import type { CastingOps } from './castingOps';
   import { type ChoiceOption } from '$lib/schemas/featureChoice';
   import { isEmptyFeatureGrant } from '$lib/services/declaration/grants';
   import { optionChips, prerequisiteText, quotasForPick } from '$lib/services/declarationSummary';

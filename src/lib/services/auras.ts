@@ -5,7 +5,7 @@ import { CONDITIONS, type Condition, type DamageType } from '../schemas/vocabula
 import { DAMAGE_TYPE_LABELS } from '../libraries/itemLabels';
 import { featureIdOf, linkLabels } from '../utils/text';
 import { sign } from '../utils/num';
-import { resolveSaveBonus } from './savingThrows';
+import { resolveSaveBonus } from './saveBonus';
 
 export interface AuraFeature {
   key?: string;

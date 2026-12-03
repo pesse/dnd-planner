@@ -5,8 +5,7 @@
 import { migrateSourceKey } from './source';
 import { parseClassLevelText } from './classLevelText';
 import { presentationFromGender } from './presentation';
-
-export const CHARACTER_VERSION = 11;
+import { CHARACTER_VERSION } from './characterSchema';
 
 export interface CharacterUpgrade {
   /** Version, die dieser Schritt herstellt. */
@@ -71,7 +70,7 @@ function moveSourceKeys(node: unknown): void {
   for (const v of Object.values(o)) moveSourceKeys(v);
 }
 
-// Ein neuer Schritt heißt: `CHARACTER_VERSION` erhöhen und GENAU EINEN Schritt mit dieser
+// Ein neuer Schritt heißt: `CHARACTER_VERSION` (characterSchema.ts) erhöhen und GENAU EINEN Schritt mit dieser
 // `to` ergänzen. Sein `apply` muss idempotent UND inhaltlich abgesichert sein — Altbestand
 // trägt oft keine oder eine zu niedrige `_version`, obwohl die Umstellung schon lief.
 export const CHARACTER_UPGRADES: CharacterUpgrade[] = [

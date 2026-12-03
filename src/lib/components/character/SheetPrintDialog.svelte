@@ -4,7 +4,8 @@
    * im Iframe steht — der Katalog liegt in `print/character/sections.ts`.
    */
   import { printHtmlDocument } from '../../print/printFrame';
-  import { loadCharacterPrintData, type CharacterPrintData, type PrintDataInput } from '../../print/character/data';
+  import { loadCharacterPrintData, type PrintDataInput } from '../../print/character/data';
+import { type CharacterPrintData } from '../../print/character/types';
   import { buildCharacterSheetHtml } from '../../print/character/document';
   import { SHEET_PAGES, defaultSelection, sheetSections } from '../../print/character/sections';
   import { loadSpellCardPages } from '../../print/character/spellCards';

@@ -5,7 +5,7 @@
 import { featSpecialisation, getBackgroundByKey } from '$lib/libraries/backgroundsLibrary';
 import { getFeats, matchFeatEntry, type FeatEntry } from '$lib/libraries/featsLibrary';
 import type { CharacterBackground, CharacterFeatureEntry } from '$lib/schemas/characterSchema';
-import type { DeclaringCharacter } from './carriers';
+import type { DeclaringCharacter } from './declaringCharacter';
 
 /**
  * Die Id EINER Instanz: derselbe Merkmals-Key kann zweimal vergeben sein (Eingeweihter der

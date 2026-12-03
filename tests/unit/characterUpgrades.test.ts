@@ -6,10 +6,10 @@
 import { describe, expect, it } from 'vitest';
 import {
   CHARACTER_UPGRADES,
-  CHARACTER_VERSION,
   pendingCharacterUpgrade,
   upgradeCharacter,
 } from '../../src/lib/schemas/characterUpgrades';
+import { CHARACTER_VERSION } from '../../src/lib/schemas/characterSchema';
 
 const versionOf = (data: Record<string, unknown>): unknown => data._version;
 

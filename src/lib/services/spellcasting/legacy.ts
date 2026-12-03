@@ -4,7 +4,7 @@
  */
 import type { CharacterSpells } from '$lib/schemas/characterSchema';
 import type { CharacterSpellcasting } from '$lib/schemas/spellcasting';
-import type { LegacySheetInput, LooseSpell, ProjectionLookup } from './project';
+import type { LegacySheetInput, LooseSpell, ProjectionLookup } from './projectionInput';
 import { cloneSpellcasting } from './write';
 
 /**

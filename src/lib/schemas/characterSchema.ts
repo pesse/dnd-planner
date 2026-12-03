@@ -5,12 +5,13 @@
 import { z } from 'zod';
 import { ABILITY_KEYS, abilityFlagsSchema, abilityModsSchema, abilityScoresSchema } from './abilities';
 import { characterSpellcastingSchema, emptyCharacterSpellcasting } from './spellcasting';
-import { CHARACTER_VERSION } from './characterUpgrades';
 import { EQUIPMENT_SLOTS } from './equipmentSlot';
 import { DAMAGE_TYPES } from './vocabulary';
 import { resourceAdjustmentSchema } from './resource';
 import { combatAdjustmentsSchema } from './combatAdjustment';
 import { manualDefenseSchema } from './defense';
+
+export const CHARACTER_VERSION = 11;
 
 // Getrennte Boni für Angriff und Schaden, weil die Effekte genau so wirken: Kampfstil
 // „Bogenschießen" nur auf den Wurf, „Duellieren"/Wut nur auf den Schaden. Ein einzelner

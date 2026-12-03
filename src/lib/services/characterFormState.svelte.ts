@@ -9,7 +9,7 @@ import type { Character } from '../schemas/characterSchema';
 import type { WornAbilityEffect } from './effectiveAbilities';
 import type { DeclaredAttackEffects } from './attackEffects';
 import type { CheckSource } from './abilityChecks';
-import type { SpellAttackContext } from './spellAttackCalc';
+import type { SpellAttackContext } from './attackContext';
 
 export interface CharacterFormState {
   fields: CharacterFormFields;

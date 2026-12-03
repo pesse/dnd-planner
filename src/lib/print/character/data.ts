@@ -3,105 +3,51 @@
  * darunter ist synchron, damit ein Häkchen im Vorschau-Dialog kein Nachladen auslöst. Einzige
  * Ausnahme sind die Volltext-Karten: die messen im DOM und kommen erst beim Anhaken dazu.
  */
-import { armorClassForms, armorClassSituational, armorClassSources, type ArmorClassForm } from '$lib/services/armorClass';
+import { armorClassForms, armorClassSituational, armorClassSources } from '$lib/services/armorClass';
 import type { Character } from '$lib/schemas/characterSchema';
 import { resolveCharacterFeatures, type ResolvedCharacterFeatures } from '$lib/services/characterFeatures';
 import { loadSpellcasting, type LoadedSpellcasting } from '$lib/services/spellcasting/project';
-import { groupedSpellcasting, type GroupedSpellcasting } from '$lib/services/spellcasting/grouped';
+import { groupedSpellcasting } from '$lib/services/spellcasting/grouped';
 import { masteryOffer, type MasteryOffer } from '$lib/services/weaponMastery';
 import { optionPoolOffers, type OptionPoolOffer } from '$lib/services/declaration/optionPool';
 import { effectiveProficiencyBonus } from '$lib/services/classProgression';
 import { loadClassValues, type ClassValues } from '$lib/services/classValues';
-import { resolveResources, type ResolvedResource } from '$lib/services/resources/resolve';
+import { resolveResources } from '$lib/services/resources/resolve';
 import { computeAttackBonus, computeAttackDamage } from '$lib/services/attackCalc';
 import {
-  attackCountOf, attackFootnoteLines, loadDeclaredAttackEffects, ownWeaponNotes, type AttackEffectFeature, type AttackFootnote,
+  attackCountOf,
+  attackFootnoteLines,
+  loadDeclaredAttackEffects,
+  ownWeaponNotes,
   type DeclaredAttackEffects,
 } from '$lib/services/attackEffects';
-import { attackOriginOf, type AttackOrigin } from '$lib/services/attackOrigin';
-import { checkSources, conditionalCheckNotes, skillCheckEffects, type CheckNote } from '$lib/services/abilityChecks';
-import type { ItemInfo } from '$lib/libraries/itemLibrary';
-import { abilityRecordOf, type AbilityKey, type AbilityScores } from '$lib/schemas/abilities';
+import { attackOriginOf } from '$lib/services/attackOrigin';
+import { checkSources, conditionalCheckNotes, skillCheckEffects } from '$lib/services/abilityChecks';
+import { abilityRecordOf, type AbilityScores, mod } from '$lib/schemas/abilities';
 import { SKILL_DEFS } from '$lib/schemas/skills';
-import { mod } from '$lib/schemas/abilities';
-import { characterAuras, type CharacterAura } from '$lib/services/auras';
-import { characterDefenses, type CharacterDefense } from '$lib/services/defenses';
-import { characterMovement, type MovementLine } from '$lib/services/movement';
+import { characterAuras } from '$lib/services/auras';
+import { characterDefenses } from '$lib/services/defenses';
+import { characterMovement } from '$lib/services/movement';
 import { declaredSpeed } from '$lib/services/characterProperties';
 import {
-  deathSaveAdvantage, loadSavingThrowInputs, savingThrowDerivations, savingThrowNotes, savingThrowSources, type SavingThrowDerivation, type SavingThrowNote,
+  deathSaveAdvantage,
+  loadSavingThrowInputs,
+  savingThrowDerivations,
+  savingThrowNotes,
+  savingThrowSources,
 } from '$lib/services/savingThrows';
 import { effectiveScores, loadWornAbilityEffects, type WornAbilityEffect } from '$lib/services/effectiveAbilities';
 import { combatFallbacksFrom, withCombatFallbacks } from '$lib/services/combatFallbacks';
 import { loadHpLibraryParts } from '$lib/services/hitPoints';
 import { cardItemInfos, type CardItem } from './itemCards';
-import { loadPrintFigure, type PrintFigure } from './pages/figure';
-import type { PrintImage } from './imageCards';
+import { loadPrintFigure } from './pages/figure';
+import type { PrintImage, CharacterPrintData } from './types';
 import { formatDamageDice } from '$lib/utils/dice';
 import { buildSpellIndex, getSpellLibrary } from '$lib/libraries/spellLibrary';
 import { spellAttackSourceOf, spellRiderSources } from '$lib/services/spellAttacks';
-import type { SpellAttackContext } from '$lib/services/spellAttackCalc';
+import type { SpellAttackContext } from '$lib/services/attackContext';
 import { totalLevel } from '$lib/schemas/classLevelText';
-
-export interface PrintAttack {
-  origin: AttackOrigin | null;
-  name: string;
-  bonus: string;
-  damage: string;
-  type: string;
-  range: string;
-  note: string;
-  /** Was nur diese Waffe kann (`self`), als Zeilen unter dem Namen. */
-  effects: AttackFootnote[];
-}
-
-export interface CharacterPrintData {
-  character: Character;
-  /** Wirksame Attributswerte, samt Gegenständen; `character.abilities` ist der Grundwert. */
-  scores: AbilityScores;
-  /** Bereits `data:`-URL; leer = kein Portrait. */
-  portraitUrl: string;
-  /** Dasselbe für das Bild des Gefährten. */
-  companionImageUrl: string;
-  /** Freitext des Details-Tabs, als Markdown. */
-  freetext: string;
-  attacks: PrintAttack[];
-  saves: Record<AbilityKey, SavingThrowDerivation>;
-  saveNotes: SavingThrowNote[];
-  acForms: ArmorClassForm[];
-  /** „+2 gegen Fernkampf" — zählt nicht in die RK. */
-  acSituational: string[];
-  initiativeAdvantage: boolean;
-  deathSaveAdvantage: boolean;
-  attackNotes: AttackFootnote[];
-  /** Bogen-Schlüssel der Fertigkeiten mit Vorteil ohne Bedingung. */
-  skillAdvantage: string[];
-  skillNotes: CheckNote[];
-  auras: CharacterAura[];
-  defenses: CharacterDefense[];
-  movement: MovementLine[];
-  features: ResolvedCharacterFeatures;
-  grouped: GroupedSpellcasting;
-  mastery: MasteryOffer;
-  pools: OptionPoolOffer[];
-  /** Vorräte mit Maximum — Einsätze, Punkte, Zauberplätze. */
-  resources: ResolvedResource[];
-  /** Die skalierenden Spalten daneben: Rauschschaden, Hinterhältiger Angriff, Kampfkunst. */
-  values: ClassValues[];
-  /** Die im Inventar für eine Karte angehakten Gegenstände. */
-  cardItems: CardItem[];
-  /** null = nichts angelegt. */
-  figure: PrintFigure | null;
-  /** Die im Bilder-Reiter zum Druck markierten Bilder. */
-  images: PrintImage[];
-  /**
-   * Fertige Kartenseiten. Leer, bis der Dialog sie anfordert: die Karten messen ihren Text im
-   * DOM aus (`spellCards.ts`, `itemCards.ts`), und das darf nicht bei jedem Öffnen der
-   * Vorschau laufen.
-   */
-  spellCards: string;
-  itemCards: string;
-}
+import { type PrintAttack } from './types';
 
 export interface PrintDataInput {
   character: Character;

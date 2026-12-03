@@ -11,9 +11,9 @@ import {
   walkCarriers,
   type Carrier,
   type CarrierClass,
-  type DeclaringCharacter,
   type SourceAnswers,
 } from '../declaration/carriers';
+import type { DeclaringCharacter } from '../declaration/declaringCharacter';
 import { itemCarriers } from '../declaration/itemCarriers';
 import { pickAnswer } from '../declaration/ledgerAnswers';
 import { branchOf, branchValues } from '../declaration/branch';

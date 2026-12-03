@@ -9,14 +9,18 @@ import { ftToMVal } from '../utils/units';
 import { DAMAGE_TYPE_LABELS, damageTypeShort } from '../libraries/itemLabels';
 import { isProficientWithWeapon, type WeaponProficiencies } from './weaponProficiency';
 import { itemKeyOf } from '../schemas/item';
-import { ABILITY_ABBR_DE, type AbilityScores } from '../schemas/abilities';
+import { ABILITY_ABBR_DE } from '../schemas/abilities';
 import type { Attack } from '../schemas/characterSchema';
 import type { Item } from '../schemas/types';
-import { attackEffectRows, type AppliedAttackEffects, type DeclaredAttackEffects } from './attackEffects';
-import {
-  castLevel, spellBonusText, spellDamageText, spellHit, spellParts,
-  type SpellAttackContext, type SpellAttackSource,
-} from './spellAttackCalc';
+import { attackEffectRows, type AppliedAttackEffects } from './attackEffects';
+import { castLevel, spellBonusText, spellDamageText, spellHit, spellParts } from './spellAttackCalc';
+import type {
+  SpellAttackContext,
+  SpellAttackSource,
+  AttackCalcContext,
+  AttackPart,
+  AttackParts,
+} from './attackContext';
 
 /**
  * Erfüllt von `Item` (voll geladen) und `ItemInfo` (Index-Projektion) — beide tragen dieselben
@@ -27,30 +31,10 @@ export type WeaponAttackSource = Pick<Item,
   'name' | 'name_de' | 'index' | 'weapon_category' | 'weapon_range' | 'properties' | 'damage' | 'magic_bonus' | 'range' | 'throw_range'
 >;
 
-export interface AttackCalcContext {
-  /** Alle sechs: ein Merkmal kann CHA statt STÄ/GES zählen lassen (Pakt der Klinge). */
-  mods: AbilityScores;
-  proficiencyBonus: number;
-  /** Fehlt, solange Merkmale und Inventar nicht aufgelöst sind — dann zählt nur, was am Angriff steht. */
-  declared?: DeclaredAttackEffects;
-  /** Fehlt, solange die Zauberbibliothek nicht geladen ist — dann stehen die gespeicherten Werte. */
-  spells?: SpellAttackContext;
-}
-
 export interface WeaponAttackContext extends AttackCalcContext {
   proficiencies: WeaponProficiencies;
   /** Löst einen erklärten Waffennamen zur Waffenart auf, damit auch magische Stücke greifen. */
   weaponByName?: (name: string) => { index?: string } | undefined;
-}
-
-export interface AttackPart {
-  labelDe: string;
-  value: number;
-}
-
-export interface AttackParts {
-  parts: AttackPart[];
-  notes: string[];
 }
 
 const ATTACK_ABILITY_LABEL: Record<string, string> = { ...ABILITY_ABBR_DE, finesse: 'Finesse' };

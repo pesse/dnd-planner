@@ -1,13 +1,8 @@
 /** Die im Bilder-Reiter markierten Bilder als randlose Karten, Bildunterschrift unten auf dem Bild. */
 import { cardPages } from '$lib/print/printCards';
-import type { CharacterPrintData } from './data';
+import type { CharacterPrintData, PrintImage } from './types';
 import { CARDS_PAGE_CLASS } from './css/cards';
 import { esc } from '../../utils/html';
-
-export interface PrintImage {
-  url: string;
-  label: string;
-}
 
 const imageCard = (img: PrintImage): string =>
   `<div class="card img-card"><img src="${esc(img.url)}" alt="">` +
