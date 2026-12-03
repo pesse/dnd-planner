@@ -5,7 +5,7 @@
  */
 import { ftToM } from '../utils/units';
 import { sign } from '../utils/num';
-import { DAMAGE_TYPE_LABELS } from '../libraries/itemLabels';
+import { DAMAGE_TYPE_LABELS } from '../domain/core/itemLabels';
 import { CONDITIONS, type Condition, type DamageType, type SkillName } from '../schemas/vocabulary';
 import { ABILITY_ABBR_DE, ABILITY_KEYS } from '../schemas/abilities';
 import { skillLabelDe } from '../schemas/skills';

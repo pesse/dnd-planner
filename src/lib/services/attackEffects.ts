@@ -10,7 +10,7 @@ import { situationalLabelDe } from '../schemas/situationalBonus';
 import { displayName, matchItem, type ItemIndex, type ItemInfo } from '../domain/items';
 import type { RulesContext } from '../domain/rulesContext';
 import { featureIdOf, normName } from '../utils/text';
-import { DAMAGE_TYPE_LABELS, PROPERTY_LABELS, WEAPON_RANGE_LABELS } from '../libraries/itemLabels';
+import { DAMAGE_TYPE_LABELS, PROPERTY_LABELS, WEAPON_RANGE_LABELS } from '../domain/core/itemLabels';
 import { formatDamageDice } from '../utils/dice';
 import { levelStep } from '../domain/resources/amount';
 import { sign } from '../utils/num';

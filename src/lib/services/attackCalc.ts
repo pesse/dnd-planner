@@ -6,7 +6,7 @@ import { sign } from '../utils/num';
 import { normName } from '../utils/text';
 import { formatDamageDice } from '../utils/dice';
 import { ftToMVal } from '../utils/units';
-import { DAMAGE_TYPE_LABELS, damageTypeShort } from '../libraries/itemLabels';
+import { DAMAGE_TYPE_LABELS, damageTypeShort } from '../domain/core/itemLabels';
 import { isProficientWithWeapon, type WeaponProficiencies } from './weaponProficiency';
 import { itemKeyOf } from '../schemas/item';
 import { ABILITY_ABBR_DE } from '../schemas/abilities';

@@ -1,7 +1,7 @@
 <script lang="ts">
   /** Rüstungswerte: Kategorie, Rüstungsklasse, Stärkevoraussetzung, Heimlichkeit. */
   import type { Item } from '$lib/schemas/types';
-  import { ARMOR_CATEGORY_LABELS } from '$lib/libraries/itemLabels';
+  import { ARMOR_CATEGORY_LABELS } from '$lib/domain/core/itemLabels';
 
   let { draft = $bindable() }: { draft: Item } = $props();
 

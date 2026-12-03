@@ -12,7 +12,7 @@
   import MonsterStatBlock from '../monster/MonsterStatBlock.svelte';
   import MonsterLoreBlock from '../monster/MonsterLoreBlock.svelte';
   import CharacterPeekCard from '../character/CharacterPeekCard.svelte';
-  import { rarityColor } from '../../libraries/itemLabels';
+  import { rarityColor } from '../../domain/core/itemLabels';
 
   let { entry }: { entry: FileEntry } = $props();
 

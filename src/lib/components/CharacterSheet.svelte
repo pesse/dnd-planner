@@ -6,7 +6,7 @@
   import { createFormLibraries } from '../services/characterFormLibraries.svelte';
   import { createRulesView } from '../stores/rulesContext.svelte';
   import { createPanelLayout } from '../utils/panelLayout.svelte';
-  import { masteryLabel } from '../libraries/itemLabels';
+  import { masteryLabel } from '../domain/core/itemLabels';
   import { deleteActiveEntry } from '../app/deleteEntry';
   import { arrivalReader, registerViewState } from '../app/viewState';
   import { onMount, untrack } from 'svelte';

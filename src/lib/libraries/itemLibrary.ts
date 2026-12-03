@@ -10,7 +10,7 @@ import type { EquipmentChoiceCategory } from '../schemas/startingEquipment';
 import { itemKeyOf, itemSchema } from '../schemas/item';
 import { castingGrantSchema } from '../schemas/casting';
 import { resourceGrantSchema } from '../schemas/resource';
-import { API_CATEGORY_MAP, DIR_TO_CATEGORY } from './itemLabels';
+import { API_CATEGORY_MAP, DIR_TO_CATEGORY } from '../domain/core/itemLabels';
 import { scanJsonFolder } from '../platform/createLibrary';
 import { memoByKey, memoOnce } from '../platform/memo';
 import { buildItemIndex, displayName, toolsOfCategory, type ItemInfo } from '../domain/items';

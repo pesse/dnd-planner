@@ -18,7 +18,7 @@ import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { characterSchema, type Character } from '$lib/schemas/characterSchema';
 import { upgradeCharacter } from '$lib/schemas/characterUpgrades';
 import { buildItemIndex, getItemsByDir, matchItem, type ItemInfo } from '$lib/libraries/itemLibrary';
-import { DIR_TO_CATEGORY, masteryLabel } from '$lib/libraries/itemLabels';
+import { DIR_TO_CATEGORY, masteryLabel } from '$lib/domain/core/itemLabels';
 import { coversWeapon, weaponNameSet } from '$lib/services/weaponProficiency';
 import { loadCharacterPrintData } from '$lib/print/character/data';
 import { buildCharacterSheetHtml } from '$lib/print/character/document';

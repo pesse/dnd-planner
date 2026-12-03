@@ -1,7 +1,7 @@
 <script lang="ts">
   /** Magische Facette eines Gegenstands: Seltenheit, Einstimmung. */
   import type { Item } from '$lib/schemas/types';
-  import { RARITY_LABELS } from '$lib/libraries/itemLabels';
+  import { RARITY_LABELS } from '$lib/domain/core/itemLabels';
 
   let { draft = $bindable(), rarityName = $bindable() }: { draft: Item; rarityName: string } = $props();
 

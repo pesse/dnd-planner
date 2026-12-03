@@ -4,7 +4,7 @@
  */
 import { ABILITY_LABEL, ABILITY_LABEL_BY_NAME } from '$lib/schemas/abilities';
 import { CONDITIONS, SPELL_SCHOOLS } from '$lib/schemas/vocabulary';
-import { DAMAGE_TYPE_LABELS, PROPERTY_LABELS } from '$lib/libraries/itemLabels';
+import { DAMAGE_TYPE_LABELS, PROPERTY_LABELS } from '$lib/domain/core/itemLabels';
 import { skillLabelDe } from '$lib/schemas/skills';
 import type { ZodType } from 'zod';
 import { nodeOf, unwrap, variantIndex } from './introspect';

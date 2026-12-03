@@ -3,7 +3,7 @@
   import { ABILITY_KEYS, ABILITY_LABEL } from '$lib/schemas/abilities';
   import { DAMAGE_TYPES, SKILL_NAMES } from '$lib/schemas/vocabulary';
   import { skillLabelDe } from '$lib/schemas/skills';
-  import { DAMAGE_TYPE_LABELS } from '$lib/libraries/itemLabels';
+  import { DAMAGE_TYPE_LABELS } from '$lib/domain/core/itemLabels';
   import FormSection from './ui/FormSection.svelte';
   import OriginalText from './ui/OriginalText.svelte';
   import LibraryFormHeader from './ui/LibraryFormHeader.svelte';

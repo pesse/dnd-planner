@@ -6,7 +6,7 @@
   import { invoke } from '@tauri-apps/api/core';
   import { getAllItemsByDir, searchItems, structuralType, type ItemSuggestion } from '../../libraries/itemLibrary';
 import { displayName, buildItemIndex, matchItem, type ItemInfo } from '../../domain/items';
-  import { CATEGORY_COLORS } from '../../libraries/itemLabels';
+  import { CATEGORY_COLORS } from '../../domain/core/itemLabels';
   import { formatRarity, weaponDamageLine } from '../../libraries/itemFormat';
   import { openItemPage } from '../../app/vaultLinks';
   import { createSuggestNav } from '../../utils/suggestNav.svelte';

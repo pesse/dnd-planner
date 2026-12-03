@@ -9,7 +9,7 @@
   import { openItemPage } from '../../app/vaultLinks';
   import { searchItems, type ItemSuggestion } from '../../libraries/itemLibrary';
 import { displayName, matchItem, type ItemIndex, type ItemInfo } from '../../domain/items';
-  import { CATEGORY_COLORS } from '../../libraries/itemLabels';
+  import { CATEGORY_COLORS } from '../../domain/core/itemLabels';
   import {
     attackIndexOf, buildAttackFromWeapon, type WeaponAttackContext,
   } from '../../services/attackCalc';

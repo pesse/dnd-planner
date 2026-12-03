@@ -4,7 +4,7 @@
  * führt er auf seinem zweiten Blatt.
  */
 import type { WeaponMastery } from '$lib/schemas/vocabulary';
-import { masteryLabel, masteryRuleDe } from '$lib/libraries/itemLabels';
+import { masteryLabel, masteryRuleDe } from '$lib/domain/core/itemLabels';
 import { coversWeapon, weaponNameSet } from '$lib/services/weaponProficiency';
 import { formatKg, formatTotalWeight, lineWeightKg } from '$lib/utils/inventoryWeight';
 import { poolPickLines } from '$lib/domain/declaration/optionPool';

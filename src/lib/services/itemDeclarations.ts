@@ -9,7 +9,7 @@ import type { DefenseEffect } from '$lib/schemas/defense';
 import { situationalLabelDe } from '$lib/schemas/situationalBonus';
 import { CONDITIONS, type DamageType } from '$lib/schemas/vocabulary';
 import { SLOT_LABEL_DE } from '$lib/schemas/equipmentSlot';
-import { DAMAGE_TYPE_LABELS, PROPERTY_LABELS, damageTypeShort } from '$lib/libraries/itemLabels';
+import { DAMAGE_TYPE_LABELS, PROPERTY_LABELS, damageTypeShort } from '$lib/domain/core/itemLabels';
 import { formatDamageDice } from '$lib/utils/dice';
 import { sign } from '$lib/utils/num';
 import { CONDITION_DE } from './armorClass';

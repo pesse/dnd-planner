@@ -6,7 +6,7 @@
   import { diffMark, type DiffDir } from '../../utils/diffHighlight';
   import { searchItems } from '../../libraries/itemLibrary';
 import { displayName, matchItem, type ItemIndex, type ItemInfo } from '../../domain/items';
-  import { MASTERY_INFO, masteryLabel } from '../../libraries/itemLabels';
+  import { MASTERY_INFO, masteryLabel } from '../../domain/core/itemLabels';
   import { PROFICIENCY_FLAGS, proficiencyLabel } from '../../domain/proficiencies';
   import type { ProficiencyFlags } from '../../schemas/characterSchema';
   import TagEditor from './TagEditor.svelte';

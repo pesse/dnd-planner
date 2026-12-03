@@ -6,7 +6,7 @@
    * selbst ein — eine `use:diffMark` des Aufrufers griffe hier nicht.
    */
   import { masteryName, type MasteryOffer } from '../../services/weaponMastery';
-  import { MASTERY_INFO, masteryLabel } from '../../libraries/itemLabels';
+  import { MASTERY_INFO, masteryLabel } from '../../domain/core/itemLabels';
   import type { DiffDir } from '../../utils/diffHighlight';
   import { textTip } from '../ui/textTip.svelte';
 

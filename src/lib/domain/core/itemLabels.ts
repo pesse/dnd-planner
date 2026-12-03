@@ -2,7 +2,7 @@
  * Anzeige-Vokabular des Gegenstands-Bereichs: deutsche Labels, englische Schlüssel.
  * Kategorie-Schlüssel = Ordnername = Open5e-v2 `category.key` — ein Identity-Mapping.
  */
-import { WEAPON_MASTERIES, type DamageType, type WeaponMastery } from '../schemas/vocabulary';
+import { WEAPON_MASTERIES, type DamageType, type WeaponMastery } from '../../schemas/vocabulary';
 
 export const CATEGORY_COLORS: Record<string, string> = {
   'weapon':             'var(--danger)',

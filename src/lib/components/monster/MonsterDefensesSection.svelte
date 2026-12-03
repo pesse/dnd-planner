@@ -2,7 +2,7 @@
   import type { Monster } from '../../schemas/types';
   import { ABILITY_ABBR_DE, ABILITY_KEYS, type AbilityKey } from '../../schemas/abilities';
   import { CONDITIONS, DAMAGE_TYPES, SKILL_NAMES, type SkillName } from '../../schemas/vocabulary';
-  import { DAMAGE_TYPE_LABELS } from '../../libraries/itemLabels';
+  import { DAMAGE_TYPE_LABELS } from '../../domain/core/itemLabels';
   import { skillLabelDe } from '../../schemas/skills';
   import VocabChips from './VocabChips.svelte';
   import './monsterEditForm.css';

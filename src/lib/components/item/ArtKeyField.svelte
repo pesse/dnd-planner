@@ -4,7 +4,7 @@
   import { getAllItemsByDir, searchItems, type ItemSuggestion } from '$lib/libraries/itemLibrary';
 import { displayName, type ItemInfo } from '$lib/domain/items';
   import { itemArtUrl } from '$lib/libraries/libraryArt';
-  import { rarityColor } from '$lib/libraries/itemLabels';
+  import { rarityColor } from '$lib/domain/core/itemLabels';
   import { createSuggestNav } from '$lib/utils/suggestNav.svelte';
   import { dropdownPlacement } from '$lib/utils/dropdownPlacement';
   import ArtFrame from '../ui/ArtFrame.svelte';

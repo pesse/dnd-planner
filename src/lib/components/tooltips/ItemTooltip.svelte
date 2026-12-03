@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Item } from '../../schemas/types';
   import { structuralType } from '../../libraries/itemLibrary';
-  import { PROPERTY_LABELS, WEAPON_CATEGORY_LABELS, WEAPON_RANGE_LABELS, ARMOR_CATEGORY_LABELS, DAMAGE_TYPE_LABELS, masteryLabel, rarityColor } from '../../libraries/itemLabels';
+  import { PROPERTY_LABELS, WEAPON_CATEGORY_LABELS, WEAPON_RANGE_LABELS, ARMOR_CATEGORY_LABELS, DAMAGE_TYPE_LABELS, masteryLabel, rarityColor } from '../../domain/core/itemLabels';
   import { formatCost, formatRarity, magicBonusText, attunementText } from '../../libraries/itemFormat';
 import { formatDamageDice } from '../../utils/dice';
 import { ftToM } from '../../utils/units';

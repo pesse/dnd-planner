@@ -8,7 +8,7 @@ import { structuralType, dirOf } from '../libraries/itemLibrary';
 import {
   ARMOR_CATEGORY_LABELS, CATEGORY_LABELS, DAMAGE_TYPE_LABELS, PROPERTY_LABELS,
   WEAPON_CATEGORY_LABELS, WEAPON_RANGE_LABELS, masteryLabel, masteryRuleDe,
-} from '../libraries/itemLabels';
+} from '../domain/core/itemLabels';
 import { formatCost, formatRarity, magicBonusText, attunementText } from '../libraries/itemFormat';
 import { formatDamageDice } from '../utils/dice';
 import { ftToM } from '../utils/units';

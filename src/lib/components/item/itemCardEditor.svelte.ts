@@ -4,7 +4,7 @@
  */
 import { createCardEditor, type CardEditor } from '$lib/editor/cardEditor.svelte';
 import { ITEMS_PATH, dirOf, invalidateItemCache } from '$lib/libraries/itemLibrary';
-import { CATEGORY_LABELS, CATEGORY_TO_DIR, PROPERTY_LABELS, PROPERTY_INDEX_BY_LABEL, rarityColor } from '$lib/libraries/itemLabels';
+import { CATEGORY_LABELS, CATEGORY_TO_DIR, PROPERTY_LABELS, PROPERTY_INDEX_BY_LABEL, rarityColor } from '$lib/domain/core/itemLabels';
 import { translateItem } from '$lib/services/aiActions/translateAction';
 import type { ItemTranslation } from '$lib/schemas/translation';
 import { convertDistances } from '$lib/utils/distanceText';

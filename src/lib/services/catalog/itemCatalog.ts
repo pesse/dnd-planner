@@ -3,7 +3,7 @@ import { type ItemInfo } from '../../domain/items';
 import {
   ARMOR_CATEGORY_LABELS, CATEGORY_LABELS, DIR_TO_CATEGORY, PROPERTY_LABELS, RARITY_LABELS,
   WEAPON_CATEGORY_LABELS, WEAPON_RANGE_LABELS, rarityColor,
-} from '../../libraries/itemLabels';
+} from '../../domain/core/itemLabels';
 import { formatCost, weaponDamageLine } from '../../libraries/itemFormat';
 import { itemInfoArtUrl } from '../../libraries/libraryArt';
 import { getSourceDeclarations } from '../sourceRegistry';

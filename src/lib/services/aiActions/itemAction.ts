@@ -6,7 +6,7 @@ import type { Item } from '../../schemas/types';
 import { itemSchema } from '../../schemas/item';
 import { toLlmJsonSchema } from '../../schemas/llmJson';
 import { parseItem } from '../../schemas/schemaValidation';
-import { CATEGORY_LABELS } from '../../libraries/itemLabels';
+import { CATEGORY_LABELS } from '../../domain/core/itemLabels';
 import { buildCreateAction, buildEditAction, type CreateActionOptions } from './factory';
 import type { EntityActionSpec } from './spec';
 

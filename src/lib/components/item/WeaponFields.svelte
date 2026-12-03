@@ -1,7 +1,7 @@
 <script lang="ts">
   /** Waffenwerte: Kategorie, Schaden, Reichweiten, Eigenschaften, Meisterschaft. */
   import type { Item } from '$lib/schemas/types';
-  import { DAMAGE_TYPE_LABELS, MASTERY_INFO } from '$lib/libraries/itemLabels';
+  import { DAMAGE_TYPE_LABELS, MASTERY_INFO } from '$lib/domain/core/itemLabels';
   import { ftToMVal, mToFt } from '$lib/utils/units';
   import { WEAPON_MASTERIES } from '$lib/schemas/vocabulary';
 

@@ -1,7 +1,7 @@
 <script lang="ts">
   import './sheet.css';
   import { sign } from '../../utils/num';
-  import { MASTERY_INFO, masteryLabel } from '../../libraries/itemLabels';
+  import { MASTERY_INFO, masteryLabel } from '../../domain/core/itemLabels';
   import { textTip } from '../ui/textTip.svelte';
   import { saveTip } from '../../services/characterSheetTips';
   import {

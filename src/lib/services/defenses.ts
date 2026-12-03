@@ -2,7 +2,7 @@
 import type { DefenseEffect, ManualDefense } from '../schemas/defense';
 import type { FeatureGrant } from '../schemas/grants';
 import { CONDITIONS } from '../schemas/vocabulary';
-import { DAMAGE_TYPE_LABELS } from '../libraries/itemLabels';
+import { DAMAGE_TYPE_LABELS } from '../domain/core/itemLabels';
 import { displayName, type ItemInfo } from '../domain/items';
 import { featureIdOf } from '../utils/text';
 import type { WornItem } from '../domain/core/wornItems';

@@ -3,7 +3,7 @@
  * (zweite Gruppierung nach Grad), Gegenstände, Talente und Regeln nach Kategorie.
  */
 import { getItemsByDir, invalidateItemCache, listItemDirs } from '../../libraries/itemLibrary';
-import { rarityColor } from '../../libraries/itemLabels';
+import { rarityColor } from '../../domain/core/itemLabels';
 import { itemDirLabel } from '../catalog/itemCatalog';
 import { SPELLS_PATH } from '../../libraries/spellLibrary';
 import {

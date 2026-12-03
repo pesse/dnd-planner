@@ -3,7 +3,7 @@
   import { openItemPage } from '../../app/vaultLinks';
   import { structuralType } from '../../libraries/itemLibrary';
 import { displayName, matchItem, type ItemIndex } from '../../domain/items';
-  import { CATEGORY_COLORS } from '../../libraries/itemLabels';
+  import { CATEGORY_COLORS } from '../../domain/core/itemLabels';
   import { formatRarity, weaponDamageLine } from '../../libraries/itemFormat';
   import { lineWeightKg, totalWeightKg, formatKg } from '../../utils/inventoryWeight';
   import { createItemHover } from '../ui/itemHover.svelte';

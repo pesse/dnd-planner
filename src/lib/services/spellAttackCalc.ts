@@ -6,7 +6,7 @@ import { ABILITY_ABBR_DE } from '../schemas/abilities';
 import type { Attack } from '../schemas/characterSchema';
 import type { SpellAttack } from '../schemas/spellAttack';
 import { formatDamageDice } from '../utils/dice';
-import { DAMAGE_TYPE_LABELS, damageTypeShort } from '../libraries/itemLabels';
+import { DAMAGE_TYPE_LABELS, damageTypeShort } from '../domain/core/itemLabels';
 import { sign } from '../utils/num';
 import { attackEffectRows } from './attackEffects';
 import type {

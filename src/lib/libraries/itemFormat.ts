@@ -1,5 +1,5 @@
 /** Zahlenformate der Gegenstands-Anzeige: Münzen, Seltenheit, Schaden, Einstimmung. */
-import { COST_UNIT_LABELS, DAMAGE_TYPE_LABELS, RARITY_LABELS } from './itemLabels';
+import { COST_UNIT_LABELS, DAMAGE_TYPE_LABELS, RARITY_LABELS } from '../domain/core/itemLabels';
 import { formatDamageDice } from '$lib/utils/dice';
 
 type DamageRef = { damage_dice: string; damage_type: { index: string; name: string } };

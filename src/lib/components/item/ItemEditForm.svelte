@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Item } from '$lib/schemas/types';
   import { dirOf, structuralType, isMagicItem } from '$lib/libraries/itemLibrary';
-  import { CATEGORY_LABELS, rarityColor } from '$lib/libraries/itemLabels';
+  import { CATEGORY_LABELS, rarityColor } from '$lib/domain/core/itemLabels';
   import { selectableSources } from '$lib/services/sourceRegistry';
   import MagicFacetFields from './MagicFacetFields.svelte';
   import WeaponFields from './WeaponFields.svelte';
