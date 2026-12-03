@@ -31,4 +31,14 @@
     {/each}
   </ChoiceGroup>
   {#if !st.delta.subclassOptions.length}<span class="hint">Keine Subklassen gefunden.</span>{/if}
+  {#if st.delta.unreadableSubclasses.length}
+    <div class="hint unreadable">
+      Nicht lesbar und deshalb nicht wählbar:
+      <ul>
+        {#each st.delta.unreadableSubclasses as u (u.path)}
+          <li title={u.path}><strong>{u.name}</strong> — {u.reason}</li>
+        {/each}
+      </ul>
+    </div>
+  {/if}
 {/if}

@@ -1,6 +1,8 @@
 /** Lese-Index der Klassen-Bibliothek (flach) plus Subklassen-Baum. */
-import { createFullIndex, createLibrary } from '../platform/createLibrary';
+import { createLibrary, scanJsonFolder } from '../platform/createLibrary';
+import { memoOnce } from '../platform/memo';
 import { classProgressionSchema, migrateClassLegacy, type ClassProgression } from '../schemas/classProgression';
+import type { RejectedClass } from '../domain/rulesContext';
 
 export const CLASSES_PATH = './vault/classes';
 
@@ -40,12 +42,34 @@ const library = createLibrary<ClassInfo>({
  * Über den Migrator parsen — Altbestand trägt `savingThrows` noch in deutschen
  * App-Schlüsseln am Klassenkopf statt englisch im `proficiencyGrant`.
  */
-const full = createFullIndex(CLASSES_PATH, (data) => classProgressionSchema.safeParse(migrateClassLegacy(data)).data ?? null);
+type Parsed = { ok: [string, ClassProgression] } | { rejected: RejectedClass } | null;
+
+const full = memoOnce(async () => {
+  const rows = await scanJsonFolder<Parsed>(
+    CLASSES_PATH,
+    (data, { path, filename }) => {
+      const key = typeof data.key === 'string' ? data.key : '';
+      if (!key) return null;
+      const parsed = classProgressionSchema.safeParse(migrateClassLegacy(data));
+      if (parsed.success) return { ok: [key, parsed.data] };
+      const reason = parsed.error.issues.slice(0, 3).map((i) => `${i.path.join('.') || '(Datei)'}: ${i.message}`).join('; ');
+      const name = typeof data.nameDe === 'string' ? data.nameDe : typeof data.name === 'string' ? data.name : filename;
+      const subclassOf = typeof data.subclassOf === 'string' ? data.subclassOf : undefined;
+      return { rejected: { key, name, subclassOf, path, reason } };
+    },
+    () => null,
+  ).catch(() => []);
+  return {
+    progressions: new Map(rows.flatMap((r) => (r && 'ok' in r ? [r.ok] : []))) as ReadonlyMap<string, ClassProgression>,
+    rejected: rows.flatMap((r) => (r && 'rejected' in r ? [r.rejected] : [])) as readonly RejectedClass[],
+  };
+});
 
 export const getClasses = library.list;
 export const searchClasses = library.search;
 export const searchClassDrafts = library.searchWithParser;
-export const getAllProgressions = full.get;
+export const getAllProgressions = async (): Promise<ReadonlyMap<string, ClassProgression>> => (await full.get()).progressions;
+export const getRejectedClasses = async (): Promise<readonly RejectedClass[]> => (await full.get()).rejected;
 
 export function invalidateClassCache(): void {
   library.invalidate();
@@ -55,7 +79,7 @@ export function invalidateClassCache(): void {
 /** Fehlt die Klasse in der Bibliothek, degradiert der Aufrufer auf `null` (isHomebrew → die KI fragt ab). */
 export async function getProgressionByKey(key: string): Promise<ClassProgression | null> {
   if (!key) return null;
-  return (await full.get()).get(key) ?? null;
+  return (await full.get()).progressions.get(key) ?? null;
 }
 
 /**

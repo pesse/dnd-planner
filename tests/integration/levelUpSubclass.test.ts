@@ -30,4 +30,17 @@ describe('Unterklassenwahl im Aufstieg', () => {
   it('stellt sie vor Stufe 3 nicht', async () => {
     expect(computeLevelUpDelta(fighterAt(1), 0, await loadRulesContext(), 2).triggersSubclassChoice).toBe(false);
   });
+
+  it('nennt eine unlesbare Subklasse der Klasse, statt sie still wegzulassen', async () => {
+    const rules = await loadRulesContext();
+    const broken = { key: 'homebrew-sam_brokenpath', name: 'Kaputter Pfad', path: './vault/classes/kaputt.json', reason: 'levels: Required' };
+    const elsewhere = { ...broken, key: 'homebrew-sam_other', subclassOf: 'srd-2024_wizard' };
+    const delta = computeLevelUpDelta(fighterAt(2), 0, { ...rules, rejectedClasses: [{ ...broken, subclassOf: 'srd-2024_fighter' }, elsewhere] }, 3);
+    expect(delta.unreadableSubclasses).toEqual([{ name: 'Kaputter Pfad', path: './vault/classes/kaputt.json', reason: 'levels: Required' }]);
+    expect(delta.subclassOptions.map((o) => o.key)).not.toContain('homebrew-sam_brokenpath');
+  });
+
+  it('meldet im Repo-Vault keine unlesbare Klassendatei', async () => {
+    expect((await loadRulesContext()).rejectedClasses).toEqual([]);
+  });
 });

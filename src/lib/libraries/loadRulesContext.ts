@@ -3,7 +3,7 @@
  * verwirft sich selbst; der Kontext ist nur so lange dasselbe Objekt, wie alle Teile es sind.
  */
 import type { RulesContext } from '../domain/rulesContext';
-import { getAllProgressions } from './classLibrary';
+import { getAllProgressions, getRejectedClasses } from './classLibrary';
 import { getAllSpecies } from './speciesLibrary';
 import { getAllBackgrounds } from './backgroundsLibrary';
 import { getFeats } from './featsLibrary';
@@ -14,15 +14,16 @@ let last: RulesContext | null = null;
 
 /** Gleiche Identität bei gleichen Teilen — daran hängen die Memos des Regelkerns (`walkCarriers`). */
 export async function loadRulesContext(): Promise<RulesContext> {
-  const [classes, species, backgrounds, feats, items, spells] = await Promise.all([
+  const [classes, rejectedClasses, species, backgrounds, feats, items, spells] = await Promise.all([
     getAllProgressions(),
+    getRejectedClasses(),
     getAllSpecies(),
     getAllBackgrounds(),
     getFeats(),
     getItemIndex(),
     getSpellLibrary(),
   ]);
-  const next = { classes, species, backgrounds, feats, items, spells };
+  const next = { classes, rejectedClasses, species, backgrounds, feats, items, spells };
   if (!last || (Object.keys(next) as (keyof RulesContext)[]).some((k) => last![k] !== next[k])) last = next;
   return last;
 }

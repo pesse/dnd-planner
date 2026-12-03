@@ -62,6 +62,8 @@ export interface LevelUpDelta {
   subclassFeaturesGained: ClassFeature[];
   triggersSubclassChoice: boolean;
   subclassOptions: SubclassOption[];
+  /** Subklassen dieser Klasse, deren Datei am Schema scheitert — nicht wählbar, aber genannt. */
+  unreadableSubclasses: { name: string; path: string; reason: string }[];
   isNewClass: boolean; // true = neue Klasse (Multiclassing ab Stufe 1)
   isHomebrew: boolean;
   atLevelCap: boolean;
@@ -152,7 +154,7 @@ function homebrewDelta(span: LevelSpan): LevelUpDelta {
     preparedFrom: 0, preparedTo: 0, preparedDelta: 0, spellbook: false,
     cantripTarget: null, spellTarget: null,
     masteryFrom: 0, masteryTo: 0,
-    featuresGained: [], subclassFeaturesGained: [], subclassOptions: [],
+    featuresGained: [], subclassFeaturesGained: [], subclassOptions: [], unreadableSubclasses: [],
     triggersSubclassChoice: false,
     isNewClass: span.isNewClass,
     isHomebrew: true,
@@ -218,14 +220,18 @@ function featureDelta(prog: ClassProgression, span: LevelSpan): Pick<LevelUpDelt
   return { featuresGained: featuresBetween(prog, span.fromLevel, span.toLevel) };
 }
 
-type SubclassDelta = Pick<LevelUpDelta, 'subclassFeaturesGained' | 'subclassOptions' | 'triggersSubclassChoice'>;
+type SubclassDelta = Pick<LevelUpDelta, 'subclassFeaturesGained' | 'subclassOptions' | 'unreadableSubclasses' | 'triggersSubclassChoice'>;
 
 /**
  * Die Optionen kommen NUR aus der lokalen Bibliothek (kein Open5e-Zugriff zur Laufzeit) —
  * eine fehlende Subklasse muss zuvor lokal angelegt werden.
  */
-function subclassDelta(span: LevelSpan, featuresGained: ClassFeature[], rules: Pick<RulesContext, 'classes'>): SubclassDelta {
-  const empty = { subclassFeaturesGained: [], subclassOptions: [], triggersSubclassChoice: false };
+function subclassDelta(
+  span: LevelSpan,
+  featuresGained: ClassFeature[],
+  rules: Pick<RulesContext, 'classes' | 'rejectedClasses'>,
+): SubclassDelta {
+  const empty = { subclassFeaturesGained: [], subclassOptions: [], unreadableSubclasses: [], triggersSubclassChoice: false };
   if (span.subclassKey) {
     const subProg = classOf(rules, span.subclassKey);
     if (!subProg) return empty;
@@ -237,10 +243,14 @@ function subclassDelta(span: LevelSpan, featuresGained: ClassFeature[], rules: P
     if (c.subclassOf === span.sourceKey && c.key) options.set(c.key, { key: c.key, name: c.nameDe ?? c.name });
   }
   const subclassOptions = [...options.values()];
+  const unreadableSubclasses = rules.rejectedClasses
+    .filter((c) => c.subclassOf === span.sourceKey)
+    .map(({ name, path, reason }) => ({ name, path, reason }));
   const gainsSubclassFeature = featuresGained.some((f) => f.grantsSubclass);
   return {
     ...empty,
     subclassOptions,
+    unreadableSubclasses,
     triggersSubclassChoice: subclassOptions.length > 0 && (gainsSubclassFeature || span.fromLevel >= 2),
   };
 }

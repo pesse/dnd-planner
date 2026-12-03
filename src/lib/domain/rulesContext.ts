@@ -13,11 +13,21 @@ import type { SpellInfo } from './spells';
 export interface RulesContext {
   /** Klassen und Subklassen nach Key. */
   classes: ReadonlyMap<string, ClassProgression>;
+  /** Klassendateien mit Key, die am Schema scheitern — sie fehlen in `classes` und werden gemeldet, statt still zu verschwinden. */
+  rejectedClasses: readonly RejectedClass[];
   species: ReadonlyMap<string, Species>;
   backgrounds: ReadonlyMap<string, Background>;
   feats: readonly FeatEntry[];
   items: ItemIndex;
   spells: readonly SpellInfo[];
+}
+
+export interface RejectedClass {
+  key: string;
+  name: string;
+  subclassOf?: string;
+  path: string;
+  reason: string;
 }
 
 export const classOf = (ctx: Pick<RulesContext, 'classes'>, key: string | undefined): ClassProgression | null =>
