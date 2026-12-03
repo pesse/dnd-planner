@@ -1,7 +1,7 @@
 <script lang="ts" generics="T">
   import { onDestroy } from 'svelte';
   import { llmConfig } from '../stores/llm';
-  import { getClient } from '../services/llmClient';
+  import { getClient } from '../services/llm/client';
   import { runAiAction } from '../services/aiActions/runner';
   import { describeAiStep } from '../services/aiActions/describeStep';
   import Modal from './ui/Modal.svelte';

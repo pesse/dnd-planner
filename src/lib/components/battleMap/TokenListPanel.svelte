@@ -3,7 +3,7 @@
   import type { MapEditor } from '../../services/battleMap/mapEditor.svelte';
   import PanelSection from './PanelSection.svelte';
   import EyeIcon from '../ui/EyeIcon.svelte';
-  import TokenKindIcon from './TokenKindIcon.svelte';
+  import TokenKindIcon from './details/TokenKindIcon.svelte';
   import { levelName } from '../../services/battleMap/levels';
 
   let { editor }: { editor: MapEditor } = $props();

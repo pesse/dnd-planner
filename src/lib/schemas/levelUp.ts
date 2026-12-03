@@ -1,7 +1,7 @@
 /**
  * Schemas des Stufenaufstiegs: KI-Outputs (Bogen-Notizen, Narrativ, Feldtext), das
  * deterministisch gebaute Änderungsdokument und der Rider als internes Transportformat.
- * Bewusst ohne `utils/schemaValidation.ts` — dessen `parse` verlangt ein `name`-Feld, die
+ * Bewusst ohne `schemaValidation.ts` — dessen `parse` verlangt ein `name`-Feld, die
  * Runtime-Guards stehen deshalb hier.
  */
 import { z } from 'zod';

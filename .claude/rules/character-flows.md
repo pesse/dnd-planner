@@ -28,7 +28,7 @@ drifted apart. A second call site is the mistake, not a missing feature.
   (`declaredSpells` vs `charLevelSpells`) instead of over one merged list.
 - **A species trait can be gated by CHARACTER level** (`traitSchema.gainedAt`, Draconic Flight
   at 5). Every read that decides what a character HAS goes through `traitsUpTo`/`traitsBetween`
-  (`services/traitLevel.ts`) — which is why `resolveSpeciesTraits` and
+  (`services/core/traitLevel.ts`) — which is why `resolveSpeciesTraits` and
   `declaredSpeciesFeatures` take a required `charLevel`. The level-up picks newly reached traits
   up in `base-delta`; their sheet line goes to `personal.rassenmerkmale` via `speciesTraitsText`,
   split off by `forClassFeaturesField` — never into the class features text.

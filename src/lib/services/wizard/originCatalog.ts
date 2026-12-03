@@ -3,9 +3,7 @@ import type { Background, ClassProgression, Species } from '$lib/schemas/types';
 import { getClassTree } from '$lib/libraries/classLibrary';
 import { getSpeciesList, getSpeciesByKey } from '$lib/libraries/speciesLibrary';
 import { getBackgroundsList, getBackgroundByKey } from '$lib/libraries/backgroundsLibrary';
-import { getProgressionByKey } from '../classProgression';
-
-export type OriginKind = 'class' | 'background' | 'species';
+import { getProgressionByKey } from '../core/classProgression';
 
 export interface OriginCatalog {
   classes: ClassProgression[];

@@ -1,6 +1,6 @@
 <script lang="ts">
   import './levelUp.css';
-  import SpellPickField from '../SpellPickField.svelte';
+  import SpellPickField from '../pickers/SpellPickField.svelte';
   import HpDecision from './HpDecision.svelte';
   import type { LevelUpAssistantUi } from './assistantState.svelte';
 

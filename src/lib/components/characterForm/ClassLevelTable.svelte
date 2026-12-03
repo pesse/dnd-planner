@@ -6,7 +6,7 @@
   import { navigateTo } from '../../app/navigation';
   import { classDisplayName, searchClasses, type ClassInfo } from '../../libraries/classLibrary';
   import { totalLevel } from '../../schemas/classLevelText';
-  import { subclassLevel } from '../../services/classProgression';
+  import { subclassLevel } from '../../services/core/classProgression';
   import type { CharacterClass } from '../../schemas/characterSchema';
   import { diffMark, type DiffDir } from '../../utils/diffHighlight';
   import LibraryRefPicker from './LibraryRefPicker.svelte';

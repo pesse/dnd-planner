@@ -1,5 +1,5 @@
 /** Vorschläge für die Sprachen- und Werkzeug-Chips im Charakter-Editor. Freitext bleibt erlaubt. */
-import { COMMON_LANGUAGE, RARE_LANGUAGES, STANDARD_LANGUAGES } from './wizard/personal';
+import { COMMON_LANGUAGE, RARE_LANGUAGES, STANDARD_LANGUAGES } from './core/languages';
 import { toolsOfCategory, type ItemInfo } from '../libraries/itemLibrary';
 import { toolLabel } from './declaration/toolProficiency';
 

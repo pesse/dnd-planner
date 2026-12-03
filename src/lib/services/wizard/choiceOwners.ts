@@ -1,5 +1,5 @@
 /** In welchem Wizard-Schritt eine Merkmalswahl steht: bei dem, was sie mitgebracht hat. */
-import type { AnalysisChoice } from '../analysis/types';
+import type { AnalysisChoice } from '../core/analysisTypes';
 import {
   spellAccessFacts, spellAccessParts, spellAccessPartId, type SpellAccessFact, type SpellAccessGrant,
 } from '../spellcasting/access';

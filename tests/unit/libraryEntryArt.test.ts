@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { entryArtCandidates, presentEntryArt } from '../../src/lib/services/libraryEntryArt';
+import { entryArtCandidates, presentEntryArt } from '../../src/lib/services/art/libraryEntryArt';
 
 const species = [{ key: 'srd-2024_dwarf', name: 'Zwerg' }, { key: 'phb-2024_orc', name: 'Ork' }];
 const names = (groups: ReturnType<typeof entryArtCandidates>) =>

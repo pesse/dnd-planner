@@ -1,7 +1,7 @@
 import { getMonsterLibrary, invalidateMonsterLibrary } from '../../libraries/monsterLibrary';
 import { availableArt } from '../../libraries/artUrl';
 import { monsterArtSlug, monsterArtUrl } from '../../libraries/libraryArt';
-import { presentEntryArt } from '../libraryEntryArt';
+import { presentEntryArt } from '../art/libraryEntryArt';
 import { monsterAlignmentLabel, monsterSizeLabel, monsterTypeLabel } from '../../schemas/types';
 import { MONSTER_SIZE_KEYS } from '../../schemas/vocabulary';
 import { crLabel } from '../monsterFormat';

@@ -2,7 +2,7 @@
   import '../wizard/wizard.css';
   import './levelUp.css';
   import { classTileFacts } from '../libraryView/classView';
-  import { originArtCandidates, slugOf } from '../../services/wizard/originArt';
+  import { originArtCandidates, slugOf } from '../../services/art/originArt';
   import ChoiceGroup from '../wizard/ChoiceGroup.svelte';
   import ChoiceOption from '../wizard/ChoiceOption.svelte';
   import type { LevelUpAssistantUi } from './assistantState.svelte';

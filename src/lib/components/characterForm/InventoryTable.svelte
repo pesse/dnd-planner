@@ -14,7 +14,7 @@
   import {
     attackIndexOf, buildAttackFromWeapon, type WeaponAttackContext,
   } from '../../services/attackCalc';
-  import { attunedCount, type AttunementLimit } from '../../services/wornItems';
+  import { attunedCount, type AttunementLimit } from '../../services/core/wornItems';
   import { itemTrainingNote, type ItemTrainingNote } from '../../services/itemProficiency';
   import { figureLinesIn, placeEquipment, slotsFor, type Placed } from '../../services/equipmentSlots';
   import { SLOT_LABEL_DE, type EquipmentSlot } from '../../schemas/equipmentSlot';
@@ -23,7 +23,7 @@
   import { createSuggestNav } from '../../utils/suggestNav.svelte';
   import { dropdownPlacement } from '../../utils/dropdownPlacement';
   import { createHoverTip } from '../../utils/hoverTip.svelte';
-  import ItemTooltip from '../ItemTooltip.svelte';
+  import ItemTooltip from '../tooltips/ItemTooltip.svelte';
   import PinButton from '../ui/PinButton.svelte';
   import InventoryLineChoices from './InventoryLineChoices.svelte';
   import type { Attack, Character, ProficiencyFlags } from '../../schemas/characterSchema';

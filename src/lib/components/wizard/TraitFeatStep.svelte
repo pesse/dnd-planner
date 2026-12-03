@@ -4,7 +4,7 @@
   import { traitFeatStatus, type TraitFeatOffer } from '../../services/traitFeat';
   import type { FightingStyleOption } from '../../services/fightingStyle';
   import type { CharacterWizard } from '../../services/wizard/characterWizard.svelte';
-  import GlossaryTerm from '../GlossaryTerm.svelte';
+  import GlossaryTerm from '../ui/GlossaryTerm.svelte';
   import ChoiceGroup from './ChoiceGroup.svelte';
   import ChoiceOption from './ChoiceOption.svelte';
 

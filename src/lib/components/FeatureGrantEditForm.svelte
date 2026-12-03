@@ -13,7 +13,7 @@
   import { MONSTER_SIZES, MONSTER_SIZE_KEYS, type MonsterSize } from '$lib/schemas/vocabulary';
   import { ABILITY_LABEL_BY_NAME, ABILITY_NAMES, type AbilityName } from '$lib/schemas/abilities';
   import { featureGrantSchema, type FeatureGrant } from '$lib/schemas/grants';
-  import { characterPropertyLabelDe } from '$lib/services/characterProperties';
+  import { characterPropertyLabelDe } from '$lib/services/core/characterProperties';
   import { EFFECT_GROUPS, clearGroup, filledGroups, type EffectGroup, type GroupId } from './featureGrant/effectGroups';
   import ProficiencyGrantEditForm from './ProficiencyGrantEditForm.svelte';
   import SchemaField from './schemaForm/SchemaField.svelte';

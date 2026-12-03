@@ -4,7 +4,7 @@
  * als Prompt-Block. Tools können nur Anthropic und Groq.
  */
 import type { LlmConfig } from '../../schemas/types';
-import { getClient } from '../llmClient';
+import { getClient } from '../llm/client';
 import { agentLoop } from '../llm/agentLoop';
 import { TASK_TEMPERATURE } from '../vaultTools';
 import type { AgentStep, AgentToolset } from '../vaultTools';

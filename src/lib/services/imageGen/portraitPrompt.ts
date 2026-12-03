@@ -1,6 +1,6 @@
 /** Deterministischer Bild-Prompt fürs Charakterportrait: Motiv aus dem Charakter, Stil wählbar. */
 import type { Character, Presentation } from '../../schemas/characterSchema';
-import { slugOf } from '../wizard/originArt';
+import { slugOf } from '../art/originArt';
 import type { PortraitTextKey, PortraitTranslation } from '../../schemas/portraitTranslation';
 
 export interface ArtStyle { id: string; label: string; prompt: string; }

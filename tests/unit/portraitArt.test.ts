@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { portraitArtNames } from '../../src/lib/services/portraitArt';
+import { portraitArtNames } from '../../src/lib/services/art/portraitArt';
 import { aspectCrop } from '../../src/lib/services/imageGen/figureFromPortrait';
 
 const base = {

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onDestroy } from 'svelte';
   import { llmConfig } from '../stores/llm';
-  import { getClient } from '../services/llmClient';
+  import { getClient } from '../services/llm/client';
   import { describeAiStep } from '../services/aiActions/describeStep';
   import { activeFile, fileContent } from '../stores/campaign';
   import { monsterLibrary, campaignCharacterData, contextFlags } from '../stores/context';

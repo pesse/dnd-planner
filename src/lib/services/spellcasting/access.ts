@@ -7,15 +7,15 @@ import { ABILITY_LABEL, ABILITY_LABEL_BY_NAME, abilityKeyOf, type AbilityKey, ty
 import type { AbilityBinding, CastingGrant } from '$lib/schemas/casting';
 import { SPELL_SCHOOLS, type SpellSchool } from '$lib/schemas/vocabulary';
 import { resolveClass } from '$lib/libraries/spellLibrary';
-import { CLASS_NAME_DE_BY_SLUG } from '../classProgression';
+import { CLASS_NAME_DE_BY_SLUG } from '../core/classProgression';
 import { castingSourceOf } from './resolve';
 import { NO_ANSWERS } from '../declaration/carriers';
 import { NO_SCALE, NO_SLOTS, quotaContext, quotaViews } from './quota';
 import { spellAttackBonus, spellSaveDC } from './state';
 import { ledgerAnswers, pickAnswer, type LedgerAnswerEntry } from '../declaration/ledgerAnswers';
-import { declaredChoice } from '../declaredChoice';
+import { declaredChoice } from '../core/declaredChoice';
 import { abilityIncreaseChoiceId, abilityIncreaseRefs } from '../declaration/abilityIncrease';
-import type { AnalysisChoice } from '../analysis/types';
+import type { AnalysisChoice } from '../core/analysisTypes';
 import type { DeclaredChoiceSource } from '../declaration/optionList';
 
 export type SpellAccessSource = DeclaredChoiceSource & { grantsCasting?: CastingGrant };
@@ -217,7 +217,7 @@ const gradeLabel = (pick: SpellAccessPick): string => {
 /**
  * Die zwei Wahlen, die zum MERKMAL gehören — laut Regeltext beide „when you select this feat".
  * Deshalb stellt sie außer dem Fragebogen auch die Merkmalsleiste nachträglich
- * (`services/characterChoices.ts`), aus DIESEN Funktionen: eine zweite Formulierung derselben
+ * (`services/featurePanel/characterChoices.ts`), aus DIESEN Funktionen: eine zweite Formulierung derselben
  * Frage liefe auseinander, und die Antwort landet in beiden Fällen im Merkmals-Ledger.
  */
 export const SPELL_ACCESS_PARTS = ['list', 'ability'] as const;

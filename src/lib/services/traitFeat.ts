@@ -6,7 +6,7 @@ import type { FeatCategory } from '$lib/schemas/vocabulary';
 import { getFeats, type FeatEntry } from '$lib/libraries/featsLibrary';
 import { getSpeciesByKey } from '$lib/libraries/speciesLibrary';
 import { getBackgroundByKey } from '$lib/libraries/backgroundsLibrary';
-import { choiceGrants, type DeclaredChoiceSource } from './declaration/source';
+import { choiceGrants, type DeclaredChoiceSource } from './core/declaredChoiceSource';
 import { FIGHTING_STYLE_CATEGORY, featCategoryOptions, pickableFeats, type FightingStyleOption } from './fightingStyle';
 
 export interface TraitFeatOffer {

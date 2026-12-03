@@ -1,6 +1,6 @@
 /** Ohne eigenes Portrait zeigt der Charakter das Stimmungsbild seiner Klasse×Volk-Kombination. */
 import type { Character } from '../schemas/characterSchema';
-import { originArtCandidates, resolveOriginArt } from './wizard/originArt';
+import { originArtCandidates, resolveOriginArt } from './art/originArt';
 import { characterAssetSrc } from './characterSideFiles.svelte';
 
 export const fallbackPortraitCandidates = (c: Character): string[] =>

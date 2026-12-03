@@ -1,9 +1,9 @@
 <script lang="ts">
   import { untrack } from 'svelte';
   import { activeFile, vaultVersion } from '../../stores/campaign';
-  import CharacterWizard from '../CharacterWizard.svelte';
+  import CharacterWizard from '../wizard/CharacterWizard.svelte';
   import DdbImportWizard from '../ddbImport/DdbImportWizard.svelte';
-  import NewCharacterChooser from '../NewCharacterChooser.svelte';
+  import NewCharacterChooser from './NewCharacterChooser.svelte';
   import SectionHeader from './SectionHeader.svelte';
   import { navigateTo } from '../../app/navigation';
   import { catalogEntry } from '../../services/catalog/catalogTypes';

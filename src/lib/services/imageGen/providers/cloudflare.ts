@@ -1,6 +1,6 @@
 /** Cloudflare Workers AI, FLUX.2 klein 4B — im Free Plan enthalten (10 000 Neurons am Tag). */
 import { httpFetch } from '../../../platform/httpFetch';
-import type { ImageProvider, ReferenceImage } from '../types';
+import type { ImageProvider, ReferenceImage } from './types';
 
 const MODEL = '@cf/black-forest-labs/flux-2-klein-4b';
 const WIDTH = 768;

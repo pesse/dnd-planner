@@ -5,7 +5,7 @@
 </script>
 
 <script lang="ts">
-  import Markdown from '../Markdown.svelte';
+  import Markdown from '../ui/Markdown.svelte';
   import { getMonsterLore, loreText, type MonsterLoreHit } from '../../libraries/monsterLoreLibrary';
 
   /** `slug` ist der Dateiname der Bibliotheksdatei `path` ohne Endung — eins von beiden genügt. */

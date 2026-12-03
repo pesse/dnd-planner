@@ -15,7 +15,7 @@ import { testCharacter } from '../support/testCharacter';
 import {
   buildCharacterChoices, choiceGrantChanges, choiceIdOf, collectChoiceSlots, withChoiceAnswer,
   type CharacterChoice, type ChoiceFact, type ChoiceSlot,
-} from '../../src/lib/services/characterChoices';
+} from '../../src/lib/services/featurePanel/characterChoices';
 import { classFeatureSchema } from '../../src/lib/schemas/classProgression';
 import { declaredChoiceRefs, optionChoiceId } from '../../src/lib/services/declaration/optionList';
 import { declaredFeatures } from '../../src/lib/domain/declaredFeature';

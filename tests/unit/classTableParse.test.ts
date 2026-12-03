@@ -3,7 +3,7 @@
  * eine Spalte tragen. Ohne Netz — die Rohform kommt von Hand herein.
  */
 import { describe, expect, it } from 'vitest';
-import { mapV2 } from '../../src/lib/services/classTableParse';
+import { mapV2 } from '../../src/lib/services/core/classTableParse';
 
 const columnFeature = (key: string, name: string, rows: [number, string][]) => ({
   key,

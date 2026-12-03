@@ -4,7 +4,7 @@ import { tokenStats, resetTokenStats } from '../platform/tokenUsage';
   import { onMount } from 'svelte';
   import { systemPrompt } from '../stores/context';
   import { activeFile, activeCampaign, replaceContent, invalidateVault } from '../stores/campaign';
-  import { getClient } from '../services/llmClient';
+  import { getClient } from '../services/llm/client';
   import { composeToolsets, VAULT_TOOLSET } from '../services/vaultTools';
   import { RULES_TOOLSET } from '../services/rulesTools';
   import type { AgentStep, AgentOptions } from '../services/vaultTools';

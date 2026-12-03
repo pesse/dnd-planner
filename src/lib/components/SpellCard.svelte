@@ -7,7 +7,7 @@
   import SpellCardView from './libraryView/SpellCardView.svelte';
   import { parseSpell as _parseSpell, jsonParser } from '$lib/schemas/schemaValidation';
   import SpellEditForm from './SpellEditForm.svelte';
-  import EditorPanel from './EditorPanel.svelte';
+  import EditorPanel from './ui/EditorPanel.svelte';
   import CardParseError from './ui/CardParseError.svelte';
   import CardEditWrap from './ui/CardEditWrap.svelte';
   import CardTools from './ui/CardTools.svelte';

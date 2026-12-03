@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { savingThrowDerivations, savingThrowNotes, savingThrowSources, type SavingThrowFeature } from '../../src/lib/services/savingThrows';
 import { auraLinesDe, characterAuras } from '../../src/lib/services/auras';
 import type { ItemInfo } from '../../src/lib/libraries/itemLibrary';
-import type { WornItem } from '../../src/lib/services/wornItems';
+import type { WornItem } from '../../src/lib/services/core/wornItems';
 import { featureGrantSchema } from '../../src/lib/schemas/grants';
 import type { AbilityScores } from '../../src/lib/schemas/abilities';
 

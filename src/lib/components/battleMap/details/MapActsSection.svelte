@@ -2,7 +2,7 @@
   /** Zu welchen Akten die Karte gehört — bestimmt, welche Encounter die Übersicht anbietet. */
   import type { MapEditor } from '../../../services/battleMap/mapEditor.svelte';
   import { actSummaries } from '../../../stores/context';
-  import { textTip } from '../../textTip.svelte';
+  import { textTip } from '../../ui/textTip.svelte';
 
   const HELP =
     'Die Akte der Kampagne, in denen diese Karte vorkommt. Die Karte bietet die Encounter dieser Akte an, dazu die der ganzen Kampagne. Ein Klick nimmt einen Akt dazu oder heraus; einer bleibt immer.';

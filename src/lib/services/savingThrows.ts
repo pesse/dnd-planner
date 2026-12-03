@@ -13,7 +13,7 @@ import { sign } from '../utils/num';
 import type { CharacterAura } from './auras';
 import type { DerivationRow } from './hitPointDerivation';
 import { ownedGrantFeatures, type OwnedGrantFeature, type OwnedLinks } from './hitPoints';
-import { idleItemsIn, wornItemsIn, type IdleItem, type WornItem } from './wornItems';
+import { idleItemsIn, wornItemsIn, type IdleItem, type WornItem } from './core/wornItems';
 import { resolveSaveBonus } from './saveBonus';
 
 export interface SavingThrowSource {

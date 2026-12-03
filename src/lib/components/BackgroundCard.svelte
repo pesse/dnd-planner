@@ -2,7 +2,7 @@
   import type { Background } from '$lib/schemas/types';
   import { parseBackground } from '$lib/schemas/schemaValidation';
   import BackgroundEditForm from './BackgroundEditForm.svelte';
-  import EditorPanel from './EditorPanel.svelte';
+  import EditorPanel from './ui/EditorPanel.svelte';
   import CardParseError from './ui/CardParseError.svelte';
   import BackgroundCardView from './libraryView/BackgroundCardView.svelte';
   import EntryArtTab from './libraryView/EntryArtTab.svelte';

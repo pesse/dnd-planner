@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { LevelUpAssistantUi } from './assistantState.svelte';
-  import { originArtCandidates } from '../../services/wizard/originArt';
+  import { originArtCandidates } from '../../services/art/originArt';
   import ArtStage from '../ui/ArtStage.svelte';
   import ClassCardView from '../libraryView/ClassCardView.svelte';
 

@@ -5,7 +5,7 @@
 import { invoke, convertFileSrc } from '@tauri-apps/api/core';
 import { open as openFileDialog } from '@tauri-apps/plugin-dialog';
 import type { Character, GalleryImage } from '../schemas/characterSchema';
-import { artImageId, conceptArtSlots, resolveConceptArt, type ConceptArt } from './characterImages';
+import { artImageId, conceptArtSlots, resolveConceptArt, type ConceptArt } from './art/characterImages';
 
 export interface ShownImage {
   /** Kennung in `printImages`. */

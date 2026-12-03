@@ -3,7 +3,7 @@
   import { normalizeItem } from '$lib/schemas/schemaValidation';
   import { prepareItemPrint } from '$lib/print/printItem';
   import { printHtmlDocument } from '$lib/print/printFrame';
-  import EditorPanel from './EditorPanel.svelte';
+  import EditorPanel from './ui/EditorPanel.svelte';
   import AiEditModal from './AiEditModal.svelte';
   import { editItemAction } from '$lib/services/aiActions/itemAction';
   import TranslateModal from './TranslateModal.svelte';

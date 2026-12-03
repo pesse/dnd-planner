@@ -7,7 +7,7 @@
   import { mod } from '$lib/schemas/abilities';
   import { sign } from '$lib/utils/num';
   import PointBuyBlock from './PointBuyBlock.svelte';
-  import GlossaryTerm from '../GlossaryTerm.svelte';
+  import GlossaryTerm from '../ui/GlossaryTerm.svelte';
 
   let { w, klass }: { w: CharacterWizard; klass: ClassProgression | null } = $props();
 

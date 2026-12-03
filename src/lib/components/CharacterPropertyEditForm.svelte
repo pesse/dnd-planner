@@ -8,7 +8,7 @@
    * fester Wert gehört unter „Gewährt Mechanik" (`grants.properties`).
    */
   import type { FeatureChoiceGrant } from '$lib/schemas/featureChoice';
-  import { characterPropertyPickers } from '$lib/services/characterProperties';
+  import { characterPropertyPickers } from '$lib/services/core/characterProperties';
 
   let {
     grant = $bindable<FeatureChoiceGrant>(),

@@ -2,13 +2,13 @@
   import './levelUp.css';
   import type { ClassProgression } from '$lib/schemas/types';
   import type { LevelUpAssistantUi } from './assistantState.svelte';
-  import { getProgressionByKey } from '../../services/classProgression';
-  import { subclassArtCandidates } from '../../services/levelUp/subclassArt';
+  import { getProgressionByKey } from '../../services/core/classProgression';
+  import { subclassArtCandidates } from '../../services/art/subclassArt';
   import { classFeatureEntries } from '../libraryView/classView';
   import ArtStage from '../ui/ArtStage.svelte';
   import LibraryCardFrame from '../ui/LibraryCardFrame.svelte';
-  import Markdown from '../Markdown.svelte';
-  import FeatureList from '../FeatureList.svelte';
+  import Markdown from '../ui/Markdown.svelte';
+  import FeatureList from '../libraryView/FeatureList.svelte';
 
   let { ui }: { ui: LevelUpAssistantUi } = $props();
   const st = $derived(ui.st);

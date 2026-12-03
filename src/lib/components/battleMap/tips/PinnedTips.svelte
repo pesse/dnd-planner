@@ -1,6 +1,6 @@
 <script lang="ts">
   /** Angeheftete Tooltips als verschiebbare Fenster über dem Cockpit. */
-  import Markdown from '../../Markdown.svelte';
+  import Markdown from '../../ui/Markdown.svelte';
   import { pinnedTips, unpinTip, type PinnedTip } from '../../../services/battleMap/pinnedTips.svelte';
 
   let drag: { tip: PinnedTip; dx: number; dy: number } | null = null;

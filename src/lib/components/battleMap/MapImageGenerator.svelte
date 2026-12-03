@@ -5,7 +5,7 @@
     IMAGE_PROVIDERS, activeImageProvider, imageProvider, promptLimitError, readyProvider, setActiveImageProvider,
     type ReadyProvider,
   } from '../../services/imageGen/providers';
-  import type { GeneratedImage } from '../../services/imageGen/types';
+  import type { GeneratedImage } from '../../services/imageGen/providers/types';
   import { imageDataUrl } from '../../services/imageGen/figureFromPortrait';
   import {
     MAP_FORMATS, MAP_SETTINGS, MAP_STYLES, buildMapPrompt, type MapFormat, type MapSetting, type MapStyle,

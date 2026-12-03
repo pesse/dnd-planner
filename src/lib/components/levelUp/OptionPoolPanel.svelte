@@ -7,8 +7,8 @@
   import './levelUp.css';
   import { textWithoutOptions } from '$lib/services/featureText';
   import { poolPicks } from '$lib/services/declaration/optionPool';
-  import OptionPoolPicker from '../OptionPoolPicker.svelte';
-  import Markdown from '../Markdown.svelte';
+  import OptionPoolPicker from '../pickers/OptionPoolPicker.svelte';
+  import Markdown from '../ui/Markdown.svelte';
   import type { LevelUpAssistantUi } from './assistantState.svelte';
 
   let { ui }: { ui: LevelUpAssistantUi } = $props();

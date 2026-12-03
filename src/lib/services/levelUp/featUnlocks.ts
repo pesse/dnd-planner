@@ -8,7 +8,7 @@ import type { OptionPick } from '../../schemas/characterSchema';
 import type { FeatCategory } from '../../schemas/vocabulary';
 import { choiceActive, choiceBranchState } from '../declaration/branch';
 import type { LedgerAnswerEntry } from '../declaration/ledgerAnswers';
-import { choiceGrants } from '../declaration/source';
+import { choiceGrants } from '../core/declaredChoiceSource';
 import { FIGHTING_STYLE_CATEGORY, type FightingStyleOption } from '../fightingStyle';
 
 export interface UnlockState {

@@ -1,6 +1,6 @@
 <script lang="ts">
   import './levelUp.css';
-  import Markdown from '../Markdown.svelte';
+  import Markdown from '../ui/Markdown.svelte';
   import PinToggle from '../featurePanel/PinToggle.svelte';
   import type { FeaturePins } from '$lib/services/featurePins';
   import type { LevelUpAssistantUi } from './assistantState.svelte';

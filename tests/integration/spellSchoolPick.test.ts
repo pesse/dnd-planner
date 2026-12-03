@@ -8,7 +8,7 @@
  *   npm run test -- spellSchoolPick
  */
 import { describe, expect, it } from 'vitest';
-import { getProgressionByKey } from '../../src/lib/services/classProgression';
+import { getProgressionByKey } from '../../src/lib/services/core/classProgression';
 import { getSpellLibrary } from '../../src/lib/libraries/spellLibrary';
 import { spellAccessChoices, spellAccessGrantOf } from '../../src/lib/services/spellcasting/access';
 import { buildFeatureChoices } from '../../src/lib/services/levelUp/questions';

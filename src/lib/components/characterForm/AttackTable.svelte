@@ -15,7 +15,7 @@
   import { ABILITY_ABBR_DE, ABILITY_KEYS } from '../../schemas/abilities';
   import { classifyChange, diffMark } from '../../utils/diffHighlight';
   import type { Attack, Character } from '../../schemas/characterSchema';
-  import { textTip } from '../textTip.svelte';
+  import { textTip } from '../ui/textTip.svelte';
   import './form.css';
 
   let { attacks, ctx, saved, fixes = [], notes = [] }: {

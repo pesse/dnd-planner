@@ -1,9 +1,9 @@
 <script lang="ts">
   import type { Monster } from '../schemas/types';
   import { MONSTER_TYPES, MONSTER_TYPE_DIR } from '../schemas/types';
-  import MonsterStatBlock from './MonsterStatBlock.svelte';
+  import MonsterStatBlock from './monster/MonsterStatBlock.svelte';
   import MonsterEditForm from './MonsterEditForm.svelte';
-  import EditorPanel from './EditorPanel.svelte';
+  import EditorPanel from './ui/EditorPanel.svelte';
   import ParseError from './ui/ParseError.svelte';
   import MonsterLoreBlock from './monster/MonsterLoreBlock.svelte';
   import EntryArtTab from './libraryView/EntryArtTab.svelte';

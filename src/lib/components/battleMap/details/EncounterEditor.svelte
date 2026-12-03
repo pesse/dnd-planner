@@ -15,7 +15,7 @@
   import { crLabel } from '../../../services/monsterFormat';
   import { AutosaveFile } from '../../../utils/autosaveFile.svelte';
   import type { CatalogRow } from '../../../services/catalog/catalogTypes';
-  import RichTextEditor from '../../RichTextEditor.svelte';
+  import RichTextEditor from '../../ui/RichTextEditor.svelte';
   import InlineNote from './InlineNote.svelte';
 
   const TEXTS = [

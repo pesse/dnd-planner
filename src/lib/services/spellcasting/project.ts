@@ -6,7 +6,7 @@ import type { Character } from '$lib/schemas/characterSchema';
 import type { CharacterSpellcasting } from '$lib/schemas/spellcasting';
 import { getSpellLibrary, resolveSpell } from '$lib/libraries/spellLibrary';
 import { sign } from '$lib/utils/num';
-import { effectiveProficiencyBonus } from '../classProgression';
+import { effectiveProficiencyBonus } from '../core/classProgression';
 import { spellPools } from '../resources/project';
 import { applyManualSlots, findResource, resolveResources } from '../resources/resolve';
 import { legacySpellcasting } from './legacy';

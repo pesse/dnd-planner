@@ -4,7 +4,7 @@
  * (`spellTop`). `available` liest ausschließlich das fertige Bündel — ein Häkchen im
  * Vorschau-Dialog baut damit nur neu, es lädt nichts nach.
  */
-import type { CharacterPrintData } from './types';
+import type { CharacterPrintData } from './pages/types';
 import { renderOverview } from './pages/overview';
 import { renderInventory } from './pages/extras';
 import { renderFigure } from './pages/figure';
@@ -12,7 +12,7 @@ import {
   renderClassFeatures, renderCompanion, renderFeats, renderFreetext, renderPersonal,
   renderPinnedFeatures, renderSpeciesFeatures,
 } from './pages/details';
-import { renderImageCards } from './imageCards';
+import { renderImageCards } from './pages/imageCards';
 import { renderExtraSpells, renderSpellSource, renderSpellTop, spellSourceGroups } from './pages/spells';
 
 export type SheetPageId = 'overview' | 'details' | 'spells' | 'pinned' | 'spellCards' | 'itemCards' | 'imageCards';

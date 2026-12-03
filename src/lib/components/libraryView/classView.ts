@@ -4,8 +4,8 @@ import type { ClassOverview } from '$lib/schemas/classProgression';
 import { ABILITY_LABEL_BY_NAME } from '$lib/schemas/abilities';
 import {
   abilityLabelDe, skillLabelDe, skillGrantSummary, ARMOR_LABEL_DE, WEAPON_LABEL_DE,
-} from '$lib/services/proficiencyGrants';
-import type { FeatureListEntry } from '../FeatureList.svelte';
+} from '$lib/services/core/proficiencyGrants';
+import type { FeatureListEntry } from './FeatureList.svelte';
 
 export const CASTER_LABELS: Record<string, string> = {
   NONE: 'Kein Zauberwirker', FULL: 'Voller Zauberwirker', HALF: 'Halber Zauberwirker',

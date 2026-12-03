@@ -13,15 +13,15 @@
     FEAT_CATEGORY_DE, type FeatEntry,
   } from '$lib/libraries/featsLibrary';
   import { blankFeat, featDraftName, searchFeatLibrary } from '$lib/services/featCreate';
-  import type { FeatureLedger, LedgerRow } from '$lib/services/featureLedger';
+  import type { FeatureLedger, LedgerRow } from '$lib/services/featurePanel/featureLedger';
   import type { FeaturePins } from '$lib/services/featurePins';
   import { diffMark, type DiffDir } from '$lib/utils/diffHighlight';
   import { createSuggestNav } from '$lib/utils/suggestNav.svelte';
   import { dropdownPlacement } from '$lib/utils/dropdownPlacement';
   import { createHoverTip } from '$lib/utils/hoverTip.svelte';
-  import CreateCardModal from '../CreateCardModal.svelte';
-  import FeatTooltip from '../FeatTooltip.svelte';
-  import Markdown from '../Markdown.svelte';
+  import CreateCardModal from '../llm/CreateCardModal.svelte';
+  import FeatTooltip from '../tooltips/FeatTooltip.svelte';
+  import Markdown from '../ui/Markdown.svelte';
   import ChoiceSection from './ChoiceSection.svelte';
   import LooseChoice from './LooseChoice.svelte';
   import PinToggle from './PinToggle.svelte';

@@ -1,7 +1,7 @@
 /**
  * Regeltext → HTML. Die eine Stelle, an der Markdown zu Markup wird; Bildschirm
- * (`components/Markdown.svelte`) und Druck-HTML (`utils/print*.ts`) teilen sie sich
- * samt `components/ruleText.css`, sonst driften Karte und PDF auseinander.
+ * (`components/ui/Markdown.svelte`) und Druck-HTML (`print/`) teilen sie sich
+ * samt `ruleText.css`, sonst driften Karte und PDF auseinander.
  */
 import { Marked, type Token } from 'marked';
 

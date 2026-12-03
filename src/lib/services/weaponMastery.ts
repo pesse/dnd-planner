@@ -5,8 +5,8 @@
  */
 import type { ClassFeature, ClassProgression } from '$lib/schemas/classProgression';
 import type { WeaponMastery } from '$lib/schemas/vocabulary';
-import { columnValue, featuresUpTo, getProgressionByKey } from './classProgression';
-import { choiceGrants } from './declaration/source';
+import { columnValue, featuresUpTo, getProgressionByKey } from './core/classProgression';
+import { choiceGrants } from './core/declaredChoiceSource';
 import { isProficientWithWeapon, type WeaponProficiencies } from './weaponProficiency';
 import { getItemsByDir, displayName, type ItemInfo } from '$lib/libraries/itemLibrary';
 import { getFeats } from '$lib/libraries/featsLibrary';

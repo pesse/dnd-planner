@@ -7,7 +7,7 @@
   import { rollMonsterInitiatives } from '../../../services/battleMap/initiative';
   import { pxToCell, type Point } from '../../../services/battleMap/geometry';
   import { cockpit } from '../../../services/battleMap/cockpitTab.svelte';
-  import Markdown from '../../Markdown.svelte';
+  import Markdown from '../../ui/Markdown.svelte';
   import EyeIcon from '../../ui/EyeIcon.svelte';
   import EncounterEditor from './EncounterEditor.svelte';
 

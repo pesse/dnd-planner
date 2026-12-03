@@ -7,7 +7,7 @@
  *   npm run test -- wizardSpellStep
  */
 import { describe, expect, it } from 'vitest';
-import { getProgressionByKey } from '../../src/lib/services/classProgression';
+import { getProgressionByKey } from '../../src/lib/services/core/classProgression';
 import { optionListChoice, optionListRefs } from '../../src/lib/services/declaration/optionList';
 import { groupedSpellcasting } from '../../src/lib/services/spellcasting/grouped';
 import { loadSpellcasting } from '../../src/lib/services/spellcasting/project';

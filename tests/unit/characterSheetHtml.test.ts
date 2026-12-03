@@ -8,11 +8,11 @@ import { describe, expect, it } from 'vitest';
 import { characterSchema } from '../../src/lib/schemas/characterSchema';
 import { buildCharacterSheetHtml } from '../../src/lib/print/character/document';
 import { defaultSelection, sheetSections } from '../../src/lib/print/character/sections';
-import type { CharacterPrintData } from '../../src/lib/print/character/types';
+import type { CharacterPrintData } from '../../src/lib/print/character/pages/types';
 import { savingThrowDerivations } from '../../src/lib/services/savingThrows';
 import type { SpellQuotaGroup } from '../../src/lib/services/spellcasting/grouped';
 import { allProficienciesCharacter } from '../fixtures/character-all-proficiencies';
-import { effectiveProficiencyBonus } from '../../src/lib/services/classProgression';
+import { effectiveProficiencyBonus } from '../../src/lib/services/core/classProgression';
 import { groupedSpell } from '../support/groupedSpell';
 
 const dataFor = (character: CharacterPrintData['character']): CharacterPrintData => ({

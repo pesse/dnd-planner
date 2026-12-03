@@ -15,9 +15,9 @@ import { toolProficiencyChoices, toolProficiencyRiders, type ToolItem } from '..
 import { abilityIncreaseChoices, abilityIncreaseRiders } from '../declaration/abilityIncrease';
 import { optionListChoices, optionListRiders } from '../declaration/optionList';
 import { declaredGrantRiders } from '../declaration/grants';
-import { characterPropertyChoices } from '../characterProperties';
-import type { AnalysisChoice } from '../analysis/types';
-import type { DeclaredAnswer } from '../declaredChoice';
+import { characterPropertyChoices } from '../core/characterProperties';
+import type { AnalysisChoice } from '../core/analysisTypes';
+import type { DeclaredAnswer } from '../core/declaredChoice';
 import type { DeclaredFeature } from '../../domain/declaredFeature';
 import type { FeatureRider } from '$lib/schemas/levelUp';
 

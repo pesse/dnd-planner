@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { isMirroredArt, resolveOriginArt } from '../../services/wizard/originArt';
+  import { isMirroredArt, resolveOriginArt } from '../../services/art/originArt';
   import { fitText } from '../../utils/fitText';
 
   interface Tag { label: string; easy?: boolean }

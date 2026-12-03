@@ -10,7 +10,7 @@ import {
   quotaReadsDescTable,
   unreadableSpellGrant,
   type SpellGrantSource,
-} from '../grantedSpells';
+} from '../core/grantedSpells';
 import type { StepId } from './steps';
 
 export interface ValidatedRiders {

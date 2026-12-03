@@ -1,8 +1,8 @@
 /** Figur „Am Körper" mit dem Gesicht des Portraits: die gemalte Gliederpuppe als Vorlage, das Portrait als Gesicht. */
-import { paperdollCandidates, resolveOriginArt } from '../wizard/originArt';
+import { paperdollCandidates, resolveOriginArt } from '../art/originArt';
 import type { Presentation } from '../../schemas/characterSchema';
 import type { ReadyProvider } from './providers';
-import type { GeneratedImage, ReferenceImage } from './types';
+import type { GeneratedImage, ReferenceImage } from './providers/types';
 
 /**
  * Die Plätze von `FIGURE_SOCKETS` sitzen auf der Puppe — Pose und Ausschnitt dürfen sich nicht ändern.

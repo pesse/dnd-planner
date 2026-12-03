@@ -4,7 +4,7 @@
   import { SCHOOL_COLORS } from '$lib/libraries/spellLibrary';
   import { spellArtUrl } from '$lib/libraries/libraryArt';
   import CardArt from '../ui/CardArt.svelte';
-  import Markdown from '../Markdown.svelte';
+  import Markdown from '../ui/Markdown.svelte';
 
   let { spell }: { spell: Spell } = $props();
 

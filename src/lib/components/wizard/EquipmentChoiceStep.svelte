@@ -4,7 +4,7 @@
   import { equipmentIndex, startingItemName } from '../../services/wizard/startingEquipment';
   import { getToolChoices, displayName as itemDisplayName, type ItemIndex } from '../../libraries/itemLibrary';
   import { EQUIPMENT_CHOICE_LABEL, type EquipmentChoiceCategory, type StartingItem } from '../../schemas/startingEquipment';
-  import TooltipSelect, { type TooltipOption } from '../TooltipSelect.svelte';
+  import TooltipSelect, { type TooltipOption } from '../ui/TooltipSelect.svelte';
 
   let { w, done }: { w: CharacterWizard; done: boolean } = $props();
 

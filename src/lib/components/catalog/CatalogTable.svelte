@@ -6,7 +6,7 @@
   import type { FileEntry } from '../../schemas/types';
   import GallerySpotlight from './GallerySpotlight.svelte';
   import ThumbImg from '../ui/ThumbImg.svelte';
-  import TextTooltip from '../TextTooltip.svelte';
+  import TextTooltip from '../ui/TextTooltip.svelte';
   import { createHoverTip } from '../../utils/hoverTip.svelte';
   import { CatalogSpotlight, catalogImages } from './catalogSpotlight.svelte';
   import { RowWindow } from '../../utils/rowWindow.svelte';

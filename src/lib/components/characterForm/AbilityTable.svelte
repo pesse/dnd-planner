@@ -6,7 +6,7 @@
   import type { AbilityResolution } from '../../services/effectiveAbilities';
   import { ABILITY_ABBR_DE, ABILITY_KEYS, type AbilityFlags, type AbilityKey, type AbilityScores } from '../../schemas/abilities';
   import { diffMark, type DiffDir } from '../../utils/diffHighlight';
-  import { textTip } from '../textTip.svelte';
+  import { textTip } from '../ui/textTip.svelte';
   import './form.css';
 
   let {

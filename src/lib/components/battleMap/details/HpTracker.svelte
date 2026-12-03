@@ -1,12 +1,12 @@
 <script lang="ts">
   /** TP eines Monster-Tokens: Balken, Schaden und Heilung über einen kleinen Eingabedialog. */
   import { pinnableTip } from '../tips/pinnableTip';
-  import { ruleTipFor } from '../../ruleTips.svelte';
+  import { ruleTipFor } from '../../ui/ruleTips.svelte';
   import type { Token } from '../../../schemas/battleMap';
   import type { MapEditor } from '../../../services/battleMap/mapEditor.svelte';
   import { adjustHp, concentrationDc, isBloodied } from '../../../services/battleMap/tokenDetails';
   import { badgeIconUrl } from '../../../libraries/conditionIcon';
-  import { badgeTip } from '../../ruleTips.svelte';
+  import { badgeTip } from '../../ui/ruleTips.svelte';
   import { diceLog } from '../../../services/battleMap/diceLog.svelte';
 
   let { editor, token: t, fallbackMax }: { editor: MapEditor; token: Token; fallbackMax: number } = $props();

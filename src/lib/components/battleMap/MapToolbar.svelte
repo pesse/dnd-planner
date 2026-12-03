@@ -1,7 +1,7 @@
 <script lang="ts">
   /** Kopfleiste der Kampfkarte; Vorlage und Spielkarte unterscheiden sich in Farbe und Aktionen. */
   import { activeFile } from '../../stores/campaign';
-  import FileTitle from '../FileTitle.svelte';
+  import FileTitle from '../ui/FileTitle.svelte';
   import { deleteActiveEntry } from '../../app/deleteEntry';
   import { navigateBack, navigateHome, navigateTo, replaceActive } from '../../app/navigation';
   import { campaignDirOf } from '../../services/battleMap/tokenDetails';
@@ -13,7 +13,7 @@
   import { hideHandout, playerHandout } from '../../services/handouts/playerHandout.svelte';
   import { mapFromTemplate, renameMap, saveAsMapTemplate } from '../../services/battleMap/mapTemplates';
   import { askMapPlacement, type MapPlacement } from '../../services/battleMap/mapPlacement';
-  import { campaignTree } from '../sidebar/campaign/campaignTreeState.svelte';
+  import { campaignTree } from '../sidebar/campaignTreeState.svelte';
 
   let { editor, isTemplate, visible }: {
     editor: MapEditor;

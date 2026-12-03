@@ -5,7 +5,7 @@
  *   npm run test -- wizardAnswers
  */
 import { describe, expect, it } from 'vitest';
-import type { AnalysisChoice } from '../../src/lib/services/analysis/types';
+import type { AnalysisChoice } from '../../src/lib/services/core/analysisTypes';
 import { wizardAnswers } from '../../src/lib/services/wizard/wizardChoices';
 
 const choice = (over: Partial<AnalysisChoice>): AnalysisChoice => ({

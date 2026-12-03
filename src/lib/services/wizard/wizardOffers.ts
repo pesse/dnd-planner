@@ -7,7 +7,7 @@ import { masteryOffer, type MasteryOffer } from '../weaponMastery';
 import { fightingStyleOffer, type FightingStyleOffer } from '../fightingStyle';
 import { loadTraitFeatOffers, type TraitFeatOffer } from '../traitFeat';
 import { optionPoolOffers, type OptionPoolOffer } from '../declaration/optionPool';
-import type { CollectedGrants } from '../proficiencyGrants';
+import type { CollectedGrants } from '../core/proficiencyGrants';
 import type { CharacterWizard } from './characterWizard.svelte';
 import { featureLedger } from './castingDraft';
 

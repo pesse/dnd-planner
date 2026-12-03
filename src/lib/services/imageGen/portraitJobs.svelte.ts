@@ -1,6 +1,6 @@
 /** Portrait-Aufträge je Charakter-Ordner — sie überleben Tabwechsel und das Neuaufbauen des Formulars. */
 import type { ReadyProvider } from './providers';
-import type { GeneratedImage } from './types';
+import type { GeneratedImage } from './providers/types';
 
 export interface PortraitJob {
   busy: boolean;

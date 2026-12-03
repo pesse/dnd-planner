@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { SaveStatus } from '../../utils/autosaveFile.svelte';
-  import RichTextEditor from '../RichTextEditor.svelte';
+  import RichTextEditor from '../ui/RichTextEditor.svelte';
 
   let { value, onChange, status, hint, placeholder }: {
     value: string;

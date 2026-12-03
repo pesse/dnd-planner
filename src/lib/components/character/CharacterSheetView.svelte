@@ -3,7 +3,7 @@
   import { sign } from '../../utils/num';
   import { SKILL_DEFS, type SkillDef } from '../../schemas/skills';
   import { skillCheckEffects, type CheckSource, type SkillCheckEffects } from '../../services/abilityChecks';
-  import { effectiveProficiencyBonus } from '../../services/classProgression';
+  import { effectiveProficiencyBonus } from '../../services/core/classProgression';
   import { ABILITY_ABBR_DE, ABILITY_KEYS, type AbilityKey } from '../../schemas/abilities';
   import { attrModTip, skillTip } from '../../services/characterSheetTips';
   import type { ItemIndex } from '../../libraries/itemLibrary';

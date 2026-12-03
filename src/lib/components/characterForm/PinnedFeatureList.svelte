@@ -7,7 +7,7 @@
   import type { Character } from '../../schemas/characterSchema';
   import { resolveCharacterFeatures, type ResolvedCharacterFeatures } from '../../services/characterFeatures';
   import { createFeaturePins, pinnedFeatures } from '../../services/featurePins';
-  import Markdown from '../Markdown.svelte';
+  import Markdown from '../ui/Markdown.svelte';
   import PinToggle from '../featurePanel/PinToggle.svelte';
   import './form.css';
 

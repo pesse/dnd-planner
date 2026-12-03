@@ -4,7 +4,7 @@
   import { createLibraryCardEditor } from '$lib/editor/libraryCard';
   import { invalidateTrapsCache } from '$lib/libraries/trapsLibrary';
   import TrapEditForm from './TrapEditForm.svelte';
-  import EditorPanel from './EditorPanel.svelte';
+  import EditorPanel from './ui/EditorPanel.svelte';
   import CardParseError from './ui/CardParseError.svelte';
   import TrapCardView from './libraryView/TrapCardView.svelte';
   import CardEditWrap from './ui/CardEditWrap.svelte';

@@ -11,7 +11,7 @@ import { featureIdOf } from '../utils/text';
 import { sign } from '../utils/num';
 import { adjustmentRows, type DerivationRow } from './hitPointDerivation';
 import type { CombatAdjustment } from '../schemas/combatAdjustment';
-import type { IdleItem, WornItem } from './wornItems';
+import type { IdleItem, WornItem } from './core/wornItems';
 
 type Unarmored = Extract<ArmorClassEffect, { kind: 'unarmored' }>;
 type Bonus = Extract<ArmorClassEffect, { kind: 'bonus' }>;

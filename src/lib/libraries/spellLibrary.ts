@@ -123,7 +123,7 @@ export async function loadSpellByPath(path: string): Promise<import('../schemas/
 
 /**
  * **Zauberer = sorcerer, Magier = wizard**; maßgeblich ist `DE_TO_SLUG` in
- * `services/classProgression.ts`. Die Verwechslung filtert die Zauberauswahl eines
+ * `services/core/classProgression.ts`. Die Verwechslung filtert die Zauberauswahl eines
  * Zauberers auf die Magier-Liste.
  */
 const CLASS_MAP: Record<string, string> = {

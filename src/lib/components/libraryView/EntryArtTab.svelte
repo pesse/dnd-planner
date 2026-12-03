@@ -1,6 +1,6 @@
 <script lang="ts">
   import { availableArt } from '$lib/libraries/artUrl';
-  import { artSpecies, entryArtCandidates, resolveEntryArt, type ArtEntryKind, type EntryArtGroup } from '$lib/services/libraryEntryArt';
+  import { artSpecies, entryArtCandidates, resolveEntryArt, type ArtEntryKind, type EntryArtGroup } from '$lib/services/art/libraryEntryArt';
   import ArtGallery from '../ui/ArtGallery.svelte';
 
   let { kind, entryKey }: { kind: ArtEntryKind; entryKey: string } = $props();

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { collectGrants } from '../../src/lib/services/proficiencyGrants';
+import { collectGrants } from '../../src/lib/services/core/proficiencyGrants';
 import { buildFeaturePrep } from '../../src/lib/services/wizard/featurePrep';
 import { wizardDeclaredChoices, wizardRiders } from '../../src/lib/services/wizard/wizardChoices';
 import { getItemsByDir } from '../../src/lib/libraries/itemLibrary';

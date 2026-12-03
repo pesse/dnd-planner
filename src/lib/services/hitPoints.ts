@@ -6,7 +6,7 @@ import { resolveClassFeatures, resolveFeatLinks, resolveSpeciesTraits, type Reso
 import { chosenOption } from './declaration/optionList';
 import { chosenPoolOption } from './declaration/optionPool';
 import { ledgerAnswers } from './declaration/ledgerAnswers';
-import { getProgressionByKey } from './classProgression';
+import { getProgressionByKey } from './core/classProgression';
 import { characterLevel } from './declaration/carriers';
 import { hpFlatSum, hpPerLevelSources, hpPerLevelSum, type PerLevelFeature, type PerLevelSource } from './perLevelEffects';
 import type { Character } from '../schemas/characterSchema';

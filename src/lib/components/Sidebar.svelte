@@ -1,7 +1,7 @@
 <script lang="ts">
   import VaultTransferModal from './VaultTransferModal.svelte';
   import LibraryManager from './LibraryManager.svelte';
-  import CreateCardModal from './CreateCardModal.svelte';
+  import CreateCardModal from './llm/CreateCardModal.svelte';
   import CampaignTree from './sidebar/CampaignTree.svelte';
   import CharacterSection from './sidebar/CharacterSection.svelte';
   import GroupedSectionView from './sidebar/GroupedSection.svelte';

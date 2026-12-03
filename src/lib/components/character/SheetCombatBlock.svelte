@@ -1,10 +1,10 @@
 <script lang="ts">
   import './sheet.css';
   import { sign } from '../../utils/num';
-  import { effectiveProficiencyBonus } from '../../services/classProgression';
+  import { effectiveProficiencyBonus } from '../../services/core/classProgression';
   import { MASTERY_INFO, masteryLabel } from '../../libraries/itemLabels';
-  import { textTip } from '../textTip.svelte';
-  import GlossaryTerm from '../GlossaryTerm.svelte';
+  import { textTip } from '../ui/textTip.svelte';
+  import GlossaryTerm from '../ui/GlossaryTerm.svelte';
   import {
     attackBonusPartsTip, attackBonusTip, attackDamagePartsTip, attackDamageTip,
   } from '../../services/characterSheetTips';

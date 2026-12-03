@@ -5,8 +5,8 @@
   import { CATEGORY_COLORS } from '../../libraries/itemLabels';
   import { formatRarity, weaponDamageLine } from '../../libraries/itemFormat';
   import { lineWeightKg, totalWeightKg, formatKg } from '../../utils/inventoryWeight';
-  import { createItemHover } from '../itemHover.svelte';
-  import ItemTooltip from '../ItemTooltip.svelte';
+  import { createItemHover } from '../ui/itemHover.svelte';
+  import ItemTooltip from '../tooltips/ItemTooltip.svelte';
   import EquipmentFigure from './EquipmentFigure.svelte';
   import { itemTrainingNote, type ItemTrainingNote } from '../../services/itemProficiency';
   import type { Character } from '../../schemas/characterSchema';

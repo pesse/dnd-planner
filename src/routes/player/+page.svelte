@@ -19,8 +19,8 @@
   import { fitRect, pxToCell, snapCell, toImage, type Camera, type Point } from '$lib/services/battleMap/geometry';
   import { clampToView, type PlayerState } from '$lib/services/battleMap/playerState';
   import { isTauri } from '$lib/platform/httpFetch';
-  import TextTooltip from '$lib/components/TextTooltip.svelte';
-  import { textTipState } from '$lib/components/textTip.svelte';
+  import TextTooltip from '$lib/components/ui/TextTooltip.svelte';
+  import { textTipState } from '$lib/components/ui/textTip.svelte';
   import { installTitleTips, titleTipState } from '$lib/components/titleTips.svelte';
 
   let shown = $state<PlayerState | null>(null);

@@ -2,7 +2,7 @@
   /** Zeigt eine Szene des Monsters groß im Spielerfenster, über der Karte. */
   import type { Monster } from '../../../schemas/types';
   import { monsterArtSlug } from '../../../libraries/libraryArt';
-  import { loadEntryArt } from '../../../services/libraryEntryArt';
+  import { loadEntryArt } from '../../../services/art/libraryEntryArt';
   import { hideHandout, isShownImage, showHandout } from '../../../services/handouts/playerHandout.svelte';
 
   let { monster, name }: { monster: Monster; name: string } = $props();

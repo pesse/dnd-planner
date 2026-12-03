@@ -2,7 +2,7 @@
   import { peekedEntry } from '../services/entryPeek';
   import { navigateTo } from '../app/navigation';
   import type { FileEntry } from '../schemas/types';
-  import EntryPeekModal from './ui/EntryPeekModal.svelte';
+  import EntryPeekModal from './libraryView/EntryPeekModal.svelte';
 
   // Erst schließen: die Ungespeichert-Rückfrage des Guards läge sonst unter dem Popup.
   function leave(entry: FileEntry) {

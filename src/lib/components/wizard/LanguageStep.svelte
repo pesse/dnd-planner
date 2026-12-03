@@ -1,8 +1,9 @@
 <script lang="ts">
   import './wizard.css';
   import type { CharacterWizard } from '../../services/wizard/characterWizard.svelte';
-  import { COMMON_LANGUAGE, STANDARD_LANGUAGE_PICKS } from '../../services/wizard/personal';
-  import LanguagePicker from '../LanguagePicker.svelte';
+  import { STANDARD_LANGUAGE_PICKS } from '../../services/wizard/personal';
+import { COMMON_LANGUAGE } from '../../services/core/languages';
+  import LanguagePicker from '../pickers/LanguagePicker.svelte';
 
   let { w }: { w: CharacterWizard } = $props();
 </script>

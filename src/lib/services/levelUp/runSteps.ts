@@ -2,7 +2,7 @@
  * Die Arbeitsschritte eines Aufstiegs — deterministische Auswertung der Deklarationen und
  * ihre Projektionen. Sie schreiben in den Lauf-Zustand, angetrieben von `run.svelte.ts`.
  */
-import type { GainedFeature } from '../analysis/types';
+import type { GainedFeature } from '../core/analysisTypes';
 import { hpPerLevelSources as computeHpPerLevel, hpPerLevelSum, type PerLevelFeature } from '../perLevelEffects';
 import { declaredSpeciesFeatures } from '../characterFeatures';
 import { maxDiceTotal, ownedGrantFeatures } from '../hitPoints';
@@ -14,7 +14,7 @@ import { forClassFeaturesField } from '../../domain/declaredFeature';
 import { featUnlocks } from './featUnlocks';
 import { fightingStyleOptions } from '../fightingStyle';
 import { featInstances } from '../declaration/featInstances';
-import { featuresUpTo, getProgressionByKey } from '../classProgression';
+import { featuresUpTo, getProgressionByKey } from '../core/classProgression';
 import { levelUpPools } from './pools';
 import { getItemsByDir } from '../../libraries/itemLibrary';
 import { sheetNoteLines, fallbackSheetNotes } from './sheetNotes';

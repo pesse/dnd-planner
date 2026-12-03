@@ -8,7 +8,7 @@
   import { isBloodied } from '../../services/battleMap/tokenDetails';
   import { badgeIconUrl } from '../../libraries/conditionIcon';
   import EyeIcon from '../ui/EyeIcon.svelte';
-  import { textTip } from '../textTip.svelte';
+  import { textTip } from '../ui/textTip.svelte';
   import type { HpPop } from '../../services/battleMap/hpPops.svelte';
   import type { PlacedImage } from '../../services/battleMap/levels';
 

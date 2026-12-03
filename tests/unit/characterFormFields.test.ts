@@ -8,7 +8,7 @@ import {
   formDraftPatch, initialFormCarry, initialFormFields, withCurrentSorted,
 } from '../../src/lib/services/characterFormFields';
 import { characterSchema } from '../../src/lib/schemas/characterSchema';
-import { CLASS_NAMES_DE } from '../../src/lib/services/classProgression';
+import { CLASS_NAMES_DE } from '../../src/lib/services/core/classProgression';
 
 describe('withCurrentSorted', () => {
   it('sortiert deutsch kollationiert statt nach Quell-Reihenfolge', () => {

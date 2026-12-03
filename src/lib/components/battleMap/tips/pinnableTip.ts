@@ -3,7 +3,7 @@
  * Auf Bedienelementen gehört der Linksklick der eigenen Aktion; dort heftet der Rechtsklick an.
  */
 import { pinTip, tooltipSpot } from '../../../services/battleMap/pinnedTips.svelte';
-import { textTip } from '../../textTip.svelte';
+import { textTip } from '../../ui/textTip.svelte';
 
 const INTERACTIVE = 'button, a, input, label, select, textarea';
 

@@ -4,7 +4,7 @@
  */
 import { getClasses } from '../../src/lib/libraries/classLibrary';
 import { getFeats } from '../../src/lib/libraries/featsLibrary';
-import { getProgressionByKey } from '../../src/lib/services/classProgression';
+import { getProgressionByKey } from '../../src/lib/services/core/classProgression';
 import type { GapCandidate } from '../../src/lib/services/declarationGap';
 import { getSpeciesByKey, getSpeciesList } from '../../src/lib/libraries/speciesLibrary';
 import { libraryKey } from './libraryKey';

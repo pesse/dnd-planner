@@ -3,8 +3,8 @@
  * von `characterWizard.svelte.ts`: die Eval-Strecke läuft ohne Svelte-Compiler und müsste den
  * Aufbau sonst abschreiben — und würde vom echten Wizard-Eingang wegdriften.
  */
-import { getProgressionByKey, featuresUpTo } from '../classProgression';
-import { traitsUpTo } from '../traitLevel';
+import { getProgressionByKey, featuresUpTo } from '../core/classProgression';
+import { traitsUpTo } from '../core/traitLevel';
 import type { ClassProgression } from '$lib/schemas/classProgression';
 import { getSpeciesByKey } from '$lib/libraries/speciesLibrary';
 import type { Trait } from '$lib/schemas/species';
@@ -16,8 +16,8 @@ import { spellAccessGrantOf, type SpellAccessGrant } from '../spellcasting/acces
 import { isSpellAccessFeature } from '../declaration/casting';
 import { grantedInstanceId } from '../declaration/featInstances';
 import { sizeChoiceOf } from '../speciesSize';
-import type { AnalysisChoice } from '../analysis/types';
-import type { FeatureClassContext, GainedFeature } from '../analysis/types';
+import type { AnalysisChoice } from '../core/analysisTypes';
+import type { FeatureClassContext, GainedFeature } from '../core/analysisTypes';
 import type { SummaryFeature } from '../aiActions/fieldSummaryAction';
 import { declarationOf, declaredFeatures, ownsSheetLine, type DeclaredFeature } from '../../domain/declaredFeature';
 import { ABILITY_LABEL_BY_NAME } from '$lib/schemas/abilities';

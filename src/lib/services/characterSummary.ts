@@ -8,7 +8,7 @@ import { ABILITY_KEYS, ABILITY_LABEL } from '$lib/schemas/abilities';
 import { SKILL_DEFS } from '$lib/schemas/skills';
 import { armorProficiencyLabels, weaponProficiencyLabels } from '$lib/domain/proficiencies';
 import { sign } from '$lib/utils/num';
-import { effectiveProficiencyBonus } from './classProgression';
+import { effectiveProficiencyBonus } from './core/classProgression';
 
 export type SummarySectionId =
   | 'abilities' | 'coreValues' | 'skills' | 'expertise' | 'savingThrows'

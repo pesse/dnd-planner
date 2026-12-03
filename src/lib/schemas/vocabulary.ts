@@ -1,7 +1,7 @@
 /**
  * Die geschlossenen Regel-Vokabulare (englisch, SRD-Schreibweise) und die Leser, die
  * Regel-Prosa darauf abbilden. Zum deutschen Charakterbogen hin gibt es GENAU EINE
- * Übersetzungstabelle: `SKILL_DEFS.en` (domain/skills.ts) und `ABILITY_*` (abilities.ts).
+ * Übersetzungstabelle: `SKILL_DEFS.en` (skills.ts) und `ABILITY_*` (abilities.ts).
  */
 import { ABILITY_NAMES, type AbilityName } from './abilities';
 

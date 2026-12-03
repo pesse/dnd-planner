@@ -6,8 +6,8 @@
 import { renderMarkdown, ruleText } from '$lib/utils/markdown';
 import type { ResolvedFeature } from '$lib/services/characterFeatures';
 import { pinnedFeatures } from '$lib/services/featurePins';
-import type { CharacterPrintData } from '../types';
-import { block, row } from '../html';
+import type { CharacterPrintData } from './types';
+import { block, row } from './html';
 import { esc, escLines } from '../../../utils/html';
 
 function feature(f: ResolvedFeature): string {

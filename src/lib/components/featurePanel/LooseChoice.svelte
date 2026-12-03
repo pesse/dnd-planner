@@ -1,7 +1,7 @@
 <script lang="ts">
   /** Antwort ohne Wahl-Platz: kein Picker, das Merkmal deklariert keine Optionen. */
   import { choiceDisplay } from '$lib/services/characterFeatures';
-  import type { FeatureLedger, LedgerRow } from '$lib/services/featureLedger';
+  import type { FeatureLedger, LedgerRow } from '$lib/services/featurePanel/featureLedger';
   import './featurePanel.css';
 
   let { rows, ledger }: { rows: LedgerRow[]; ledger: FeatureLedger } = $props();

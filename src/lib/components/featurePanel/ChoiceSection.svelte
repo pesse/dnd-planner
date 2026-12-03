@@ -4,9 +4,9 @@
    * angewendet nur über dessen `onapply` — hier entsteht kein zweiter Schreibpfad.
    */
   import type { Change } from '$lib/schemas/levelUp';
-  import { choiceHint, type ChoiceFact } from '$lib/services/characterChoices';
-  import type { FeatureLedger } from '$lib/services/featureLedger';
-  import FeatureChoicePicker from '../FeatureChoicePicker.svelte';
+  import { choiceHint, type ChoiceFact } from '$lib/services/featurePanel/characterChoices';
+  import type { FeatureLedger } from '$lib/services/featurePanel/featureLedger';
+  import FeatureChoicePicker from '../pickers/FeatureChoicePicker.svelte';
   import type { ChoiceRow, ChoiceState } from './choiceState.svelte';
 
   let { slots, facts = [], choices, ledger, onapply }: {

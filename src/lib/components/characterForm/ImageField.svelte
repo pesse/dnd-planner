@@ -9,9 +9,9 @@
   import { diffMark, type DiffDir } from '../../utils/diffHighlight';
   import ImageGenerator from './ImageGenerator.svelte';
   import PortraitPicker from './PortraitPicker.svelte';
-  import type { PortraitArtSource } from '../../services/portraitArt';
+  import type { PortraitArtSource } from '../../services/art/portraitArt';
   import type { PortraitSource } from '../../services/imageGen/portraitPrompt';
-  import type { GeneratedImage } from '../../services/imageGen/types';
+  import type { GeneratedImage } from '../../services/imageGen/providers/types';
   import type { GalleryImage } from '../../schemas/characterSchema';
   import './form.css';
 

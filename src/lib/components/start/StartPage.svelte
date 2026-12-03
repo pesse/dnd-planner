@@ -1,7 +1,7 @@
 <script lang="ts">
   import StartArtCanvas from './StartArtCanvas.svelte';
   import { characterSection } from '../sidebar/characterSectionState.svelte';
-  import { campaignTree } from '../sidebar/campaign/campaignTreeState.svelte';
+  import { campaignTree } from '../sidebar/campaignTreeState.svelte';
   import './startCard.css';
   import { GROUPED_SECTIONS, TRAPS_SECTION } from '$lib/services/sidebar/groupedSections';
   import { LIBRARY_SECTIONS } from '$lib/services/sidebar/librarySections';

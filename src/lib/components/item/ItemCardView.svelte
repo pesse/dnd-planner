@@ -6,8 +6,8 @@
 import { formatDamageDice } from '$lib/utils/dice';
 import { ftToM } from '$lib/utils/units';
   import { sourceLabel } from '$lib/services/sourceRegistry';
-  import Markdown from '../Markdown.svelte';
-  import { textTip } from '../textTip.svelte';
+  import Markdown from '../ui/Markdown.svelte';
+  import { textTip } from '../ui/textTip.svelte';
   import { itemArtUrl } from '$lib/libraries/libraryArt';
   import CardArt from '../ui/CardArt.svelte';
   import ItemDeclarationList from './ItemDeclarationList.svelte';

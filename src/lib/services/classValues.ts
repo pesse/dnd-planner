@@ -1,7 +1,7 @@
 /** Die skalierenden Klassenspalten eines Charakters: Rauschschaden, Hinterhältiger Angriff, Kampfkunst. */
 import type { ClassProgression } from '../schemas/classProgression';
 import { valueTracks, type ValueTrack } from '../domain/classResources';
-import { getProgressionByKey, levelColumns, levelTables } from './classProgression';
+import { getProgressionByKey, levelColumns, levelTables } from './core/classProgression';
 
 /** Ein Werte-Block trägt seine Klasse, weil zwei Klassen gleichnamige Spalten führen. */
 export interface ClassValues {

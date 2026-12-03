@@ -3,7 +3,7 @@
  * Zugang daneben. Beide Antworten halten das Merkmal aus der KI-Deutung heraus.
  */
 import type { ClassFeature } from '$lib/schemas/classProgression';
-import { choiceGrants, type DeclaredChoiceSource } from './source';
+import { choiceGrants, type DeclaredChoiceSource } from '../core/declaredChoiceSource';
 
 /**
  * Der EXAKTE Name ist nur der Fallback für Merkmale ohne `grantsChoice`: „Spell Mastery",

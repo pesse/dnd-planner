@@ -3,7 +3,7 @@
  * String steht in der Vorschau und geht an `printHtmlDocument` — Vorschau und Druck sind
  * dieselbe Variable, nicht zwei Wege.
  */
-import type { CharacterPrintData } from './types';
+import type { CharacterPrintData } from './pages/types';
 import { BLOCK_CSS } from './css/blocks';
 import { CARDS_CSS } from './css/cards';
 import { FRAME_CSS } from './css/frames';

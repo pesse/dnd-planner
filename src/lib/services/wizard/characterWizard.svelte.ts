@@ -2,8 +2,8 @@
  * Zustand des Charakter-Erstell-Wizards (Stufe 1). Alles kommt aus der Deklaration — die
  * Bogentexte fasst erst der Bearbeiten-Modus zusammen.
  */
-import { type AnalysisChoice } from '../analysis/types';
-import type { DeclaredAnswer } from '../declaredChoice';
+import { type AnalysisChoice } from '../core/analysisTypes';
+import type { DeclaredAnswer } from '../core/declaredChoice';
 import type { SpellAccessGrant } from '../spellcasting/access';
 import { emptySpellcasting } from '../spellcasting/write';
 import type { CharacterSpellcasting } from '$lib/schemas/spellcasting';
@@ -14,8 +14,8 @@ import { unredactedChoiceFeatures } from '../declaration/optionList';
 import { declarationGapLines } from '../declarationGap';
 import { declaredGrantRiders } from '../declaration/grants';
 import { isLanguageChoice } from '../declaration/languages';
-import { splitChoiceAnswer } from '../declaration/source';
-import { COMMON_LANGUAGE } from './personal';
+import { splitChoiceAnswer } from '../core/declaredChoiceSource';
+import { COMMON_LANGUAGE } from '../core/languages';
 import { wizardAnswers, wizardDeclaredChoices, wizardRiders } from './wizardChoices';
 import { getItemsByDir } from '$lib/libraries/itemLibrary';
 import type { ToolItem } from '../declaration/toolProficiency';
@@ -23,7 +23,7 @@ import type { DeclaredFeature } from '../../domain/declaredFeature';
 import { gatherStartingEquipment, type EquipmentGroup } from './startingEquipment';
 import { pointBuyStart, type AbilityScores } from './pointBuy';
 import type { AsiAllocation } from './backgroundAsi';
-import { collectGrants, type CollectedGrants, type OpenChoice } from '../proficiencyGrants';
+import { collectGrants, type CollectedGrants, type OpenChoice } from '../core/proficiencyGrants';
 import { SKILL_NAMES } from '$lib/schemas/vocabulary';
 import { spellInfoByKey, type SpellInfo } from '$lib/libraries/spellLibrary';
 import { traitFeatPicks, wizardGrantInput } from './castingDraft';

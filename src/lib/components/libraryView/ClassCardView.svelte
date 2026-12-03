@@ -1,8 +1,8 @@
 <script lang="ts">
   import type { ClassProgression } from '$lib/schemas/types';
   import LibraryCardFrame from '../ui/LibraryCardFrame.svelte';
-  import Markdown from '../Markdown.svelte';
-  import FeatureList, { type FeatureListEntry } from '../FeatureList.svelte';
+  import Markdown from '../ui/Markdown.svelte';
+  import FeatureList, { type FeatureListEntry } from './FeatureList.svelte';
   import {
     CASTER_LABELS, COMPLEXITY_LABELS, primaryAbilityText, classCoreRows, classFeatureEntries,
   } from './classView';

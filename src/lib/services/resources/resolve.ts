@@ -7,7 +7,7 @@ import type { CharacterInventoryEntry } from '$lib/schemas/characterSchema';
 import type {
   ResourceAdjustment, ResourceDie, ResourcePool, ResourceRecharge, ResourceRef, ResourceRestore, ResourceShape,
 } from '$lib/schemas/resource';
-import { columnValueIn, levelTables, proficiencyBonus } from '../classProgression';
+import { columnValueIn, levelTables, proficiencyBonus } from '../core/classProgression';
 import { branchMatch, branchOf, branchValues, type BranchState } from '../declaration/branch';
 import {
   declarationIssue,

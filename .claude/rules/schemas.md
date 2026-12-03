@@ -51,5 +51,5 @@ What a schema field means for the flows that read it — none of it is visible f
   coverage gap goes silent — an imported or homebrew feature would lose its mechanics
   unnoticed. It is also why there is no cut-over date: the chain shrinks with coverage.
 - **A character property is a `Change`, never a rider field.** `grants.properties` and
-  `grantsChoice.kind === 'characterProperty'` end in `services/characterProperties.ts`; the
+  `grantsChoice.kind === 'characterProperty'` end in `services/core/characterProperties.ts`; the
   rider is the *model's* output vocabulary, so a size in it would mean Pass C may invent one.

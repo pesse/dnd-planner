@@ -18,7 +18,7 @@ import {
 } from '../../src/lib/services/attackCalc';
 import type { AttackCalcContext } from '../../src/lib/services/attackContext';
 import type { ItemInfo } from '../../src/lib/libraries/itemLibrary';
-import type { WornItem } from '../../src/lib/services/wornItems';
+import type { WornItem } from '../../src/lib/services/core/wornItems';
 import type { Attack } from '../../src/lib/schemas/characterSchema';
 import { featureGrantSchema, type FeatureGrant } from '../../src/lib/schemas/grants';
 

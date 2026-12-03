@@ -9,7 +9,7 @@
   import HandoutView from '$lib/components/campaign/HandoutView.svelte';
   import { parseCatalogPath } from '$lib/services/catalog/catalogTypes';
   import CharacterBadgeBar from '$lib/components/CharacterBadgeBar.svelte';
-  import FileTitle from '$lib/components/FileTitle.svelte';
+  import FileTitle from '$lib/components/ui/FileTitle.svelte';
   import LlmPanel from '$lib/components/LlmPanel.svelte';
   import StructureHint from '$lib/components/StructureHint.svelte';
   import HistoryNav from '$lib/components/HistoryNav.svelte';
@@ -25,11 +25,11 @@
   import ImageMarkOverview from '$lib/components/imageMarks/ImageMarkOverview.svelte';
   import { imageMarksOpen } from '$lib/stores/imageMarks';
   import ContextActionModal from '$lib/components/ContextActionModal.svelte';
-  import SpellTooltip from '$lib/components/SpellTooltip.svelte';
-  import { spellRefTip } from '$lib/components/spellRefLinks.svelte';
-  import { ruleRefTip } from '$lib/components/ruleRefLinks.svelte';
-  import TextTooltip from '$lib/components/TextTooltip.svelte';
-  import { textTipState } from '$lib/components/textTip.svelte';
+  import SpellTooltip from '$lib/components/tooltips/SpellTooltip.svelte';
+  import { spellRefTip } from '$lib/components/ui/spellRefLinks.svelte';
+  import { ruleRefTip } from '$lib/components/ui/ruleRefLinks.svelte';
+  import TextTooltip from '$lib/components/ui/TextTooltip.svelte';
+  import { textTipState } from '$lib/components/ui/textTip.svelte';
   import { installTitleTips, titleTipState } from '$lib/components/titleTips.svelte';
   import { cardTypeOf } from '$lib/components/cardRegistry';
   import { actionsFor, type ContextAction } from '$lib/app/contextActions';

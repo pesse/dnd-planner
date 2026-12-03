@@ -1,14 +1,15 @@
 <script lang="ts">
   import './wizard.css';
   import type { CharacterWizard } from '../../services/wizard/characterWizard.svelte';
-  import type { OriginCatalog, OriginKind } from '../../services/wizard/originCatalog';
+  import type { OriginCatalog } from '../../services/wizard/originCatalog';
+import type { OriginKind } from '../../services/art/originArt';
   import { classTileFacts } from '../libraryView/classView';
   import { speciesFacts } from '../libraryView/speciesView';
   import { abilityKeyOf, ABILITY_LABEL } from '$lib/schemas/abilities';
-  import { skillLabelDe } from '$lib/services/proficiencyGrants';
+  import { skillLabelDe } from '$lib/services/core/proficiencyGrants';
   import { PRESENTATIONS, type Presentation } from '$lib/schemas/characterSchema';
   import { PRESENTATION_LABEL } from '$lib/schemas/presentation';
-  import { originArtCandidates, slugOf } from '../../services/wizard/originArt';
+  import { originArtCandidates, slugOf } from '../../services/art/originArt';
   import ChoiceGroup from './ChoiceGroup.svelte';
   import ChoiceOption from './ChoiceOption.svelte';
 

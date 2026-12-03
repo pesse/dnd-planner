@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { characterSchema } from '../../src/lib/schemas/characterSchema';
 import { applyChanges } from '../../src/lib/services/applyChanges';
-import { getProgressionByKey } from '../../src/lib/services/classProgression';
+import { getProgressionByKey } from '../../src/lib/services/core/classProgression';
 import { declaredFeatures as tagged } from '../../src/lib/domain/declaredFeature';
 import { declaredGrantChanges } from '../../src/lib/services/declaration/grants';
 

@@ -10,7 +10,7 @@
   import { scopeMonsterRows } from '../../services/catalog/monsterCatalog';
   import type { CatalogRow } from '../../services/catalog/catalogTypes';
   import CatalogDrawer from '../catalog/CatalogDrawer.svelte';
-  import MonsterTooltip from '../MonsterTooltip.svelte';
+  import MonsterTooltip from '../tooltips/MonsterTooltip.svelte';
   import './encounterCard.css';
 
   /** `scopeDir`: Akt- oder Kampagnenordner, dessen eigene Monster vorn im Picker stehen. */

@@ -8,7 +8,7 @@ import { featInstances } from '../declaration/featInstances';
 import { ownedGrantFeatures } from '../hitPoints';
 import { characterMovement } from '../movement';
 import { characterDefenses } from '../defenses';
-import { effectiveProficiencyBonus } from '../classProgression';
+import { effectiveProficiencyBonus } from '../core/classProgression';
 
 const text = (t: string): Fact => ({ kind: 'text', text: t });
 const group = (heading: string, facts: Fact[]): FactGroup[] => (facts.length ? [{ heading, facts }] : []);

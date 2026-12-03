@@ -10,7 +10,7 @@ import { navigateTo } from './navigation';
 import { loadEncounterContext } from '../stores/context';
 import { invalidateMonsterPaths } from '../services/contextLoad';
 import type { CharacterCompact, MonsterLibraryEntry } from '../services/contextTypes';
-import { designEncounter } from '../services/designEncounter';
+import { designEncounter } from '../services/aiActions/designEncounter';
 
 export interface ContextActionCallbacks {
   onStep?: (s: AgentStep) => void;

@@ -3,18 +3,18 @@
  * NEBEN der Option (`options[].grants`) — damit ist sie schon vor der Antwort bekannt und der
  * Zustand „Antwort bekannt, Wirkung erst danach" gibt es nicht.
  */
-import type { AnalysisChoice } from '../analysis/types';
+import type { AnalysisChoice } from '../core/analysisTypes';
 import type { FeatureRider } from '../../schemas/levelUp';
-import { declaredChoice } from '../declaredChoice';
+import { declaredChoice } from '../core/declaredChoice';
 import { type ChoiceOption } from '../../schemas/featureChoice';
 import type { FeatureGrant } from '../../schemas/grants';
-import { isCharacterPropertyRef } from '../characterProperties';
+import { isCharacterPropertyRef } from '../core/characterProperties';
 import { emptyRider } from './rider';
 import { ownsSheetLine } from '../../domain/declaredFeature';
 import {
   choiceGrants, choiceIdSuffix, declaredChoicesOf, declaredChoicesOfKind, featureIdPart,
   type DeclaredChoiceRef, type DeclaredChoiceSource,
-} from './source';
+} from '../core/declaredChoiceSource';
 export type { DeclaredChoiceRef, DeclaredChoiceSource };
 import { declaresCasting } from './casting';
 import { grantWritesCharacter, withGrant } from './grants';

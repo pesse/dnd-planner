@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Character } from '../../schemas/characterSchema';
   import { previewFacts } from '../../services/wizard/previewFacts';
-  import FactList from '../ui/FactList.svelte';
+  import FactList from '../tooltips/FactList.svelte';
   import type { FactGroup } from '../../services/factList';
 
   let { character }: { character: Character | null } = $props();

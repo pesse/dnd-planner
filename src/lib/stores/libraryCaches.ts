@@ -16,7 +16,7 @@ import { invalidateTrapsCache } from '../libraries/trapsLibrary';
 import { invalidateMonsterLore } from '../libraries/monsterLoreLibrary';
 import { invalidateMonsterPaths } from '../services/contextLoad';
 import { invalidateVault } from './campaign';
-import { invalidateArtProbes } from '../services/wizard/originArt';
+import { invalidateArtProbes } from '../services/art/originArt';
 import { invalidateSourceDeclarations } from '../services/sourceRegistry';
 
 /** `invalidateVault` weckt zusätzlich die Sidebar-Listen. */

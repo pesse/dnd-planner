@@ -14,7 +14,7 @@ import { gridFromCell, type Point } from './geometry';
 import { advanceTurn, startCombat } from './initiative';
 import { addLevel, BASE_LEVEL, layerOf, levelStack, moveToLevel, partyOn, placedImages, removeLevel, resolveLevel, tokensOn, withLevelImage, type LevelLayer, type PlacedImage } from './levels';
 import { loadBattleMap, pickMapImage, serializeBattleMap, writeMapImage } from './mapFiles';
-import type { GeneratedImage } from '../imageGen/types';
+import type { GeneratedImage } from '../imageGen/providers/types';
 import { MapImages } from './mapImages.svelte';
 import { PlayerLink } from './playerLink';
 import { KIND_COLOR, lightDraft, occupiedCells, placeDrafts, type TokenDraft } from './tokenSources';

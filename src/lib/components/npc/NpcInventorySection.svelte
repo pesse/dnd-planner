@@ -14,7 +14,7 @@
   import { createSuggestNav } from '../../utils/suggestNav.svelte';
   import { dropdownPlacement } from '../../utils/dropdownPlacement';
   import { createHoverTip } from '../../utils/hoverTip.svelte';
-  import ItemTooltip from '../ItemTooltip.svelte';
+  import ItemTooltip from '../tooltips/ItemTooltip.svelte';
   import type { Npc } from '../../schemas/npc';
   import type { Item } from '../../schemas/types';
   import './npcCard.css';

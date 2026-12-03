@@ -8,7 +8,7 @@
     IMAGE_PROVIDERS, activeImageProvider, imageProvider, promptLimitError, readyProvider, setActiveImageProvider,
     type ReadyProvider,
   } from '../../services/imageGen/providers';
-  import type { GeneratedImage } from '../../services/imageGen/types';
+  import type { GeneratedImage } from '../../services/imageGen/providers/types';
   import {
     ART_STYLES, DEFAULT_ART_STYLE, PORTRAIT_FIELDS, buildPortraitSubject, currentEnglish, portraitTexts, restyle,
     figureTraits, withArtStyle, type PortraitSource, type TranslatedTexts,

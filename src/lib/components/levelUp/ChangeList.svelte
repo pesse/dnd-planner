@@ -1,7 +1,7 @@
 <script lang="ts">
   /** „Was sich ändert" neben dem Aufstieg: je Schritt die Änderungen, Merkmale, Talente und Zauber als Verweis. */
   import type { Change } from '$lib/schemas/levelUp';
-  import FactList from '../ui/FactList.svelte';
+  import FactList from '../tooltips/FactList.svelte';
   import type { Fact, FactGroup } from '../../services/factList';
   import type { LevelUpAssistantUi } from './assistantState.svelte';
 

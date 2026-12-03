@@ -9,7 +9,7 @@
   import { PROFICIENCY_FLAGS, proficiencyLabel } from '../../domain/proficiencies';
   import type { ProficiencyFlags } from '../../schemas/characterSchema';
   import TagEditor from './TagEditor.svelte';
-  import { textTip } from '../textTip.svelte';
+  import { textTip } from '../ui/textTip.svelte';
   import './form.css';
 
   let { proficiencies, savedProficiencies, weaponItems, itemIndex, sourceOf, dirOf }: {

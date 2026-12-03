@@ -1,6 +1,6 @@
 /** Angelegte (und, wo verlangt, eingestimmte) Gegenstände als Träger ihrer Deklarationen. */
 import type { CharacterInventoryEntry } from '$lib/schemas/characterSchema';
-import { wornItems } from '../wornItems';
+import { wornItems } from '../core/wornItems';
 import { NO_ANSWERS, type Carrier } from './carriers';
 
 export async function itemCarriers(inventory: CharacterInventoryEntry[]): Promise<Carrier[]> {

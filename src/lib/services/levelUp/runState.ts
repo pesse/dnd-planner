@@ -2,7 +2,7 @@
  * Was ein Aufstiegs-Lauf anhäuft: Eingaben des Spielers, Ergebnisse der Schritte und der
  * Stand der Maschine. Reine Datenform — gefüllt von `runSteps`, getrieben von `run`.
  */
-import type { GainedFeature } from '../analysis/types';
+import type { GainedFeature } from '../core/analysisTypes';
 import type { PastChoice } from '../characterFeatures';
 import type { LevelUpDelta } from '../levelUp';
 import type { SpellAccessGrant } from '../spellcasting/access';

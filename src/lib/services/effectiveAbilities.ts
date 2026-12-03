@@ -8,7 +8,7 @@ import type { CharacterInventoryEntry } from '$lib/schemas/characterSchema';
 import type { AbilityEffect } from '$lib/schemas/item';
 import { mod } from '../schemas/abilities';
 import { cappedScore } from './declaration/abilityIncrease';
-import { wornItems, type WornItem } from './wornItems';
+import { wornItems, type WornItem } from './core/wornItems';
 
 export interface WornAbilityEffect {
   /** `WornItem.id` des Gegenstands, der die Wirkung trägt. */

@@ -5,7 +5,7 @@
   import EncounterHeader from './encounter/EncounterHeader.svelte';
   import EncounterMonsterSection from './encounter/EncounterMonsterSection.svelte';
   import ParseError from './ui/ParseError.svelte';
-  import RichTextEditor from './RichTextEditor.svelte';
+  import RichTextEditor from './ui/RichTextEditor.svelte';
   import { printEncounter } from '../print/encounterPrint';
   import { loadEncounterMonsters } from '../stores/context';
   import { parseEncounter, jsonParser } from '../schemas/schemaValidation';

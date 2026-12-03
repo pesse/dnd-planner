@@ -8,13 +8,13 @@ import type { Character } from '$lib/schemas/characterSchema';
 import { SLOT_LABEL_DE } from '$lib/schemas/equipmentSlot';
 import { FIGURE_SOCKETS, figureLinesIn, placeEquipment, type Placed } from '$lib/services/equipmentSlots';
 import { equipmentQuips } from '$lib/services/equipmentQuips';
-import { paperdollCandidates, resolveOriginArt } from '$lib/services/wizard/originArt';
+import { paperdollCandidates, resolveOriginArt } from '$lib/services/art/originArt';
 import { itemCardFacts } from '$lib/print/itemCardFacts';
 import { withChosenResistance } from '$lib/libraries/chosenResistance';
 import { renderMarkdown } from '$lib/utils/markdown';
-import type { CharacterPrintData, PrintFigure } from '../types';
-import { loadItem } from '../itemCards';
-import { block, row } from '../html';
+import type { CharacterPrintData, PrintFigure } from './types';
+import { loadItem } from './itemCards';
+import { block, row } from './html';
 import { esc } from '../../../utils/html';
 
 export async function loadPrintFigure(c: Character, ownUrl = ''): Promise<PrintFigure | null> {

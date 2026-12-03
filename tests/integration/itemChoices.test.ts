@@ -10,7 +10,7 @@ import { buildItemIndex, getAllItemsByDir } from '../../src/lib/libraries/itemLi
 import { characterDefenses } from '../../src/lib/services/defenses';
 import { resolveResources } from '../../src/lib/services/resources/resolve';
 import { loadSpellcasting } from '../../src/lib/services/spellcasting/project';
-import { wornItemsIn } from '../../src/lib/services/wornItems';
+import { wornItemsIn } from '../../src/lib/services/core/wornItems';
 import { testCharacter } from '../support/testCharacter';
 
 const RING = 'srd-2024_ring-of-elemental-command';

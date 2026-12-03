@@ -4,7 +4,7 @@
   import { createLibraryCardEditor } from '$lib/editor/libraryCard';
   import { invalidateRulesCache } from '$lib/libraries/rulesLibrary';
   import RuleEditForm from './RuleEditForm.svelte';
-  import EditorPanel from './EditorPanel.svelte';
+  import EditorPanel from './ui/EditorPanel.svelte';
   import CardParseError from './ui/CardParseError.svelte';
   import RuleCardView from './libraryView/RuleCardView.svelte';
   import CardEditWrap from './ui/CardEditWrap.svelte';

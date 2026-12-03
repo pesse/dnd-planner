@@ -5,7 +5,7 @@
 import type { ClassProgression } from '$lib/schemas/classProgression';
 import type { SlotSource } from '$lib/schemas/resource';
 import { firstInt, numOr } from '$lib/utils/num';
-import { columnValueIn, levelTables } from '../classProgression';
+import { columnValueIn, levelTables } from '../core/classProgression';
 
 /** v2 `caster_type` → Teiler der Zauberwirkerstufe. Wer hier fehlt, trägt nichts bei. */
 const CASTER_DIVISOR: Record<string, number> = { FULL: 1, HALF: 2, THIRD: 3 };

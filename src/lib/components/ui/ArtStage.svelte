@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
   import { fade, fly } from 'svelte/transition';
-  import { isMirroredArt, resolveOriginArt } from '../../services/wizard/originArt';
+  import { isMirroredArt, resolveOriginArt } from '../../services/art/originArt';
   import ArtPicker from './ArtPicker.svelte';
 
   /**

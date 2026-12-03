@@ -11,8 +11,8 @@ import { poolPickLines } from '$lib/services/declaration/optionPool';
 import { auraLinesDe } from '$lib/services/auras';
 import { defenseWhenDe } from '$lib/services/defenses';
 import { ftToM } from '$lib/utils/units';
-import type { CharacterPrintData } from '../types';
-import { block, field, table, tickBoxes, writeLines } from '../html';
+import type { CharacterPrintData } from './types';
+import { block, field, table, tickBoxes, writeLines } from './html';
 import { esc, escLines } from '../../../utils/html';
 
 export function renderMasteries(d: CharacterPrintData): string {

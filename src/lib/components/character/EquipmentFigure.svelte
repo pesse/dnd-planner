@@ -7,9 +7,9 @@
   import { FIGURE_SOCKETS, figureLinesIn, placeEquipment, type Placed } from '../../services/equipmentSlots';
   import { equipmentQuips } from '../../services/equipmentQuips';
   import { SLOT_LABEL_DE } from '../../schemas/equipmentSlot';
-  import { paperdollCandidates, resolveOriginArt } from '../../services/wizard/originArt';
-  import { createItemHover } from '../itemHover.svelte';
-  import ItemTooltip from '../ItemTooltip.svelte';
+  import { paperdollCandidates, resolveOriginArt } from '../../services/art/originArt';
+  import { createItemHover } from '../ui/itemHover.svelte';
+  import ItemTooltip from '../tooltips/ItemTooltip.svelte';
   import type { CharacterInventoryEntry, Presentation } from '../../schemas/characterSchema';
   import type { ItemTrainingNote } from '../../services/itemProficiency';
 

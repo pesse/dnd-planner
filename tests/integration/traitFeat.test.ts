@@ -9,7 +9,7 @@ import { getFeats } from '../../src/lib/libraries/featsLibrary';
 import { loadTraitFeatOffers, traitFeatOffers, traitFeatQuota, traitFeatStatus } from '../../src/lib/services/traitFeat';
 import { buildFeaturePrep } from '../../src/lib/services/wizard/featurePrep';
 import { featLinks, wizardGrantInput } from '../../src/lib/services/wizard/castingDraft';
-import { collectGrants } from '../../src/lib/services/proficiencyGrants';
+import { collectGrants } from '../../src/lib/services/core/proficiencyGrants';
 import { featureChoiceGrantSchema } from '../../src/lib/schemas/featureChoice';
 import { featInstances, grantedInstanceId } from '../../src/lib/services/declaration/featInstances';
 import { previewFacts } from '../../src/lib/services/wizard/previewFacts';

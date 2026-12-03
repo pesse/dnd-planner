@@ -1,7 +1,7 @@
 <script lang="ts">
   import './levelUp.css';
-  import FeatPicker from '../FeatPicker.svelte';
-  import TooltipSelect, { type TooltipOption } from '../TooltipSelect.svelte';
+  import FeatPicker from '../pickers/FeatPicker.svelte';
+  import TooltipSelect, { type TooltipOption } from '../ui/TooltipSelect.svelte';
   import { pickableFeats, type FightingStyleOption } from '$lib/services/fightingStyle';
   import type { LevelUpAssistantUi } from './assistantState.svelte';
 

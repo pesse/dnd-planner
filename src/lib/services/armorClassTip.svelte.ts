@@ -6,7 +6,7 @@ import { mod } from '../schemas/abilities';
 import { armorClassDerivation, type ArmorClassFeature } from './armorClass';
 import { acTip } from './characterSheetTips';
 import type { AbilityResolution } from './effectiveAbilities';
-import { idleItemsIn, wornItemsIn } from './wornItems';
+import { idleItemsIn, wornItemsIn } from './core/wornItems';
 
 type AcInput = Pick<Character, 'ac' | 'inventory' | 'combatAdjustments'>;
 

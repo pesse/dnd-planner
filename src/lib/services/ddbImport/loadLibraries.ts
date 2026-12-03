@@ -4,7 +4,7 @@ import { getClasses } from '$lib/libraries/classLibrary';
 import { getSpeciesByKey, getSpeciesList } from '$lib/libraries/speciesLibrary';
 import { getBackgroundByKey, getBackgroundsList } from '$lib/libraries/backgroundsLibrary';
 import { getFeats } from '$lib/libraries/featsLibrary';
-import { getProgressionByKey } from '../classProgression';
+import { getProgressionByKey } from '../core/classProgression';
 import type { DdbImportLibraries } from './assemble';
 
 export async function loadDdbImportLibraries(): Promise<DdbImportLibraries> {

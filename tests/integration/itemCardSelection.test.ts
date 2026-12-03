@@ -6,7 +6,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { characterSchema, type Character } from '../../src/lib/schemas/characterSchema';
-import { cardItemInfos } from '../../src/lib/print/character/itemCards';
+import { cardItemInfos } from '../../src/lib/print/character/pages/itemCards';
 
 const withInventory = (inventory: Character['inventory']): Character =>
   characterSchema.parse({ name: 'Prüfling Kartendruck', inventory });

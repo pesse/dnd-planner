@@ -4,7 +4,7 @@
  */
 import { sign } from '../utils/num';
 import { linkLabels } from '../utils/text';
-import { effectiveProficiencyBonus } from './classProgression';
+import { effectiveProficiencyBonus } from './core/classProgression';
 import { esc } from '../utils/html';
 import { mod, ABILITY_ABBR_DE, type AbilityKey } from '../schemas/abilities';
 import type { AbilityResolution } from './effectiveAbilities';

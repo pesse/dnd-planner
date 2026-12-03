@@ -1,7 +1,7 @@
 <script lang="ts">
   /** Initiative-Leiste: Reihenfolge, wer am Zug ist, Runden. */
   import { pinnableTip } from './tips/pinnableTip';
-  import { badgeTip } from '../ruleTips.svelte';
+  import { badgeTip } from '../ui/ruleTips.svelte';
   import { CONDITIONS } from '../../schemas/vocabulary';
   import { isFighter, TOKEN_EFFECTS } from '../../schemas/battleMap';
   import { rollNow } from '../../services/battleMap/diceTray.svelte';

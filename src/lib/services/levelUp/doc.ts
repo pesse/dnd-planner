@@ -4,12 +4,12 @@
  */
 import type { LevelUpDelta } from '../levelUp';
 import type { Change, FeatureRider, LevelUpDoc, LevelUpQuestion } from '../../schemas/levelUp';
-import type { AnalysisChoice, GainedFeature } from '../analysis/types';
+import type { AnalysisChoice, GainedFeature } from '../core/analysisTypes';
 import { declaredGrantChanges, type DeclaredGrantSource } from '../declaration/grants';
 import { type DeclaredChoiceSource } from '../declaration/optionList';
-import { characterPropertyAnswerChanges } from '../characterProperties';
+import { characterPropertyAnswerChanges } from '../core/characterProperties';
 import type { FeatureGrant } from '../../schemas/grants';
-import type { SpellGrantSource } from '../grantedSpells';
+import type { SpellGrantSource } from '../core/grantedSpells';
 import type { OptionPoolOffer } from '../declaration/optionPool';
 import type { OptionPick } from '../../schemas/characterSchema';
 import type { Trait } from '../../schemas/species';

@@ -6,8 +6,8 @@
  *   npm run test -- optionPool
  */
 import { describe, expect, it } from 'vitest';
-import { collectChoiceSlots } from '../../src/lib/services/characterChoices';
-import { getProgressionByKey } from '../../src/lib/services/classProgression';
+import { collectChoiceSlots } from '../../src/lib/services/featurePanel/characterChoices';
+import { getProgressionByKey } from '../../src/lib/services/core/classProgression';
 import { withoutDeclaredChoiceFeatures } from '../../src/lib/services/declaration/optionList';
 import { optionPoolOffers, unmetPrerequisite } from '../../src/lib/services/declaration/optionPool';
 

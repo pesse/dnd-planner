@@ -1,7 +1,7 @@
 <script lang="ts">
   /** Log der API-Aufrufe: eine aufklappbare Zeile je Request, Response oder Fehler. */
   import { debugLog, clearDebugLog } from '../../platform/debug';
-  import DebugEntryView from '../DebugEntryView.svelte';
+  import DebugEntryView from './DebugEntryView.svelte';
 
   let expandedDebugId = $state<number | null>(null);
 </script>

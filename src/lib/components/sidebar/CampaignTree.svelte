@@ -2,9 +2,9 @@
   import { untrack } from 'svelte';
   import { activeCampaign, activeFile, vaultVersion } from '../../stores/campaign';
   import { loadActSummaries, loadEncounterContext, loadCampaignContent } from '../../stores/context';
-  import { campaignTree as tree, sectionKeyOf, VAULT_BASE, SECTIONS } from './campaign/campaignTreeState.svelte';
-  import CampaignRow from './campaign/CampaignRow.svelte';
-  import NewCampaignChooser from '../NewCampaignChooser.svelte';
+  import { campaignTree as tree, sectionKeyOf, VAULT_BASE, SECTIONS } from './campaignTreeState.svelte';
+  import CampaignRow from './CampaignRow.svelte';
+  import NewCampaignChooser from './NewCampaignChooser.svelte';
   import './tree.css';
 
 

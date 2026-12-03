@@ -8,7 +8,7 @@
 
 <script lang="ts">
   import { fade } from 'svelte/transition';
-  import EntryCard from '../ui/EntryCard.svelte';
+  import EntryCard from '../libraryView/EntryCard.svelte';
   import ArtPicker from '../ui/ArtPicker.svelte';
   import type { CatalogRow } from '../../services/catalog/catalogTypes';
   import type { FileEntry } from '../../schemas/types';

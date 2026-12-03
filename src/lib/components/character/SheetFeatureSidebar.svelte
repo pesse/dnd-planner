@@ -4,7 +4,7 @@
   import type { ApplyContext } from '../../services/applyChanges';
   import type { CoverageBadge } from '../../services/declarationCoverage';
   import type { PanelLayout } from '../../utils/panelLayout.svelte';
-  import CharacterFeaturePanel from '../CharacterFeaturePanel.svelte';
+  import CharacterFeaturePanel from '../featurePanel/CharacterFeaturePanel.svelte';
 
   let {
     feats, dirPath, draft, saved, applyContext, onApplyChanges,

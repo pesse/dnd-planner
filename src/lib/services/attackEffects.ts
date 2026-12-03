@@ -14,7 +14,7 @@ import { formatDamageDice } from '../utils/dice';
 import { levelStep } from './resources/amount';
 import { sign } from '../utils/num';
 import type { Attack, Character, CharacterInventoryEntry } from '../schemas/characterSchema';
-import { wornItemsIn, type WornItem } from './wornItems';
+import { wornItemsIn, type WornItem } from './core/wornItems';
 import { ownedGrantFeatures, type OwnedLinks } from './hitPoints';
 
 export type AttackEffectOrigin = 'item' | 'feature' | 'spell';

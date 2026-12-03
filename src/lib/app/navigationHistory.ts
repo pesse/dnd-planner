@@ -4,7 +4,7 @@ import type { ViewState } from './viewState';
 
 /**
  * Verlauf der besuchten Orte in Browser-Semantik: ein neues Ziel verwirft den Vor-Stapel.
- * Bewegt wird er ausschließlich aus `services/navigation` — ein direktes `activeFile.set`
+ * Bewegt wird er ausschließlich aus `app/navigation` — ein direktes `activeFile.set`
  * verstimmt ihn hinter dem Rücken.
  */
 export const navHistoryState = writable({ canBack: false, canForward: false });

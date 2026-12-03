@@ -5,7 +5,7 @@
 import { describe, expect, it } from 'vitest';
 import { fallbackSheetNotes } from '../../src/lib/services/levelUp/sheetNotes';
 import { SHEET_NOTE_MAX_CHARS } from '../../src/lib/schemas/levelUp';
-import type { GainedFeature } from '../../src/lib/services/analysis/types';
+import type { GainedFeature } from '../../src/lib/services/core/analysisTypes';
 
 const feature = (over: Partial<GainedFeature> = {}): GainedFeature => ({
   name: 'Second Wind',

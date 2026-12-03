@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { CharacterGallery } from '../../services/characterGallery.svelte';
-  import { artImageId } from '../../services/characterImages';
+  import { artImageId } from '../../services/art/characterImages';
   import ArtGallery from '../ui/ArtGallery.svelte';
 
   let { gallery }: { gallery: CharacterGallery } = $props();

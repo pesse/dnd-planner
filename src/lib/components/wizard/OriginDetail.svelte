@@ -1,7 +1,8 @@
 <script lang="ts">
   import type { CharacterWizard } from '../../services/wizard/characterWizard.svelte';
-  import type { OriginCatalog, OriginKind } from '../../services/wizard/originCatalog';
-  import { originArtCandidates } from '../../services/wizard/originArt';
+  import type { OriginCatalog } from '../../services/wizard/originCatalog';
+import type { OriginKind } from '../../services/art/originArt';
+  import { originArtCandidates } from '../../services/art/originArt';
   import ArtStage from '../ui/ArtStage.svelte';
   import ClassCardView from '../libraryView/ClassCardView.svelte';
   import SpeciesCardView from '../libraryView/SpeciesCardView.svelte';

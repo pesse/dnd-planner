@@ -50,7 +50,7 @@ export const emptySkillGrant = (): SkillGrant => ({ fixed: [], choose: 0, from: 
 
 /**
  * EINE Form für alle vier Artefakttypen — nur deshalb ist die Summierung über alle Quellen
- * eine Funktion und nicht vier (services/proficiencyGrants.ts).
+ * eine Funktion und nicht vier (services/core/proficiencyGrants.ts).
  */
 export const proficiencyGrantSchema = z.object({
   skills: skillGrantSchema.default(emptySkillGrant),

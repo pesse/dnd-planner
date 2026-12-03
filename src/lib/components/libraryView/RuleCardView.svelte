@@ -5,7 +5,7 @@
   import { ruleIconUrl } from '$lib/libraries/conditionIcon';
   import CardArt from '../ui/CardArt.svelte';
   import LibraryCardFrame from '../ui/LibraryCardFrame.svelte';
-  import Markdown from '../Markdown.svelte';
+  import Markdown from '../ui/Markdown.svelte';
 
   let { rule }: { rule: Rule } = $props();
 

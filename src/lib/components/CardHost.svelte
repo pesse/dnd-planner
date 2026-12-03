@@ -2,7 +2,7 @@
   import { activeFile } from '../stores/campaign';
   import { deleteActiveEntry } from '../app/deleteEntry';
   import { CARD_REGISTRY, type CardType } from './cardRegistry';
-  import FileTitle from './FileTitle.svelte';
+  import FileTitle from './ui/FileTitle.svelte';
   import './toolbar.css';
 
   let { type }: { type: CardType } = $props();

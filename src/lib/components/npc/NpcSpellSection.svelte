@@ -9,7 +9,7 @@
   import { spellDesc, spellHigherLevel, spellComponents, spellSchoolLabel } from '../../schemas/types';
   import { createSuggestNav } from '../../utils/suggestNav.svelte';
   import { dropdownPlacement } from '../../utils/dropdownPlacement';
-  import Markdown from '../Markdown.svelte';
+  import Markdown from '../ui/Markdown.svelte';
   import type { Npc } from '../../schemas/npc';
   import type { Spell } from '../../schemas/types';
   import './npcCard.css';

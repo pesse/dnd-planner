@@ -1,22 +1,8 @@
-/**
- * Sprachen und persönliche Angaben aus dem Wizard. Sprachen sind deutscher Freitext (keine
- * Übung, kein Vokabular) — die Listen sind die Tabellen „Standardsprachen“/„Seltene Sprachen“/„Gesinnung“ des SRD.
- */
+/** Persönliche Angaben aus dem Wizard; `ALIGNMENTS` ist die Tabelle „Gesinnung“ des SRD. */
 import type { Character } from '$lib/schemas/characterSchema';
+import { COMMON_LANGUAGE } from '../core/languages';
 
-export const COMMON_LANGUAGE = 'Gemeinsprache';
 export const STANDARD_LANGUAGE_PICKS = 2;
-
-export const STANDARD_LANGUAGES = [
-  'Drakonisch', 'Elfisch', 'Gebärden-Gemeinsprache', 'Gnomisch', 'Goblinisch',
-  'Halblingisch', 'Orkisch', 'Riesisch', 'Zwergisch',
-] as const;
-
-/** Regulär nur über Merkmale erlernbar; im Wizard als Ausnahme nach Absprache mit der SL. */
-export const RARE_LANGUAGES = [
-  'Abyssisch', 'Celestisch', 'Diebessprache', 'Druidisch', 'Gemeinsprache der Unterreiche',
-  'Infernalisch', 'Sylvanisch', 'Tiefensprache', 'Urtümlich',
-] as const;
 
 export const ALIGNMENTS: { label: string; hint: string }[] = [
   { label: 'Rechtschaffen gut', hint: 'Tut das Richtige, wie es die Gesellschaft erwartet.' },

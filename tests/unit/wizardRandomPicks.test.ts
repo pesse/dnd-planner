@@ -5,7 +5,7 @@
  *   npm run test -- wizardRandomPicks
  */
 import { describe, expect, it } from 'vitest';
-import type { AnalysisChoice } from '../../src/lib/services/analysis/types';
+import type { AnalysisChoice } from '../../src/lib/services/core/analysisTypes';
 import { preferring, randomChoiceAnswer, rankSkills, shuffled, topUp } from '../../src/lib/services/wizard/randomPicks';
 
 /** Deterministischer Zufall, damit ein Fehlschlag reproduzierbar ist. */

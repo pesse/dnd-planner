@@ -2,12 +2,12 @@
   import './levelUp.css';
   import { hasAnswer } from '$lib/services/levelUp/answers';
   import { isLanguageChoice } from '$lib/services/declaration/languages';
-  import { splitChoiceAnswer } from '$lib/services/declaration/source';
+  import { splitChoiceAnswer } from '$lib/services/core/declaredChoiceSource';
   import type { LevelUpQuestion } from '$lib/schemas/levelUp';
   import type { LevelUpAssistantUi } from './assistantState.svelte';
-  import SpellPickField from '../SpellPickField.svelte';
-  import FeatureChoicePicker from '../FeatureChoicePicker.svelte';
-  import Markdown from '../Markdown.svelte';
+  import SpellPickField from '../pickers/SpellPickField.svelte';
+  import FeatureChoicePicker from '../pickers/FeatureChoicePicker.svelte';
+  import Markdown from '../ui/Markdown.svelte';
 
   let { ui, list }: { ui: LevelUpAssistantUi; list: LevelUpQuestion[] } = $props();
   const st = $derived(ui.st);

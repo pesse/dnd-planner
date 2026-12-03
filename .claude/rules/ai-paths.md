@@ -1,7 +1,7 @@
 ---
 paths:
   - "src/lib/services/aiActions/**/*.ts"
-  - "src/lib/services/analysis/**/*.ts"
+  - "src/lib/services/core/analysisTypes.ts"
   - "src/lib/services/levelUp/**/*.ts"
   - "src/lib/services/wizard/**/*.ts"
   - "src/lib/services/llm/**/*.ts"
@@ -29,5 +29,5 @@ paths:
   entry vs. feat link", which is why upgrade step 5 copies instead of moving it.
 - **New entity create/edit actions are not hand-written**: describe the differences in an
   `EntityActionSpec` (`services/aiActions/spec.ts`) and let `factory.ts` build the action.
-- **Gate LLM features on `LlmCapabilities`, never on provider names** (`services/llmClient.ts`).
+- **Gate LLM features on `LlmCapabilities`, never on provider names** (`services/llm/client.ts`).
   Claude-only features live in `anthropicExtras.ts`, outside the portable interface.

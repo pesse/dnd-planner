@@ -5,11 +5,11 @@
    */
   import { printHtmlDocument } from '../../print/printFrame';
   import { loadCharacterPrintData, type PrintDataInput } from '../../print/character/data';
-import { type CharacterPrintData } from '../../print/character/types';
+import { type CharacterPrintData } from '../../print/character/pages/types';
   import { buildCharacterSheetHtml } from '../../print/character/document';
   import { SHEET_PAGES, defaultSelection, sheetSections } from '../../print/character/sections';
-  import { loadSpellCardPages } from '../../print/character/spellCards';
-  import { loadItemCardPages } from '../../print/character/itemCards';
+  import { loadSpellCardPages } from '../../print/character/pages/spellCards';
+  import { loadItemCardPages } from '../../print/character/pages/itemCards';
   import { loadSpellcasting } from '../../services/spellcasting/project';
   import Modal from '../ui/Modal.svelte';
   import PrintPreview from '../print/PrintPreview.svelte';

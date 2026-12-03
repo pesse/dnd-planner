@@ -3,7 +3,7 @@ import { abilityRecordOf, type AbilityKey, type AbilityScores } from '../schemas
 import type { CharacterInventoryEntry } from '../schemas/characterSchema';
 import type { ItemIndex } from '../libraries/itemLibrary';
 import { resolveScore, wornAbilityEffects, type AbilityResolution, type WornAbilityEffect } from './effectiveAbilities';
-import { wornItemsIn } from './wornItems';
+import { wornItemsIn } from './core/wornItems';
 
 export interface CharacterAbilities {
   /** null, solange die Item-Bibliothek lädt. */

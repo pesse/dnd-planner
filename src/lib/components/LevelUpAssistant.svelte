@@ -16,7 +16,7 @@
   import { characterWithChanges } from '../services/characterWithChanges';
   import { createShownCharacter } from '../services/shownCharacter.svelte';
   import CharacterPreview from './wizard/CharacterPreview.svelte';
-  import FullscreenWizard, { CHOICE_LIST_WIDTH } from './ui/FullscreenWizard.svelte';
+  import FullscreenWizard, { CHOICE_LIST_WIDTH } from './wizard/FullscreenWizard.svelte';
   import SubclassDetail from './levelUp/SubclassDetail.svelte';
   import FeatChoiceDetail from './levelUp/FeatChoiceDetail.svelte';
   import { createLevelUpAssistantUi } from './levelUp/assistantState.svelte';

@@ -1,7 +1,7 @@
 <script lang="ts">
   /** Die Lese-Karte eines Bibliothekseintrags neben seinen Bildern, bei mehreren mit Picker. */
   import type { Snippet } from 'svelte';
-  import { loadEntryArt, type ArtEntryKind } from '$lib/services/libraryEntryArt';
+  import { loadEntryArt, type ArtEntryKind } from '$lib/services/art/libraryEntryArt';
   import ArtStage from '../ui/ArtStage.svelte';
 
   let { kind, entryKey, parentKey, children }: {

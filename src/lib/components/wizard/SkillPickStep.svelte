@@ -6,7 +6,7 @@
     WEAPON_LABEL_DE,
     ARMOR_LABEL_DE,
     type CollectedGrants,
-  } from '../../services/proficiencyGrants';
+  } from '../../services/core/proficiencyGrants';
   import { SKILL_NAMES, type SkillName } from '../../schemas/vocabulary';
 
   let { grants, picks = $bindable() }: {

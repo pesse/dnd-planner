@@ -9,15 +9,15 @@
   import { navigateTo } from '../../app/navigation';
   import { matchSpell, SCHOOL_COLORS, type SpellIndex, type SpellInfo } from '../../libraries/spellLibrary';
   import { prepareMultiSpellPrint } from '../../print/printSpell';
-  import { createSpellHover, loadSpellCached } from '../spellHover.svelte';
-  import { CLASS_NAME_DE_BY_SLUG } from '../../services/classProgression';
+  import { createSpellHover, loadSpellCached } from '../ui/spellHover.svelte';
+  import { CLASS_NAME_DE_BY_SLUG } from '../../services/core/classProgression';
   import { ABILITY_LABEL_BY_NAME } from '../../schemas/abilities';
   import { resourceViews } from '../../services/resources/project';
   import ResourcePoolCards from './ResourcePoolCards.svelte';
   import { groupedSpellcasting } from '../../services/spellcasting/grouped';
   import { castTimeOf } from '../../services/spellcasting/spellTraits';
   import type { LoadedSpellcasting } from '../../services/spellcasting/project';
-  import SpellTooltip from '../SpellTooltip.svelte';
+  import SpellTooltip from '../tooltips/SpellTooltip.svelte';
   import type { Spell } from '../../schemas/types';
 
   let { characterName, casting, spellIndex }: {

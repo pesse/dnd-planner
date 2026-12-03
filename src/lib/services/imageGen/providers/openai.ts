@@ -1,6 +1,6 @@
 /** OpenAI Images API; gpt-image-Modelle liefern immer Base64. */
 import { httpFetch } from '../../../platform/httpFetch';
-import type { ImageProvider } from '../types';
+import type { ImageProvider } from './types';
 
 interface ImagesResponse {
   data?: { b64_json?: string }[];

@@ -8,7 +8,7 @@ import { characterSchema } from '../../src/lib/schemas/characterSchema';
 import { computeLevelUpDelta } from '../../src/lib/services/levelUp';
 import { baseDeltaChanges } from '../../src/lib/services/levelUp/changes';
 import { characterWithChanges } from '../../src/lib/services/characterWithChanges';
-import { effectiveProficiencyBonus } from '../../src/lib/services/classProgression';
+import { effectiveProficiencyBonus } from '../../src/lib/services/core/classProgression';
 
 describe('characterWithChanges', () => {
   it('hebt die Klassenstufe und lässt den Ausgangsstand unberührt', async () => {

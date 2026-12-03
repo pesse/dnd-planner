@@ -6,9 +6,10 @@
 import { describe, expect, it } from 'vitest';
 import { isStandardArray, isComplete, pointBuyStart, type AbilityScores } from '../../src/lib/services/wizard/pointBuy';
 import { suggestAsi, isValidAllocation } from '../../src/lib/services/wizard/backgroundAsi';
-import { applyPersonal, COMMON_LANGUAGE } from '../../src/lib/services/wizard/personal';
+import { applyPersonal } from '../../src/lib/services/wizard/personal';
+import { COMMON_LANGUAGE } from '../../src/lib/services/core/languages';
 import { characterSchema } from '../../src/lib/schemas/characterSchema';
-import { isMirroredArt, originArtCandidates } from '../../src/lib/services/wizard/originArt';
+import { isMirroredArt, originArtCandidates } from '../../src/lib/services/art/originArt';
 
 const FIGHTER: AbilityScores = { str: 15, dex: 14, con: 13, int: 8, wis: 10, cha: 12 };
 

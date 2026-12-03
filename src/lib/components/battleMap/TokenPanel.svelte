@@ -16,7 +16,7 @@
   import { getTraps, trapDisplayName } from '../../libraries/trapsLibrary';
   import { getMonsterLibrary } from '../../libraries/monsterLibrary';
   import type { Monster } from '../../schemas/types';
-  import MonsterTooltip from '../MonsterTooltip.svelte';
+  import MonsterTooltip from '../tooltips/MonsterTooltip.svelte';
 
   let { editor, center }: { editor: MapEditor; center: () => Point } = $props();
 

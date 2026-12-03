@@ -8,7 +8,7 @@ import { displayName, matchItem, type ItemIndex } from '../libraries/itemLibrary
 import { mToFt } from '../utils/units';
 import { sign } from '../utils/num';
 import type { CombatFallbacks } from './combatFallbacks';
-import { idleItemsIn } from './wornItems';
+import { idleItemsIn } from './core/wornItems';
 
 export const COMBAT_STAT_LABEL_DE: Record<CombatStat, string> = {
   ac: 'RK',

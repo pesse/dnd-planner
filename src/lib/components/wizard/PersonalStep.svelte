@@ -2,7 +2,7 @@
   import './wizard.css';
   import type { CharacterWizard } from '../../services/wizard/characterWizard.svelte';
   import { ALIGNMENTS } from '../../services/wizard/personal';
-  import GlossaryTerm from '../GlossaryTerm.svelte';
+  import GlossaryTerm from '../ui/GlossaryTerm.svelte';
 
   let { w }: { w: CharacterWizard } = $props();
 

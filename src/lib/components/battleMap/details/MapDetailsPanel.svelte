@@ -6,7 +6,7 @@
   import { isMapTemplatePath } from '../../../services/battleMap/mapTemplates';
   import type { Point } from '../../../services/battleMap/geometry';
   import type { FileEntry } from '../../../schemas/types';
-  import EntryCard from '../../ui/EntryCard.svelte';
+  import EntryCard from '../../libraryView/EntryCard.svelte';
   import TokenDetails from './TokenDetails.svelte';
   import EncounterDetails from './EncounterDetails.svelte';
   import HandoutOverview from './HandoutOverview.svelte';
@@ -15,7 +15,7 @@
   import { cockpit } from '../../../services/battleMap/cockpitTab.svelte';
   import { provideEncounterPicker } from '../../../services/battleMap/encounterPicker.svelte';
   import CatalogDrawer from '../../catalog/CatalogDrawer.svelte';
-  import MonsterTooltip from '../../MonsterTooltip.svelte';
+  import MonsterTooltip from '../../tooltips/MonsterTooltip.svelte';
 
   let { editor, campaignDir, center, onleave }: {
     editor: MapEditor;

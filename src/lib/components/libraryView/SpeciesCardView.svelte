@@ -1,8 +1,8 @@
 <script lang="ts">
   import type { Species } from '$lib/schemas/types';
   import LibraryCardFrame from '../ui/LibraryCardFrame.svelte';
-  import Markdown from '../Markdown.svelte';
-  import FeatureList from '../FeatureList.svelte';
+  import Markdown from '../ui/Markdown.svelte';
+  import FeatureList from './FeatureList.svelte';
   import { speciesFacts } from './speciesView';
 
   let { species }: { species: Species } = $props();

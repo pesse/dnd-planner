@@ -5,7 +5,7 @@ import { CONDITIONS } from '../schemas/vocabulary';
 import { DAMAGE_TYPE_LABELS } from '../libraries/itemLabels';
 import { displayName, type ItemInfo } from '../libraries/itemLibrary';
 import { featureIdOf } from '../utils/text';
-import type { WornItem } from './wornItems';
+import type { WornItem } from './core/wornItems';
 import { branchMatch } from './declaration/branch';
 import { situationalLabelDe } from '../schemas/situationalBonus';
 

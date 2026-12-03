@@ -12,7 +12,7 @@ import { matchSpell, type SpellIndex } from '../libraries/spellLibrary';
 import { type ApplyContext } from '../services/applyChanges';
 import { characterWithChanges } from '../services/characterWithChanges';
 import { wornAbilityEffects } from '../services/effectiveAbilities';
-import { wornItemsIn } from '../services/wornItems';
+import { wornItemsIn } from '../services/core/wornItems';
 import type { Character } from '../schemas/characterSchema';
 import type { Change, LevelUpChangeSet } from '../schemas/levelUp';
 import type { LevelUpDelta } from '../services/levelUp';

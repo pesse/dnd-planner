@@ -3,7 +3,7 @@
    * Import eines öffentlichen D&D-Beyond-Charakters: laden, Befunde je Bereich entscheiden,
    * anlegen. Schritte ohne Befund entfallen.
    */
-  import FullscreenWizard from '../ui/FullscreenWizard.svelte';
+  import FullscreenWizard from '../wizard/FullscreenWizard.svelte';
   import ImportSummary from './ImportSummary.svelte';
   import FindingCard from './FindingCard.svelte';
   import { defaultResolution } from './findingHints';

@@ -10,7 +10,7 @@ import { loadSpellcasting, type LoadedSpellcasting } from '$lib/services/spellca
 import { groupedSpellcasting } from '$lib/services/spellcasting/grouped';
 import { masteryOffer, type MasteryOffer } from '$lib/services/weaponMastery';
 import { optionPoolOffers, type OptionPoolOffer } from '$lib/services/declaration/optionPool';
-import { effectiveProficiencyBonus } from '$lib/services/classProgression';
+import { effectiveProficiencyBonus } from '$lib/services/core/classProgression';
 import { loadClassValues, type ClassValues } from '$lib/services/classValues';
 import { resolveResources } from '$lib/services/resources/resolve';
 import { computeAttackBonus, computeAttackDamage } from '$lib/services/attackCalc';
@@ -28,7 +28,7 @@ import { SKILL_DEFS } from '$lib/schemas/skills';
 import { characterAuras } from '$lib/services/auras';
 import { characterDefenses } from '$lib/services/defenses';
 import { characterMovement } from '$lib/services/movement';
-import { declaredSpeed } from '$lib/services/characterProperties';
+import { declaredSpeed } from '$lib/services/core/characterProperties';
 import {
   deathSaveAdvantage,
   loadSavingThrowInputs,
@@ -39,15 +39,15 @@ import {
 import { effectiveScores, loadWornAbilityEffects, type WornAbilityEffect } from '$lib/services/effectiveAbilities';
 import { combatFallbacksFrom, withCombatFallbacks } from '$lib/services/combatFallbacks';
 import { loadHpLibraryParts } from '$lib/services/hitPoints';
-import { cardItemInfos, type CardItem } from './itemCards';
+import { cardItemInfos, type CardItem } from './pages/itemCards';
 import { loadPrintFigure } from './pages/figure';
-import type { PrintImage, CharacterPrintData } from './types';
+import type { PrintImage, CharacterPrintData } from './pages/types';
 import { formatDamageDice } from '$lib/utils/dice';
 import { buildSpellIndex, getSpellLibrary } from '$lib/libraries/spellLibrary';
 import { spellAttackSourceOf, spellRiderSources } from '$lib/services/spellAttacks';
 import type { SpellAttackContext } from '$lib/services/attackContext';
 import { totalLevel } from '$lib/schemas/classLevelText';
-import { type PrintAttack } from './types';
+import { type PrintAttack } from './pages/types';
 
 export interface PrintDataInput {
   character: Character;

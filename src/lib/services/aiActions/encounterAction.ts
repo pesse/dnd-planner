@@ -4,7 +4,7 @@
  *
  * Besonderheit: Ein Encounter referenziert Monster nur per `slug`. Der eigentliche
  * „inkl. Monster"-Teil (vorhandene wiederverwenden, fehlende generieren) wird vom
- * Orchestrator services/designEncounter.ts erledigt — diese Aktion erzeugt nur das
+ * Orchestrator `designEncounter.ts` erledigt — diese Aktion erzeugt nur das
  * Encounter-JSON selbst. Akt-Kontext, Party und die Monster-Bibliothek bekommt das
  * Modell als Kontextblöcke im User-Input (siehe designEncounter).
  */

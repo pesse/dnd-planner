@@ -6,7 +6,7 @@
   import { getTrapByKey, type TrapInfo } from '../../../libraries/trapsLibrary';
   import { checkDe, damageDe, damageFormula, saveDe, trapTiers } from '../../../services/trapFormat';
   import { TRAP_SEVERITIES } from '../../../schemas/trap';
-  import Markdown from '../../Markdown.svelte';
+  import Markdown from '../../ui/Markdown.svelte';
 
   let { editor, token: t }: { editor: MapEditor; token: Token } = $props();
 

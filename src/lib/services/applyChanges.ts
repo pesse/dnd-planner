@@ -9,10 +9,10 @@
 import type { Character } from '../schemas/characterSchema';
 import type { Change } from '../schemas/levelUp';
 import { MONSTER_SIZES } from '../schemas/vocabulary';
-import { speedMeters } from './characterProperties';
+import { speedMeters } from './core/characterProperties';
 import { skillSheetKey } from '../schemas/skills';
 import { mod } from '../schemas/abilities';
-import { markProficiency, markSavingThrow } from './proficiencyGrants';
+import { markProficiency, markSavingThrow } from './core/proficiencyGrants';
 import { addIndividualWeapon } from './weaponProficiency';
 import { int } from '$lib/utils/num';
 import { addExtra, addPick } from './spellcasting/write';

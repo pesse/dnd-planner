@@ -1,10 +1,10 @@
 <script lang="ts">
   import './wizard.css';
   import type { CharacterWizard } from '../../services/wizard/characterWizard.svelte';
-  import { optionLabel, type AnalysisChoice } from '../../services/analysis/types';
-  import TooltipSelect, { type TooltipOption } from '../TooltipSelect.svelte';
-  import { textTip } from '../textTip.svelte';
-  import LanguagePicker from '../LanguagePicker.svelte';
+  import { optionLabel, type AnalysisChoice } from '../../services/core/analysisTypes';
+  import TooltipSelect, { type TooltipOption } from '../ui/TooltipSelect.svelte';
+  import { textTip } from '../ui/textTip.svelte';
+  import LanguagePicker from '../pickers/LanguagePicker.svelte';
   import { isLanguageChoice } from '../../services/declaration/languages';
 
   /** `withFeature`: neben dem Talent, um das es geht, wäre sein Name nur Wiederholung. */

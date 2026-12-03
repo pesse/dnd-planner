@@ -3,16 +3,17 @@
  * geübten Fertigkeiten. Die zweite Form derselben Sache, `grants.proficiencies.skills.choose`,
  * hat eine ANDERE Senke (`collectGrants`, nur im Wizard) und lässt das Merkmal in der KI-Deutung.
  */
-import type { AnalysisChoice } from '../analysis/types';
+import type { AnalysisChoice } from '../core/analysisTypes';
 import type { FeatureRider } from '../../schemas/levelUp';
-import { declaredChoice } from '../declaredChoice';
+import { declaredChoice } from '../core/declaredChoice';
 import { SKILL_NAMES, type SkillName } from '../../schemas/vocabulary';
-import { skillLabelDe } from '../proficiencyGrants';
+import { skillEnName } from '../../schemas/skills';
+import { skillLabelDe } from '../core/proficiencyGrants';
 import { emptyRider } from './rider';
 import {
   choiceIdSuffix, declaredChoicesOfKind, featureIdPart, splitChoiceAnswer,
   type DeclaredChoiceRef, type DeclaredChoiceSource,
-} from './source';
+} from '../core/declaredChoiceSource';
 
 export const isSkillProficiencyRef = (r: DeclaredChoiceRef): boolean => r.grant.kind === 'skillProficiency';
 
@@ -81,4 +82,23 @@ export function skillProficiencyRiders(
       skillProficiencyRefs(f).map((r) =>
         skillProficiencyRider(r, splitChoiceAnswer(answerOf(skillProficiencyChoiceId(r))))))
     .filter((r): r is FeatureRider => r !== null);
+}
+
+/**
+ * Der Übungsstand des BOGENS als englische SRD-Namen — die Optionsliste jeder
+ * Expertise-Wahl, der einzige `kind`, dessen Optionen nicht im Vault stehen können.
+ * Hier statt inline in beiden Aufrufern: die Bogen-Schlüsselung ist die Übersetzungsgrenze.
+ */
+export function sheetSkillProficiencies(
+  skills: Record<string, { prof?: boolean; exp?: boolean }> | undefined,
+): { prof: SkillName[]; exp: SkillName[] } {
+  const prof: SkillName[] = [];
+  const exp: SkillName[] = [];
+  for (const [key, row] of Object.entries(skills ?? {})) {
+    const en = skillEnName(key);
+    if (!en || !row?.prof) continue;
+    prof.push(en);
+    if (row.exp) exp.push(en);
+  }
+  return { prof, exp };
 }

@@ -7,7 +7,7 @@
 import { describe, expect, it } from 'vitest';
 import { armorClassDerivation } from '../../src/lib/services/armorClass';
 import { ownedGrantFeatures } from '../../src/lib/services/hitPoints';
-import { wornItems } from '../../src/lib/services/wornItems';
+import { wornItems } from '../../src/lib/services/core/wornItems';
 import { characterSchema, type CharacterInventoryEntry } from '../../src/lib/schemas/characterSchema';
 import type { AbilityScores } from '../../src/lib/schemas/abilities';
 

@@ -9,9 +9,9 @@ import { characterSchema } from '../../src/lib/schemas/characterSchema';
 import { buildFeaturePrep, type FeatureBasics } from '../../src/lib/services/wizard/featurePrep';
 import { wizardDeclaredChoices } from '../../src/lib/services/wizard/wizardChoices';
 import { applyFeatureLedger, applyLinks, type WizardCastingSource } from '../../src/lib/services/wizard/castingDraft';
-import { buildCharacterChoices, collectChoiceSlots } from '../../src/lib/services/characterChoices';
-import type { AnalysisChoice } from '../../src/lib/services/analysis/types';
-import type { DeclaredAnswer } from '../../src/lib/services/declaredChoice';
+import { buildCharacterChoices, collectChoiceSlots } from '../../src/lib/services/featurePanel/characterChoices';
+import type { AnalysisChoice } from '../../src/lib/services/core/analysisTypes';
+import type { DeclaredAnswer } from '../../src/lib/services/core/declaredChoice';
 
 const SPECIES = [
   'phb-2024_aasimar', 'srd-2024_dragonborn', 'srd-2024_dwarf', 'srd-2024_elf', 'homebrew-sam_fairy',

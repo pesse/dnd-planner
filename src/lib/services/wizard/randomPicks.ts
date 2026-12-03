@@ -3,7 +3,7 @@
  * unter gültigen Optionen; wo eine Regel „sinnvoll" kennt, gewichtet sie danach.
  */
 import { SKILL_DEFS } from '$lib/schemas/skills';
-import type { AnalysisChoice } from '../analysis/types';
+import type { AnalysisChoice } from '../core/analysisTypes';
 import type { AbilityScores } from './pointBuy';
 
 /** Liefert Werte in [0, 1) wie `Math.random`. */

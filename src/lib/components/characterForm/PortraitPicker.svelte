@@ -5,7 +5,7 @@
   import Modal from '../ui/Modal.svelte';
   import CropPicker from './CropPicker.svelte';
   import { aspectCrop, loadImage, toReference, type Crop } from '../../services/imageGen/figureFromPortrait';
-  import { resolvePortraitArt, type PortraitArtSource } from '../../services/portraitArt';
+  import { resolvePortraitArt, type PortraitArtSource } from '../../services/art/portraitArt';
   import { GALLERY_EXTENSIONS, importGalleryImage } from '../../services/characterGallery.svelte';
   import type { GalleryImage } from '../../schemas/characterSchema';
 

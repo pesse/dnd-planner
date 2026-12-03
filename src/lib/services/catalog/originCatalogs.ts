@@ -1,6 +1,6 @@
 /** Klassen, Spezies und Hintergründe als Kataloge: wenige Spalten, dafür ein Stimmungsbild. */
 import { availableArt } from '../../libraries/artUrl';
-import { artSpecies, presentEntryArt } from '../libraryEntryArt';
+import { artSpecies, presentEntryArt } from '../art/libraryEntryArt';
 import { CLASSES_PATH } from '../../libraries/classLibrary';
 import { SPECIES_PATH } from '../../libraries/speciesLibrary';
 import { BACKGROUNDS_PATH } from '../../libraries/backgroundsLibrary';

@@ -11,7 +11,7 @@
   import { onMount, untrack } from 'svelte';
   import type { CoverageBadge } from '../services/declarationCoverage';
   import type { EditSectionId } from '../services/characterEditSections';
-  import EditorPanel from './EditorPanel.svelte';
+  import EditorPanel from './ui/EditorPanel.svelte';
   import CharacterEditForm from './CharacterEditForm.svelte';
   import ModelSheetView from './character/ModelSheetView.svelte';
   import { createCharacterSheetModel } from '../services/characterSheetModel.svelte';

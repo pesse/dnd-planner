@@ -4,11 +4,11 @@ import type { Character } from '../schemas/characterSchema';
 import type { ItemIndex } from '../libraries/itemLibrary';
 import { mod } from '../schemas/abilities';
 import { characterAuras, type CharacterAura } from './auras';
-import { effectiveProficiencyBonus } from './classProgression';
+import { effectiveProficiencyBonus } from './core/classProgression';
 import type { AbilityResolution } from './effectiveAbilities';
 import type { OwnedGrantFeature } from './hitPoints';
 import { deathSaveAdvantage, savingThrowDerivations, savingThrowSources, type SavingThrowDerivation } from './savingThrows';
-import { idleItemsIn, wornItemsIn } from './wornItems';
+import { idleItemsIn, wornItemsIn } from './core/wornItems';
 
 type SaveInput = Pick<Character, 'saveProfs' | 'proficiencyBonus' | 'combatAdjustments' | 'classes' | 'inventory'>;
 

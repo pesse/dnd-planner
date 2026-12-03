@@ -5,7 +5,7 @@
   import { diffMark, type DiffDir } from '../../utils/diffHighlight';
   import type { Character } from '../../schemas/characterSchema';
   import { ABILITY_ABBR_DE } from '../../schemas/abilities';
-  import { textTip } from '../textTip.svelte';
+  import { textTip } from '../ui/textTip.svelte';
   import './form.css';
 
   let { skillFlags, alleskoenner = $bindable(), computed, grantMarks, saved, dirOf }: {

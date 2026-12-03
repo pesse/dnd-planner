@@ -3,9 +3,9 @@
  * Ein nicht auflösbarer Link wird als `unresolved` markiert statt verschluckt — nur so
  * kann die UI die Verlinkung anbieten.
  */
-import { getProgressionByKey, featuresUpTo } from './classProgression';
+import { getProgressionByKey, featuresUpTo } from './core/classProgression';
 import { getSpeciesByKey } from '$lib/libraries/speciesLibrary';
-import { traitsUpTo, type LeveledTrait } from './traitLevel';
+import { traitsUpTo, type LeveledTrait } from './core/traitLevel';
 import { getFeats, featDesc, featDisplayName, matchFeatEntry } from '$lib/libraries/featsLibrary';
 import { getBackgroundByKey } from '$lib/libraries/backgroundsLibrary';
 import { BENEFIT_TYPE_LABELS } from '$lib/schemas/background';
@@ -372,7 +372,7 @@ export async function declaredSpeciesFeatures(
 
 /**
  * Ein deklariertes Merkmal samt TRÄGER — der Rohstoff der Wahl-Plätze
- * (`services/characterChoices.ts`).
+ * (`services/featurePanel/characterChoices.ts`).
  */
 export interface DeclaredSlotSource {
   feature: DeclaredFeature;

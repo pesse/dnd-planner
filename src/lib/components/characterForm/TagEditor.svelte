@@ -8,7 +8,7 @@
    * keiner Bibliothek, soll aber erklärbar sein.
    */
   import { diffMark } from '../../utils/diffHighlight';
-  import { textTip } from '../textTip.svelte';
+  import { textTip } from '../ui/textTip.svelte';
   import { createSuggestNav } from '../../utils/suggestNav.svelte';
   import { dropdownPlacement } from '../../utils/dropdownPlacement';
   import './form.css';

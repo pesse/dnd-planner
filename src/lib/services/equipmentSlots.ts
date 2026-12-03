@@ -5,7 +5,7 @@
 import { SLOT_ROOM, type EquipmentSlot } from '../schemas/equipmentSlot';
 import { matchItem, type ItemIndex, type ItemInfo } from '../libraries/itemLibrary';
 import type { CharacterInventoryEntry } from '../schemas/characterSchema';
-import { equippedLinesIn, type EquippedLine } from './wornItems';
+import { equippedLinesIn, type EquippedLine } from './core/wornItems';
 
 const BODY_ARMOR = ['Light', 'Medium', 'Heavy'];
 const CARRIED = ['weapon', 'rod', 'wand', 'spellcasting-focus'];

@@ -6,9 +6,9 @@
  * deshalb der ENGLISCHE Text gegen das Kreaturen-Vokabular, deutsch erst beim Schreiben.
  */
 import { MONSTER_SIZES, MONSTER_SIZE_KEYS, type MonsterSize } from '$lib/schemas/types';
-import { declaredChoice } from './declaredChoice';
+import { declaredChoice } from './core/declaredChoice';
 import { isRedacted, type DeclarableFeature } from './declarationCoverage';
-import type { AnalysisChoice } from './analysis/types';
+import type { AnalysisChoice } from './core/analysisTypes';
 
 /** Kreaturengröße ist EIN Vokabular; die Tabelle heißt historisch `MONSTER_SIZES`. */
 export type SizeCategory = MonsterSize;

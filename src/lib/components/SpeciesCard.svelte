@@ -2,7 +2,7 @@
   import type { Species } from '$lib/schemas/types';
   import { parseSpecies } from '$lib/schemas/schemaValidation';
   import SpeciesEditForm from './SpeciesEditForm.svelte';
-  import EditorPanel from './EditorPanel.svelte';
+  import EditorPanel from './ui/EditorPanel.svelte';
   import CardParseError from './ui/CardParseError.svelte';
   import SpeciesCardView from './libraryView/SpeciesCardView.svelte';
   import EntryArtTab from './libraryView/EntryArtTab.svelte';
@@ -15,7 +15,7 @@
   import { createLibraryCardEditor } from '$lib/editor/libraryCard';
   import { invalidateSpeciesCache } from '$lib/libraries/speciesLibrary';
   import { declarationCoverage, coverageBadge } from '$lib/services/declarationCoverage';
-  import DeclarationBadge from './DeclarationBadge.svelte';
+  import DeclarationBadge from './ui/DeclarationBadge.svelte';
 
   const ed = createLibraryCardEditor<Species>({
     type: 'species',

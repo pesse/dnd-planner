@@ -1,6 +1,6 @@
 // Entity-Typen kommen aus den Zod-Schemas (Single Source of Truth, siehe schemas/).
 // Label-Maps, Helper und Templates bleiben hier. normalize*/parse* leben in
-// utils/schemaValidation.ts.
+// schemaValidation.ts.
 import type { Spell, SpellDamage } from './spell';
 import type {
   Monster, MonsterAction, MonsterAttack, MonsterDamageRoll, MonsterSenses, MonsterSpeed, MonsterTrait,

@@ -8,7 +8,7 @@
   /** Würfe der SL — verdeckt oder für die Spieler sichtbar — als frei verschiebbare Box über der Karte; der letzte Wurf rollt in 3D. */
   import { isFighter } from '../../schemas/battleMap';
   import { pinnableTip } from './tips/pinnableTip';
-  import { withRule } from '../ruleTips.svelte';
+  import { withRule } from '../ui/ruleTips.svelte';
   import { addToPool, EMPTY_POOL, parsePool, poolDe, throwDice } from '../../utils/dice';
   import DiceStage from './DiceStage.svelte';
   import EyeIcon from '../ui/EyeIcon.svelte';

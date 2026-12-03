@@ -4,7 +4,7 @@
    * Karte und Bearbeiten melden, der JSON-Tab bleibt der Weg zur Reparatur.
    */
   import type { CardTab } from '$lib/app/viewState';
-  import EditorPanel from '../EditorPanel.svelte';
+  import EditorPanel from './EditorPanel.svelte';
   import ParseError from './ParseError.svelte';
 
   let { tab = $bindable(), noun, json, onsavejson }: {

@@ -2,7 +2,7 @@
   import type { ClassProgression } from '$lib/schemas/types';
   import { parseClass } from '$lib/schemas/schemaValidation';
   import ClassEditForm from './ClassEditForm.svelte';
-  import EditorPanel from './EditorPanel.svelte';
+  import EditorPanel from './ui/EditorPanel.svelte';
   import CardParseError from './ui/CardParseError.svelte';
   import ClassCardView from './libraryView/ClassCardView.svelte';
   import EntryArtTab from './libraryView/EntryArtTab.svelte';
@@ -15,7 +15,7 @@
   import { createLibraryCardEditor } from '$lib/editor/libraryCard';
   import { invalidateClassCache } from '$lib/libraries/classLibrary';
   import { declarationCoverage, coverageBadge } from '$lib/services/declarationCoverage';
-  import DeclarationBadge from './DeclarationBadge.svelte';
+  import DeclarationBadge from './ui/DeclarationBadge.svelte';
 
   const ed = createLibraryCardEditor<ClassProgression>({
     type: 'class',

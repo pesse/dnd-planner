@@ -5,7 +5,7 @@
 import { parseCharacter } from '../schemas/schemaValidation';
 import { formatClassLevel } from '../schemas/classLevelText';
 import { applyChanges, type ApplyContext } from './applyChanges';
-import { proficiencyBonus } from './classProgression';
+import { proficiencyBonus } from './core/classProgression';
 import type { Character } from '../schemas/characterSchema';
 import type { Change } from '../schemas/levelUp';
 import type { LevelUpDelta } from './levelUp';

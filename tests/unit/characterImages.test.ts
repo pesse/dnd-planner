@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { characterSchema } from '../../src/lib/schemas/characterSchema';
-import { conceptArtSlots } from '../../src/lib/services/characterImages';
+import { conceptArtSlots } from '../../src/lib/services/art/characterImages';
 
 const zwergin = characterSchema.parse({
   name: 'Testfigur',

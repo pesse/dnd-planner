@@ -7,8 +7,8 @@
   import { pickerKnown, pickLevels, pickLibrary } from '../../services/spellcasting/picker';
   import { pickedKeys, setExtra, setPicks } from '../../services/spellcasting/write';
   import type { SpellInfo } from '../../libraries/spellLibrary';
-  import SpellPickField from '../SpellPickField.svelte';
-  import { textTip } from '../textTip.svelte';
+  import SpellPickField from '../pickers/SpellPickField.svelte';
+  import { textTip } from '../ui/textTip.svelte';
   import { linkLabels } from '../../utils/text';
 
   let { w, library, v }: {

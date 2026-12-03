@@ -2,7 +2,7 @@
   import type { Feat } from '$lib/schemas/types';
   import { parseFeat } from '$lib/schemas/schemaValidation';
   import FeatEditForm from './FeatEditForm.svelte';
-  import EditorPanel from './EditorPanel.svelte';
+  import EditorPanel from './ui/EditorPanel.svelte';
   import CardParseError from './ui/CardParseError.svelte';
   import FeatCardView from './libraryView/FeatCardView.svelte';
   import CardEditWrap from './ui/CardEditWrap.svelte';
@@ -13,7 +13,7 @@
   import { createLibraryCardEditor } from '$lib/editor/libraryCard';
   import { invalidateFeatsCache } from '$lib/libraries/featsLibrary';
   import { declarationCoverage, coverageBadge } from '$lib/services/declarationCoverage';
-  import DeclarationBadge from './DeclarationBadge.svelte';
+  import DeclarationBadge from './ui/DeclarationBadge.svelte';
 
   const ed = createLibraryCardEditor<Feat>({
     type: 'feat',

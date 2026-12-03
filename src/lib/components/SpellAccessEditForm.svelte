@@ -10,7 +10,7 @@
    */
   import { ABILITY_NAMES, type AbilityName } from '$lib/schemas/abilities';
   import { type FeatureChoiceGrant } from '$lib/schemas/featureChoice';
-  import { abilityLabelDe } from '$lib/services/proficiencyGrants';
+  import { abilityLabelDe } from '$lib/services/core/proficiencyGrants';
 
   let {
     grant = $bindable<FeatureChoiceGrant>(),

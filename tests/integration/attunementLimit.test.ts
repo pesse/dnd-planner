@@ -4,7 +4,7 @@
  *   npm run test -- attunementLimit
  */
 import { describe, expect, it } from 'vitest';
-import { attunementLimit } from '../../src/lib/services/wornItems';
+import { attunementLimit } from '../../src/lib/services/core/wornItems';
 import { ownedGrantFeatures } from '../../src/lib/services/hitPoints';
 import { characterSchema } from '../../src/lib/schemas/characterSchema';
 

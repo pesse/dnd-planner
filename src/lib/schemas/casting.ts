@@ -125,7 +125,7 @@ export const spellPoolSchema = z.object({
     .default([])
     .describe('Feste englische Namen ohne Wahl; zusammen mit lists = Vorgabe plus Tauschpool.'),
   // Die Namen bleiben im `desc` und werden GELESEN — eine zweite Fassung im Vault liefe beim
-  // Re-Import auseinander (services/grantedSpells.ts). Mehrere Tabellen werden vereinigt.
+  // Re-Import auseinander (services/core/grantedSpells.ts). Mehrere Tabellen werden vereinigt.
   fromDescTable: z
     .boolean()
     .default(false)

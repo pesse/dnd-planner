@@ -7,7 +7,7 @@
   import { adjustmentSum, type CombatStat } from '../../schemas/combatAdjustment';
   import { sign } from '../../utils/num';
   import AdjustmentPopover from './AdjustmentPopover.svelte';
-  import GlossaryTerm from '../GlossaryTerm.svelte';
+  import GlossaryTerm from '../ui/GlossaryTerm.svelte';
   import './form.css';
 
   let { form, fallbacks, tips, saved, dirOf, hpTipHtml = '', acTipHtml = '' }: {

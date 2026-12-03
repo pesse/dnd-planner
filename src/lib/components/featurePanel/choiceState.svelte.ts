@@ -3,13 +3,11 @@
  * sie bewirken, und welche Ledger-Einträge zu keinem Wahl-Platz gehören.
  */
 import type { Character } from '$lib/schemas/characterSchema';
-import {
-  buildCharacterChoices, choiceGrantChanges, openChoiceBadge, sheetSkillProficiencies,
-  type CharacterChoice, type ChoiceFact, type ChoiceGrants, type ChoiceSlot,
-} from '$lib/services/characterChoices';
+import { buildCharacterChoices, choiceGrantChanges, openChoiceBadge, type CharacterChoice, type ChoiceFact, type ChoiceGrants, type ChoiceSlot } from '$lib/services/featurePanel/characterChoices';
+import { sheetSkillProficiencies } from '$lib/services/declaration/skillProficiency';
 import { changesWouldAlter, type ApplyContext } from '$lib/services/applyChanges';
 import type { CoverageBadge } from '$lib/services/declarationCoverage';
-import type { LedgerRow } from '$lib/services/featureLedger';
+import type { LedgerRow } from '$lib/services/featurePanel/featureLedger';
 import { getSpellLibrary, type SpellInfo } from '$lib/libraries/spellLibrary';
 import { getItemsByDir } from '$lib/libraries/itemLibrary';
 import type { ToolItem } from '$lib/services/declaration/toolProficiency';

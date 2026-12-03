@@ -1,6 +1,6 @@
 /** Lokaler Stable-Diffusion-Server mit der API von AUTOMATIC1111 (auch Forge, SD.Next). */
 import { httpFetch } from '../../../platform/httpFetch';
-import type { ImageProvider } from '../types';
+import type { ImageProvider } from './types';
 
 interface Txt2ImgResponse { images?: string[]; detail?: string; error?: string; }
 

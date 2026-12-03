@@ -4,7 +4,7 @@ import type { DdbSheet } from '$lib/schemas/ddbSheet';
 import type { Species } from '$lib/schemas/species';
 import type { ClassProgression } from '$lib/schemas/classProgression';
 import { normName } from '$lib/utils/text';
-import type { DeclaredChoiceSource } from '../declaration/source';
+import type { DeclaredChoiceSource } from '../core/declaredChoiceSource';
 import { optionListChoice, optionListRefs } from '../declaration/optionList';
 
 interface ChoiceLibraries {

@@ -2,15 +2,15 @@
   /** Das ausgewählte Token: Einstellungen, SL-Notiz und dahinter Werteblock oder Charakter. */
   import EyeIcon from '../../ui/EyeIcon.svelte';
   import { pinnableTip } from '../tips/pinnableTip';
-  import { withRule } from '../../ruleTips.svelte';
-  import RichTextEditor from '../../RichTextEditor.svelte';
+  import { withRule } from '../../ui/ruleTips.svelte';
+  import RichTextEditor from '../../ui/RichTextEditor.svelte';
   import { cockpit } from '../../../services/battleMap/cockpitTab.svelte';
   import { isFighter, type Token } from '../../../schemas/battleMap';
   import type { Encounter } from '../../../schemas/encounter';
   import type { Monster } from '../../../schemas/types';
   import type { MapEditor } from '../../../services/battleMap/mapEditor.svelte';
   import { encounterPath, loadEncounter, loadTokenMonster } from '../../../services/battleMap/tokenDetails';
-  import MonsterStatBlock from '../../MonsterStatBlock.svelte';
+  import MonsterStatBlock from '../../monster/MonsterStatBlock.svelte';
   import MonsterLoreBlock from '../../monster/MonsterLoreBlock.svelte';
   import { monsterArtSlug } from '../../../libraries/libraryArt';
   import CharacterTokenInfo from './CharacterTokenInfo.svelte';
@@ -20,7 +20,7 @@
   import TokenLightControl from './TokenLightControl.svelte';
   import MonsterPresent from './MonsterPresent.svelte';
   import TokenEncounterPicker from './TokenEncounterPicker.svelte';
-  import { KIND_LABEL } from '../TokenKindIcon.svelte';
+  import { KIND_LABEL } from './TokenKindIcon.svelte';
   import { levelStack } from '../../../services/battleMap/levels';
 
   let { editor, token: t, campaignDir }: { editor: MapEditor; token: Token; campaignDir: string } = $props();

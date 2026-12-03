@@ -10,7 +10,7 @@ import {
   getProgressionByKey,
   proficiencyBonus,
   spellSlotsAt,
-} from './classProgression';
+} from './core/classProgression';
 import { getClasses, classDisplayName } from '$lib/libraries/classLibrary';
 import { isWeaponMasteryFeature, masteryAllowanceFor } from './weaponMastery';
 import { swapCadences } from '../schemas/casting';

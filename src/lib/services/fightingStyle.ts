@@ -7,10 +7,10 @@ import type { ClassFeature, ClassProgression } from '$lib/schemas/classProgressi
 import type { FeatureChoiceGrant } from '$lib/schemas/featureChoice';
 import type { FeatCategory } from '$lib/schemas/vocabulary';
 import type { OptionPick } from '$lib/schemas/characterSchema';
-import { choiceGrants } from './declaration/source';
+import { choiceGrants } from './core/declaredChoiceSource';
 import { choiceActive, choiceBranchState, type BranchState } from './declaration/branch';
 import type { LedgerAnswerEntry } from './declaration/ledgerAnswers';
-import { featuresUpTo, getProgressionByKey } from './classProgression';
+import { featuresUpTo, getProgressionByKey } from './core/classProgression';
 import { getFeats, featDisplayName, featDesc, featPrereq, type FeatEntry } from '$lib/libraries/featsLibrary';
 
 export const FIGHTING_STYLE_CATEGORY: FeatCategory = 'Fighting Style';

@@ -10,7 +10,7 @@ import { handoutSchema } from '$lib/schemas/handout';
 import { characterSchema } from '$lib/schemas/characterSchema';
 import { pendingCharacterUpgrade, upgradeCharacter } from '$lib/schemas/characterUpgrades';
 import { loadSpellcasting, openSpellChoices } from '$lib/services/spellcasting/project';
-import { buildCharacterChoices, choiceIdOf, collectChoiceSlots } from '$lib/services/characterChoices';
+import { buildCharacterChoices, choiceIdOf, collectChoiceSlots } from '$lib/services/featurePanel/characterChoices';
 import { formatClassLevel } from '$lib/schemas/classLevelText';
 import { hpBasisOf, hpMaxTotal, loadHpLibraryParts } from '$lib/services/hitPoints';
 

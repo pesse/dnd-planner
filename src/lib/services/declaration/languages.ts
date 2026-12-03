@@ -4,14 +4,14 @@
  * Freitextfrage statt einer Optionsliste; die Antwort geht unverändert nach
  * `riderProficiencies.languages` und von dort als `Change { target: 'language' }` auf den Bogen.
  */
-import type { AnalysisChoice } from '../analysis/types';
+import type { AnalysisChoice } from '../core/analysisTypes';
 import type { FeatureRider } from '../../schemas/levelUp';
-import { declaredChoice } from '../declaredChoice';
+import { declaredChoice } from '../core/declaredChoice';
 import { emptyRider } from './rider';
 import {
   choiceIdSuffix, declaredChoicesOfKind, featureIdPart, splitChoiceAnswer,
   type DeclaredChoiceRef, type DeclaredChoiceSource,
-} from './source';
+} from '../core/declaredChoiceSource';
 
 export const isLanguagesRef = (r: DeclaredChoiceRef): boolean => r.grant.kind === 'languages';
 

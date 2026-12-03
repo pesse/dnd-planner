@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { subclassArtCandidates } from '../../src/lib/services/levelUp/subclassArt';
+import { subclassArtCandidates } from '../../src/lib/services/art/subclassArt';
 
 describe('Stimmungsbild der Unterklasse', () => {
   const keys = { classKey: 'srd-2024_fighter', speciesKey: 'srd-2024_orc' };

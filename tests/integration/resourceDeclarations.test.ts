@@ -10,7 +10,7 @@ import { getFeats } from '../../src/lib/libraries/featsLibrary';
 import { CLASS_RESOURCE_COLUMNS } from '../../src/lib/domain/classResources';
 import type { ClassProgression } from '../../src/lib/schemas/classProgression';
 import type { ResourceGrant } from '../../src/lib/schemas/resource';
-import { getProgressionByKey, levelTables } from '../../src/lib/services/classProgression';
+import { getProgressionByKey, levelTables } from '../../src/lib/services/core/classProgression';
 import { resolveResources } from '../../src/lib/services/resources/resolve';
 import { resourceViews } from '../../src/lib/services/resources/project';
 import { getSpeciesByKey, getSpeciesList } from '../../src/lib/libraries/speciesLibrary';
