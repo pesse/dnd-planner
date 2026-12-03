@@ -1,0 +1,25 @@
+# Schichten des Frontends, äußerste zuerst. Jede Schicht ist ein Verzeichnis; eine Schicht darf
+# nur sich selbst und tiefere Schichten importieren. Verstöße werden durch Verschieben nach unten
+# oder Umkehren der Abhängigkeit behoben, nie durch Ausnahmen.
+layers:
+  - {name: routes, paths: ["src/routes/**"]}
+  - {name: components, paths: ["src/lib/components/**"]}
+  # Editor-Zustand der Karten (Dirty, Speichern, Verlauf) — von Komponenten benutzt, nie umgekehrt.
+  - {name: editor, paths: ["src/lib/editor/**"]}
+  # App-Abläufe: Navigation, Start, Löschen/Umbenennen, Kontextaktionen.
+  - {name: app, paths: ["src/lib/app/**"]}
+  # Svelte-Stores über den Diensten: Fachlogik bekommt Zustand übergeben (Etappe 5).
+  - {name: stores, paths: ["src/lib/stores/**"]}
+  # Druck-HTML liest Fachlogik, Fachlogik weiß nichts vom Druck.
+  - {name: print, paths: ["src/lib/print/**"]}
+  - {name: services, paths: ["src/lib/services/**"]}
+  # Bibliotheks-Lader und ihre Anzeigeformate.
+  - {name: libraries, paths: ["src/lib/libraries/**"]}
+  - {name: domain, paths: ["src/lib/domain/**"]}
+  # Zod-Schemas sind die einzige Quelle für Typ, Validator und LLM-JSON-Schema.
+  - {name: schemas, paths: ["src/lib/schemas/**"]}
+  # Infrastruktur und Ausgabekanäle: Transport, Log, Debug, Toasts, Dialoge, Bibliotheks-Fabrik.
+  - {name: platform, paths: ["src/lib/platform/**"]}
+  - {name: utils, paths: ["src/lib/utils/**"]}
+  # Statische Inhalte ohne Importe.
+  - {name: content, paths: ["src/lib/data/**", "src/lib/help/**", "src/lib/templates/**"]}
