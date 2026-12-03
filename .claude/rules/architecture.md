@@ -20,15 +20,33 @@ session hooks in `.claude/settings.json` and the `enola` MCP server in `.mcp.jso
 - A new top-level directory under `src/lib/` needs its layer in `enola-intent.yaml`;
   `enola constraints lint --fail-empty .` fails until it has one.
 
+## Structure questions go to Enola, never to a text search
+
+A search for `import`, `from '`, `$lib/` or a package name counts dependencies, and grep gets that
+wrong: it misses transitive paths and re-exports and has to guess relative spellings.
+`.claude/hooks/no-import-grep.mjs` refuses such searches every time.
+
+| Question | Tool |
+|---|---|
+| Which files import X directly (file, directory, package) | `node scripts/arch-reach.mjs X --direct` |
+| Which files reach X transitively, counted per area | `node scripts/arch-reach.mjs X [--from src/lib/services] [--depth 1]` |
+| Through which imports a file reaches X | `node scripts/arch-reach.mjs X --paths` |
+| Module/package level: who depends on X, what breaks | `impact_analysis`, `traverse`, `query_facts kind=dependency` |
+| Who calls a function, how A reaches B | `traverse`, `find_path`, `show_symbol` |
+| What nothing uses | `find_orphans`, `query_insights(explainer='dead-code')` |
+
+`arch-reach.mjs` reads `.enola/facts.jsonl` — after edits add `--fresh`. grep stays for literal
+text: UI strings, comments, config keys.
+
 ## Hooks and tools
 
 - **Layer and cycle breaches are fixed in the change that causes them** — `npm run check:arch`
   (part of `verify`) fails on them, and the fix is the move-down/inversion above. Other Enola
   findings (god class, dead code, hotspots, …) have no policy: report them, the user decides.
 - `pre-tool` refuses the first two file searches of a session (Grep/Glob/grep-like Bash) with a
-  pointer to the enola tools; a repeated search goes through.
+  pointer to the enola tools; a repeated search goes through — except for import searches, see above.
 - `.claude/settings.json` deliberately differs from what `enola install` writes: plain
-  `enola hook …` commands (no absolute path) and a 120 s Stop timeout. Re-run only as
-  `enola install --hooks --targets claude .` and restore those two points afterwards.
+  `enola hook …` commands (no absolute path), a 120 s Stop timeout and the `no-import-grep` hook.
+  Re-run only as `enola install --hooks --targets claude .` and restore those three points afterwards.
 - `enola dashboard --open` shows the snapshot. `~/dev/arch-tooling/viz/arch-view.sh .` reads
   `components:` from `enola-intent.yaml` and fails while only layers are declared.
