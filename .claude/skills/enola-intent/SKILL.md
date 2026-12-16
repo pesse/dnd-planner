@@ -143,8 +143,9 @@ Work through these steps, then bring the user one proposal, not a stream of ques
 
 ## Declaration shapes
 
-The layer order is the single most useful declaration: a declared order is graded at
-confidence 1.00, an inferred one caps at 0.80, so only a declared one can gate.
+The layer order is the single most useful declaration: a violation of a declared order
+is graded at confidence 1.00, a violation of an order enola inferred at 0.80, so only a
+declared one can gate at the default floor.
 Outermost first; each layer may depend on itself and on layers below:
 
 ```yaml
@@ -188,7 +189,8 @@ one of `calls`, `depends_on`, `implements`, `imports`. For the other rule forms 
 - `enola plan --patch change.diff` evaluates a diff on a scratch copy and names the rule
   any new edge would breach, before the edit lands.
 - `constraints_for` gives one file's or fact's components, the rules binding them, and
-  the violations already naming it.
+  the violations already naming it. Without the MCP server, `enola plan <file>` lists
+  the same rules.
 - `governing_intent` names the decision pages whose anchors cover the code, and the
   code a page governs.
 

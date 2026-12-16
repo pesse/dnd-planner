@@ -42,6 +42,12 @@ fix the change before presenting it, not something to mention afterwards.
 Prefer these over re-deriving structure by grepping. They are exact, and they cost a
 fraction of the file reading they replace.
 
+Without the MCP tools (the server disabled, or not configured for this agent), the
+`enola` CLI answers the same questions from the same index: `enola impact --list 'X'`
+for what depends on or calls X, `enola flows --show` and `--through` for how one part
+reaches another, `.enola/insights.json` for cycles, layer violations and dead code, and
+`enola check` after edits. Flags go before the target; `enola help <command>` lists them.
+
 enola's hook is installed for this project: at the end of a session it reports the
 architectural delta if — and only if — the change introduced something worth reading,
 which is either a regression under the policy this repository set (`--fail-on`) or a
