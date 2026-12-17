@@ -2,6 +2,7 @@
   import '../wizard/wizard.css';
   import './levelUp.css';
   import { classTileFacts } from '../libraryView/classView';
+  import { multiclassPrerequisiteGaps } from '../../domain/core/multiclassPrerequisite';
   import { originArtCandidates, slugOf } from '../../services/art/originArt';
   import ChoiceGroup from '../wizard/ChoiceGroup.svelte';
   import ChoiceOption from '../wizard/ChoiceOption.svelte';
@@ -19,6 +20,13 @@
 
   const owned = $derived(new Set(ui.classList.map((c) => c.sourceKey)));
   const newClasses = $derived(ui.baseClasses.filter((c) => !owned.has(c.key)));
+  const ownedProgs = $derived(ui.baseClasses.filter((c) => owned.has(c.key)));
+  // Nur Hinweis, keine Sperre: am Tisch wird die Regel oft gelockert.
+  const gapsOf = (c: (typeof newClasses)[number]) => multiclassPrerequisiteGaps(c, ownedProgs, ui.character.abilities);
+  const selectedGaps = $derived.by(() => {
+    const c = newClasses.find((x) => x.key === ui.newClassKey);
+    return c ? gapsOf(c) : [];
+  });
 </script>
 
 <p class="hint">Wähle die Klasse, die eine Stufe aufsteigt — oder nimm eine neue hinzu (Multiclassing).</p>
@@ -37,10 +45,18 @@
     {#if !ui.baseClasses.length}<p class="hint">Lade Bibliothek …</p>{/if}
     {#each newClasses as c (c.key)}
       {@const facts = classTileFacts(c)}
-      <ChoiceOption title={c.nameDe || c.name} subtitle={facts.subtitle} tags={facts.tags}
+      {@const unmet = gapsOf(c).length > 0}
+      <ChoiceOption title={c.nameDe || c.name} subtitle={facts.subtitle}
+        tags={unmet ? [...facts.tags, { label: 'Voraussetzung fehlt' }] : facts.tags} muted={unmet}
         selected={ui.newClassKey === c.key} art={classArt(c.key)} onselect={() => ui.selectNewClass(c.key)} />
     {/each}
   </ChoiceGroup>
+  {#if selectedGaps.length}
+    <p class="warn">
+      Für die Klassenkombination braucht es mindestens 13 im Hauptattribut der neuen und jeder bisherigen Klasse.
+      Nicht erfüllt — {selectedGaps.join('; ')}.
+    </p>
+  {/if}
 {/if}
 
 <div class="field">
