@@ -29,6 +29,8 @@ export interface CombatFallbacks {
   ac: number | null;
   /** null, solange die Bibliothek lädt oder die Würfelsumme unbekannt ist. */
   hpMax: number | null;
+  /** '', solange die Bibliothek lädt oder ein Trefferwürfel unbekannt ist. */
+  hitDice: string;
   /** '' ohne Deklaration oder solange die Merkmale laden. */
   speed: string;
   /** Das Merkmal, das die Bewegungsrate festlegt, dann die Anpassungen; leer ohne Deklaration. */
@@ -69,6 +71,8 @@ export function combatFallbacks(input: {
   acTotal: number | null;
   /** Aus `hpMaxTotal`, das `combatAdjustments.hpMax` schon enthält. */
   hpTotal: number | null;
+  /** Aus `hitDicePool`. */
+  hitDice?: string;
   /** null, solange die Merkmale laden. */
   features: readonly FallbackFeature[] | null;
   /** Wirksame Modifikatoren, samt Gegenständen. */
@@ -96,6 +100,7 @@ export function combatFallbacks(input: {
   return {
     ac: input.acTotal,
     hpMax: input.hpTotal,
+    hitDice: input.hitDice ?? '',
     speed: declared ? speedMeters(declared.feet + adjustmentSum(adj?.speed)) : '',
     speedRows,
     level,
@@ -133,7 +138,7 @@ export function combatFallbacksFrom(
   const mods = abilityRecordOf((k) => mod(scores[k]));
   const ac = armorClassDerivation({ ac: c.ac, ...loaded, mods, adjustments: c.combatAdjustments?.ac });
   const hpTotal = hp && hpMaxTotal(c, hpBasisOf(c.classes, mod(scores.con), hp));
-  return combatFallbacks({ ...c, acTotal: ac.total, hpTotal, features: loaded.features, mods });
+  return combatFallbacks({ ...c, acTotal: ac.total, hpTotal, hitDice: hp?.hitDice, features: loaded.features, mods });
 }
 
 export type CombatRules = FeatureRules & Pick<RulesContext, 'items'>;
@@ -152,6 +157,7 @@ export function withCombatFallbacks(c: Character, fb: CombatFallbacks): Characte
     speed: c.speed.trim() || fb.speed,
     hpMax,
     hpCurrent: c.hpCurrent.trim() || hpMax,
+    hitDice: fb.hitDice || c.hitDice,
     proficiencyBonus: c.proficiencyBonus ?? fb.proficiencyBonus,
     skills: fb.skills ?? c.skills,
     passivePerception: fb.passivePerception ?? c.passivePerception,

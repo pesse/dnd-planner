@@ -9,6 +9,7 @@ export interface CharacterHpBasis {
   /** null, solange der Regelstand lädt. */
   readonly current: HpBasis | null;
   readonly sources: LeveledSource[];
+  readonly hitDice: string | undefined;
 }
 
 export function createHpBasis(
@@ -25,5 +26,6 @@ export function createHpBasis(
       return parts && hpBasisOf(links().classes, mod(con().score), parts);
     },
     get sources() { return parts?.sources ?? []; },
+    get hitDice() { return parts?.hitDice; },
   };
 }

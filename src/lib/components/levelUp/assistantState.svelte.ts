@@ -342,7 +342,7 @@ export class LevelUpAssistantUi {
     if (!d) return [];
     const c = this.#getCharacter();
     return [
-      ...baseDeltaChanges(d, c.hitDice ?? ''),
+      ...baseDeltaChanges(d),
       ...speciesTraitChanges(this.previewSpeciesTraits),
       // Ohne Antworten: Trefferpunkte nach Durchschnitt, bis die Entscheidung fällt.
       ...hitPointChanges({
@@ -380,7 +380,6 @@ export class LevelUpAssistantUi {
       case 'hpMax':
       case 'spellSlot':
         return `${c.label}: ${c.value < 0 ? '−' : '+'}${Math.abs(c.value)}`;
-      case 'hitDice':
       case 'hpDiceTotal':
         return `${c.label}: ${c.value}`;
       default:

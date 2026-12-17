@@ -65,6 +65,7 @@ export function createCharacterSheetModel(read: () => Character | null, rules: (
       ...c,
       acTotal: acTip.total,
       hpTotal: hpBasis.current && hpMaxTotal(c, hpBasis.current),
+      hitDice: hpBasis.hitDice,
       features: owned.current,
       mods: abilityRecordOf((k) => mod(abilities.resolved[k].score)),
     });

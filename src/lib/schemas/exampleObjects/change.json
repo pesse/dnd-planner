@@ -7,13 +7,6 @@
     "label": "string"
   },
   {
-    "target": "hitDice",
-    "value": "string",
-    "step": "string",
-    "source": "string",
-    "label": "string"
-  },
-  {
     "target": "hpDiceTotal",
     "value": -9007199254740991,
     "step": "string",

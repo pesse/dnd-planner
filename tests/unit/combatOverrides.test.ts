@@ -13,7 +13,7 @@ import type { CombatFallbacks } from '../../src/lib/domain/derived/combatFallbac
 import { buildItemIndex, type ItemInfo } from '../../src/lib/domain/items';
 
 const FB: CombatFallbacks = {
-  ac: 13, hpMax: 44, speed: '9', speedRows: [{ labelDe: 'Elf', feet: 30 }],
+  ac: 13, hpMax: 44, hitDice: '', speed: '9', speedRows: [{ labelDe: 'Elf', feet: 30 }],
   level: 5, proficiencyBonus: 3, proficiencyBonusRows: [], initiative: '+2', initiativeRows: [], initiativeAdvantage: [],
 };
 

@@ -209,6 +209,7 @@ import { mod } from '../schemas/abilities';
     ...form,
     acTotal: acTip.total,
     hpTotal: hpBasis.current && hpMaxTotal(hpInput, hpBasis.current),
+    hitDice: hpBasis.hitDice,
     features: owned.current,
     mods: abilityRecordOf((k) => mod(abilities.resolved[k].score)),
   }));

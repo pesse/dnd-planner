@@ -29,15 +29,6 @@ import type { StepId } from './steps';
 import type { LevelUpStyleOffer } from './featUnlocks';
 import { declaredSpellChanges, learnInfo, type DeclaredSpells, type ValidatedRiders } from './spells';
 
-function bumpHitDice(current: string, die: number, add: number, toLevel: number): string {
-  if (!die) return current;
-  const re = new RegExp(`(\\d+)\\s*[WwDd]\\s*${die}\\b`);
-  const m = current.match(re);
-  if (m) return current.replace(re, `${Number(m[1]) + add}W${die}`);
-  if (!current.trim()) return `${toLevel}W${die}`;
-  return `${current} + ${add}W${die}`;
-}
-
 /**
  * REIHENFOLGE-INVARIANTE: `applyLevelUp` verarbeitet Changes in Array-Reihenfolge, also muss
  * `classFeaturesText` 'replace' NACH allen übrigen stehen — `upsertStep` sortiert stabil hiernach.
@@ -49,7 +40,7 @@ export const STEP_ORDER = [
 ] as const;
 export type BuilderStep = (typeof STEP_ORDER)[number];
 
-export function baseDeltaChanges(delta: LevelUpDelta, hitDice: string, pins: ReadonlySet<string> = new Set()): Change[] {
+export function baseDeltaChanges(delta: LevelUpDelta, pins: ReadonlySet<string> = new Set()): Change[] {
   const step: BuilderStep = 'base-delta';
   const out: Change[] = [];
   if (delta.profBonusTo !== delta.profBonusFrom)
@@ -61,8 +52,6 @@ export function baseDeltaChanges(delta: LevelUpDelta, hitDice: string, pins: Rea
   // zaubernden Charakters erneut da (Druide 2→3).
   if (delta.castingIsNew && delta.klasseName)
     out.push({ target: 'spellcastingClass', value: delta.klasseName, step, source: 'class-progression', label: `Zauberwirken: ${delta.klasseName}` });
-  const hd = bumpHitDice(hitDice, delta.hitDie, delta.levelsGained, delta.toLevel);
-  if (hd) out.push({ target: 'hitDice', value: hd, step, source: 'class-progression', label: 'Trefferwürfel' });
   // Nur HINWEISE: die Zauber wählt der Spieler unter „Entscheidungen", die Waffen im
   // Charakterbogen aus der Item-Bibliothek.
   const note = (value: string) => out.push({ target: 'note', value, step, source: 'class-progression', label: value });

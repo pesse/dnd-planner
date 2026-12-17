@@ -5,7 +5,7 @@
  *   npm run test -- hitPointBasis
  */
 import { describe, expect, it } from 'vitest';
-import { maxDiceTotal, ownedGrantFeatures, ownedHpPerLevel, hpBasisOf, hpDiceTotalOf, hpLibraryParts } from '../../src/lib/domain/derived/hitPoints';
+import { hitDicePool, maxDiceTotal, ownedGrantFeatures, ownedHpPerLevel, hpBasisOf, hpDiceTotalOf, hpLibraryParts } from '../../src/lib/domain/derived/hitPoints';
 import { mod } from '../../src/lib/schemas/abilities';
 import { testCharacter } from '../support/testCharacter';
 import { loadRulesContext } from '../../src/lib/libraries/loadRulesContext';
@@ -58,6 +58,14 @@ describe('TP-Grundlage aus der Bibliothek', () => {
     expect(levels['srd-2024_dwarf_dwarven-toughness']).toBe(5);
     expect(hpBasisOf(c.classes, 0, parts).perLevelTotal).toBe(3 + 5);
     expect(maxDiceTotal(c.classes, await loadRulesContext())).toBe(3 * 6 + 2 * 10);
+  });
+
+  it('fasst gleiche Trefferwürfel zusammen und führt verschiedene getrennt', async () => {
+    const rules = await loadRulesContext();
+    const cls = (sourceKey: string, level: number) => ({ sourceKey, name: '', level });
+    expect(hitDicePool([cls('srd-2024_fighter', 1), cls('srd-2024_warlock', 2), cls('srd-2024_paladin', 4)], rules)).toBe('5W10 + 2W8');
+    expect(hitDicePool([cls('srd-2024_wizard', 3), cls('srd-2024_barbarian', 1)], rules)).toBe('1W12 + 3W6');
+    expect(hitDicePool([cls('srd-2024_fighter', 2), cls('', 1)], rules)).toBeUndefined();
   });
 
   it('kennt keine Obergrenze, solange eine Klasse unverlinkt ist', async () => {

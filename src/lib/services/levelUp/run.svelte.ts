@@ -258,7 +258,7 @@ export function createLevelUpRun(ctx: { character: Character }) {
   const doc = $derived.by<LevelUpDoc>(() => {
     if (!st.delta) return { fromLevel: 0, toLevel: 0, klasse: '', summary: '', changes: [] };
     return buildDoc({
-      delta: st.delta, hitDice: ctx.character.hitDice ?? '',
+      delta: st.delta,
       chosenSubclass: st.chosenSubclass, subFeatures: st.subFeatures, declaredSpells: st.declaredSpells,
       speciesTraits: st.speciesTraits, speciesNotes: sheetNoteLines(st.speciesNotes),
       validatedBase: st.validatedBase, validatedFeats: st.validatedFeats,

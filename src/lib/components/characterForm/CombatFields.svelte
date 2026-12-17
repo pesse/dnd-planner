@@ -68,7 +68,11 @@
     {#if tips.hpCurrent}<span class="tip">{@html tips.hpCurrent}</span>{/if}
   </label>
   <label class="stat" use:diffMark={dirOf(saved?.hpTemp, form.hpTemp)}>Temp. TP<input bind:value={form.hpTemp} placeholder="0" /></label>
-  <label class="stat" use:diffMark={dirOf(saved?.hitDice, form.hitDice)}>Trefferwürfel<input bind:value={form.hitDice} placeholder="5W10" /></label>
+  {#if fallbacks.hitDice}
+    <div class="stat">Trefferwürfel<span class="value">{fallbacks.hitDice}</span></div>
+  {:else}
+    <label class="stat" use:diffMark={dirOf(saved?.hitDice, form.hitDice)}>Trefferwürfel<input bind:value={form.hitDice} placeholder="5W10" /></label>
+  {/if}
   <label class="stat" use:diffMark={dirOf(saved?.heroicInspiration, form.heroicInspiration)}>
     <GlossaryTerm term="Heldische Inspiration">Inspiration</GlossaryTerm>
     <input type="checkbox" class="flag" bind:checked={form.heroicInspiration} />

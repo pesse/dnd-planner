@@ -80,7 +80,6 @@ const APPLY: { [T in Change['target']]: (c: ChangeOf<T>, next: Character, env: A
   // TP-Maximum, Bewegungsrate und Übungsbonus rechnen sich ohne eingetragenen Wert selbst —
   // nur ein noch nicht umgestellter Altwert zieht mit, sonst bliebe er stehen.
   hpMax: (c, next) => { if (next.hpMax.trim()) next.hpMax = String(int(next.hpMax) + c.value); },
-  hitDice: (c, next) => { next.hitDice = c.value; },
   hpDiceTotal: (c, next) => { next.hpDiceTotal = c.value; },
   proficiencyBonus: (c, next) => { if (next.proficiencyBonus !== undefined) next.proficiencyBonus = c.value; },
 

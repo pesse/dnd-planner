@@ -38,7 +38,6 @@ import type { HpPerLevelSource } from './runState';
 
 export interface DocInput {
   delta: LevelUpDelta;
-  hitDice: string;
   chosenSubclass: { key: string; name: string } | null;
   subFeatures: GainedFeature[];            // NUR die Subklassen-Merkmale (für Info-Einträge)
   /** Speziesmerkmale, deren Charakterstufe dieser Aufstieg erreicht. */
@@ -120,7 +119,7 @@ export function buildDoc(p: DocInput): LevelUpDoc {
   for (const t of p.speciesTraits) if (t.key) gainedAtByKey.set(t.key, t.gainedAt ?? 1);
 
   const changes: Change[] = [
-    ...baseDeltaChanges(p.delta, p.hitDice, pins),
+    ...baseDeltaChanges(p.delta, pins),
     ...speciesTraitChanges(p.speciesTraits, pins),
     ...subclassChanges(p.chosenSubclass, p.subFeatures, pins),
     ...optionPoolChanges(p.optionPools, p.optionPicks, p.optionPicksBefore),

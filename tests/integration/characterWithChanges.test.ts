@@ -15,7 +15,7 @@ describe('characterWithChanges', () => {
   it('hebt die Klassenstufe und lässt den Ausgangsstand unberührt', async () => {
     const base = characterSchema.parse({ name: 'Testfigur', hitDice: '1W10', classes: [{ sourceKey: 'srd-2024_fighter', name: 'Kämpfer', level: 4 }] });
     const delta = computeLevelUpDelta(base, 0, await loadRulesContext(), 5);
-    const next = characterWithChanges(base, baseDeltaChanges(delta, base.hitDice), { classIndex: 0 }, delta);
+    const next = characterWithChanges(base, baseDeltaChanges(delta), { classIndex: 0 }, delta);
 
     expect(next.classes[0].level).toBe(5);
     expect(effectiveProficiencyBonus(next)).toBe(3);
