@@ -10,7 +10,7 @@ Kampagnen mit wechselnder Spielleitung darauf laufen lassen.
 ## Einrichten
 
 Ohne Kommandozeile, nur im Cloudflare-Dashboard: Schritt für Schritt in der App unter
-👥 → *Anleitung* (`src/lib/help/shareServer.md`). „Server-Code kopieren" liefert dort den
+Spielgruppen-Symbol (drei Abenteurer) → *Anleitung* (`src/lib/help/shareServer.md`). „Server-Code kopieren" liefert dort den
 gebündelten Worker (`npm run share:worker` erzeugt ihn, `verify` prüft, ob er aktuell ist).
 
 Mit wrangler (kostenloser Tarif reicht):
@@ -34,7 +34,7 @@ lesen kann er sie ohne Kampagnencode trotzdem nicht.
 
 ## In der App
 
-Seitenleiste → 👥: Name, Adresse und Token eintragen, „Prüfen und hinzufügen". Danach
+Seitenleiste → Spielgruppen-Symbol: Name, Adresse und Token eintragen, „Prüfen und hinzufügen". Danach
 „Einladung kopieren" und den Text an die Gruppe schicken. Die anderen fügen ihn im selben
 Dialog ein und müssen Adresse und Token nicht abtippen.
 

@@ -66,7 +66,7 @@ export function invitationText(groupName: string): string {
     '',
     'So trittst du bei:',
     `1. Den DnD-Planner installieren, falls noch nicht geschehen: ${DOWNLOAD_URL}`,
-    '2. In der Seitenleiste oben auf 👥 (Spielgruppen) klicken.',
+    '2. Oben in der Seitenleiste auf das Symbol mit den drei Abenteurern (Spielgruppen) klicken.',
     '3. Diese ganze Nachricht in das Feld „Einladung einfügen“ kopieren und „Prüfen und hinzufügen“ drücken.',
     '',
     'Den Kampagnencode bekommst du von deiner Spielleitung. Damit trittst du der Kampagne unter „Mitspielen“ → + bei.',

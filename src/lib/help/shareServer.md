@@ -40,7 +40,7 @@ Fragt Cloudflare nach einer Domain oder einem Website-Plan: überspringen.
    Cloudflare nach einer Subdomain für `workers.dev`: einen beliebigen Namen wählen, etwa den der
    Gruppe.
 4. **Edit code** wählen. Im Editor den gesamten Beispielcode löschen.
-5. In der App im Dialog **Spielgruppen** (👥 in der Seitenleiste) **Server-Code kopieren**
+5. In der App im Dialog **Spielgruppen** (Symbol mit den drei Abenteurern oben in der Seitenleiste) **Server-Code kopieren**
    drücken und den Code in den Cloudflare-Editor einfügen.
 6. Oben rechts **Deploy** drücken.
 
