@@ -24,7 +24,7 @@ const delta = (over: Partial<LevelUpDelta> = {}): LevelUpDelta =>
 const params = (over: Partial<HitPointParams> = {}): HitPointParams => ({
   delta: delta(),
   answers: {},
-  before: { hpMax: '19', conScore: 13 },
+  before: { classes: [], hpMax: '19', conScore: 13 },
   sources: [],
   others: [],
   ...over,
@@ -56,7 +56,7 @@ describe('TP im Aufstieg', () => {
     const asi: Change = { target: 'ability', ability: 'con', value: 1, max: 20, step: 'assemble-decisions', source: 'asi', label: '' };
     const changes = hitPointChanges(params({
       delta: delta({ fromLevel: 3, toLevel: 4, newTotalLevel: 4 }),
-      before: { hpMax: '25', conScore: 13 },
+      before: { classes: [], hpMax: '25', conScore: 13 },
       others: [asi],
     }));
     // 6 Würfel + (2 × 4 − 1 × 3) KON
@@ -66,12 +66,42 @@ describe('TP im Aufstieg', () => {
   it('zählt einen neu gewonnenen Bonus für alle Stufen, einen vorhandenen nur für die neuen', () => {
     const changes = hitPointChanges(params({
       delta: delta({ fromLevel: 3, toLevel: 4, newTotalLevel: 4 }),
-      before: { hpMax: '31', conScore: 13 },
+      before: { classes: [], hpMax: '31', conScore: 13 },
       sources: [toughness(true), tough(false)],
     }));
     expect(hpGain(changes)).toBe(6 + 1 + 1 + 2 * 4);
     // 31 − 3 × (1 KON + 1 Zähigkeit) = 25; Zäh gehört NICHT in den Altbestand.
     expect(diceTotal(changes)).toBe(25 + 6);
+  });
+
+  it('lässt den Bonus eines Klassenmerkmals nur mit seiner Klasse wachsen', () => {
+    const resilience = (owned: boolean): HpPerLevelSource => ({ feature: 'Drakonische Widerstandskraft', sourceKey: 'srd-2024_sorcerer_draconic-sorcery_draconic-resilience', amount: 1, perLevel: true, classKey: 'srd-2024_sorcerer', owned });
+    const classes = [{ sourceKey: 'srd-2024_sorcerer', level: 3 }, { sourceKey: 'srd-2024_fighter', level: 2 }];
+    // Zauberer 3 / Kämpfer 2, KON 13: 6 + 4 + 4 Zauberer, 6 + 6 Kämpfer = 26 Würfel, + 5 KON + 3 Widerstandskraft.
+    const before = { classes, hpMax: '34', conScore: 13 };
+
+    const fighter = hitPointChanges(params({
+      delta: delta({ sourceKey: 'srd-2024_fighter', fromLevel: 2, toLevel: 3, newTotalLevel: 6 }),
+      before, sources: [resilience(true), toughness(true)],
+    }));
+    expect(hpGain(fighter)).toBe(6 + 1 + 0 + 1);
+    expect(diceTotal(fighter)).toBe(34 - 5 - 3 - 5 + 6);
+
+    const sorcerer = hitPointChanges(params({
+      delta: delta({ sourceKey: 'srd-2024_sorcerer', hitDie: 6, fromLevel: 3, toLevel: 4, newTotalLevel: 6 }),
+      before, sources: [resilience(true)],
+    }));
+    expect(hpGain(sorcerer)).toBe(4 + 1 + 1);
+  });
+
+  it('zählt ein neu gewonnenes Klassenmerkmal nur über die Stufen seiner Klasse', () => {
+    const resilience: HpPerLevelSource = { feature: 'Drakonische Widerstandskraft', sourceKey: 'srd-2024_sorcerer_draconic-sorcery_draconic-resilience', amount: 1, perLevel: true, classKey: 'srd-2024_sorcerer', owned: false };
+    const changes = hitPointChanges(params({
+      delta: delta({ sourceKey: 'srd-2024_sorcerer', hitDie: 6, fromLevel: 2, toLevel: 3, newTotalLevel: 8 }),
+      before: { classes: [{ sourceKey: 'srd-2024_fighter', level: 5 }, { sourceKey: 'srd-2024_sorcerer', level: 2 }], hpMax: '', conScore: 13 },
+      sources: [resilience],
+    }));
+    expect(hpGain(changes)).toBe(4 + 1 + 3);
   });
 
   it('zählt einen festen Zuschlag einmal beim Erwerb und danach nie wieder', () => {
@@ -80,19 +110,19 @@ describe('TP im Aufstieg', () => {
     expect(diceTotal(gained)).toBe(17 + 6);
 
     // 59 − 2 × 1 KON − 40 = 17: der vorhandene Zuschlag gehört nicht in die Würfelsumme.
-    const owned = hitPointChanges(params({ before: { hpMax: '59', conScore: 13 }, sources: [fortitude(true)] }));
+    const owned = hitPointChanges(params({ before: { classes: [], hpMax: '59', conScore: 13 }, sources: [fortitude(true)] }));
     expect(hpGain(owned)).toBe(6 + 1);
     expect(diceTotal(owned)).toBe(17 + 6);
   });
 
   it('bevorzugt die gespeicherte Summe vor der Rückrechnung', () => {
-    const changes = hitPointChanges(params({ before: { hpMax: '30', hpDiceTotal: 17, conScore: 13 } }));
+    const changes = hitPointChanges(params({ before: { classes: [], hpMax: '30', hpDiceTotal: 17, conScore: 13 } }));
     expect(diceTotal(changes)).toBe(23);
     expect(hpGain(changes)).toBe(7);
   });
 
   it('schreibt keine Summe, wenn das bisherige Maximum keine Zahl ist', () => {
-    const changes = hitPointChanges(params({ before: { hpMax: '', conScore: 13 } }));
+    const changes = hitPointChanges(params({ before: { classes: [], hpMax: '', conScore: 13 } }));
     expect(diceTotal(changes)).toBeUndefined();
     expect(hpGain(changes)).toBe(7);
   });
@@ -101,7 +131,7 @@ describe('TP im Aufstieg', () => {
     // Parcival ohne bekanntes Amulett: Paladin 5, KON 13, 60 TP hieße eine Würfelsumme von 55.
     const changes = hitPointChanges(params({
       delta: delta({ fromLevel: 5, toLevel: 6, newTotalLevel: 6 }),
-      before: { hpMax: '60', conScore: 13, maxDice: 50 },
+      before: { classes: [], hpMax: '60', conScore: 13, maxDice: 50 },
     }));
     expect(diceTotal(changes)).toBeUndefined();
     expect(hpGain(changes)).toBe(6 + 1);
@@ -111,7 +141,7 @@ describe('TP im Aufstieg', () => {
     // Parcival mit Amulett der Gesundheit: KON 19 statt 13, also 60 − 5 × 4 = 40.
     const changes = hitPointChanges(params({
       delta: delta({ fromLevel: 5, toLevel: 6, newTotalLevel: 6 }),
-      before: { hpMax: '60', conScore: 13, abilityEffects: AMULET, maxDice: 50 },
+      before: { classes: [], hpMax: '60', conScore: 13, abilityEffects: AMULET, maxDice: 50 },
     }));
     expect(diceTotal(changes)).toBe(40 + 6);
     expect(hpGain(changes)).toBe(6 + 4);
@@ -121,7 +151,7 @@ describe('TP im Aufstieg', () => {
     const asi: Change = { target: 'ability', ability: 'con', value: 1, max: 20, step: 'assemble-decisions', source: 'asi', label: '' };
     const changes = hitPointChanges(params({
       delta: delta({ fromLevel: 3, toLevel: 4, newTotalLevel: 4 }),
-      before: { hpMax: '37', conScore: 13, abilityEffects: AMULET },
+      before: { classes: [], hpMax: '37', conScore: 13, abilityEffects: AMULET },
       others: [asi],
     }));
     expect(hpGain(changes)).toBe(6 + 4);
@@ -132,12 +162,12 @@ describe('TP im Aufstieg', () => {
     applyChanges(c, hitPointChanges(params()), { classIndex: 0 });
     expect(c.hpMax).toBe('26');
     expect(c.hpDiceTotal).toBe(23);
-    expect(hpDiceTotalOf({ hpMax: c.hpMax, hpDiceTotal: undefined }, { conMod: 1, level: 3, perLevel: 0 })).toBe(23);
+    expect(hpDiceTotalOf({ hpMax: c.hpMax, hpDiceTotal: undefined }, { conMod: 1, level: 3, perLevelTotal: 0 })).toBe(23);
   });
 
   it('schreibt ohne eingetragenes Maximum nur die Würfelsumme — das Maximum rechnet sich', () => {
     const c = characterSchema.parse({ name: 'Prüfling', hpDiceTotal: 17, abilities: { str: 10, dex: 10, con: 13, int: 10, wis: 10, cha: 10 } });
-    applyChanges(c, hitPointChanges(params({ before: { hpMax: '', hpDiceTotal: 17, conScore: 13 } })), { classIndex: 0 });
+    applyChanges(c, hitPointChanges(params({ before: { classes: [], hpMax: '', hpDiceTotal: 17, conScore: 13 } })), { classIndex: 0 });
     expect(c.hpMax).toBe('');
     expect(c.hpDiceTotal).toBe(23);
   });
@@ -158,7 +188,7 @@ function target(over: Partial<LegacyLinkTarget> = {}): LegacyLinkTarget & { writ
 }
 
 const libs = (perLevel = 0, conMod = 1, level = 2, maxDice?: number) =>
-  ({ hpBasis: { conMod, level, perLevel, maxDice } } as unknown as LegacyLinkLibraries);
+  ({ hpBasis: { conMod, level, perLevelTotal: perLevel * level, maxDice } } as unknown as LegacyLinkLibraries);
 
 describe('Würfelsumme für Bestandscharaktere', () => {
   it('rechnet aus dem Maximum zurück und schreibt einmal', () => {

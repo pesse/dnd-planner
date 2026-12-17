@@ -7,7 +7,7 @@ import { mod } from '../../schemas/abilities';
 import { sign } from '../../utils/num';
 import type { AbilityResolution, AbilityStep } from './effectiveAbilities';
 import { hpDiceTotalOf, knownDiceTotal, type HpBasis, type HpInput } from './hitPoints';
-import type { PerLevelSource } from './perLevelEffects';
+import type { LeveledSource } from './perLevelEffects';
 
 /** `notes` erklären den Posten darüber, je eine Zeile. */
 export interface DerivationRow {
@@ -46,7 +46,7 @@ export function hpDerivation(
   c: HpInput,
   basis: HpBasis,
   con: AbilityResolution,
-  sources: readonly PerLevelSource[],
+  sources: readonly LeveledSource[],
 ): HpDerivation {
   const raw = c.hpMax.trim();
   const stored = /^\d+$/.test(raw) ? Number(raw) : null;
@@ -54,7 +54,7 @@ export function hpDerivation(
   const bonusRows: DerivationRow[] = [
     { labelDe: `KON ${sign(basis.conMod)} × Stufe ${level}`, value: basis.conMod * level, notes: conNotes(con) },
     ...sources.map((s) => s.perLevel
-      ? { labelDe: `${s.feature} ${sign(s.amount)} × Stufe ${level}`, value: s.amount * level, notes: [] }
+      ? { labelDe: `${s.feature} ${sign(s.amount)} × Stufe ${s.level}`, value: s.amount * s.level, notes: [] }
       : { labelDe: s.feature, value: s.amount, notes: [] }),
     ...adjustmentRows(c.combatAdjustments?.hpMax),
   ];

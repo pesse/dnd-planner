@@ -96,7 +96,7 @@ describe('Attributs-Tooltip', () => {
 });
 
 describe('TP-Herleitung', () => {
-  const basis = { conMod: 4, level: 5, perLevel: 0, maxDice: 50 };
+  const basis = { conMod: 4, level: 5, perLevelTotal: 0, maxDice: 50 };
   const con = resolveScore(13, [AMULET], 'con');
 
   it('Würfel, KON × Stufe mit Gegenstand, Summe', () => {
@@ -111,8 +111,8 @@ describe('TP-Herleitung', () => {
 
   it('ein Bonus je Stufe ist ein eigener Posten', () => {
     const d = hpDerivation(
-      { hpMax: '70', hpDiceTotal: 40 }, { ...basis, perLevel: 2 }, con,
-      [{ feature: 'Zäh', sourceKey: 'phb-2024_tough', amount: 2, perLevel: true }],
+      { hpMax: '70', hpDiceTotal: 40 }, { ...basis, perLevelTotal: 10 }, con,
+      [{ feature: 'Zäh', sourceKey: 'phb-2024_tough', amount: 2, perLevel: true, level: 5 }],
     );
     expect(text(hpTip(d))).toEqual([
       'Trefferwürfel 40', 'KON +4 × Stufe 5 +20', 'Amulett der Gesundheit: KON 19', 'ohne Gegenstände: +1',

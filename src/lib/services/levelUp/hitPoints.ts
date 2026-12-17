@@ -1,6 +1,7 @@
 /**
  * Die TP-Änderungen eines Aufstiegs: Würfel der neuen Stufen plus alles, was rückwirkend
- * wirkt — ein höherer KON-Mod und ein neu gewonnener Bonus je Stufe zählen für ALLE Stufen.
+ * wirkt — ein höherer KON-Mod und ein neu gewonnener Bonus je Stufe zählen für ALLE Stufen
+ * (die eines Klassenmerkmals nur für die seiner Klasse).
  */
 import type { LevelUpDelta } from '../levelUp';
 import type { Change } from '../../schemas/levelUp';
@@ -8,10 +9,12 @@ import { mod } from '../../schemas/abilities';
 import { cappedScore } from '../../domain/declaration/abilityIncrease';
 import { effectiveScore, type WornAbilityEffect } from '../../domain/derived/effectiveAbilities';
 import { hpDiceTotalOf, plausibleDiceTotal, type HpBasis, type HpInput } from '../../domain/derived/hitPoints';
-import { hpFlatSum, hpPerLevelSum } from '../../domain/derived/perLevelEffects';
+import { hpFlatSum, hpPerLevelTotal, sourceLevel, withLevels } from '../../domain/derived/perLevelEffects';
+import type { Character } from '../../schemas/characterSchema';
 import type { HpPerLevelSource } from './runState';
 
 export interface HpBefore extends HpInput {
+  classes: Pick<Character['classes'][number], 'sourceKey' | 'level'>[];
   conScore: number;
   abilityEffects?: readonly WornAbilityEffect[];
   maxDice?: number;
@@ -48,9 +51,17 @@ function diceTotalBefore(p: HitPointParams, conMod: number, level: number): numb
   if (level <= 0) return 0;
   if (p.before.hpDiceTotal !== undefined) return p.before.hpDiceTotal;
   const owned = p.sources.filter((s) => s.owned);
-  const basis: HpBasis = { conMod, level, perLevel: hpPerLevelSum(owned), flat: hpFlatSum(owned), maxDice: p.before.maxDice };
+  const perLevelTotal = hpPerLevelTotal(withLevels(owned, p.before.classes, level));
+  const basis: HpBasis = { conMod, level, perLevelTotal, flat: hpFlatSum(owned), maxDice: p.before.maxDice };
   const total = hpDiceTotalOf(p.before, basis);
   return total !== null && plausibleDiceTotal(total, basis) ? total : null;
+}
+
+function classesAfter(classes: HpBefore['classes'], delta: LevelUpDelta): HpBefore['classes'] {
+  const leveled = { sourceKey: delta.sourceKey, level: delta.toLevel };
+  return classes.some((c) => c.sourceKey === delta.sourceKey)
+    ? classes.map((c) => (c.sourceKey === delta.sourceKey ? leveled : c))
+    : [...classes, leveled];
 }
 
 export function hitPointChanges(p: HitPointParams): Change[] {
@@ -66,8 +77,10 @@ export function hitPointChanges(p: HitPointParams): Change[] {
 
   const out: Change[] = [{ target: 'hpMax', value: gain, step: 'assemble-decisions', source: 'hit-dice', label: 'Trefferpunkte (Würfel)' }];
   if (conPart) out.push({ target: 'hpMax', value: conPart, step: 'assemble-decisions', source: 'con', label: 'Trefferpunkte (KON)' });
+  const after = classesAfter(p.before.classes, delta);
   for (const s of p.sources) {
-    const value = !s.perLevel ? (s.owned ? 0 : s.amount) : s.amount * (s.owned ? delta.levelsGained : levelAfter);
+    const levels = sourceLevel(s, after, levelAfter) - (s.owned ? sourceLevel(s, p.before.classes, levelBefore) : 0);
+    const value = !s.perLevel ? (s.owned ? 0 : s.amount) : s.amount * levels;
     if (value) out.push({ target: 'hpMax', value, step: 'ongoing-effects', source: s.sourceKey || s.feature, label: s.feature });
   }
 

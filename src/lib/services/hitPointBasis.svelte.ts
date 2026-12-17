@@ -3,12 +3,12 @@ import { mod } from '../schemas/abilities';
 import type { RulesContext } from '../domain/rulesContext';
 import type { AbilityResolution } from '../domain/derived/effectiveAbilities';
 import { hpBasisOf, hpLibraryParts, type HpBasis, type OwnedLinks } from '../domain/derived/hitPoints';
-import type { PerLevelSource } from '../domain/derived/perLevelEffects';
+import type { LeveledSource } from '../domain/derived/perLevelEffects';
 
 export interface CharacterHpBasis {
   /** null, solange der Regelstand lädt. */
   readonly current: HpBasis | null;
-  readonly sources: PerLevelSource[];
+  readonly sources: LeveledSource[];
 }
 
 export function createHpBasis(

@@ -295,8 +295,11 @@ export function createRunSteps(ctx: RunStepsDeps) {
       const rules = await ctx.rules();
       const owned = ownedGrantFeatures(ctx.character, rules);
       const maxDice = maxDiceTotal(ctx.character.classes, rules);
-      const gained: PerLevelFeature[] = [...st.gainedFeatures, ...st.speciesTraits, ...st.chosenFeats]
-        .map((f) => ({ key: f.key ?? '', name: f.name, grants: f.grants }));
+      const classKey = st.delta!.sourceKey;
+      const gained: PerLevelFeature[] = [
+        ...st.gainedFeatures.map((f) => ({ key: f.key ?? '', name: f.name, grants: f.grants, classKey })),
+        ...[...st.speciesTraits, ...st.chosenFeats].map((f) => ({ key: f.key ?? '', name: f.name, grants: f.grants })),
+      ];
       if (!alive()) return;
       st.hpMaxDiceBefore = maxDice;
       const ownedIds = new Set(computeHpPerLevel(owned).map((s) => s.sourceKey || s.feature));

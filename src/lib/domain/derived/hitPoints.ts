@@ -1,6 +1,6 @@
 /**
- * Trefferpunkte als Würfelsumme plus Ableitung: TP-Maximum = Würfel + (KON-Mod + Boni je
- * Stufe) × Charakterstufe + feste Zuschläge. Beide Boni je Stufe gelten rückwirkend für alle Stufen.
+ * Trefferpunkte als Würfelsumme plus Ableitung: TP-Maximum = Würfel + KON-Mod × Charakterstufe +
+ * Boni je Stufe × Stufe ihres Trägers + feste Zuschläge. Alles je Stufe gilt rückwirkend.
  */
 import { resolveClassFeatures, resolveFeatLinks, resolveSpeciesTraits, type FeatureRules, type ResolvedFeature } from './characterFeatures';
 import { chosenOption } from '../declaration/optionList';
@@ -8,7 +8,7 @@ import { chosenPoolOption } from '../declaration/optionPool';
 import { ledgerAnswers } from '../declaration/ledgerAnswers';
 import { classOf, type RulesContext } from '../rulesContext';
 import { characterLevel } from '../declaration/carriers';
-import { hpFlatSum, hpPerLevelSources, hpPerLevelSum, type PerLevelFeature, type PerLevelSource } from './perLevelEffects';
+import { hpFlatSum, hpPerLevelSources, hpPerLevelSum, hpPerLevelTotal, withLevels, type LeveledSource, type PerLevelFeature, type PerLevelSource } from './perLevelEffects';
 import type { Character } from '../../schemas/characterSchema';
 import type { ChoiceOption } from '../../schemas/featureChoice';
 import { adjustmentSum } from '../../schemas/combatAdjustment';
@@ -16,15 +16,15 @@ import { adjustmentSum } from '../../schemas/combatAdjustment';
 export interface HpBasis {
   conMod: number;
   level: number;
-  /** Summe der `grants.perLevel.hpMax` (`hpPerLevelSum`). */
-  perLevel: number;
+  /** `grants.perLevel.hpMax`, je Quelle mal der Stufe ihres Trägers (`hpPerLevelTotal`). */
+  perLevelTotal: number;
   /** Summe der `grants.hpMaxBonus` (`hpFlatSum`). */
   flat?: number;
   /** Höchste Würfelsumme der Klassenstufen; fehlt, solange ein Trefferwürfel unbekannt ist. */
   maxDice?: number;
 }
 
-export const hpBonusTotal = (b: HpBasis): number => (b.conMod + b.perLevel) * b.level + (b.flat ?? 0);
+export const hpBonusTotal = (b: HpBasis): number => b.conMod * b.level + b.perLevelTotal + (b.flat ?? 0);
 
 export type HpInput = Pick<Character, 'hpMax' | 'hpDiceTotal' | 'combatAdjustments'>;
 
@@ -64,9 +64,11 @@ export type OwnedLinks = Pick<Character, 'species' | 'classes' | 'features' | 'b
 /** Die Merkmale, die der Charakter JETZT trägt: Volk, Klassen bis zur Stufe, Talent-Links, Herkunftstalent. */
 export function ownedGrantFeatures(c: OwnedLinks, ctx: FeatureRules): OwnedGrantFeature[] {
   const charLevel = characterLevel(c.classes);
+  const classKeyOf = (groupKey: string): string | undefined =>
+    groupKey ? c.classes.find((k) => k.sourceKey === groupKey || k.subclassKey === groupKey)?.sourceKey : undefined;
   const groups = [
-    ...(resolveSpeciesTraits(c.species, charLevel, ctx) ?? []),
-    ...resolveClassFeatures(c.classes, ctx),
+    ...(resolveSpeciesTraits(c.species, charLevel, ctx) ?? []).map((g) => ({ g, classKey: undefined })),
+    ...resolveClassFeatures(c.classes, ctx).map((g) => ({ g, classKey: classKeyOf(g.sourceKey) })),
   ];
   // Nur die Talent-Links: Wahl-Annotationen bringen keinen eigenen Merkmalstext mit,
   // ihr Merkmal steckt schon in `groups`.
@@ -76,11 +78,11 @@ export function ownedGrantFeatures(c: OwnedLinks, ctx: FeatureRules): OwnedGrant
   if (originKey && !links.some((f) => f.sourceKey === originKey && !f.grantedBy)) links.push({ sourceKey: originKey, name: '', choice: '', choiceDe: '', choiceId: '', desc: '' });
   const featLinks = resolveFeatLinks(links, ctx);
   const owned = [
-    ...groups.flatMap((g) => g.features.map((f) => ({ f, level: g.level ?? charLevel }))),
-    ...featLinks.map((f) => ({ f, level: charLevel })),
+    ...groups.flatMap(({ g, classKey }) => g.features.map((f) => ({ f, level: g.level ?? charLevel, classKey }))),
+    ...featLinks.map((f) => ({ f, level: charLevel, classKey: undefined })),
   ];
   return [
-    ...owned.map(({ f, level }) => ({ key: f.key ?? '', name: f.name, desc: f.desc, grants: f.grants, level })),
+    ...owned.map(({ f, level, classKey }) => ({ key: f.key ?? '', name: f.name, desc: f.desc, grants: f.grants, level, ...(classKey ? { classKey } : {}) })),
     ...chosenOptionGrants(owned, c.features ?? [], c.optionPicks ?? []),
   ];
 }
@@ -91,12 +93,12 @@ export function ownedGrantFeatures(c: OwnedLinks, ctx: FeatureRules): OwnedGrant
  * was zur Laufzeit wirkt, fehlte sonst. Pool-Wahlen stehen in `optionPicks`, nicht im Ledger.
  */
 function chosenOptionGrants(
-  features: readonly { f: ResolvedFeature; level: number }[],
+  features: readonly { f: ResolvedFeature; level: number; classKey?: string }[],
   ledger: Character['features'],
   picks: Character['optionPicks'],
 ): OwnedGrantFeature[] {
   const out: OwnedGrantFeature[] = [];
-  for (const { f, level } of features) {
+  for (const { f, level, classKey } of features) {
     if (!f.key || !f.grantsChoice?.length) continue;
     const label = (o: ChoiceOption): string => o.labelDe || o.value;
     // Eine Anrufung steht für sich — „Schauerliche Anrufungen (Pakt der Klinge)“ wäre nur länger.
@@ -113,7 +115,7 @@ function chosenOptionGrants(
     for (const c of chosen) {
       const key = `${f.key}:${c?.o.value}`;
       if (!c?.o.grants || out.some((x) => x.key === key)) continue;
-      out.push({ key, name: c.name, desc: '', grants: c.o.grants, level });
+      out.push({ key, name: c.name, desc: '', grants: c.o.grants, level, ...(classKey ? { classKey } : {}) });
     }
   }
   return out;
@@ -126,19 +128,19 @@ export const ownedHpPerLevel = (c: OwnedLinks, ctx: FeatureRules): number => hpP
 
 /** Was zur TP-Basis aus der Bibliothek kommt; KON und Stufe rechnet `hpBasisOf` dazu. */
 export interface HpLibraryParts {
-  sources: PerLevelSource[];
+  sources: LeveledSource[];
   maxDice?: number;
 }
 
 export const hpLibraryParts = (c: OwnedLinks, ctx: FeatureRules): HpLibraryParts => ({
-  sources: ownedHpPerLevelSources(c, ctx),
+  sources: withLevels(ownedHpPerLevelSources(c, ctx), c.classes, characterLevel(c.classes)),
   maxDice: maxDiceTotal(c.classes, ctx),
 });
 
 export const hpBasisOf = (classes: Character['classes'], conMod: number, parts: HpLibraryParts): HpBasis => ({
   conMod,
   level: characterLevel(classes),
-  perLevel: hpPerLevelSum(parts.sources),
+  perLevelTotal: hpPerLevelTotal(parts.sources),
   flat: hpFlatSum(parts.sources),
   maxDice: parts.maxDice,
 });

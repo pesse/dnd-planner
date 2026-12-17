@@ -5,7 +5,7 @@
  *   npm run test -- hitPointBasis
  */
 import { describe, expect, it } from 'vitest';
-import { maxDiceTotal, ownedGrantFeatures, ownedHpPerLevel, hpDiceTotalOf } from '../../src/lib/domain/derived/hitPoints';
+import { maxDiceTotal, ownedGrantFeatures, ownedHpPerLevel, hpBasisOf, hpDiceTotalOf, hpLibraryParts } from '../../src/lib/domain/derived/hitPoints';
 import { mod } from '../../src/lib/schemas/abilities';
 import { testCharacter } from '../support/testCharacter';
 import { loadRulesContext } from '../../src/lib/libraries/loadRulesContext';
@@ -38,10 +38,26 @@ describe('TP-Grundlage aus der Bibliothek', () => {
   it('rechnet die Würfelsumme des Prüflings in den möglichen Bereich zurück', async () => {
     const c = testCharacter('Prüfling Druide');
     const level = 2;
-    const total = hpDiceTotalOf(c, { conMod: mod(c.abilities.con), level, perLevel: ownedHpPerLevel(c, await loadRulesContext()) });
+    const total = hpDiceTotalOf(c, { conMod: mod(c.abilities.con), level, perLevelTotal: ownedHpPerLevel(c, await loadRulesContext()) * level });
     expect(total).not.toBeNull();
     expect(total!).toBeGreaterThanOrEqual(level);
     expect(total!).toBeLessThanOrEqual(16);
+  });
+
+  it('zählt die Drakonische Widerstandskraft nach Zaubererstufe, die Zwergische Zähigkeit nach Charakterstufe', async () => {
+    const c = {
+      ...testCharacter('Prüfling Druide'),
+      classes: [
+        { sourceKey: 'srd-2024_sorcerer', name: 'Zauberer', level: 3, subclassKey: 'srd-2024_draconic-sorcery', subclassName: 'Drakonische Zauberei' },
+        { sourceKey: 'srd-2024_fighter', name: 'Kämpfer', level: 2 },
+      ],
+    };
+    const parts = hpLibraryParts(c, await loadRulesContext());
+    const levels = Object.fromEntries(parts.sources.map((s) => [s.sourceKey, s.level]));
+    expect(levels['srd-2024_sorcerer_draconic-sorcery_draconic-resilience']).toBe(3);
+    expect(levels['srd-2024_dwarf_dwarven-toughness']).toBe(5);
+    expect(hpBasisOf(c.classes, 0, parts).perLevelTotal).toBe(3 + 5);
+    expect(maxDiceTotal(c.classes, await loadRulesContext())).toBe(3 * 6 + 2 * 10);
   });
 
   it('kennt keine Obergrenze, solange eine Klasse unverlinkt ist', async () => {
