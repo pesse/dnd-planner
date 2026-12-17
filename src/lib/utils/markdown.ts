@@ -46,3 +46,25 @@ export function markdownBlocks(source: string | undefined | null): MarkdownBlock
       raw: token.raw,
     }));
 }
+
+const escapeHtml = (s: string) =>
+  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+// Fremder Text (eine geteilte Kampagne): rohes HTML wird zu Text, Links nur nach http(s),
+// Bilder gar nicht — sie würden beim Anzeigen fremde Adressen abrufen.
+const untrusted = new Marked({
+  async: false,
+  breaks: true,
+  renderer: {
+    html: ({ text }) => escapeHtml(text),
+    link({ href, tokens }) {
+      const inner = this.parser.parseInline(tokens);
+      return /^https?:\/\//i.test(href) ? `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${inner}</a>` : inner;
+    },
+    image: ({ text }) => escapeHtml(text),
+  },
+});
+
+export function renderUntrustedMarkdown(source: string | undefined | null): string {
+  return untrusted.parse(source ?? '') as string;
+}

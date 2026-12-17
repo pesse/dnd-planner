@@ -1,0 +1,11 @@
+{
+  "groupId": "string",
+  "campaignId": "string",
+  "campaignName": "string",
+  "memberId": "string",
+  "characters": [
+    "string"
+  ],
+  "sentAt": "string",
+  "fetchedAt": "string"
+}

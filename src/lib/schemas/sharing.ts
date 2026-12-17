@@ -1,0 +1,125 @@
+/** Kampagnen teilen: Sichtbarkeit in der Kampagne und was zwischen SL und Spielern über den Gruppenserver geht. */
+import { z } from 'zod';
+
+export const VISIBILITY = ['gm', 'players'] as const;
+export type Visibility = (typeof VISIBILITY)[number];
+
+export const visibilityField = () =>
+  z.enum(VISIBILITY).default('gm').describe('Wer den Eintrag sieht: nur die Spielleitung (gm) oder auch die Spieler (players).');
+
+/** Format der verschlüsselten Blobs; ein älterer Client lehnt einen neueren ab, statt Felder still zu verlieren. */
+export const SHARE_FORMAT = 1;
+
+export const shareGroupSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  serverUrl: z.string().describe('Basis-URL des Gruppenservers ohne abschließenden Schrägstrich.'),
+});
+export type ShareGroup = z.infer<typeof shareGroupSchema>;
+
+export const shareGroupsFileSchema = z.object({ groups: z.array(shareGroupSchema).default([]) });
+
+export const sharedImageSchema = z.object({
+  mime: z.string(),
+  data: z.string().describe('Base64'),
+});
+export type SharedImage = z.infer<typeof sharedImageSchema>;
+
+export const SHARED_DOCUMENT_KINDS = ['campaign', 'act', 'session', 'world', 'notes'] as const;
+
+export const sharedDocumentSchema = z.object({
+  kind: z.enum(SHARED_DOCUMENT_KINDS),
+  title: z.string(),
+  markdown: z.string(),
+});
+export type SharedDocument = z.infer<typeof sharedDocumentSchema>;
+
+export const sharedNpcSchema = z.object({
+  name: z.string(),
+  role: z.string(),
+  status: z.string(),
+  appearance: z.string(),
+});
+export type SharedNpc = z.infer<typeof sharedNpcSchema>;
+
+export const sharedHandoutSchema = z.object({
+  name: z.string(),
+  text: z.string(),
+  image: sharedImageSchema.optional(),
+});
+export type SharedHandout = z.infer<typeof sharedHandoutSchema>;
+
+/** Was die Spielleitung veröffentlicht: nur Freigegebenes, SL-Inhalte erreichen den Server nie. */
+export const playerBundleSchema = z.object({
+  format: z.number().int(),
+  campaignName: z.string(),
+  publishedAt: z.string(),
+  documents: z.array(sharedDocumentSchema).default([]),
+  npcs: z.array(sharedNpcSchema).default([]),
+  handouts: z.array(sharedHandoutSchema).default([]),
+});
+export type PlayerBundle = z.infer<typeof playerBundleSchema>;
+
+/** Das Haupt-Datenblatt: was man einem Charakter ansieht. */
+export const characterCardSchema = z.object({
+  uid: z.string(),
+  name: z.string(),
+  playerName: z.string(),
+  species: z.string(),
+  background: z.string().default(''),
+  classes: z.array(z.object({ name: z.string(), subclassName: z.string(), level: z.number().int() })),
+  totalLevel: z.number().int(),
+  appearance: z.object({
+    description: z.string(),
+    age: z.string(),
+    size: z.string(),
+    height: z.string(),
+    weight: z.string(),
+    eyes: z.string(),
+    hair: z.string(),
+    skin: z.string(),
+  }),
+  portrait: sharedImageSchema.optional(),
+});
+export type CharacterCard = z.infer<typeof characterCardSchema>;
+
+export const sharedCharacterSchema = z.object({
+  card: characterCardSchema,
+  sheet: z.record(z.string(), z.unknown()).describe('Die vollständige character.json — zeigt nur die Spielleitung an.'),
+});
+export type SharedCharacter = z.infer<typeof sharedCharacterSchema>;
+
+/** Was ein Spieler sendet: seine Charaktere für diese Kampagne. */
+export const memberBlobSchema = z.object({
+  format: z.number().int(),
+  sentAt: z.string(),
+  characters: z.array(sharedCharacterSchema).default([]),
+});
+export type MemberBlob = z.infer<typeof memberBlobSchema>;
+
+/** Am geteilten Kampagnenordner der Spielleitung (`share.json`). */
+export const campaignShareSchema = z.object({
+  groupId: z.string(),
+  campaignId: z.string(),
+  publishedAt: z.string().default(''),
+  fetchedAt: z.string().default(''),
+});
+export type CampaignShare = z.infer<typeof campaignShareSchema>;
+
+/** Am beigetretenen Kampagnenordner eines Spielers (`joined.json`). */
+export const joinedCampaignSchema = z.object({
+  groupId: z.string(),
+  campaignId: z.string(),
+  campaignName: z.string(),
+  memberId: z.string(),
+  characters: z.array(z.string()).default([]).describe('UIDs der eigenen Charaktere, die in dieser Kampagne mitspielen.'),
+  sentAt: z.string().default(''),
+  fetchedAt: z.string().default(''),
+});
+export type JoinedCampaign = z.infer<typeof joinedCampaignSchema>;
+
+/** Lokale Kopie der Mitspieler eines beigetretenen Spielers (`party.json`). */
+export const partyCardsSchema = z.object({
+  members: z.array(z.object({ memberId: z.string(), cards: z.array(characterCardSchema) })).default([]),
+});
+export type PartyCards = z.infer<typeof partyCardsSchema>;

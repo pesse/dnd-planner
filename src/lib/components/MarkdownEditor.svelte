@@ -9,6 +9,7 @@
   import { fileContent, activeFile, historyState, undoContent, redoContent } from '../stores/campaign';
   import { openVaultLink } from '../app/vaultLinks';
   import { parseFrontmatter } from '../utils/frontmatter';
+  import { SectionMarks, currentSectionMark, toggleSectionMark } from './sharing/sectionMarks';
   import './editor.css';
 
   let editorEl: HTMLElement | null = null;
@@ -101,6 +102,7 @@
   let isCodeBlock  = $derived(tick >= 0 && (editor?.isActive('codeBlock') ?? false));
   let isTable      = $derived(tick >= 0 && (editor?.isActive('table') ?? false));
   let isLink       = $derived(tick >= 0 && (editor?.isActive('link') ?? false));
+  let sectionMark  = $derived(tick >= 0 && editor ? currentSectionMark(editor) : undefined);
 
   let showLinkInput = $state(false);
   let linkUrlValue = $state('');
@@ -122,6 +124,7 @@
         TableHeader,
         TableCell,
         Markdown.configure({ html: false, transformPastedText: true }),
+        SectionMarks,
       ],
       content: body,
       editorProps: {
@@ -276,6 +279,11 @@
       {/if}
       <div class="tb-sep"></div>
       <button class="tb" class:on={isLink} onclick={openLinkEditor} title="Link einfügen/bearbeiten (leeres Feld übernehmen = entfernen)">🔗</button>
+      {#if $activeFile?.path.startsWith('./vault/campaigns/')}
+        <div class="tb-sep"></div>
+        <button class="tb section-btn players" class:on={sectionMark === 'spieler'} disabled={sectionMark === undefined} onclick={() => editor && toggleSectionMark(editor, 'spieler')} title="Diesen Abschnitt samt Unterabschnitten für Spieler freigeben (Überschrift mit {'{spieler}'})">👁 Spieler</button>
+        <button class="tb section-btn gm" class:on={sectionMark === 'sl'} disabled={sectionMark === undefined} onclick={() => editor && toggleSectionMark(editor, 'sl')} title="Diesen Abschnitt nur für die Spielleitung, auch in einer freigegebenen Datei (Überschrift mit {'{sl}'})">Nur SL</button>
+      {/if}
     {/if}
 
     <div class="tb-flex"></div>

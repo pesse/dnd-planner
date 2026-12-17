@@ -1,0 +1,74 @@
+import { describe, expect, it } from 'vitest';
+import { handle } from '../../share-server/src/handler';
+import { memoryStore } from '../../share-server/src/memoryStore';
+import {
+  campaignIdOf, campaignKeyOf, generateCampaignCode, openJson, sealJson,
+} from '../../src/lib/services/sharing/shareCrypto';
+
+const env = () => ({ BLOBS: memoryStore(), GROUP_TOKEN: 'alt, gruppe-geheim' });
+const call = (e: ReturnType<typeof env>, method: string, path: string, opts: { token?: string; writer?: string; body?: string } = {}) =>
+  handle(new Request(`https://share.example${path}`, {
+    method,
+    headers: {
+      ...(opts.token !== undefined ? { Authorization: `Bearer ${opts.token}` } : {}),
+      ...(opts.writer ? { 'X-Writer': opts.writer } : {}),
+    },
+    body: opts.body,
+  }), e);
+
+const ID = 'a'.repeat(32);
+const W1 = 'schreiber-eins-1234';
+const W2 = 'schreiber-zwei-1234';
+
+describe('Gruppenserver', () => {
+  it('lässt ohne gültiges Gruppen-Token niemanden hinein', async () => {
+    const e = env();
+    expect((await call(e, 'GET', '/v1/ping')).status).toBe(401);
+    expect((await call(e, 'GET', '/v1/ping', { token: 'falsch' })).status).toBe(401);
+    expect((await call(e, 'GET', '/v1/ping', { token: 'gruppe-geheim' })).status).toBe(200);
+  });
+
+  it('gehört dem ersten Schreiber eines Platzes', async () => {
+    const e = env();
+    const token = 'gruppe-geheim';
+    expect((await call(e, 'PUT', `/v1/c/${ID}/gm`, { token, writer: W1, body: 'eins' })).status).toBe(200);
+    expect((await call(e, 'PUT', `/v1/c/${ID}/gm`, { token, writer: W2, body: 'fremd' })).status).toBe(403);
+    expect((await call(e, 'PUT', `/v1/c/${ID}/gm`, { token, writer: W1, body: 'zwei' })).status).toBe(200);
+    expect(await (await call(e, 'GET', `/v1/c/${ID}/gm`, { token })).text()).toBe('zwei');
+  });
+
+  it('listet die Plätze einer Kampagne', async () => {
+    const e = env();
+    const token = 'alt';
+    const member = `m-${'b'.repeat(32)}`;
+    await call(e, 'PUT', `/v1/c/${ID}/gm`, { token, writer: W1, body: 'x' });
+    await call(e, 'PUT', `/v1/c/${ID}/${member}`, { token, writer: W2, body: 'y' });
+    const { slots } = await (await call(e, 'GET', `/v1/c/${ID}`, { token })).json() as { slots: { slot: string }[] };
+    expect(slots.map((s) => s.slot).sort()).toEqual(['gm', member]);
+  });
+
+  it('lehnt fremde Pfade und zu große Blobs ab', async () => {
+    const e = { ...env(), MAX_BYTES: '10' };
+    const token = 'alt';
+    expect((await call(e, 'GET', `/v1/c/../gm`, { token })).status).toBe(404);
+    expect((await call(e, 'PUT', `/v1/c/${ID}/gm`, { token, writer: W1, body: 'x'.repeat(11) })).status).toBe(413);
+  });
+});
+
+describe('Kampagnencode', () => {
+  it('ist 8 Zeichen lang und ohne verwechselbare Zeichen', () => {
+    for (let i = 0; i < 50; i++) expect(generateCampaignCode()).toMatch(/^[A-HJ-NP-Za-km-z2-9]{8}$/);
+  });
+
+  it('unterscheidet Groß- und Kleinschreibung', async () => {
+    expect(await campaignIdOf('AbCd1234')).not.toBe(await campaignIdOf('abcd1234'));
+  });
+
+  it('verschlüsselt so, dass nur derselbe Code am selben Platz öffnet', async () => {
+    const key = await campaignKeyOf('Tq7mXa2K');
+    const sealed = await sealJson(key, 'c/gm', { hallo: 'welt' });
+    expect(await openJson(key, 'c/gm', sealed)).toEqual({ hallo: 'welt' });
+    await expect(openJson(key, 'c/m-x', sealed)).rejects.toThrow(/Entschlüsseln/);
+    await expect(openJson(await campaignKeyOf('Tq7mXa2k'), 'c/gm', sealed)).rejects.toThrow(/Entschlüsseln/);
+  });
+});

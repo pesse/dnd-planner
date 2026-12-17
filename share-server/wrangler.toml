@@ -1,0 +1,12 @@
+name = "dnd-planner-share"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[[r2_buckets]]
+binding = "BLOBS"
+bucket_name = "dnd-planner-share"
+
+# Das Gruppen-Token NICHT hier eintragen, sondern als Secret:
+#   npx wrangler secret put GROUP_TOKEN
+[vars]
+MAX_BYTES = "20971520"

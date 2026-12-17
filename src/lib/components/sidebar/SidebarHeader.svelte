@@ -7,6 +7,7 @@
   import { pushError } from '../../platform/toasts';
   import { navigateHome } from '../../app/navigation';
   import { imageMarks, imageMarksOpen } from '../../stores/imageMarks';
+  import { shareGroupsOpen } from '../../stores/sharing';
 
   let { onTransferClick }: { onTransferClick(): void } = $props();
 
@@ -43,6 +44,7 @@
         : 'Bibliotheken verwalten'}
       onclick={() => libraryManagerOpen.set(true)}
     ><img src="/branding/icons/library.png" alt="" /></button>
+    <button class="header-btn groups-btn" title="Spielgruppen — Kampagnen mit Spielern teilen" onclick={() => shareGroupsOpen.set(true)}>👥</button>
     <button class="header-btn" title="Vault importieren / exportieren" onclick={onTransferClick}><img src="/branding/icons/transfer.png" alt="" /></button>
     <button
       class="header-btn"

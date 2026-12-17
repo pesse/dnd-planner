@@ -1,6 +1,7 @@
 /** Single Source of Truth für NPCs; Anzeige-Labels bleiben in der Karte. */
 import { z } from 'zod';
 import { abilityStatsSchema } from './abilities';
+import { visibilityField } from './sharing';
 
 export const NPC_STATUS = ['lebendig', 'tot', 'vermisst', 'unbekannt'] as const;
 export type NpcStatus = (typeof NPC_STATUS)[number];
@@ -33,6 +34,7 @@ export const npcSchema = z.object({
   spells: z.array(npcSpellSchema).default([]),
   inventory: z.array(z.string()).default([]),
   tags: z.array(z.string()).default([]),
+  visibility: visibilityField().describe('players gibt nur Name, Rolle, Status und Aussehen frei.'),
 });
 
 export type Npc = z.infer<typeof npcSchema>;

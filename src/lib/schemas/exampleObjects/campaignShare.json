@@ -1,0 +1,6 @@
+{
+  "groupId": "string",
+  "campaignId": "string",
+  "publishedAt": "string",
+  "fetchedAt": "string"
+}

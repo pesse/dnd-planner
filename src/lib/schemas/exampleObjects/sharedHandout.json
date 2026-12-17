@@ -1,0 +1,8 @@
+{
+  "name": "string",
+  "text": "string",
+  "image": {
+    "mime": "string",
+    "data": "string"
+  }
+}

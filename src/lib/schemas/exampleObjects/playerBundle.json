@@ -1,0 +1,30 @@
+{
+  "format": -9007199254740991,
+  "campaignName": "string",
+  "publishedAt": "string",
+  "documents": [
+    {
+      "kind": "campaign",
+      "title": "string",
+      "markdown": "string"
+    }
+  ],
+  "npcs": [
+    {
+      "name": "string",
+      "role": "string",
+      "status": "string",
+      "appearance": "string"
+    }
+  ],
+  "handouts": [
+    {
+      "name": "string",
+      "text": "string",
+      "image": {
+        "mime": "string",
+        "data": "string"
+      }
+    }
+  ]
+}

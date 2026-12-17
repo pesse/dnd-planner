@@ -1,0 +1,29 @@
+{
+  "uid": "string",
+  "name": "string",
+  "playerName": "string",
+  "species": "string",
+  "background": "string",
+  "classes": [
+    {
+      "name": "string",
+      "subclassName": "string",
+      "level": -9007199254740991
+    }
+  ],
+  "totalLevel": -9007199254740991,
+  "appearance": {
+    "description": "string",
+    "age": "string",
+    "size": "string",
+    "height": "string",
+    "weight": "string",
+    "eyes": "string",
+    "hair": "string",
+    "skin": "string"
+  },
+  "portrait": {
+    "mime": "string",
+    "data": "string"
+  }
+}

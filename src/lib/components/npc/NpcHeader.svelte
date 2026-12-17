@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { Npc } from '../../schemas/npc';
+  import VisibilityToggle from '../sharing/VisibilityToggle.svelte';
 
   let { npc, dirty, saveError, onopenjson }: {
     npc: Npc;
@@ -25,6 +26,7 @@
       {/each}
     </select>
     <div class="header-foot">
+      <VisibilityToggle value={npc.visibility} label="Spieler sehen Name, Rolle, Aussehen" onchange={(v) => (npc.visibility = v)} />
       {#if saveError}<span class="save-error-msg">{saveError}</span>{/if}
       <span class="dirty-dot">{dirty ? '●' : ''}</span>
       <button class="json-btn" onclick={onopenjson}>JSON</button>

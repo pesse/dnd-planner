@@ -6,12 +6,20 @@ import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
 import { extname, sep } from 'node:path';
 import type { Plugin } from 'vite';
 import { READ_COMMANDS, resolveVaultPath, WRITE_COMMANDS } from './vaultCommands';
+import { handle } from '../../share-server/src/handler';
+import { memoryStore } from '../../share-server/src/memoryStore';
+
+// Schlüsselbund und Gruppenserver leben nur so lange wie der Dev-Server; Gruppen-Token `dev`.
+const secrets = new Map<string, string>();
+const shareEnv = { BLOBS: memoryStore(), GROUP_TOKEN: 'dev' };
 
 const COMMANDS: Record<string, (a: Record<string, unknown>) => unknown> = {
   ...READ_COMMANDS,
   ...WRITE_COMMANDS,
   get_current_dir: () => `cwd=${process.cwd()} | root=${process.cwd()}`,
-  load_api_key: () => null,
+  load_api_key: (a) => secrets.get(String(a.provider)) ?? null,
+  save_api_key: (a) => void secrets.set(String(a.provider), String(a.key)),
+  delete_api_key: (a) => void secrets.delete(String(a.provider)),
   find_legacy_vault: () => null,
   app_version: () => (JSON.parse(readFileSync('package.json', 'utf8')) as { version: string }).version,
 };
@@ -56,6 +64,20 @@ export function vaultBridge(): Plugin {
           res.statusCode = status;
           res.setHeader('Content-Type', 'application/json');
           res.end(JSON.stringify(result ?? null));
+        });
+      });
+      server.middlewares.use('/__share', (req, res) => {
+        let body = '';
+        req.on('data', (c) => (body += c));
+        req.on('end', async () => {
+          const headers = Object.fromEntries(Object.entries(req.headers).map(([k, v]) => [k, String(v)]));
+          const method = req.method ?? 'GET';
+          const r = await handle(new Request(`http://local${req.url ?? ''}`, {
+            method, headers, body: method === 'GET' || method === 'HEAD' ? undefined : body,
+          }), shareEnv);
+          res.statusCode = r.status;
+          r.headers.forEach((v, k) => res.setHeader(k, v));
+          res.end(await r.text());
         });
       });
       server.middlewares.use('/__vault-file', (req, res, next) => {

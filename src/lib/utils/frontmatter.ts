@@ -1,6 +1,8 @@
 export interface Frontmatter {
   /** undefined = key not present; [] = explicitly empty */
   characters?: string[];
+  /** Freigabe der ganzen Datei für Spieler; fehlt = nur Spielleitung. */
+  visibility?: 'players';
 }
 
 /**
@@ -57,6 +59,7 @@ export function parseFrontmatter(markdown: string): { frontmatter: Frontmatter; 
   }
 
   if (foundCharacters) frontmatter.characters = characters;
+  if (/^visibility:\s*players\s*$/m.test(yamlStr)) frontmatter.visibility = 'players';
 
   return { frontmatter, body, rawBlock };
 }
@@ -66,17 +69,22 @@ export function stripFrontmatter(markdown: string): string {
   return parseFrontmatter(markdown).body;
 }
 
-/** Builds a canonical frontmatter block for the given character slugs. */
-export function buildFrontmatterBlock(characters: string[]): string {
-  if (characters.length === 0) return '---\ncharacters: []\n---\n';
-  const items = characters.map((s) => `  - ${s}`).join('\n');
-  return `---\ncharacters:\n${items}\n---\n`;
+export function buildFrontmatterBlock(fm: Frontmatter): string {
+  const lines: string[] = [];
+  if (fm.characters) {
+    lines.push(fm.characters.length === 0 ? 'characters: []' : ['characters:', ...fm.characters.map((s) => `  - ${s}`)].join('\n'));
+  }
+  if (fm.visibility) lines.push(`visibility: ${fm.visibility}`);
+  return lines.length ? `---\n${lines.join('\n')}\n---\n` : '';
 }
 
-/** Replaces the characters list in a markdown file's frontmatter.
- *  Inserts a frontmatter block if none exists yet.
- */
+/** Inserts a frontmatter block if none exists yet; other keys survive. */
 export function replaceFrontmatterCharacters(markdown: string, characters: string[]): string {
-  const { body } = parseFrontmatter(markdown);
-  return buildFrontmatterBlock(characters) + body;
+  const { frontmatter, body } = parseFrontmatter(markdown);
+  return buildFrontmatterBlock({ ...frontmatter, characters }) + body;
+}
+
+export function replaceFrontmatterVisibility(markdown: string, visibility: 'gm' | 'players'): string {
+  const { frontmatter, body } = parseFrontmatter(markdown);
+  return buildFrontmatterBlock({ ...frontmatter, visibility: visibility === 'players' ? 'players' : undefined }) + body;
 }

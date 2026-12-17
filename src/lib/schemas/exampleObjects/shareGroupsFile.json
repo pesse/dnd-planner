@@ -1,0 +1,9 @@
+{
+  "groups": [
+    {
+      "id": "string",
+      "name": "string",
+      "serverUrl": "string"
+    }
+  ]
+}

@@ -3,6 +3,9 @@
   import LibraryManager from './LibraryManager.svelte';
   import CreateCardModal from './llm/CreateCardModal.svelte';
   import CampaignTree from './sidebar/CampaignTree.svelte';
+  import JoinedCampaignsBlock from './sidebar/JoinedCampaignsBlock.svelte';
+  import ShareGroupsModal from './sharing/ShareGroupsModal.svelte';
+  import { shareGroupsOpen } from '../stores/sharing';
   import CharacterSection from './sidebar/CharacterSection.svelte';
   import GroupedSectionView from './sidebar/GroupedSection.svelte';
   import SidebarHeader from './sidebar/SidebarHeader.svelte';
@@ -47,7 +50,15 @@
   <div class="divider"></div>
 
   <CampaignTree />
+
+  <div class="divider"></div>
+
+  <JoinedCampaignsBlock />
 </aside>
+
+{#if $shareGroupsOpen}
+  <ShareGroupsModal onclose={() => shareGroupsOpen.set(false)} />
+{/if}
 
 <style>
   .sidebar {

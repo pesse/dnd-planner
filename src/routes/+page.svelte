@@ -7,6 +7,11 @@
   import StartPage from '$lib/components/start/StartPage.svelte';
   import MapView from '$lib/components/battleMap/MapView.svelte';
   import HandoutView from '$lib/components/campaign/HandoutView.svelte';
+  import JoinedCampaignView from '$lib/components/sharing/JoinedCampaignView.svelte';
+  import CampaignSharePanel from '$lib/components/sharing/CampaignSharePanel.svelte';
+  import VisibilityToggle from '$lib/components/sharing/VisibilityToggle.svelte';
+  import type { Visibility } from '$lib/schemas/sharing';
+  import { parseFrontmatter, replaceFrontmatterVisibility } from '$lib/utils/frontmatter';
   import { parseCatalogPath } from '$lib/services/catalog/catalogTypes';
   import CharacterBadgeBar from '$lib/components/CharacterBadgeBar.svelte';
   import FileTitle from '$lib/components/ui/FileTitle.svelte';
@@ -35,7 +40,7 @@
   import { actionsFor, type ContextAction } from '$lib/app/contextActions';
   import { runStartupTasks } from '$lib/app/startupTasks';
   import { deleteActiveEntry } from '$lib/app/deleteEntry';
-  import { fileContent, activeFile, activeCampaign, historyState, undoContent, redoContent } from '$lib/stores/campaign';
+  import { fileContent, activeFile, activeCampaign, historyState, undoContent, redoContent, replaceContent } from '$lib/stores/campaign';
   import { dragPanelWidth } from '$lib/utils/panelResize';
   import { onMount } from 'svelte';
   import CampaignPrintDialog from '$lib/components/campaign/CampaignPrintDialog.svelte';
@@ -56,6 +61,13 @@
   );
 
   let cardType = $derived(cardTypeOf($activeFile?.type));
+
+  const SHAREABLE_MARKDOWN = new Set(['campaign', 'act', 'session', 'world', 'notes']);
+  let fileVisibility = $derived<Visibility | null>(
+    $activeFile && SHAREABLE_MARKDOWN.has($activeFile.type) && $activeFile.path.startsWith('./vault/campaigns/')
+      ? (parseFrontmatter($fileContent).frontmatter.visibility === 'players' ? 'players' : 'gm')
+      : null,
+  );
   let catalog = $derived($activeFile?.type === 'catalog' ? parseCatalogPath($activeFile.path) : null);
 
   let isMarkdownPrintable = $derived(
@@ -147,6 +159,8 @@
       <MapView />
     {:else if $activeFile?.type === 'handout'}
       <HandoutView path={$activeFile.path} />
+    {:else if $activeFile?.type === 'joined'}
+      <JoinedCampaignView campaignId={$activeFile.path.split('/').at(-2) ?? ''} />
     {:else if cardType}
       <CardHost type={cardType} />
     {:else if !$activeFile}
@@ -166,6 +180,9 @@
             {ca.icon} {ca.label}
           </button>
         {/each}
+        {#if fileVisibility}
+          <VisibilityToggle value={fileVisibility} label="Ganze Datei für Spieler" onchange={(v) => replaceContent(replaceFrontmatterVisibility($fileContent, v))} />
+        {/if}
         {#if isMarkdownPrintable}
           <button class="history-btn" onclick={openPrint} title="Drucken / PDF">🖨</button>
         {/if}
@@ -192,6 +209,7 @@
       {#if $activeFile?.type === 'campaign' && $activeCampaign}
         <TemplateUpdateNotice campaignPath={$activeCampaign.path} />
         <AdventureProgress campaignPath={$activeCampaign.path} />
+        <CampaignSharePanel campaignPath={$activeCampaign.path} campaignName={$activeCampaign.name} />
       {/if}
 
       <StructureHint />

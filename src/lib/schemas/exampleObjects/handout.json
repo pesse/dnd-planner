@@ -1,5 +1,6 @@
 {
   "name": "string",
   "image": "string",
-  "text": "string"
+  "text": "string",
+  "visibility": "gm"
 }

@@ -55,7 +55,7 @@ export interface Npc {
 export type FileEntryType =
   | 'campaign' | 'act' | 'session' | 'npc' | 'world' | 'character'
   | 'monster' | 'encounter' | 'notes' | 'spell' | 'item' | 'class' | 'species' | 'feat' | 'background' | 'rule' | 'trap'
-  | 'catalog' | 'map' | 'mapTemplate' | 'handout';
+  | 'catalog' | 'map' | 'mapTemplate' | 'handout' | 'joined';
 
 export interface FileEntry {
   name: string;

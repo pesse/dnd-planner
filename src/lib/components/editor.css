@@ -241,3 +241,20 @@
   width: 100%;
   box-sizing: border-box;
 }
+
+.editor-shell .section-btn { width: auto; padding: 0 0.4rem; font-size: 0.75rem; }
+.editor-shell .section-btn.players { color: var(--green); }
+.editor-shell .section-btn.gm { color: var(--red); }
+.editor-shell .ProseMirror .heading-mark {
+  font-family: var(--font-body, inherit);
+  font-size: 0.6em;
+  font-weight: 600;
+  vertical-align: middle;
+  border-radius: 3px;
+  padding: 0 0.3em;
+}
+.editor-shell .ProseMirror .heading-mark-spieler { color: var(--green); background: color-mix(in srgb, var(--green) 15%, transparent); }
+.editor-shell .ProseMirror .heading-mark-sl { color: var(--red); background: color-mix(in srgb, var(--red) 15%, transparent); }
+.editor-shell .ProseMirror .in-section { padding-left: 0.7rem; }
+.editor-shell .ProseMirror .in-section-spieler { border-left: 3px solid var(--green); }
+.editor-shell .ProseMirror .in-section-sl { border-left: 3px solid var(--red); }
