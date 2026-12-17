@@ -18,6 +18,7 @@ import { effectiveScores, inventoryAbilityEffects } from './effectiveAbilities';
 import { adjustmentRows } from './hitPointDerivation';
 import { checkSources, skillCheckEffects, skillValues, type CheckSource } from './abilityChecks';
 import { hpBasisOf, hpLibraryParts, hpMaxTotal, type HpLibraryParts } from './hitPoints';
+import { hitDiceText, type HitDieStock } from './hitDice';
 import { savingThrowInputs } from './savingThrows';
 import type { FeatureRules } from './characterFeatures';
 import type { RulesContext } from '../rulesContext';
@@ -29,8 +30,9 @@ export interface CombatFallbacks {
   ac: number | null;
   /** null, solange die Bibliothek lädt oder die Würfelsumme unbekannt ist. */
   hpMax: number | null;
-  /** '', solange die Bibliothek lädt oder ein Trefferwürfel unbekannt ist. */
-  hitDice: string;
+  /** Leer, solange die Bibliothek lädt oder ein Trefferwürfel unbekannt ist. */
+  hitDice: HitDieStock[];
+  conMod: number;
   /** '' ohne Deklaration oder solange die Merkmale laden. */
   speed: string;
   /** Das Merkmal, das die Bewegungsrate festlegt, dann die Anpassungen; leer ohne Deklaration. */
@@ -71,8 +73,7 @@ export function combatFallbacks(input: {
   acTotal: number | null;
   /** Aus `hpMaxTotal`, das `combatAdjustments.hpMax` schon enthält. */
   hpTotal: number | null;
-  /** Aus `hitDicePool`. */
-  hitDice?: string;
+  hitDice?: HitDieStock[];
   /** null, solange die Merkmale laden. */
   features: readonly FallbackFeature[] | null;
   /** Wirksame Modifikatoren, samt Gegenständen. */
@@ -100,7 +101,8 @@ export function combatFallbacks(input: {
   return {
     ac: input.acTotal,
     hpMax: input.hpTotal,
-    hitDice: input.hitDice ?? '',
+    hitDice: input.hitDice ?? [],
+    conMod: input.mods.con,
     speed: declared ? speedMeters(declared.feet + adjustmentSum(adj?.speed)) : '',
     speedRows,
     level,
@@ -157,7 +159,7 @@ export function withCombatFallbacks(c: Character, fb: CombatFallbacks): Characte
     speed: c.speed.trim() || fb.speed,
     hpMax,
     hpCurrent: c.hpCurrent.trim() || hpMax,
-    hitDice: fb.hitDice || c.hitDice,
+    hitDice: fb.hitDice.length ? hitDiceText(fb.hitDice, c.hitDiceSpent) : c.hitDice,
     proficiencyBonus: c.proficiencyBonus ?? fb.proficiencyBonus,
     skills: fb.skills ?? c.skills,
     passivePerception: fb.passivePerception ?? c.passivePerception,

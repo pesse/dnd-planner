@@ -52,6 +52,9 @@
   "proficiencyBonus": -9007199254740991,
   "passivePerception": "string",
   "hitDice": "string",
+  "hitDiceSpent": {
+    "<key>": 0
+  },
   "hpDiceTotal": -9007199254740991,
   "combatAdjustments": {
     "ac": [

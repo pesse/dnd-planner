@@ -22,6 +22,7 @@ import type { ResourceAdjustment } from '../schemas/resource';
 import type { ManualDefense } from '../schemas/defense';
 import { COMBAT_STATS, emptyCombatAdjustments, type CombatAdjustments } from '../schemas/combatAdjustment';
 import { cloneSpellcasting, emptySpellcasting, pruneSpellcasting } from '../domain/spellcasting/write';
+import type { HitDiceSpent } from '../domain/derived/hitDice';
 
 type InventoryLine = Character['inventory'][number];
 type Currency = Character['currency'];
@@ -48,6 +49,7 @@ export interface CharacterFormFields {
   /** null = aus der Stufe (`effectiveProficiencyBonus`). */
   proficiencyBonus: number | null;
   hitDice: string;
+  hitDiceSpent: HitDiceSpent;
   /** null = noch nie festgestellt (`hpDiceTotalOf`). */
   hpDiceTotal: number | null;
   combatAdjustments: CombatAdjustments;
@@ -201,6 +203,7 @@ export function initialFormFields(character: Character): CharacterFormFields {
     exhaustion: character.exhaustion ?? 0,
     proficiencyBonus: character.proficiencyBonus ?? null,
     hitDice: character.hitDice ?? '',
+    hitDiceSpent: { ...character.hitDiceSpent },
     hpDiceTotal: character.hpDiceTotal ?? null,
     combatAdjustments: copyCombatAdjustments(character.combatAdjustments),
     saveProfs: { ...character.saveProfs },
@@ -290,6 +293,7 @@ export function formDraftPatch(
     proficiencyBonus: f.proficiencyBonus ?? undefined,
     passivePerception: carry.passivePerception,
     hitDice: f.hitDice,
+    hitDiceSpent: Object.keys(f.hitDiceSpent).length ? { ...f.hitDiceSpent } : undefined,
     hpDiceTotal: f.hpDiceTotal ?? undefined,
     combatAdjustments: combatAdjustmentsForSave(f.combatAdjustments, carry.hadCombatAdjustments),
     saveProfs: { ...f.saveProfs },

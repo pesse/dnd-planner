@@ -7,6 +7,8 @@
   import { adjustmentSum, type CombatStat } from '../../schemas/combatAdjustment';
   import { sign } from '../../utils/num';
   import AdjustmentPopover from './AdjustmentPopover.svelte';
+  import HitDicePopover from './HitDicePopover.svelte';
+  import { hitDiceText } from '../../domain/derived/hitDice';
   import GlossaryTerm from '../ui/GlossaryTerm.svelte';
   import './form.css';
 
@@ -25,6 +27,12 @@
   const orDash = (n: number | null): string => (n === null ? '—' : String(n));
   const hpMax = $derived(form.hpMax.trim() || orDash(fallbacks.hpMax));
   const speed = $derived(form.speed.trim() || fallbacks.speed);
+
+  const hpMaxNumber = $derived.by(() => {
+    const n = Number.parseInt(hpMax, 10);
+    return Number.isNaN(n) ? null : n;
+  });
+  let diceOpen = $state(false);
 
   let open = $state<CombatStat | null>(null);
   const toggle = (stat: CombatStat) => { open = open === stat ? null : stat; };
@@ -68,8 +76,16 @@
     {#if tips.hpCurrent}<span class="tip">{@html tips.hpCurrent}</span>{/if}
   </label>
   <label class="stat" use:diffMark={dirOf(saved?.hpTemp, form.hpTemp)}>Temp. TP<input bind:value={form.hpTemp} placeholder="0" /></label>
-  {#if fallbacks.hitDice}
-    <div class="stat">Trefferwürfel<span class="value">{fallbacks.hitDice}</span></div>
+  {#if fallbacks.hitDice.length}
+    <div class="stat" use:diffMark={dirOf(saved?.hitDiceSpent ?? {}, $state.snapshot(form.hitDiceSpent))}>
+      Trefferwürfel<span class="value">{hitDiceText(fallbacks.hitDice, form.hitDiceSpent)}</span>
+      <button type="button" class="adj-toggle" class:active={diceOpen}
+        title="Trefferwürfel bei kurzer Rast ausgeben" onclick={() => (diceOpen = !diceOpen)}>Rast</button>
+      {#if diceOpen}
+        <HitDicePopover stock={fallbacks.hitDice} bind:spent={form.hitDiceSpent} bind:hpCurrent={form.hpCurrent}
+          hpMax={hpMaxNumber} conMod={fallbacks.conMod} onclose={() => (diceOpen = false)} />
+      {/if}
+    </div>
   {:else}
     <label class="stat" use:diffMark={dirOf(saved?.hitDice, form.hitDice)}>Trefferwürfel<input bind:value={form.hitDice} placeholder="5W10" /></label>
   {/if}

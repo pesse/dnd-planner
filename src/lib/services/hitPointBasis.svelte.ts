@@ -4,12 +4,13 @@ import type { RulesContext } from '../domain/rulesContext';
 import type { AbilityResolution } from '../domain/derived/effectiveAbilities';
 import { hpBasisOf, hpLibraryParts, type HpBasis, type OwnedLinks } from '../domain/derived/hitPoints';
 import type { LeveledSource } from '../domain/derived/perLevelEffects';
+import type { HitDieStock } from '../domain/derived/hitDice';
 
 export interface CharacterHpBasis {
   /** null, solange der Regelstand lädt. */
   readonly current: HpBasis | null;
   readonly sources: LeveledSource[];
-  readonly hitDice: string | undefined;
+  readonly hitDice: HitDieStock[] | undefined;
 }
 
 export function createHpBasis(

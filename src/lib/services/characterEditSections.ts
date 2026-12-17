@@ -23,7 +23,7 @@ const SECTION_OF: Record<keyof Character, EditSectionId | null> = {
   abilities: 'general', mods: 'general', ac: 'general', initiative: 'general', speed: 'general',
   hpMax: 'general', hpCurrent: 'general', hpTemp: 'general', heroicInspiration: 'general', exhaustion: 'general',
   proficiencyBonus: 'general',
-  passivePerception: 'general', hitDice: 'general', hpDiceTotal: 'general', combatAdjustments: 'general',
+  passivePerception: 'general', hitDice: 'general', hitDiceSpent: 'general', hpDiceTotal: 'general', combatAdjustments: 'general',
   saveProfs: 'general', skills: 'general', alleskoenner: 'general',
   languages: 'general', tools: 'general', proficiencies: 'general', manualDefenses: 'general',
   attacks: 'attacks', masteries: 'attacks', attackRiderSpells: 'attacks',

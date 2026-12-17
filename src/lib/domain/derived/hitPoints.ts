@@ -12,6 +12,7 @@ import { hpFlatSum, hpPerLevelSources, hpPerLevelSum, hpPerLevelTotal, withLevel
 import type { Character } from '../../schemas/characterSchema';
 import type { ChoiceOption } from '../../schemas/featureChoice';
 import { adjustmentSum } from '../../schemas/combatAdjustment';
+import { hitDiceStock, type HitDieStock } from './hitDice';
 
 export interface HpBasis {
   conMod: number;
@@ -130,13 +131,13 @@ export const ownedHpPerLevel = (c: OwnedLinks, ctx: FeatureRules): number => hpP
 export interface HpLibraryParts {
   sources: LeveledSource[];
   maxDice?: number;
-  hitDice?: string;
+  hitDice?: HitDieStock[];
 }
 
 export const hpLibraryParts = (c: OwnedLinks, ctx: FeatureRules): HpLibraryParts => ({
   sources: withLevels(ownedHpPerLevelSources(c, ctx), c.classes, characterLevel(c.classes)),
   maxDice: maxDiceTotal(c.classes, ctx),
-  hitDice: hitDicePool(c.classes, ctx),
+  hitDice: hitDiceStock(c.classes, ctx),
 });
 
 export const hpBasisOf = (classes: Character['classes'], conMod: number, parts: HpLibraryParts): HpBasis => ({
@@ -155,16 +156,4 @@ export function maxDiceTotal(classes: Character['classes'], ctx: Pick<RulesConte
     max += die * (cls.level || 1);
   }
   return max;
-}
-
-/** „5W10 + 2W8“: gleiche Würfel zusammengefasst, große zuerst; fehlt, solange ein Trefferwürfel unbekannt ist. */
-export function hitDicePool(classes: Character['classes'], ctx: Pick<RulesContext, 'classes'>): string | undefined {
-  const count = new Map<number, number>();
-  for (const cls of classes) {
-    const die = classOf(ctx, cls.sourceKey)?.hitDie ?? 0;
-    if (!die) return undefined;
-    count.set(die, (count.get(die) ?? 0) + (cls.level || 1));
-  }
-  if (!count.size) return undefined;
-  return [...count].sort(([a], [b]) => b - a).map(([die, n]) => `${n}W${die}`).join(' + ');
 }

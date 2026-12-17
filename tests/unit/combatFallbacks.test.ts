@@ -87,7 +87,7 @@ describe('combatFallbacks', () => {
 
 describe('withCombatFallbacks', () => {
   const stub = {
-    ac: 15, hpMax: 44, hitDice: '5W10', speed: '9', speedRows: [], level: 5, proficiencyBonus: 3, proficiencyBonusRows: [],
+    ac: 15, hpMax: 44, hitDice: [{ die: 10, total: 5 }], conMod: 2, speed: '9', speedRows: [], level: 5, proficiencyBonus: 3, proficiencyBonusRows: [],
     initiative: '+2', initiativeRows: [], initiativeAdvantage: [],
   };
 
@@ -103,7 +103,12 @@ describe('withCombatFallbacks', () => {
   it('zeigt die gerechneten Trefferwürfel statt des eingetragenen Texts, sonst den Text', () => {
     const c = { ...testCharacter('Prüfling Kämpferin'), hitDice: '3W10' };
     expect(withCombatFallbacks(c, stub).hitDice).toBe('5W10');
-    expect(withCombatFallbacks(c, { ...stub, hitDice: '' }).hitDice).toBe('3W10');
+    expect(withCombatFallbacks(c, { ...stub, hitDice: [] }).hitDice).toBe('3W10');
+  });
+
+  it('zeigt verbrauchte Trefferwürfel als verbleibend/gesamt', () => {
+    const c = { ...testCharacter('Prüfling Kämpferin'), hitDiceSpent: { 10: 2 } };
+    expect(withCombatFallbacks(c, stub).hitDice).toBe('3/5W10');
   });
 
   it('lässt RK und TP-Maximum leer, solange sie nicht berechnet sind', () => {
@@ -125,7 +130,7 @@ describe('effectiveProficiencyBonus', () => {
 
 describe('combatTips', () => {
   const fb = {
-    ac: 15, hpMax: 40, hitDice: '', speed: '9', speedRows: [{ labelDe: 'Elf', feet: 30 }], level: 5, proficiencyBonus: 3,
+    ac: 15, hpMax: 40, hitDice: [], conMod: 0, speed: '9', speedRows: [{ labelDe: 'Elf', feet: 30 }], level: 5, proficiencyBonus: 3,
     proficiencyBonusRows: [{ labelDe: 'Stufe 5', value: 3 }],
     initiative: '+5', initiativeRows: [{ labelDe: 'GES', value: 2 }, { labelDe: 'Aufmerksam', value: 3 }], initiativeAdvantage: [],
   };
