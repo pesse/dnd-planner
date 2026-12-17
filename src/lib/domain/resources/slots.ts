@@ -29,10 +29,14 @@ export const NINE = (row: readonly number[] = []): number[] =>
 export const divisorOf = (casterType: string): number =>
   CASTER_DIVISOR[casterType.trim().toUpperCase()] ?? 0;
 
-/** Beitrag EINER Klasse: halbe bzw. gedrittelte Stufe, abgerundet — ein Paladin 1 trägt 0 bei. */
+/** SRD 5.2: Halbzauberer aufgerundet (ein Paladin 1 trägt 1 bei), Drittelzauberer abgerundet. */
+const ROUNDS_UP = new Set(['HALF']);
+
 export function casterLevelOf(c: { level: number; casterType: string }): number {
   const div = divisorOf(c.casterType);
-  return div ? Math.floor(Math.max(0, c.level) / div) : 0;
+  if (!div) return 0;
+  const share = Math.max(0, c.level) / div;
+  return ROUNDS_UP.has(c.casterType.trim().toUpperCase()) ? Math.ceil(share) : Math.floor(share);
 }
 
 /** Eine Klasse, die einen Platz-Vorrat speist — mit der Schreibweise, die ihre Tabelle führt. */

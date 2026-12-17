@@ -59,17 +59,19 @@ describe('Zauberplätze', () => {
   });
 
   it('kombiniert im Multiclass zu einer Zauberwirkerstufe', () => {
-    const feeders = [feeder(WIZARD, 3), feeder(PALADIN, 6)];
-    expect(casterLevel(feeders)).toBe(6); // 3 (voll) + 3 (halb, abgerundet)
+    const feeders = [feeder(WIZARD, 3), feeder(PALADIN, 5)];
+    expect(casterLevel(feeders)).toBe(6); // 3 (voll) + 3 (halb, aufgerundet)
     expect(combineSlots(feeders, 'caster-level').slice(0, 4)).toEqual([4, 3, 3, 0]);
   });
 
-  it('rundet den Beitrag jeder Klasse einzeln ab', () => {
-    expect(casterLevelOf(feeder(PALADIN, 1))).toBe(0);
-    expect(casterLevelOf(feeder(PALADIN, 5))).toBe(2);
+  it('rundet Halbzauberer je Klasse auf, Drittelzauberer ab', () => {
+    expect(casterLevelOf(feeder(PALADIN, 1))).toBe(1);
+    expect(casterLevelOf(feeder(PALADIN, 5))).toBe(3);
     expect(casterLevelOf(feeder(FIGHTER, 20))).toBe(0);
-    // Zwei Halbe der Stufe 1 ergeben zusammen Stufe 0.
-    expect(standard(feeder(PALADIN, 1), feeder(PALADIN, 1))).toEqual(Array(9).fill(0));
+    expect(casterLevelOf(feeder(FIGHTER, 5, GRADES, 'THIRD'))).toBe(1);
+    // SRD-Beispiel: Waldläufer 4 / Zauberer 3 zählt als Stufe 5.
+    expect(casterLevel([feeder(PALADIN, 4), feeder(WIZARD, 3)])).toBe(5);
+    expect(standard(feeder(WIZARD, 3), feeder(PALADIN, 1)).slice(0, 3)).toEqual([4, 3, 0]);
   });
 
   it('nimmt beim Pakt-Pool die höchste Stufe statt zu addieren', () => {
