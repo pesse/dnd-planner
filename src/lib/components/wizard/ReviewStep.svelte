@@ -10,6 +10,7 @@ import { loadSheetSpellcasting } from '../../services/loadSpellcasting';
   import type { Character } from '../../schemas/characterSchema';
   import type { FeatureSource } from '../../domain/declaredFeature';
   import FeatureList, { type FeatureListEntry } from '../libraryView/FeatureList.svelte';
+  import { reviewFeatures } from '../../services/wizard/reviewFeatures';
 
   let { w, createError }: { w: CharacterWizard; createError: string } = $props();
 
@@ -49,12 +50,7 @@ import { loadSheetSpellcasting } from '../../services/loadSpellcasting';
     const sourceLabel: Record<FeatureSource, string> = {
       class: w.klass.name, subclass: w.klass.subclassName ?? 'Unterklasse', species: w.species.name, feat: 'Talent', background: w.background.name,
     };
-    return w.declared.map((f, i) => ({
-      id: f.key ?? `${f.source}-${i}`,
-      name: f.nameDe || f.name,
-      text: f.descDe || f.desc || '',
-      note: sourceLabel[f.source],
-    }));
+    return reviewFeatures(w.declared, sourceLabel);
   });
 
   const protocolGroups = $derived(
