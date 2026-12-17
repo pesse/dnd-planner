@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { handle } from '../../share-server/src/handler';
 import { memoryStore } from '../../share-server/src/memoryStore';
-import { normalizeServerUrl } from '../../src/lib/services/sharing/groups';
+import {
+  groupInvitation, invitationText, invitationWithText, normalizeServerUrl, parseGroupInvitation,
+} from '../../src/lib/services/sharing/groups';
 import {
   campaignIdOf, campaignKeyOf, generateCampaignCode, openJson, sealJson,
 } from '../../src/lib/services/sharing/shareCrypto';
@@ -88,5 +90,16 @@ describe('normalizeServerUrl', () => {
     expect(normalizeServerUrl('https://gruppe.workers.dev')).toBe('https://gruppe.workers.dev');
     expect(normalizeServerUrl('http://localhost:1420/__share')).toBe('http://localhost:1420/__share');
     expect(normalizeServerUrl('  ')).toBe('');
+  });
+});
+
+describe('Gruppeneinladung', () => {
+  it('wird auch mitten im Begleittext und mit verlorenen Zeilenumbrüchen erkannt', () => {
+    const invitation = groupInvitation('Donnerstagsrunde', 'gruppe.workers.dev', 'geheim');
+    const message = invitationWithText(invitationText('Donnerstagsrunde'), invitation);
+    const expected = { name: 'Donnerstagsrunde', serverUrl: 'https://gruppe.workers.dev', token: 'geheim' };
+    expect(parseGroupInvitation(message)).toEqual(expected);
+    expect(parseGroupInvitation(message.replace(/\n/g, ' '))).toEqual(expected);
+    expect(parseGroupInvitation('Hallo, hier ist nichts')).toBeNull();
   });
 });

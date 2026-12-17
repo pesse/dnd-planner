@@ -3,7 +3,7 @@
   import Modal from '../ui/Modal.svelte';
   import type { ShareGroup } from '../../schemas/sharing';
   import {
-    addGroup, groupInvitation, groupToken, listGroups, normalizeServerUrl, parseGroupInvitation, removeGroup,
+    addGroup, groupInvitation, groupToken, invitationText, invitationWithText, listGroups, normalizeServerUrl, parseGroupInvitation, removeGroup,
   } from '../../services/sharing/groups';
   import { pingGroup } from '../../services/sharing/shareClient';
   import { randomId } from '../../services/sharing/shareCrypto';
@@ -60,13 +60,19 @@
     }
   }
 
-  async function copyInvitation(g: ShareGroup) {
-    try {
-      await navigator.clipboard.writeText(groupInvitation(g.name, g.serverUrl, await groupToken(g.id)));
-      pushNotice('Einladung kopiert — sie enthält das Gruppen-Token, nur an die Gruppe weitergeben.');
-    } catch (e) {
-      pushError(`Kopieren fehlgeschlagen: ${e}`);
-    }
+  let inviting = $state<string | null>(null);
+  let inviteText = $state('');
+
+  function toggleInvite(g: ShareGroup) {
+    inviting = inviting === g.id ? null : g.id;
+    inviteText = invitationText(g.name);
+  }
+
+  async function copyInvitation(g: ShareGroup, withText: boolean) {
+    const invitation = groupInvitation(g.name, g.serverUrl, await groupToken(g.id));
+    await copy(withText ? invitationWithText(inviteText, invitation) : invitation,
+      'Einladung kopiert — sie enthält das Gruppen-Token, nur an die Gruppe weitergeben.');
+    inviting = null;
   }
 
   async function copy(text: string, notice: string) {
@@ -99,9 +105,20 @@
             <div class="g-head"><strong>{g.name}</strong><span class="url">{g.serverUrl}</span></div>
             <div class="g-actions">
               <button class="secondary-btn" onclick={() => test(g)}>Prüfen</button>
-              <button class="secondary-btn" onclick={() => copyInvitation(g)}>Einladung kopieren</button>
+              <button class="secondary-btn" class:open={inviting === g.id} onclick={() => toggleInvite(g)}>Einladung kopieren…</button>
               <button class="secondary-btn" onclick={() => remove(g)}>Entfernen</button>
             </div>
+            {#if inviting === g.id}
+              <div class="invite">
+                <label class="row"><span>Begleittext — die Einladung wird darunter angehängt</span>
+                  <textarea bind:value={inviteText} rows="9"></textarea>
+                </label>
+                <div class="g-actions">
+                  <button class="primary-btn small" onclick={() => copyInvitation(g, true)}>Mit Text kopieren</button>
+                  <button class="secondary-btn small" onclick={() => copyInvitation(g, false)}>Nur Einladung kopieren</button>
+                </div>
+              </div>
+            {/if}
           </li>
         {/each}
       </ul>
@@ -151,7 +168,10 @@
   .g-actions button { padding: 0.15rem 0.6rem; font-size: 0.78rem; }
   .manual { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
   .manual .row:first-child { grid-column: 1 / -1; }
-  input {
+  .invite { margin-top: 0.5rem; display: flex; flex-direction: column; gap: 0.4rem; }
+  textarea { resize: vertical; line-height: 1.4; }
+  .g-actions button.open { background: var(--surface); }
+  input, textarea {
     background: var(--bg); border: 1px solid var(--surface); border-radius: 4px; color: var(--ink);
     padding: 0.35rem 0.5rem; font: inherit; font-size: 0.85rem;
   }

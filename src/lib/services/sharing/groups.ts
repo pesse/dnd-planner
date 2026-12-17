@@ -57,11 +57,34 @@ export function groupInvitation(name: string, serverUrl: string, token: string):
   return INVITE_PREFIX + toBase64(new TextEncoder().encode(json));
 }
 
+const DOWNLOAD_URL = 'https://github.com/pesse/dnd-planner/releases/latest';
+
+/** Vorschlag für den Begleittext; die Einladung selbst hängt `invitationWithText` an. */
+export function invitationText(groupName: string): string {
+  return [
+    `Einladung zur Spielgruppe „${groupName}“ im DnD-Planner`,
+    '',
+    'So trittst du bei:',
+    `1. Den DnD-Planner installieren, falls noch nicht geschehen: ${DOWNLOAD_URL}`,
+    '2. In der Seitenleiste oben auf 👥 (Spielgruppen) klicken.',
+    '3. Diese ganze Nachricht in das Feld „Einladung einfügen“ kopieren und „Prüfen und hinzufügen“ drücken.',
+    '',
+    'Den Kampagnencode bekommst du von deiner Spielleitung. Damit trittst du der Kampagne unter „Mitspielen“ → + bei.',
+    '',
+    'Bitte nicht weitergeben: Die Einladung enthält den Zugangsschlüssel der Gruppe.',
+  ].join('\n');
+}
+
+export function invitationWithText(text: string, invitation: string): string {
+  return text.trim() ? `${text.trim()}\n\n${invitation}` : invitation;
+}
+
+/** Findet die Einladung auch mitten in einer weitergeleiteten Nachricht. */
 export function parseGroupInvitation(text: string): { name: string; serverUrl: string; token: string } | null {
-  const t = text.trim();
-  if (!t.startsWith(INVITE_PREFIX)) return null;
+  const found = text.match(new RegExp(`${INVITE_PREFIX}([A-Za-z0-9+/=]+)`));
+  if (!found) return null;
   try {
-    const o = JSON.parse(new TextDecoder().decode(fromBase64(t.slice(INVITE_PREFIX.length)))) as Record<string, unknown>;
+    const o = JSON.parse(new TextDecoder().decode(fromBase64(found[1]))) as Record<string, unknown>;
     if (typeof o.s !== 'string' || typeof o.t !== 'string') return null;
     return { name: typeof o.n === 'string' ? o.n : '', serverUrl: o.s, token: o.t };
   } catch {
