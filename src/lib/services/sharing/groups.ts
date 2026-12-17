@@ -20,8 +20,11 @@ async function writeGroups(groups: ShareGroup[]): Promise<void> {
   await invoke('write_file_content', { path: GROUPS_PATH, content: JSON.stringify({ groups }, null, 2) + '\n' });
 }
 
+/** Ohne Schema eingetippte Adressen (`gruppe.workers.dev`) bekommen `https://`. */
 export function normalizeServerUrl(url: string): string {
-  return url.trim().replace(/\/+$/, '');
+  const bare = url.trim().replace(/\/+$/, '');
+  if (!bare) return '';
+  return /^[a-z][a-z0-9+.-]*:\/\//i.test(bare) ? bare : `https://${bare.replace(/^\/+/, '')}`;
 }
 
 export async function addGroup(name: string, serverUrl: string, token: string): Promise<ShareGroup> {

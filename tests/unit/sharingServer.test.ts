@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { handle } from '../../share-server/src/handler';
 import { memoryStore } from '../../share-server/src/memoryStore';
+import { normalizeServerUrl } from '../../src/lib/services/sharing/groups';
 import {
   campaignIdOf, campaignKeyOf, generateCampaignCode, openJson, sealJson,
 } from '../../src/lib/services/sharing/shareCrypto';
@@ -78,5 +79,14 @@ describe('Kampagnencode', () => {
     expect(await openJson(key, 'c/gm', sealed)).toEqual({ hallo: 'welt' });
     await expect(openJson(key, 'c/m-x', sealed)).rejects.toThrow(/Entschlüsseln/);
     await expect(openJson(await campaignKeyOf('Tq7mXa2k'), 'c/gm', sealed)).rejects.toThrow(/Entschlüsseln/);
+  });
+});
+
+describe('normalizeServerUrl', () => {
+  it('ergänzt https:// und lässt ein angegebenes Schema stehen', () => {
+    expect(normalizeServerUrl(' gruppe.workers.dev/ ')).toBe('https://gruppe.workers.dev');
+    expect(normalizeServerUrl('https://gruppe.workers.dev')).toBe('https://gruppe.workers.dev');
+    expect(normalizeServerUrl('http://localhost:1420/__share')).toBe('http://localhost:1420/__share');
+    expect(normalizeServerUrl('  ')).toBe('');
   });
 });
