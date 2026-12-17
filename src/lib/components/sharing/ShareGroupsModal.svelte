@@ -6,6 +6,9 @@
     addGroup, groupInvitation, groupToken, listGroups, normalizeServerUrl, parseGroupInvitation, removeGroup,
   } from '../../services/sharing/groups';
   import { pingGroup } from '../../services/sharing/shareClient';
+  import { randomId } from '../../services/sharing/shareCrypto';
+  import HelpButton from '../help/HelpButton.svelte';
+  import { SHARE_WORKER_CODE } from '../../help/topics';
   import { pushError, pushNotice } from '../../platform/toasts';
   import { bumpSharing } from '../../stores/sharing';
 
@@ -66,6 +69,20 @@
     }
   }
 
+  async function copy(text: string, notice: string) {
+    try {
+      await navigator.clipboard.writeText(text);
+      pushNotice(notice);
+    } catch (e) {
+      pushError(`Kopieren fehlgeschlagen: ${e}`);
+    }
+  }
+
+  function newToken() {
+    token = randomId();
+    void copy(token, 'Neues Gruppen-Token kopiert — in Cloudflare als Secret GROUP_TOKEN einfügen.');
+  }
+
   async function remove(g: ShareGroup) {
     await removeGroup(g.id);
     await reload();
@@ -100,16 +117,30 @@
     <div class="manual">
       <label class="row"><span>Name</span><input bind:value={name} placeholder="Donnerstagsrunde" /></label>
       <label class="row"><span>Server-Adresse</span><input bind:value={serverUrl} placeholder="https://….workers.dev" spellcheck="false" /></label>
-      <label class="row"><span>Gruppen-Token</span><input bind:value={token} type="password" spellcheck="false" /></label>
+      <label class="row"><span>Gruppen-Token</span>
+        <div class="token">
+          <input bind:value={token} type="password" spellcheck="false" />
+          <button type="button" class="secondary-btn small" onclick={newToken} title="Zufälliges Token erzeugen und kopieren — beim Einrichten eines eigenen Servers">Neues Token</button>
+        </div>
+      </label>
     </div>
     {#if error}<p class="hint err">{error}</p>{/if}
     <div class="actions">
+      <div class="own-server">
+        Eigenen Server betreiben:
+        <HelpButton topic="shareServer" label="Anleitung" />
+        <button type="button" class="secondary-btn small" onclick={() => copy(SHARE_WORKER_CODE, 'Server-Code kopiert — im Cloudflare-Editor einfügen und Deploy drücken.')}>Server-Code kopieren</button>
+      </div>
       <button class="primary-btn" disabled={!ready || busy} onclick={add}>{busy ? 'Prüfe…' : 'Prüfen und hinzufügen'}</button>
     </div>
   </div>
 </Modal>
 
 <style>
+  .token { display: flex; gap: 0.4rem; }
+  .small { padding: 0.15rem 0.6rem; font-size: 0.78rem; white-space: nowrap; }
+  .token input { flex: 1; }
+  .own-server { display: flex; align-items: center; gap: 0.4rem; margin-right: auto; font-size: 0.8rem; color: var(--ink-muted); }
   .body { display: flex; flex-direction: column; gap: 0.6rem; }
   h4 { margin: 0.6rem 0 0; font-size: 0.9rem; }
   .groups { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }

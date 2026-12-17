@@ -52,8 +52,20 @@ export class CampaignMailbox {
   }
 }
 
+/** Die Fassung von `share-server`, die diese App mindestens braucht. */
+const MIN_SERVER_VERSION = 1;
+
 export async function pingGroup(serverUrl: string, token: string): Promise<void> {
-  await shareRequest({ url: `${serverUrl}/v1/ping`, method: 'GET', headers: { Authorization: `Bearer ${token}` } }).catch(explain);
+  const text = await shareRequest({ url: `${serverUrl}/v1/ping`, method: 'GET', headers: { Authorization: `Bearer ${token}` } }).catch(explain);
+  let version = 0;
+  try {
+    version = Number((JSON.parse(text) as { version?: unknown }).version) || 0;
+  } catch {
+    throw new Error('Unter dieser Adresse antwortet kein DnD-Planner-Gruppenserver.');
+  }
+  if (version < MIN_SERVER_VERSION) {
+    throw new Error('Der Gruppenserver ist veraltet. Wer ihn betreibt, fügt den aktuellen Server-Code neu ein (Anleitung im Spielgruppen-Dialog).');
+  }
 }
 
 function explain(e: unknown): never {

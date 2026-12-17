@@ -7,7 +7,13 @@ Kampagnencode ab, und der Code verlässt die Rechner der Gruppe nie.
 Wer den Server betreibt, ist nicht automatisch die Spielleitung. Eine Gruppe kann mehrere
 Kampagnen mit wechselnder Spielleitung darauf laufen lassen.
 
-## Einrichten (einmalig, kostenloser Tarif reicht)
+## Einrichten
+
+Ohne Kommandozeile, nur im Cloudflare-Dashboard: Schritt für Schritt in der App unter
+👥 → *Anleitung* (`src/lib/help/shareServer.md`). „Server-Code kopieren" liefert dort den
+gebündelten Worker (`npm run share:worker` erzeugt ihn, `verify` prüft, ob er aktuell ist).
+
+Mit wrangler (kostenloser Tarif reicht):
 
 Voraussetzung: ein Cloudflare-Konto. R2 verlangt einmalig eine hinterlegte Zahlungsart, auch
 im kostenlosen Kontingent (10 GB Speicher, 1 Mio. Schreib- / 10 Mio. Lesezugriffe im Monat).

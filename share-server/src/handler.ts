@@ -25,6 +25,9 @@ export interface ShareEnv {
   MAX_BYTES?: string;
 }
 
+/** Steigt, wenn die App etwas vom Server braucht, das ältere Fassungen nicht können. */
+export const SERVER_VERSION = 1;
+
 const DEFAULT_MAX_BYTES = 20 * 1024 * 1024;
 const ID = /^[a-f0-9]{32}$/;
 const SLOT = /^(gm|m-[a-f0-9]{32})$/;
@@ -60,13 +63,22 @@ async function ownsSlot(env: ShareEnv, key: string, writer: string): Promise<boo
   return head.customMetadata?.writer === (await sha256(writer));
 }
 
+/** Die beiden Handgriffe, die beim Einrichten im Dashboard am ehesten fehlen. */
+function setupGap(env: Partial<ShareEnv>): string | null {
+  if (!env.BLOBS) return 'R2-Bindung mit dem Namen BLOBS fehlt';
+  if (!env.GROUP_TOKEN?.trim()) return 'Secret GROUP_TOKEN fehlt';
+  return null;
+}
+
 export async function handle(req: Request, env: ShareEnv): Promise<Response> {
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
+  const missing = setupGap(env);
+  if (missing) return reply(500, `Einrichtung unvollständig: ${missing}`);
   const parts = new URL(req.url).pathname.split('/').filter(Boolean);
   if (parts[0] !== 'v1') return reply(404, 'Unbekannter Pfad');
   if (!authorized(req, env)) return reply(401, 'Gruppen-Token fehlt oder ist falsch');
 
-  if (parts.length === 2 && parts[1] === 'ping' && req.method === 'GET') return reply(200, { ok: true });
+  if (parts.length === 2 && parts[1] === 'ping' && req.method === 'GET') return reply(200, { ok: true, version: SERVER_VERSION });
 
   const [, c, campaignId, slot] = parts;
   if (c !== 'c' || !ID.test(campaignId ?? '')) return reply(404, 'Unbekannter Pfad');
@@ -96,11 +108,11 @@ export async function handle(req: Request, env: ShareEnv): Promise<Response> {
     const max = Number(env.MAX_BYTES) || DEFAULT_MAX_BYTES;
     if (body.length > max) return reply(413, `Zu groß (höchstens ${Math.round(max / 1024 / 1024)} MB)`);
     await env.BLOBS.put(key, body, { customMetadata: { writer: await sha256(writer) } });
-    return reply(200, { ok: true });
+    return reply(200, { ok: true, version: SERVER_VERSION });
   }
   if (req.method === 'DELETE') {
     await env.BLOBS.delete(key);
-    return reply(200, { ok: true });
+    return reply(200, { ok: true, version: SERVER_VERSION });
   }
   return reply(405, 'Methode nicht erlaubt');
 }

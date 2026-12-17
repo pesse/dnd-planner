@@ -28,6 +28,14 @@ describe('Gruppenserver', () => {
     expect((await call(e, 'GET', '/v1/ping', { token: 'gruppe-geheim' })).status).toBe(200);
   });
 
+  it('nennt eine fehlende R2-Bindung oder ein fehlendes Token beim Namen', async () => {
+    const noBucket = await handle(new Request('https://share.example/v1/ping'), { GROUP_TOKEN: 'x' } as never);
+    expect(noBucket.status).toBe(500);
+    expect(await noBucket.text()).toContain('BLOBS');
+    const noToken = await handle(new Request('https://share.example/v1/ping'), { BLOBS: memoryStore() } as never);
+    expect(await noToken.text()).toContain('GROUP_TOKEN');
+  });
+
   it('gehört dem ersten Schreiber eines Platzes', async () => {
     const e = env();
     const token = 'gruppe-geheim';
