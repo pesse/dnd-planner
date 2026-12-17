@@ -61,5 +61,7 @@ drifted apart. A second call site is the mistake, not a missing feature.
   bug, not a fallback. Campaign and session frontmatter (`characters: [...]`) plus vault links hold
   those UIDs, which is why there is no rename: `services/migrateCharacterUids.ts` rewrote
   `vault/campaigns/**` once for the old name-slug folders and gets no successor.
-- **The multiclass skill line is not in Open5e**, only in the German SRD extract. It lives in the
-  vault as `skillGrantMulticlass` and must survive a re-import.
+- **The multiclass proficiency line is not in Open5e**, only in the German SRD extract, and it is
+  not the core table. It lives in the vault as `proficiencyGrantMulticlass`; the editor applies
+  it through `collectGrants`, the level-up through a synthesized declared feature
+  (`multiclassFeature`) when a class is new.

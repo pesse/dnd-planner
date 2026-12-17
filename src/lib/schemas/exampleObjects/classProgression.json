@@ -35,15 +35,32 @@
       "string"
     ]
   },
-  "skillGrantMulticlass": {
-    "fixed": [
-      "Acrobatics"
+  "proficiencyGrantMulticlass": {
+    "skills": {
+      "fixed": [
+        "Acrobatics"
+      ],
+      "choose": 0,
+      "from": [
+        "Acrobatics"
+      ],
+      "orExpertise": false
+    },
+    "savingThrows": [
+      "Strength"
     ],
-    "choose": 0,
-    "from": [
-      "Acrobatics"
+    "weapons": [
+      "Simple"
     ],
-    "orExpertise": false
+    "weaponsOther": [
+      "string"
+    ],
+    "armor": [
+      "Light"
+    ],
+    "tools": [
+      "string"
+    ]
   },
   "startingEquipment": "string",
   "startingEquipmentDe": "string",

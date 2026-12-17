@@ -202,7 +202,7 @@ function addBackgroundGrants(out: CollectedGrants, key: string, ctx: GrantContex
 /**
  * Die Reihenfolge in `classes[]` ist maßgeblich: `classes[0]` ist die STARTKLASSE mit der
  * vollen Kerntabelle, jede weitere kam per Klassenkombination dazu und gewährt nur
- * `skillGrantMulticlass`.
+ * `proficiencyGrantMulticlass`.
  */
 function addClassGrants(out: CollectedGrants, classes: NonNullable<GrantInput['classes']>, ctx: GrantContext): void {
   for (const [i, cls] of classes.entries()) {
@@ -210,7 +210,7 @@ function addClassGrants(out: CollectedGrants, classes: NonNullable<GrantInput['c
     if (!prog) continue;
     const source: GrantSource = { label: cls.name?.trim() || prog.nameDe || prog.name, sourceKey: cls.sourceKey };
     if (i === 0) addGrant(out, prog.proficiencyGrant, source);
-    else addSkillGrant(out, prog.skillGrantMulticlass, source);
+    else addGrant(out, prog.proficiencyGrantMulticlass, source);
   }
 }
 

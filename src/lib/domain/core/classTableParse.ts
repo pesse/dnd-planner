@@ -192,9 +192,8 @@ export function mapV2(raw: Record<string, unknown>): ClassProgression {
     proficiencyGrant: coreTraits
       ? core.grant
       : { ...core.grant, savingThrows: readAbilityNames((raw.saving_throws as { name?: string }[]) ?? []) },
-    // Steht nicht in v2, wird im Vault gepflegt — ein Re-Import darf beides nicht
-    // überschreiben, sonst ist die Multiclass-Zeile weg.
-    skillGrantMulticlass: { fixed: [], choose: 0, from: [] },
+    // Steht nicht in v2, wird im Vault gepflegt.
+    proficiencyGrantMulticlass: emptyProficiencyGrant(),
     startingEquipmentDe: '',
     startingEquipment: core.startingEquipment,
     document: { key: doc.key ?? '', gamesystem: doc.gamesystem?.key ?? '' },

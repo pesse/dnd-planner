@@ -5,7 +5,7 @@
  */
 import { z } from 'zod';
 import { sourceField, migrateSourceLegacy } from './source';
-import { proficiencyGrantSchema, skillGrantSchema, emptyProficiencyGrant, emptySkillGrant } from './grants';
+import { proficiencyGrantSchema, emptyProficiencyGrant } from './grants';
 import { featureDeclarationFields } from './featureChoice';
 import { ABILITY_NAMES, type AbilityName } from './abilities';
 import { startingEquipmentOptionSchema } from './startingEquipment';
@@ -55,9 +55,12 @@ export const classProgressionSchema = z.object({
   proficiencyGrant: proficiencyGrantSchema.default(emptyProficiencyGrant),
   /**
    * Steht NICHT in Open5e v2, nur im SRD-Abschnitt „Als Charakter mit Klassenkombination" —
-   * wird im Vault gepflegt und muss einen Re-Import überleben.
+   * wird im Vault gepflegt. Nicht die Kerntabelle: ein Kämpfer als Zweitklasse gewährt keine
+   * schwere Rüstung.
    */
-  skillGrantMulticlass: skillGrantSchema.default(emptySkillGrant),
+  proficiencyGrantMulticlass: proficiencyGrantSchema
+    .default(emptyProficiencyGrant)
+    .describe('Übungen, wenn die Klasse NICHT die Startklasse ist. Rettungswürfe gibt es dabei nie.'),
   /** Reine Anzeige; die Mechanik trägt `startingEquipmentOptions`. */
   startingEquipment: z.string().default(''),
   startingEquipmentDe: z.string().default(''),
@@ -97,6 +100,7 @@ const LEGACY_SAVE_ABILITY: Record<string, AbilityName> = {
  */
 export function migrateClassLegacy(raw: unknown): Record<string, unknown> {
   const obj = migrateSourceLegacy(raw as Record<string, unknown>);
+  migrateMulticlassSkills(obj);
   const legacy = obj.savingThrows;
   delete obj.savingThrows;
   if (!Array.isArray(legacy) || !legacy.length) return obj;
@@ -109,4 +113,12 @@ export function migrateClassLegacy(raw: unknown): Record<string, unknown> {
     obj.proficiencyGrant = grant;
   }
   return obj;
+}
+
+/** Altformat `skillGrantMulticlass` (nur Fertigkeiten) → `proficiencyGrantMulticlass.skills`. */
+function migrateMulticlassSkills(obj: Record<string, unknown>): void {
+  const legacy = obj.skillGrantMulticlass;
+  delete obj.skillGrantMulticlass;
+  if (!legacy || obj.proficiencyGrantMulticlass) return;
+  obj.proficiencyGrantMulticlass = { skills: legacy };
 }

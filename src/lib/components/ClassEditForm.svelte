@@ -5,7 +5,6 @@
   import { isEmptyProficiencyGrant } from '$lib/schemas/grants';
   import { getClasses, classDisplayName, type ClassInfo } from '$lib/libraries/classLibrary';
   import ProficiencyGrantEditForm from './ProficiencyGrantEditForm.svelte';
-  import SkillGrantEditForm from './SkillGrantEditForm.svelte';
   import DeclarationEditForm from './DeclarationEditForm.svelte';
   import FormSection from './ui/FormSection.svelte';
   import OriginalText from './ui/OriginalText.svelte';
@@ -45,10 +44,7 @@
   // Nur der Anfangszustand: tippt man hinein, klappt der Abschnitt nicht unter der Hand zu.
   const coreEmpty = untrack(() =>
     isEmptyProficiencyGrant(klass.proficiencyGrant) && !klass.startingEquipment?.trim() && !klass.startingEquipmentDe?.trim());
-  const multiclassEmpty = untrack(() => {
-    const g = klass.skillGrantMulticlass;
-    return !g || (!g.fixed.length && !g.choose && !g.from.length);
-  });
+  const multiclassEmpty = untrack(() => isEmptyProficiencyGrant(klass.proficiencyGrantMulticlass));
 
   function addFeature() {
     const feat: ClassFeature = { key: '', name: '', gainedAt: [], desc: '' };
@@ -120,10 +116,10 @@
 <!-- Mehrklassen-Zeile: steht nicht in Open5e, wird hier gepflegt -->
 <FormSection title="Bei Klassenkombination" collapsed={multiclassEmpty}>
   {#snippet hint()}
-    Fertigkeiten, die diese Klasse gewährt, wenn sie als ZWEITE Klasse dazukommt.
-    Im SRD 5.2 nur Barde, Schurke und Waldläufer — alle übrigen gewähren keine.
+    Was diese Klasse gewährt, wenn sie als weitere Klasse dazukommt — laut SRD weniger als
+    die Kerntabelle. Rettungswürfe gibt es dabei nie.
   {/snippet}
-  <SkillGrantEditForm bind:grant={klass.skillGrantMulticlass} {onchange} />
+  <ProficiencyGrantEditForm bind:grant={klass.proficiencyGrantMulticlass} {onchange} />
 </FormSection>
 
 <!-- Merkmale -->

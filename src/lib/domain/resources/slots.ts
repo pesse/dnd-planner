@@ -1,6 +1,6 @@
 /**
  * Das Maximum eines Platz-Vorrats: aus der Klassentabelle, über mehrere Klassen zusammengeführt.
- * Die Mehrklassen-Tabelle steht in keiner Klassentabelle — sie ist Code, wie `skillGrantMulticlass`.
+ * Die Mehrklassen-Tabelle steht in keiner Klassentabelle — sie ist Code.
  */
 import type { ClassProgression } from '$lib/schemas/classProgression';
 import type { SlotSource } from '$lib/schemas/resource';

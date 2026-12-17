@@ -56,6 +56,7 @@ export function createLevelUpChoices(src: ChoiceSources) {
     src.delta
       ? [
           ...declaredFeatures('class', src.delta.featuresGained),
+          ...(src.delta.multiclassFeature ? [src.delta.multiclassFeature] : []),
           ...declaredFeatures('subclass', [...src.delta.subclassFeaturesGained, ...src.subFeatures]),
           ...declaredFeatures('species', src.speciesTraits),
           ...declaredFeatures('feat', src.chosenFeats),

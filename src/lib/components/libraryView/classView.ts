@@ -1,6 +1,7 @@
 /** Anzeige-Projektion einer Klassen-Progression — Bibliothekskarte und Wizard lesen dieselbe. */
 import type { ClassProgression, ClassFeature } from '$lib/schemas/types';
 import type { ClassOverview } from '$lib/schemas/classProgression';
+import type { ProficiencyGrant } from '$lib/schemas/grants';
 import { ABILITY_LABEL_BY_NAME } from '$lib/schemas/abilities';
 import {
   abilityLabelDe, skillLabelDe, skillGrantSummary, ARMOR_LABEL_DE, WEAPON_LABEL_DE,
@@ -43,8 +44,19 @@ export function classCoreRows(klass: ClassProgression): CoreRow[] {
     { label: 'Zur Wahl', value: choice },
     { label: 'Waffen', value: weapons.join(', ') },
     { label: 'Rüstung', value: g.armor.map((a) => ARMOR_LABEL_DE[a]).join(', ') },
-    { label: 'Bei Klassenkombination', value: skillGrantSummary(klass.skillGrantMulticlass) },
+    { label: 'Bei Klassenkombination', value: multiclassSummary(klass.proficiencyGrantMulticlass) },
   ].filter((r) => r.value);
+}
+
+function multiclassSummary(g: ProficiencyGrant | undefined): string {
+  if (!g) return '';
+  return [
+    skillGrantSummary(g.skills),
+    ...g.weapons.map((w) => WEAPON_LABEL_DE[w]),
+    ...g.weaponsOther,
+    ...g.armor.map((a) => ARMOR_LABEL_DE[a]),
+    ...g.tools,
+  ].filter(Boolean).join(', ');
 }
 
 export function classFeatureEntries(features: readonly ClassFeature[], note?: string): FeatureListEntry[] {

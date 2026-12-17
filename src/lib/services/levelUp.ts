@@ -14,6 +14,8 @@ import { isSpellcastingFeature } from '../domain/declaration/casting';
 import { slotLevels } from '../domain/resources/slots';
 import { classCastingOffer, emptyClassCastingOffer, type ClassCastingOffer } from '../domain/spellcasting/classOffer';
 import { isFlowOwnedDeclaration } from '../domain/declaration/optionList';
+import { multiclassFeature } from '../domain/declaration/multiclass';
+import type { DeclaredFeature } from '../domain/declaredFeature';
 
 export interface SubclassOption {
   key: string;
@@ -65,6 +67,8 @@ export interface LevelUpDelta {
   /** Subklassen dieser Klasse, deren Datei am Schema scheitert — nicht wählbar, aber genannt. */
   unreadableSubclasses: { name: string; path: string; reason: string }[];
   isNewClass: boolean; // true = neue Klasse (Multiclassing ab Stufe 1)
+  /** Nur bei `isNewClass`: was die Klasse als weitere Klasse gewährt. */
+  multiclassFeature: DeclaredFeature | null;
   isHomebrew: boolean;
   atLevelCap: boolean;
 }
@@ -157,6 +161,7 @@ function homebrewDelta(span: LevelSpan): LevelUpDelta {
     featuresGained: [], subclassFeaturesGained: [], subclassOptions: [], unreadableSubclasses: [],
     triggersSubclassChoice: false,
     isNewClass: span.isNewClass,
+    multiclassFeature: null,
     isHomebrew: true,
     atLevelCap: span.atLevelCap,
   };
@@ -273,6 +278,7 @@ export function computeLevelUpDelta(
     ...delta,
     isHomebrew: false,
     hitDie: prog.hitDie,
+    multiclassFeature: span.isNewClass ? multiclassFeature(prog) : null,
     ...spellcastingDelta(prog, span, rules),
     ...masteryDelta(prog, span),
     ...features,

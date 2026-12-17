@@ -13,7 +13,7 @@ import type { Species, Trait } from './species';
 import type { Feat } from './feat';
 import type { Background, Benefit } from './background';
 import { OWN_SOURCE } from './source';
-import { emptyProficiencyGrant, emptySkillGrant } from './grants';
+import { emptyProficiencyGrant } from './grants';
 import {
   MONSTER_ALIGNMENTS,
   MONSTER_SIZES,
@@ -245,7 +245,7 @@ export const CLASS_TEMPLATE: ClassProgression = {
   hpAt1st: '',
   hpHigher: '',
   proficiencyGrant: emptyProficiencyGrant(),
-  skillGrantMulticlass: emptySkillGrant(),
+  proficiencyGrantMulticlass: emptyProficiencyGrant(),
   startingEquipment: '',
   startingEquipmentDe: '',
   document: { key: OWN_SOURCE, gamesystem: '5e-2024' },
