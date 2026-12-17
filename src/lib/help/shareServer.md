@@ -50,8 +50,8 @@ Zurück auf der Seite des Workers (Pfeil oben links im Editor), dort den Reiter 
 
 1. Unter **Bindings** **Add** wählen. Im Fenster *Add a binding* links **R2 bucket** anklicken
    und unten rechts **Add Binding** drücken. Der Beispielcode in der Mitte spielt keine Rolle.
-   Im nächsten Fenster als *Variable name* genau `BLOBS` eintragen (statt `MY_BUCKET`), als
-   Bucket `dnd-planner-share` auswählen und wieder **Add Binding** drücken.
+   Im nächsten Fenster als *Variable name* genau `BLOBS` eintragen, unter *R2 bucket*
+   `dnd-planner-share` auswählen und **Deploy** drücken.
 2. Unter **Variables and Secrets** **Add** wählen. *Type* auf **Secret** stellen, als
    *Variable name* genau `GROUP_TOKEN` eintragen.
 3. Für den *Value*: in der App im Dialog **Spielgruppen** bei *Gruppen-Token* **Neues Token**
