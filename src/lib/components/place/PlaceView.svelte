@@ -5,12 +5,21 @@
   import { readPlace, writePlace } from '../../services/places';
   import PlaceSheet from './PlaceSheet.svelte';
   import PlaceForm from './PlaceForm.svelte';
+  import ChronicleList from '../chronicle/ChronicleList.svelte';
+  import { entriesAbout, watchChronicle } from '../../services/chronicle';
+  import type { Chronicle } from '../../schemas/chronicle';
 
   let { path }: { path: string } = $props();
 
   let place = $state<Place | null>(null);
   let editing = $state(false);
   let error = $state('');
+  let chronicle = $state<Chronicle>({ entries: [] });
+
+  const campaignDir = $derived(path.replace(/\/places\/[^/]+$/, ''));
+  const history = $derived(entriesAbout(chronicle, path.slice(campaignDir.length + 1)));
+
+  $effect(() => watchChronicle(campaignDir, (c) => (chronicle = c)));
 
   const isEmpty = (p: Place): boolean => PLACE_SECTIONS.every((s) => !p[s.field].trim()) && !p.hints.some((h) => h.trim());
 
@@ -53,11 +62,20 @@
     {:else}
       <PlaceSheet {place} />
     {/if}
+    {#if history.length}
+      <h2 class="history">Chronik</h2>
+      <ChronicleList {campaignDir} entries={history} />
+    {/if}
   {/if}
   {#if error}<p class="error" role="alert">{error}</p>{/if}
 </div>
 
 <style>
+  .history {
+    margin: 0.5rem 0 0;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+  }
   .place {
     display: flex;
     flex-direction: column;

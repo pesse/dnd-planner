@@ -3,10 +3,14 @@
   import { invalidateVault } from '../../../stores/campaign';
   import { cockpit } from '../../../services/battleMap/cockpitTab.svelte';
   import type { Token } from '../../../schemas/battleMap';
-  import { placeTitle, type Place } from '../../../schemas/place';
+  import { placeTitle, type Place, type PlaceSectionField } from '../../../schemas/place';
   import type { MapEditor } from '../../../services/battleMap/mapEditor.svelte';
   import { createPlace, listPlaces, placePath, placeRef, readPlace, writePlace, type PlaceEntry } from '../../../services/places';
-  import { isReadAloudShown, toggleReadAloud } from '../../../services/handouts/readAloud';
+  import { isReadAloudShown, plainText, toggleReadAloud } from '../../../services/handouts/readAloud';
+  import { entriesAbout, watchChronicle } from '../../../services/chronicle';
+  import { suggestEntry } from '../../../services/chronicleDraft.svelte';
+  import type { Chronicle } from '../../../schemas/chronicle';
+  import ChronicleList from '../../chronicle/ChronicleList.svelte';
   import { ROOM_CODE } from '../../../services/battleMap/tokenSources';
   import PlaceSheet from '../../place/PlaceSheet.svelte';
   import PlaceForm from '../../place/PlaceForm.svelte';
@@ -22,6 +26,16 @@
   let newName = $state('');
 
   const title = $derived(place ? placeTitle(place) : '');
+  let chronicle = $state<Chronicle>({ entries: [] });
+  const history = $derived(t.place ? entriesAbout(chronicle, t.place) : []);
+
+  $effect(() => watchChronicle(campaignDir, (c) => (chronicle = c)));
+
+  function happened(field: PlaceSectionField) {
+    if (!place) return;
+    suggestEntry(`${place.name}: ${plainText(place[field])}`, [t.place]);
+    cockpit.tab = 'play';
+  }
   const readAloudShown = $derived(!!place && isReadAloudShown(place.name));
 
   $effect(() => {
@@ -88,7 +102,15 @@
     {#if editing}
       <PlaceForm {place} onsave={save} compact />
     {:else}
-      <PlaceSheet {place} />
+      <PlaceSheet {place}>
+        {#snippet sectionActions(field)}
+          <button class="happened" title="Als Vorschlag in die Chronik-Eingabe übernehmen" onclick={() => happened(field)}>Ist passiert</button>
+        {/snippet}
+      </PlaceSheet>
+    {/if}
+    {#if history.length}
+      <h3 class="history">Chronik</h3>
+      <ChronicleList {campaignDir} entries={history} />
     {/if}
     {#if cockpit.tab === 'prep'}
       <button class="unlink" onclick={unlink}>Verknüpfung zum Ort lösen</button>
@@ -145,6 +167,20 @@
   }
   .unlink {
     align-self: flex-start;
+  }
+  .happened {
+    margin-left: auto;
+    padding: 0 0.4rem;
+    font-size: 0.7rem;
+    opacity: 0.6;
+  }
+  .happened:hover {
+    opacity: 1;
+  }
+  .history {
+    margin: 0.4rem 0 0;
+    font-family: var(--font-display);
+    font-size: 0.9rem;
   }
   .link {
     display: flex;

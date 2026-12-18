@@ -1,12 +1,16 @@
 <script lang="ts">
-  import { activeCampaign } from '../../stores/campaign';
+  import { activeCampaign, activeFile } from '../../stores/campaign';
+  import { navigateTo } from '../../app/navigation';
+  import { CHRONICLE_FILE } from '../../services/chronicle';
   import SectionBlock from './SectionBlock.svelte';
   import CharacterTemplatesBlock from './CharacterTemplatesBlock.svelte';
-  import { SECTIONS, type CampaignTreeState } from './campaignTreeState.svelte';
+  import { SECTIONS, VAULT_BASE, type CampaignTreeState } from './campaignTreeState.svelte';
   import type { Campaign } from '../../schemas/types';
   import './tree.css';
 
   let { tree, campaign }: { tree: CampaignTreeState; campaign: Campaign } = $props();
+
+  const chroniclePath = $derived(`${VAULT_BASE}/${campaign.path}/${CHRONICLE_FILE}`);
 </script>
 
 <div class="campaign-section">
@@ -19,6 +23,13 @@
   </button>
 
   {#if $activeCampaign?.id === campaign.id}
+    <div class="section-row">
+      <button
+        class="section-toggle chronicle-link"
+        class:current={$activeFile?.path === chroniclePath}
+        onclick={() => navigateTo({ name: 'Chronik', path: chroniclePath, type: 'chronicle' })}
+      ><span class="arrow">·</span>Chronik</button>
+    </div>
     {#each SECTIONS as section}
       <SectionBlock {tree} {campaign} {section} />
     {/each}
@@ -27,6 +38,10 @@
 </div>
 
 <style>
+  :global(.sidebar) .chronicle-link.current {
+    color: var(--arcane);
+  }
+
   .campaign-section {
     padding: 0.25rem 0;
   }

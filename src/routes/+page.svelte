@@ -8,6 +8,8 @@
   import MapView from '$lib/components/battleMap/MapView.svelte';
   import HandoutView from '$lib/components/campaign/HandoutView.svelte';
   import PlaceView from '$lib/components/place/PlaceView.svelte';
+  import ChronicleView from '$lib/components/chronicle/ChronicleView.svelte';
+  import SessionLog from '$lib/components/chronicle/SessionLog.svelte';
   import JoinedCampaignView from '$lib/components/sharing/JoinedCampaignView.svelte';
   import CampaignSharePanel from '$lib/components/sharing/CampaignSharePanel.svelte';
   import VisibilityToggle from '$lib/components/sharing/VisibilityToggle.svelte';
@@ -162,6 +164,8 @@
       <HandoutView path={$activeFile.path} />
     {:else if $activeFile?.type === 'place'}
       <PlaceView path={$activeFile.path} />
+    {:else if $activeFile?.type === 'chronicle'}
+      <ChronicleView campaignDir={$activeFile.path.replace(/\/chronicle\.json$/, '')} />
     {:else if $activeFile?.type === 'joined'}
       <JoinedCampaignView campaignId={$activeFile.path.split('/').at(-2) ?? ''} />
     {:else if cardType}
@@ -216,6 +220,9 @@
       {/if}
 
       <StructureHint />
+      {#if $activeFile?.type === 'session'}
+        <SessionLog sessionPath={$activeFile.path} />
+      {/if}
 
       <div class="content">
         <MarkdownEditor />
