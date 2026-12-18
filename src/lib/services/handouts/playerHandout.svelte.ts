@@ -17,7 +17,7 @@ function listenOnce() {
   if (listening) return;
   listening = true;
   onPlayerMessage((msg) => {
-    if (msg.type === 'hello' && playerHandout.current) sendToPlayer({ type: 'handout', handout: playerHandout.current });
+    if (msg.type === 'hello' && playerHandout.current) sendToPlayer({ type: 'handout', handout: $state.snapshot(playerHandout.current) });
   });
 }
 
@@ -32,7 +32,7 @@ export async function showHandout(handout: ShownHandout): Promise<void> {
 export function setHandoutText(text: string): void {
   if (!playerHandout.current) return;
   playerHandout.current = { ...playerHandout.current, text };
-  sendToPlayer({ type: 'handout', handout: playerHandout.current });
+  sendToPlayer({ type: 'handout', handout: $state.snapshot(playerHandout.current) });
 }
 
 export function hideHandout(): void {
