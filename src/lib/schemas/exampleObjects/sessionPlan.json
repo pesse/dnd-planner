@@ -1,0 +1,21 @@
+{
+  "notes": "string",
+  "places": [
+    "string"
+  ],
+  "npcs": [
+    "string"
+  ],
+  "encounters": [
+    "string"
+  ],
+  "handouts": [
+    "string"
+  ],
+  "threads": [
+    "string"
+  ],
+  "maps": [
+    "string"
+  ]
+}

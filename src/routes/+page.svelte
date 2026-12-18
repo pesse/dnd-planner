@@ -10,6 +10,7 @@
   import PlaceView from '$lib/components/place/PlaceView.svelte';
   import ChronicleView from '$lib/components/chronicle/ChronicleView.svelte';
   import SessionLog from '$lib/components/chronicle/SessionLog.svelte';
+  import SessionPlan from '$lib/components/session/SessionPlan.svelte';
   import ThreadView from '$lib/components/thread/ThreadView.svelte';
   import JoinedCampaignView from '$lib/components/sharing/JoinedCampaignView.svelte';
   import CampaignSharePanel from '$lib/components/sharing/CampaignSharePanel.svelte';
@@ -224,6 +225,7 @@
 
       <StructureHint />
       {#if $activeFile?.type === 'session'}
+        <SessionPlan sessionPath={$activeFile.path} />
         <SessionLog sessionPath={$activeFile.path} />
       {/if}
 
