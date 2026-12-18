@@ -1,0 +1,22 @@
+{
+  "entries": [
+    {
+      "session": "string",
+      "at": "string",
+      "text": "string"
+    }
+  ],
+  "places": [
+    {
+      "name": "string",
+      "readAloud": "string"
+    }
+  ],
+  "threads": [
+    {
+      "name": "string",
+      "status": "string",
+      "deadline": "string"
+    }
+  ]
+}

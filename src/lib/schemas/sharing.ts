@@ -8,7 +8,7 @@ export const visibilityField = () =>
   z.enum(VISIBILITY).default('gm').describe('Wer den Eintrag sieht: nur die Spielleitung (gm) oder auch die Spieler (players).');
 
 /** Format der verschlüsselten Blobs; ein älterer Client lehnt einen neueren ab, statt Felder still zu verlieren. */
-export const SHARE_FORMAT = 1;
+export const SHARE_FORMAT = 2;
 
 export const shareGroupSchema = z.object({
   id: z.string(),
@@ -39,6 +39,7 @@ export const sharedNpcSchema = z.object({
   role: z.string(),
   status: z.string(),
   appearance: z.string(),
+  facts: z.array(z.string()).default([]).describe('Was die Figur der Gruppe erzählt hat.'),
 });
 export type SharedNpc = z.infer<typeof sharedNpcSchema>;
 
@@ -49,6 +50,13 @@ export const sharedHandoutSchema = z.object({
 });
 export type SharedHandout = z.infer<typeof sharedHandoutSchema>;
 
+export const sharedJournalSchema = z.object({
+  entries: z.array(z.object({ session: z.string(), at: z.string(), text: z.string() })).default([]).describe('Freigegebene Chronik, älteste zuerst.'),
+  places: z.array(z.object({ name: z.string(), readAloud: z.string() })).default([]).describe('Orte aus freigegebenen Einträgen, mit dem, was vorgelesen wurde.'),
+  threads: z.array(z.object({ name: z.string(), status: z.string(), deadline: z.string() })).default([]),
+});
+export type SharedJournal = z.infer<typeof sharedJournalSchema>;
+
 /** Was die Spielleitung veröffentlicht: nur Freigegebenes, SL-Inhalte erreichen den Server nie. */
 export const playerBundleSchema = z.object({
   format: z.number().int(),
@@ -57,6 +65,7 @@ export const playerBundleSchema = z.object({
   documents: z.array(sharedDocumentSchema).default([]),
   npcs: z.array(sharedNpcSchema).default([]),
   handouts: z.array(sharedHandoutSchema).default([]),
+  journal: sharedJournalSchema.default({ entries: [], places: [], threads: [] }),
 });
 export type PlayerBundle = z.infer<typeof playerBundleSchema>;
 

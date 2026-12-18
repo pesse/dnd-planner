@@ -6,6 +6,9 @@ import { listActDirs } from '../actOrder';
 import { extractActTitle } from '../../utils/actExtract';
 import type { CampaignSource } from './playerBundle';
 import { readSharedImage } from './sharedImages';
+import { readChronicle } from '../chronicle';
+import { listPlaces, placeRef } from '../places';
+import { listThreads } from '../threads';
 
 export const CAMPAIGNS_PATH = './vault/campaigns';
 
@@ -59,5 +62,11 @@ export async function loadCampaignSource(campaignPath: string, campaignName: str
     } catch { /* dito */ }
   }
 
-  return { campaignName, documents, npcs, handouts };
+  const [chronicle, places, threads] = await Promise.all([
+    readChronicle(base),
+    listPlaces(base).then((list) => list.map(({ path, place }) => ({ ref: placeRef(base, path), place }))),
+    listThreads(base).then((list) => list.map((t) => t.thread)),
+  ]);
+
+  return { campaignName, documents, npcs, handouts, chronicle, places, threads };
 }

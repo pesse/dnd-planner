@@ -3,6 +3,7 @@
  * eines Gegners, eine Frist, ein Fluch. Er endet, wie es am Tisch passiert.
  */
 import { z } from 'zod';
+import { visibilityField } from './sharing';
 
 export const THREAD_STATUSES = ['open', 'fulfilled', 'broken', 'dropped'] as const;
 
@@ -25,6 +26,7 @@ export const threadSchema = z.object({
   deadline: z.string().default('').describe('Frist in eigenen Worten („bis Vollmond“, „Session 5“); leer ohne Frist.'),
   clock: clockSchema.nullable().default(null).describe('Uhr, die sich füllt, bis etwas geschieht; null ohne Uhr.'),
   links: z.array(z.string()).default([]).describe('Betroffene Orte und NSCs, relativ zur Kampagne wie in der Chronik.'),
+  visibility: visibilityField().describe('players: Name, Stand und Frist stehen im Spieler-Journal.'),
 });
 
 export type Thread = z.infer<typeof threadSchema>;

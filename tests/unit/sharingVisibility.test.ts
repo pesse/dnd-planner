@@ -4,6 +4,8 @@ import { buildPlayerBundle } from '../../src/lib/services/sharing/playerBundle';
 import { characterCard } from '../../src/lib/services/sharing/characterCard';
 import { npcSchema } from '../../src/lib/schemas/npc';
 import { handoutSchema } from '../../src/lib/schemas/handout';
+import { placeSchema } from '../../src/lib/schemas/place';
+import { threadSchema } from '../../src/lib/schemas/thread';
 import { replaceFrontmatterCharacters, replaceFrontmatterVisibility, parseFrontmatter } from '../../src/lib/utils/frontmatter';
 import { testCharacter } from '../support/testCharacter';
 
@@ -65,12 +67,39 @@ describe('buildPlayerBundle', () => {
         { handout: handoutSchema.parse({ name: 'Brief', visibility: 'players' }), image: { mime: 'image/png', data: 'AA==' } },
         { handout: handoutSchema.parse({ name: 'Plan' }) },
       ],
+      chronicle: { entries: [] },
+      places: [],
+      threads: [],
     }, '2026-12-17T00:00:00.000Z');
 
     expect(bundle.documents.map((d) => d.title)).toEqual(['Ort']);
-    expect(bundle.npcs).toEqual([{ name: 'Mira', role: 'Wirt', status: 'lebendig', appearance: 'rundlich' }]);
+    expect(bundle.npcs).toEqual([{ name: 'Mira', role: 'Wirt', status: 'lebendig', appearance: 'rundlich', facts: [] }]);
     expect(JSON.stringify(bundle)).not.toMatch(/Schmuggler|Gold|Kael|Plan|Nur SL/);
     expect(bundle.handouts.map((h) => h.name)).toEqual(['Brief']);
+  });
+
+  it('führt im Journal nur Freigegebenes: Einträge, ihre Orte, bekannte Fäden und Erzähltes', () => {
+    const entry = (id: string, text: string, shared: boolean, links: string[] = []) => ({ id, session: 's1', at: `2026-12-0${id}T00:00:00Z`, text, links, shared });
+    const bundle = buildPlayerBundle({
+      campaignName: 'Test',
+      documents: [],
+      npcs: [npcSchema.parse({ name: 'Kael', visibility: 'players', knowledge: [{ id: 'a', text: 'Drei Nächte', told: true }, { id: 'b', text: 'Der Schlüssel', told: false }] })],
+      handouts: [],
+      chronicle: { entries: [entry('2', 'Ihr betretet die Halle.', true, ['places/halle.json']), entry('1', 'Geheimer Verrat', false, ['places/gruft.json'])] },
+      places: [
+        { ref: 'places/halle.json', place: placeSchema.parse({ name: 'Halle', key: 'R1', readAloud: 'Moos.', notes: 'Falle!' }) },
+        { ref: 'places/gruft.json', place: placeSchema.parse({ name: 'Gruft' }) },
+      ],
+      threads: [threadSchema.parse({ name: 'Ritual', deadline: 'Vollmond', visibility: 'players', text: 'Kael lügt' }), threadSchema.parse({ name: 'Verrat' })],
+    }, '2026-12-17T00:00:00.000Z');
+
+    expect(bundle.journal).toEqual({
+      entries: [{ session: 's1', at: '2026-12-02T00:00:00Z', text: 'Ihr betretet die Halle.' }],
+      places: [{ name: 'Halle', readAloud: 'Moos.' }],
+      threads: [{ name: 'Ritual', status: 'offen', deadline: 'Vollmond' }],
+    });
+    expect(bundle.npcs[0].facts).toEqual(['Drei Nächte']);
+    expect(JSON.stringify(bundle)).not.toMatch(/Verrat|Gruft|Falle|R1|lügt|Schlüssel/);
   });
 
   it('gibt NPCs und Handouts ohne Freigabe nicht heraus', () => {

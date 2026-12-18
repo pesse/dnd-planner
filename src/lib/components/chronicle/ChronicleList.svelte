@@ -56,10 +56,11 @@
 
 <ol class="chronicle">
   {#each newestFirst as entry (entry.id)}
-    <li>
+    <li class:shared={entry.shared}>
       <header>
-        <span class="meta">{showSession && entry.session ? `${entry.session} · ` : ''}{when(entry.at)}</span>
+        <span class="meta">{showSession && entry.session ? `${entry.session} · ` : ''}{when(entry.at)}{#if entry.shared}<span class="journal"> · im Spieler-Journal</span>{/if}</span>
         <span class="tools">
+          <button title={entry.shared ? 'Aus dem Spieler-Journal nehmen' : 'Ins Spieler-Journal übernehmen'} aria-label={entry.shared ? 'Aus dem Spieler-Journal nehmen' : 'Ins Spieler-Journal übernehmen'} onclick={() => updateEntry(campaignDir, entry.id, { shared: !entry.shared })}>👁</button>
           <button title="Faden daraus machen" aria-label="Faden daraus machen" onclick={() => toThread(entry)}>🧵</button>
           <button title="Bearbeiten" aria-label="Eintrag bearbeiten" onclick={() => edit(entry)}>✎</button>
           <button title="Löschen" aria-label="Eintrag löschen" onclick={() => remove(entry)}>🗑</button>
@@ -97,6 +98,12 @@
     border-left: 3px solid var(--border);
     background: var(--surface);
     border-radius: 0 4px 4px 0;
+  }
+  .chronicle > li.shared {
+    border-left-color: var(--green);
+  }
+  .journal {
+    color: var(--green);
   }
   .chronicle > li.empty {
     border: none;

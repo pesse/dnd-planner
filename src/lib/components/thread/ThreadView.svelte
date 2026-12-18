@@ -6,6 +6,7 @@
   import { listLinkTargets, type LinkTarget } from '../../services/chronicle';
   import { isClockShown, toggleClock, updateShownClock } from '../../services/handouts/clockOnBeamer';
   import ClockFace from './ClockFace.svelte';
+  import VisibilityToggle from '../sharing/VisibilityToggle.svelte';
 
   let { path }: { path: string } = $props();
 
@@ -56,6 +57,7 @@
       <select bind:value={thread.status} onchange={() => save(true)} aria-label="Stand" class={thread.status}>
         {#each THREAD_STATUSES as s (s)}<option value={s}>{THREAD_STATUS_LABEL[s]}</option>{/each}
       </select>
+      <VisibilityToggle value={thread.visibility} label="Im Spieler-Journal" onchange={(v) => { thread!.visibility = v; void save(); }} />
     </header>
 
     <div class="clock-row">

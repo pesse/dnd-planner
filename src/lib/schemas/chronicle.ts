@@ -10,6 +10,7 @@ export const chronicleEntrySchema = z.object({
     .array(z.string())
     .default([])
     .describe('Betroffene Einträge der Kampagne, relativ zu ihrem Ordner (`places/k3-thronsaal.json`, `npcs/bavlorna.json`).'),
+  shared: z.boolean().default(false).describe('Steht im Spieler-Journal; verknüpfte Orte gelten dann als besucht.'),
 });
 
 export const chronicleSchema = z.object({

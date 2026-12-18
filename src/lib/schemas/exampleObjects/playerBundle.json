@@ -14,7 +14,10 @@
       "name": "string",
       "role": "string",
       "status": "string",
-      "appearance": "string"
+      "appearance": "string",
+      "facts": [
+        "string"
+      ]
     }
   ],
   "handouts": [
@@ -26,5 +29,27 @@
         "data": "string"
       }
     }
-  ]
+  ],
+  "journal": {
+    "entries": [
+      {
+        "session": "string",
+        "at": "string",
+        "text": "string"
+      }
+    ],
+    "places": [
+      {
+        "name": "string",
+        "readAloud": "string"
+      }
+    ],
+    "threads": [
+      {
+        "name": "string",
+        "status": "string",
+        "deadline": "string"
+      }
+    ]
+  }
 }

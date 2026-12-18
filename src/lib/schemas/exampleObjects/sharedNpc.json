@@ -2,5 +2,8 @@
   "name": "string",
   "role": "string",
   "status": "string",
-  "appearance": "string"
+  "appearance": "string",
+  "facts": [
+    "string"
+  ]
 }

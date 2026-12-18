@@ -105,6 +105,7 @@
       <button class="primary-btn" disabled={!!busy || !code} onclick={publish}>{busy === 'publish' ? 'Veröffentliche…' : 'Für Spieler veröffentlichen'}</button>
       <span class="hint">zuletzt {when(share.publishedAt)}</span>
     </div>
+    <p class="hint">Geht an alle Spieler: freigegebene Dokumente, NPCs und Handouts, dazu das Journal aus den Chronik-Einträgen mit 👁, den Orten, auf die sie verweisen (mit Vorlesetext), freigegebenen Fäden und dem, was NPCs erzählt haben.</p>
     <div class="row">
       <button class="secondary-btn" disabled={!!busy || !code} onclick={fetchCards}>{busy === 'fetch' ? 'Hole…' : 'Bögen der Gruppe holen'}</button>
       <span class="hint">zuletzt {when(share.fetchedAt)}</span>
