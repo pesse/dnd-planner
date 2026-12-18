@@ -16,6 +16,12 @@ const npcSpellSchema = z.object({
   level: z.number().int().default(1).describe('0 = Zaubertrick'),
 });
 
+export const npcKnowledgeSchema = z.object({
+  id: z.string(),
+  text: z.string().describe('Was die Figur weiß und erzählen kann.'),
+  told: z.boolean().default(false).describe('Die Gruppe hat es von ihr erfahren.'),
+});
+
 export const npcSchema = z.object({
   name: z.string().default(''),
   role: z.string().default(''),
@@ -24,6 +30,9 @@ export const npcSchema = z.object({
   personality: z.string().default(''),
   motivation: z.string().default(''),
   secret: z.string().default(''),
+  voice: z.string().default('').describe('Stimme und Auftreten in Stichworten, für die Spickkarte am Tisch.'),
+  knowledge: z.array(npcKnowledgeSchema).default([]),
+  places: z.array(z.string()).default([]).describe('Orte, an denen die Figur anzutreffen ist, relativ zur Kampagne (`places/<datei>.json`).'),
   notes: z.string().default(''),
   ac: z.number().int().default(10),
   hp: z.string().default('').describe('z.B. "27 (5W8+5)"'),
@@ -41,6 +50,7 @@ export type Npc = z.infer<typeof npcSchema>;
 export type NpcStats = Npc['stats'];
 export type NpcSkill = z.infer<typeof npcSkillSchema>;
 export type NpcSpell = z.infer<typeof npcSpellSchema>;
+export type NpcKnowledge = z.infer<typeof npcKnowledgeSchema>;
 
 function migrateBonusMap(value: unknown): unknown {
   if (!value || typeof value !== 'object') return value;

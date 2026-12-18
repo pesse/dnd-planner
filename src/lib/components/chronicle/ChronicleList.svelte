@@ -2,7 +2,7 @@
   /** Chronik-Einträge lesen, ändern und löschen; neueste oben. */
   import Markdown from '../ui/Markdown.svelte';
   import type { ChronicleEntry } from '../../schemas/chronicle';
-  import { removeEntry, updateEntry } from '../../services/chronicle';
+  import { listLinkTargets, removeEntry, updateEntry, type LinkTarget } from '../../services/chronicle';
   import { createThread, newThread, threadNameFrom } from '../../services/threads';
   import { navigateTo } from '../../app/navigation';
   import { invalidateVault } from '../../stores/campaign';
@@ -11,15 +11,19 @@
     campaignDir,
     entries,
     showSession = true,
-    labelOf = (ref: string) => ref.replace(/^.*\//, '').replace(/\.json$/, ''),
     empty = 'Noch nichts passiert.',
   }: {
     campaignDir: string;
     entries: ChronicleEntry[];
     showSession?: boolean;
-    labelOf?: (ref: string) => string;
     empty?: string;
   } = $props();
+
+  let targets = $state<LinkTarget[]>([]);
+  $effect(() => {
+    void listLinkTargets(campaignDir).then((t) => (targets = t));
+  });
+  const labelOf = (ref: string): string => targets.find((t) => t.ref === ref)?.label ?? ref.replace(/^.*\//, '').replace(/\.json$/, '');
 
   let editing = $state<string | null>(null);
   let draft = $state('');

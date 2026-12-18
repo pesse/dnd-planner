@@ -25,7 +25,7 @@
 {#if entries.length}
   <details class="session-log" bind:open>
     <summary>Chronik dieser Session ({entries.length})</summary>
-    <ChronicleList {campaignDir} {entries} {labelOf} showSession={false} />
+    <ChronicleList {campaignDir} {entries} showSession={false} />
   </details>
 {/if}
 

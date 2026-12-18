@@ -6,6 +6,17 @@
   "personality": "string",
   "motivation": "string",
   "secret": "string",
+  "voice": "string",
+  "knowledge": [
+    {
+      "id": "string",
+      "text": "string",
+      "told": false
+    }
+  ],
+  "places": [
+    "string"
+  ],
   "notes": "string",
   "ac": 10,
   "hp": "string",

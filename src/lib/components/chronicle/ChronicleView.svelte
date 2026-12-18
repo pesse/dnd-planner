@@ -39,7 +39,7 @@
     </select>
   </header>
   <ChronicleComposer {campaignDir} bind:draft />
-  <ChronicleList {campaignDir} entries={shown} {labelOf} />
+  <ChronicleList {campaignDir} entries={shown} />
 </div>
 
 <style>

@@ -11,6 +11,8 @@
   import { suggestEntry } from '../../../services/chronicleDraft.svelte';
   import type { Chronicle } from '../../../schemas/chronicle';
   import ChronicleList from '../../chronicle/ChronicleList.svelte';
+  import NpcCheatCard from '../../npc/NpcCheatCard.svelte';
+  import { createQuickNpc, listNpcs, npcsAt, type NpcEntry } from '../../../services/npcs';
   import { ROOM_CODE } from '../../../services/battleMap/tokenSources';
   import PlaceSheet from '../../place/PlaceSheet.svelte';
   import PlaceForm from '../../place/PlaceForm.svelte';
@@ -30,6 +32,23 @@
   const history = $derived(t.place ? entriesAbout(chronicle, t.place) : []);
 
   $effect(() => watchChronicle(campaignDir, (c) => (chronicle = c)));
+
+  let npcs = $state<NpcEntry[]>([]);
+  let figureName = $state('');
+  const present = $derived(t.place ? npcsAt(npcs, t.place) : []);
+
+  $effect(() => {
+    void t.place;
+    void listNpcs(campaignDir).then((n) => (npcs = n));
+  });
+
+  async function addFigure() {
+    if (!figureName.trim() || !t.place) return;
+    await createQuickNpc(campaignDir, figureName, '', t.place);
+    figureName = '';
+    invalidateVault();
+    npcs = await listNpcs(campaignDir);
+  }
 
   function happened(field: PlaceSectionField) {
     if (!place) return;
@@ -108,6 +127,11 @@
         {/snippet}
       </PlaceSheet>
     {/if}
+    <h3 class="history">Figuren hier</h3>
+    {#each present as entry (entry.path)}
+      <NpcCheatCard {entry} {campaignDir} open={present.length === 1} />
+    {/each}
+    <input class="figure" bind:value={figureName} placeholder="Figur hier anlegen …" aria-label="Neue Figur an diesem Ort" onkeydown={(e) => e.key === 'Enter' && addFigure()} />
     {#if history.length}
       <h3 class="history">Chronik</h3>
       <ChronicleList {campaignDir} entries={history} />
@@ -176,6 +200,9 @@
   }
   .happened:hover {
     opacity: 1;
+  }
+  .figure {
+    font-size: 0.8rem;
   }
   .history {
     margin: 0.4rem 0 0;

@@ -20,6 +20,7 @@
   import InitiativePanel from './InitiativePanel.svelte';
   import ChroniclePanel from './ChroniclePanel.svelte';
   import ThreadsPanel from './ThreadsPanel.svelte';
+  import FiguresPanel from './FiguresPanel.svelte';
   import RulesPanel from './RulesPanel.svelte';
   import DiceTray from './DiceTray.svelte';
   import PinnedTips from './tips/PinnedTips.svelte';
@@ -213,6 +214,7 @@
         </div>
         <div class="tab" role="tabpanel" hidden={isTemplate || cockpit.tab !== 'play'}>
           <InitiativePanel {editor} campaignDir={campaignDirOf(editor.path)} />
+          <FiguresPanel {editor} campaignDir={campaignDirOf(editor.path)} />
           <ThreadsPanel {editor} campaignDir={campaignDirOf(editor.path)} />
           <ChroniclePanel campaignDir={campaignDirOf(editor.path)} />
           <TokenListPanel {editor} />

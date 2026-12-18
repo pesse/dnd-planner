@@ -8,6 +8,8 @@
   import NpcSpellSection from './npc/NpcSpellSection.svelte';
   import NpcInventorySection from './npc/NpcInventorySection.svelte';
   import NpcNotesBlock from './npc/NpcNotesBlock.svelte';
+  import NpcKnowledgeBlock from './npc/NpcKnowledgeBlock.svelte';
+  import { activeFile } from '../stores/campaign';
   import './npc/npcCard.css';
 
   const nc = createNpcCardEditor();
@@ -44,6 +46,9 @@
       <NpcSpellSection npc={draft} />
       <NpcInventorySection npc={draft} />
       <NpcNotesBlock npc={draft} />
+      {#if $activeFile?.type === 'npc' && $activeFile.path.includes('/campaigns/')}
+        <NpcKnowledgeBlock npc={draft} path={$activeFile.path} />
+      {/if}
     </div>
   </div>
 {/if}
