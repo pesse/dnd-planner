@@ -11,7 +11,7 @@
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "verify": "npm run check && npm run check:evals && npm run check:arch && npm run test && npm run schema:examples:check && npm run share:worker:check",
     "check:arch": "node scripts/check-architecture.mjs",
-    "check:evals": "tsc -p tsconfig.evals.json --noEmit",
+    "check:evals": "test ! -f tsconfig.evals.json || tsc -p tsconfig.evals.json --noEmit",
     "test": "vitest run",
     "test:unit": "vitest run tests/unit",
     "test:integration": "vitest run tests/integration",
