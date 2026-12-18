@@ -26,7 +26,7 @@ export async function writeChronicle(campaignDir: string, chronicle: Chronicle):
 }
 
 export function newEntry(text: string, session: string, links: string[] = [], now = new Date()): ChronicleEntry {
-  return { id: newUid(), session, at: now.toISOString(), text: text.trim(), links: [...new Set(links)], shared: false };
+  return { id: newUid(), session, at: now.toISOString(), text: text.trim(), links: [...new Set(links)], shared: false, audience: [] };
 }
 
 /** Liest frisch, damit zwei offene Ansichten sich nicht gegenseitig Einträge überschreiben. */

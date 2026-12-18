@@ -10,5 +10,8 @@
   "links": [
     "string"
   ],
-  "visibility": "gm"
+  "visibility": "gm",
+  "audience": [
+    "string"
+  ]
 }

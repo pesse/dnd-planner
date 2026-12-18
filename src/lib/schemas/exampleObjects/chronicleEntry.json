@@ -6,5 +6,8 @@
   "links": [
     "string"
   ],
-  "shared": false
+  "shared": false,
+  "audience": [
+    "string"
+  ]
 }

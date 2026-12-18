@@ -7,6 +7,7 @@
   import { isClockShown, toggleClock, updateShownClock } from '../../services/handouts/clockOnBeamer';
   import ClockFace from './ClockFace.svelte';
   import VisibilityToggle from '../sharing/VisibilityToggle.svelte';
+  import AudiencePicker from '../sharing/AudiencePicker.svelte';
 
   let { path }: { path: string } = $props();
 
@@ -58,6 +59,9 @@
         {#each THREAD_STATUSES as s (s)}<option value={s}>{THREAD_STATUS_LABEL[s]}</option>{/each}
       </select>
       <VisibilityToggle value={thread.visibility} label="Im Spieler-Journal" onchange={(v) => { thread!.visibility = v; void save(); }} />
+      {#if thread.visibility === 'players'}
+        <AudiencePicker {campaignDir} audience={thread.audience} onchange={(a) => { thread!.audience = a; void save(); }} />
+      {/if}
     </header>
 
     <div class="clock-row">

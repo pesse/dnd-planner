@@ -2,5 +2,8 @@
   "name": "string",
   "image": "string",
   "text": "string",
-  "visibility": "gm"
+  "visibility": "gm",
+  "audience": [
+    "string"
+  ]
 }

@@ -4,5 +4,8 @@
   "image": {
     "mime": "string",
     "data": "string"
-  }
+  },
+  "audience": [
+    "string"
+  ]
 }

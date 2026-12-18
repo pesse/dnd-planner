@@ -1,5 +1,6 @@
 /** Was am Tisch passiert ist (`campaigns/<slug>/chronicle.json`): freie Einträge, keine Flags. */
 import { z } from 'zod';
+import { audienceField } from './sharing';
 
 export const chronicleEntrySchema = z.object({
   id: z.string(),
@@ -11,6 +12,7 @@ export const chronicleEntrySchema = z.object({
     .default([])
     .describe('Betroffene Einträge der Kampagne, relativ zu ihrem Ordner (`places/k3-thronsaal.json`, `npcs/bavlorna.json`).'),
   shared: z.boolean().default(false).describe('Steht im Spieler-Journal; verknüpfte Orte gelten dann als besucht.'),
+  audience: audienceField(),
 });
 
 export const chronicleSchema = z.object({

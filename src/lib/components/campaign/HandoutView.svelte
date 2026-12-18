@@ -5,6 +5,7 @@
   import { handoutSchema, type Handout } from '../../schemas/handout';
   import { pickMapImage, vaultFileUrl } from '../../services/battleMap/mapFiles';
   import VisibilityToggle from '../sharing/VisibilityToggle.svelte';
+  import AudiencePicker from '../sharing/AudiencePicker.svelte';
   import { hideHandout, isShownImage, playerHandout, setHandoutText, showHandout } from '../../services/handouts/playerHandout.svelte';
 
   let { path }: { path: string } = $props();
@@ -75,6 +76,9 @@
       {/if}
       <button onclick={pickImage}>{handout.image ? 'Bild ersetzen…' : 'Bild wählen…'}</button>
       <VisibilityToggle value={handout.visibility} label="In der geteilten Kampagne" onchange={(v) => { handout!.visibility = v; void save(); }} />
+      {#if handout.visibility === 'players'}
+        <AudiencePicker campaignDir={path} audience={handout.audience} onchange={(a) => { handout!.audience = a; void save(); }} />
+      {/if}
     </header>
     <div class="body">
       {#if imageUrl}

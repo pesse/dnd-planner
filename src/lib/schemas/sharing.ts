@@ -7,6 +7,9 @@ export type Visibility = (typeof VISIBILITY)[number];
 export const visibilityField = () =>
   z.enum(VISIBILITY).default('gm').describe('Wer den Eintrag sieht: nur die Spielleitung (gm) oder auch die Spieler (players).');
 
+export const audienceField = () =>
+  z.array(z.string()).default([]).describe('UIDs der Charaktere, für die es bestimmt ist; leer = alle Spieler. Die App blendet es aus, verschlüsselt wird es nicht getrennt.');
+
 /** Format der verschlüsselten Blobs; ein älterer Client lehnt einen neueren ab, statt Felder still zu verlieren. */
 export const SHARE_FORMAT = 2;
 
@@ -47,13 +50,14 @@ export const sharedHandoutSchema = z.object({
   name: z.string(),
   text: z.string(),
   image: sharedImageSchema.optional(),
+  audience: audienceField(),
 });
 export type SharedHandout = z.infer<typeof sharedHandoutSchema>;
 
 export const sharedJournalSchema = z.object({
-  entries: z.array(z.object({ session: z.string(), at: z.string(), text: z.string() })).default([]).describe('Freigegebene Chronik, älteste zuerst.'),
-  places: z.array(z.object({ name: z.string(), readAloud: z.string() })).default([]).describe('Orte aus freigegebenen Einträgen, mit dem, was vorgelesen wurde.'),
-  threads: z.array(z.object({ name: z.string(), status: z.string(), deadline: z.string() })).default([]),
+  entries: z.array(z.object({ session: z.string(), at: z.string(), text: z.string(), audience: audienceField() })).default([]).describe('Freigegebene Chronik, älteste zuerst.'),
+  places: z.array(z.object({ name: z.string(), readAloud: z.string(), audience: audienceField() })).default([]).describe('Orte aus freigegebenen Einträgen, mit dem, was vorgelesen wurde.'),
+  threads: z.array(z.object({ name: z.string(), status: z.string(), deadline: z.string(), audience: audienceField() })).default([]),
 });
 export type SharedJournal = z.infer<typeof sharedJournalSchema>;
 

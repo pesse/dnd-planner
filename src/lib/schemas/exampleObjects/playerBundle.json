@@ -27,7 +27,10 @@
       "image": {
         "mime": "string",
         "data": "string"
-      }
+      },
+      "audience": [
+        "string"
+      ]
     }
   ],
   "journal": {
@@ -35,20 +38,29 @@
       {
         "session": "string",
         "at": "string",
-        "text": "string"
+        "text": "string",
+        "audience": [
+          "string"
+        ]
       }
     ],
     "places": [
       {
         "name": "string",
-        "readAloud": "string"
+        "readAloud": "string",
+        "audience": [
+          "string"
+        ]
       }
     ],
     "threads": [
       {
         "name": "string",
         "status": "string",
-        "deadline": "string"
+        "deadline": "string",
+        "audience": [
+          "string"
+        ]
       }
     ]
   }

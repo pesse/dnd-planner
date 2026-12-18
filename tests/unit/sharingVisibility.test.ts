@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { playerMarkdown } from '../../src/lib/services/sharing/visibleMarkdown';
-import { buildPlayerBundle } from '../../src/lib/services/sharing/playerBundle';
+import { buildJournal, buildPlayerBundle, isForCharacters } from '../../src/lib/services/sharing/playerBundle';
 import { characterCard } from '../../src/lib/services/sharing/characterCard';
 import { npcSchema } from '../../src/lib/schemas/npc';
 import { handoutSchema } from '../../src/lib/schemas/handout';
@@ -79,7 +79,7 @@ describe('buildPlayerBundle', () => {
   });
 
   it('führt im Journal nur Freigegebenes: Einträge, ihre Orte, bekannte Fäden und Erzähltes', () => {
-    const entry = (id: string, text: string, shared: boolean, links: string[] = []) => ({ id, session: 's1', at: `2026-12-0${id}T00:00:00Z`, text, links, shared });
+    const entry = (id: string, text: string, shared: boolean, links: string[] = [], audience: string[] = []) => ({ id, session: 's1', at: `2026-12-0${id}T00:00:00Z`, text, links, shared, audience });
     const bundle = buildPlayerBundle({
       campaignName: 'Test',
       documents: [],
@@ -94,12 +94,34 @@ describe('buildPlayerBundle', () => {
     }, '2026-12-17T00:00:00.000Z');
 
     expect(bundle.journal).toEqual({
-      entries: [{ session: 's1', at: '2026-12-02T00:00:00Z', text: 'Ihr betretet die Halle.' }],
-      places: [{ name: 'Halle', readAloud: 'Moos.' }],
-      threads: [{ name: 'Ritual', status: 'offen', deadline: 'Vollmond' }],
+      entries: [{ session: 's1', at: '2026-12-02T00:00:00Z', text: 'Ihr betretet die Halle.', audience: [] }],
+      places: [{ name: 'Halle', readAloud: 'Moos.', audience: [] }],
+      threads: [{ name: 'Ritual', status: 'offen', deadline: 'Vollmond', audience: [] }],
     });
     expect(bundle.npcs[0].facts).toEqual(['Drei Nächte']);
     expect(JSON.stringify(bundle)).not.toMatch(/Verrat|Gruft|Falle|R1|lügt|Schlüssel/);
+  });
+
+  it('gibt Einträge für einzelne Charaktere mit Zielgruppe weiter, auch an ihre Orte', () => {
+    const at = (d: string) => `2026-12-0${d}T00:00:00Z`;
+    const journal = buildJournal({
+      chronicle: { entries: [
+        { id: '1', session: '', at: at('1'), text: 'Traum', links: ['places/turm.json'], shared: true, audience: ['silvy'] },
+        { id: '2', session: '', at: at('2'), text: 'Alle sehen den Hafen', links: ['places/hafen.json'], shared: true, audience: [] },
+        { id: '3', session: '', at: at('3'), text: 'Brenna auch', links: ['places/hafen.json'], shared: true, audience: ['brenna'] },
+      ] },
+      places: [
+        { ref: 'places/turm.json', place: placeSchema.parse({ name: 'Turm' }) },
+        { ref: 'places/hafen.json', place: placeSchema.parse({ name: 'Hafen' }) },
+      ],
+      threads: [threadSchema.parse({ name: 'Fluch', visibility: 'players', audience: ['silvy'] })],
+    });
+    expect(journal.entries.map((e) => e.audience)).toEqual([['silvy'], [], ['brenna']]);
+    expect(journal.places).toEqual([{ name: 'Turm', readAloud: '', audience: ['silvy'] }, { name: 'Hafen', readAloud: '', audience: [] }]);
+    expect(journal.threads[0].audience).toEqual(['silvy']);
+    expect(isForCharacters(['silvy'], ['brenna'])).toBe(false);
+    expect(isForCharacters(['silvy'], ['silvy', 'nox'])).toBe(true);
+    expect(isForCharacters([], [])).toBe(true);
   });
 
   it('gibt NPCs und Handouts ohne Freigabe nicht heraus', () => {

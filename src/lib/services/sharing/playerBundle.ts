@@ -23,15 +23,24 @@ export interface CampaignSource {
 /** Freigegebene Einträge, die Orte, auf die sie verweisen, und die Fäden, die die Gruppe kennt. */
 export function buildJournal(src: Pick<CampaignSource, 'chronicle' | 'places' | 'threads'>): SharedJournal {
   const shared = src.chronicle.entries.filter((e) => e.shared).sort((a, b) => a.at.localeCompare(b.at));
-  const visited = new Set(shared.flatMap((e) => e.links));
+  const places = src.places.flatMap(({ ref, place }) => {
+    const audiences = shared.filter((e) => e.links.includes(ref)).map((e) => e.audience);
+    if (!audiences.length) return [];
+    const audience = audiences.some((a) => !a.length) ? [] : [...new Set(audiences.flat())];
+    return [{ name: place.name, readAloud: place.readAloud, audience }];
+  });
   return {
-    entries: shared.map(({ session, at, text }) => ({ session, at, text })),
-    places: src.places.filter((p) => visited.has(p.ref)).map(({ place }) => ({ name: place.name, readAloud: place.readAloud })),
+    entries: shared.map(({ session, at, text, audience }) => ({ session, at, text, audience })),
+    places,
     threads: src.threads
       .filter((t) => t.visibility === 'players')
-      .map((t) => ({ name: t.name, status: THREAD_STATUS_LABEL[t.status], deadline: t.deadline })),
+      .map((t) => ({ name: t.name, status: THREAD_STATUS_LABEL[t.status], deadline: t.deadline, audience: t.audience })),
   };
 }
+
+/** Leere Zielgruppe heißt: alle Spieler. */
+export const isForCharacters = (audience: string[], characters: string[]): boolean =>
+  !audience.length || audience.some((uid) => characters.includes(uid));
 
 export function buildPlayerBundle(src: CampaignSource, publishedAt: string): PlayerBundle {
   const documents = src.documents.flatMap((d) => {
@@ -43,6 +52,6 @@ export function buildPlayerBundle(src: CampaignSource, publishedAt: string): Pla
     .map((n) => ({ name: n.name, role: n.role, status: n.status, appearance: n.appearance, facts: n.knowledge.filter((k) => k.told).map((k) => k.text) }));
   const handouts = src.handouts
     .filter(({ handout }) => handout.visibility === 'players')
-    .map(({ handout, image }) => ({ name: handout.name, text: handout.text, ...(image ? { image } : {}) }));
+    .map(({ handout, image }) => ({ name: handout.name, text: handout.text, audience: handout.audience, ...(image ? { image } : {}) }));
   return { format: SHARE_FORMAT, campaignName: src.campaignName, publishedAt, documents, npcs, handouts, journal: buildJournal(src) };
 }

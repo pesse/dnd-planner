@@ -12,6 +12,7 @@
   import { confirmAction } from '../../platform/confirmDialog';
   import { bumpSharing } from '../../stores/sharing';
   import CharacterCardView from './CharacterCardView.svelte';
+  import { isForCharacters } from '../../services/sharing/playerBundle';
   import SegmentedToggle from '../ui/SegmentedToggle.svelte';
   import '../../utils/ruleText.css';
 
@@ -42,6 +43,7 @@
     })();
   });
 
+  const forMe = (audience: string[]) => isForCharacters(audience, joined?.characters ?? []);
   const doc = $derived(bundle?.documents[docIndex] ?? null);
   const others = $derived(party.members.filter((m) => m.memberId !== joined?.memberId).flatMap((m) => m.cards));
   const mine = $derived(party.members.find((m) => m.memberId === joined?.memberId)?.cards ?? []);
@@ -49,7 +51,7 @@
     { id: 'journal', label: 'Journal' },
     { id: 'documents', label: `Dokumente (${bundle?.documents.length ?? 0})` },
     { id: 'npcs', label: `NPCs (${bundle?.npcs.length ?? 0})` },
-    { id: 'handouts', label: `Handouts (${bundle?.handouts.length ?? 0})` },
+    { id: 'handouts', label: `Handouts (${bundle?.handouts.filter((h) => forMe(h.audience)).length ?? 0})` },
     { id: 'party', label: 'Gruppe' },
   ]);
 
@@ -108,7 +110,7 @@
     <SegmentedToggle options={tabs} value={tab} onselect={(t) => (tab = t)} />
 
     {#if tab === 'journal'}
-      {@const journal = bundle?.journal}
+      {@const journal = bundle ? { entries: bundle.journal.entries.filter((e) => forMe(e.audience)), places: bundle.journal.places.filter((p) => forMe(p.audience)), threads: bundle.journal.threads.filter((t) => forMe(t.audience)) } : null}
       {#if journal && (journal.entries.length || journal.threads.length || journal.places.length)}
         <div class="journal">
           <section>
@@ -170,7 +172,7 @@
       {/each}
     {:else if tab === 'handouts'}
       <div class="handouts">
-        {#each bundle?.handouts ?? [] as h (h.name)}
+        {#each (bundle?.handouts ?? []).filter((h) => forMe(h.audience)) as h (h.name)}
           <figure>
             {#if imageDataUrl(h.image)}<img src={imageDataUrl(h.image)} alt={h.name} />{/if}
             <figcaption><strong>{h.name}</strong>{#if h.text}<p>{h.text}</p>{/if}</figcaption>

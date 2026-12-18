@@ -1,6 +1,7 @@
 <script lang="ts">
   /** Chronik-Einträge lesen, ändern und löschen; neueste oben. */
   import Markdown from '../ui/Markdown.svelte';
+  import AudiencePicker from '../sharing/AudiencePicker.svelte';
   import type { ChronicleEntry } from '../../schemas/chronicle';
   import { listLinkTargets, removeEntry, updateEntry, type LinkTarget } from '../../services/chronicle';
   import { createThread, newThread, threadNameFrom } from '../../services/threads';
@@ -74,6 +75,9 @@
         </div>
       {:else}
         <Markdown source={entry.text} />
+      {/if}
+      {#if entry.shared}
+        <AudiencePicker {campaignDir} audience={entry.audience} onchange={(audience) => updateEntry(campaignDir, entry.id, { audience })} />
       {/if}
       {#if entry.links.length}
         <ul class="links">{#each entry.links as ref (ref)}<li>{labelOf(ref)}</li>{/each}</ul>
