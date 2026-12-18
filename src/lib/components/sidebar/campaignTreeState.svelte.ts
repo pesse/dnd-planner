@@ -18,6 +18,8 @@ import { newBattleMap, serializeBattleMap } from '../../services/battleMap/mapFi
 import { instantiateCampaignTemplate, type CampaignTemplateOptions, type CampaignTemplateRef } from '../../services/templates/templates';
 import { MAP_TEMPLATES_SUBDIR } from '../../services/battleMap/mapTemplates';
 import { handoutSchema } from '../../schemas/handout';
+import { placeTitle } from '../../schemas/place';
+import { newPlace, PLACES_SUBDIR, serializePlace } from '../../services/places';
 
 interface EntryInfo { name: string; is_dir: boolean; }
 
@@ -27,6 +29,7 @@ export type CampaignSection = { label: string; newLabel: string; subdir: string;
 
 export const SECTIONS: CampaignSection[] = [
   { label: 'Akte', newLabel: 'Neuer Akt', subdir: 'acts', type: 'act' },
+  { label: 'Orte', newLabel: 'Neuer Ort', subdir: PLACES_SUBDIR, type: 'place' },
   { label: 'Encounter', newLabel: 'Neuer Encounter', subdir: 'encounters', type: 'encounter' },
   { label: 'Sessions', newLabel: 'Neue Session', subdir: 'sessions', type: 'session' },
   { label: 'NPCs', newLabel: 'Neuer NPC', subdir: 'npcs', type: 'npc' },
@@ -38,7 +41,7 @@ export const SECTIONS: CampaignSection[] = [
 ];
 
 /** Sektionen, deren Einträge JSON-Dateien mit einem `name` sind. */
-const JSON_SECTION_TYPES = new Set<FileEntry['type']>(['npc', 'encounter', 'map', 'mapTemplate', 'handout']);
+const JSON_SECTION_TYPES = new Set<FileEntry['type']>(['npc', 'encounter', 'map', 'mapTemplate', 'handout', 'place']);
 
 export const sectionKeyOf = (campaignPath: string, section: CampaignSection): string => `${campaignPath}/${section.subdir}`;
 export const actKeyOf = (campaignPath: string, actDirName: string): string => `${campaignPath}/${actDirName}`;
@@ -193,7 +196,8 @@ export class CampaignTreeState {
           try {
             const content = await invoke<string>('read_file_content', { path });
             const data = JSON.parse(content);
-            this.fileTitles[path] = (data.name as string) || filename.replace('.json', '');
+            const name = (data.name as string) || filename.replace('.json', '');
+            this.fileTitles[path] = section.type === 'place' ? placeTitle({ name, key: typeof data.key === 'string' ? data.key : '' }) : name;
           } catch {
             this.fileTitles[path] = filename.replace('.json', '');
           }
@@ -288,6 +292,7 @@ export class CampaignTreeState {
         : section.type === 'encounter' ? newEncounterJson(title)
         : section.type === 'map' || section.type === 'mapTemplate' ? serializeBattleMap(newBattleMap(title))
         : section.type === 'handout' ? JSON.stringify(handoutSchema.parse({ name: title }), null, 2)
+        : section.type === 'place' ? serializePlace(newPlace(title))
         : `# ${title}\n\n` + (DOCUMENT_TEMPLATES[section.type] ?? '');
       await invoke('write_file_content', { path: fullPath, content: sectionTemplate });
       await this.loadSection(campaignPath, section);

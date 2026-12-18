@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { freeName } from '$lib/utils/text';
 
 const files = new Map<string, string>();
 let renameFails = false;
@@ -62,7 +63,7 @@ vi.mock('@tauri-apps/api/core', () => ({
   convertFileSrc: (p: string) => `asset://${p}`,
 }));
 
-const { listCampaignTemplates, listCharacterTemplates, instantiateCampaignTemplate, instantiateCharacterTemplate, freeName } = await import('$lib/services/templates/templates');
+const { listCampaignTemplates, listCharacterTemplates, instantiateCampaignTemplate, instantiateCharacterTemplate } = await import('$lib/services/templates/templates');
 
 const { readProgress, setChapterCompleted, writeProgress } = await import('$lib/services/templates/chapters');
 const { pendingTemplateUpdate, dismissTemplateUpdate, rebuildFromTemplate } = await import('$lib/services/templates/templateUpdate');

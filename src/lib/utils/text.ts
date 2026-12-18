@@ -55,3 +55,11 @@ export function featureIdOf(f: { key?: string; name: string }): string {
 
 /** `[Vergiftet](rule:…)` → `Vergiftet`, für Stellen, die keine Links darstellen. */
 export const linkLabels = (s: string): string => s.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1');
+
+/** `hellfire-club`, sonst `hellfire-club-2`, `-3` … */
+export function freeName(base: string, taken: Set<string>): string {
+  if (!taken.has(base)) return base;
+  let n = 2;
+  while (taken.has(`${base}-${n}`)) n++;
+  return `${base}-${n}`;
+}

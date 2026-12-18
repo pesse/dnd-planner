@@ -1,8 +1,7 @@
 /** Encounter aus dem Cockpit heraus anlegen und ihre Monsterliste ändern. */
 import { invoke } from '@tauri-apps/api/core';
 import { encounterSchema, type Encounter } from '../../schemas/encounter';
-import { freeName } from '../templates/templates';
-import { slugKeepUmlauts } from '../../utils/text';
+import { freeName, slugKeepUmlauts } from '../../utils/text';
 import { encounterDir, encounterKey, encounterPath } from './tokenDetails';
 
 /** Ein vorhandener Encounter gleichen Namens bleibt stehen; der neue bekommt ein Suffix. @returns sein Schlüssel. */

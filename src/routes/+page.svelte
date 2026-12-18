@@ -7,6 +7,7 @@
   import StartPage from '$lib/components/start/StartPage.svelte';
   import MapView from '$lib/components/battleMap/MapView.svelte';
   import HandoutView from '$lib/components/campaign/HandoutView.svelte';
+  import PlaceView from '$lib/components/place/PlaceView.svelte';
   import JoinedCampaignView from '$lib/components/sharing/JoinedCampaignView.svelte';
   import CampaignSharePanel from '$lib/components/sharing/CampaignSharePanel.svelte';
   import VisibilityToggle from '$lib/components/sharing/VisibilityToggle.svelte';
@@ -159,6 +160,8 @@
       <MapView />
     {:else if $activeFile?.type === 'handout'}
       <HandoutView path={$activeFile.path} />
+    {:else if $activeFile?.type === 'place'}
+      <PlaceView path={$activeFile.path} />
     {:else if $activeFile?.type === 'joined'}
       <JoinedCampaignView campaignId={$activeFile.path.split('/').at(-2) ?? ''} />
     {:else if cardType}

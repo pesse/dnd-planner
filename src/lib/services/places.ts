@@ -1,0 +1,57 @@
+/** Orte einer Kampagne lesen, schreiben und anlegen: `vault/campaigns/<kampagne>/places/<slug>.json`. */
+import { invoke } from '@tauri-apps/api/core';
+import { placeSchema, type Place } from '../schemas/place';
+import { freeName, slugKeepUmlauts } from '../utils/text';
+
+export const PLACES_SUBDIR = 'places';
+
+export const placesDir = (campaignPath: string): string => `./vault/campaigns/${campaignPath}/${PLACES_SUBDIR}`;
+
+export const newPlace = (name: string, key = ''): Place => placeSchema.parse({ name, key });
+
+export const serializePlace = (place: Place): string => JSON.stringify(place, null, 2) + '\n';
+
+export async function readPlace(path: string): Promise<Place> {
+  return placeSchema.parse(JSON.parse(await invoke<string>('read_file_content', { path })));
+}
+
+export async function writePlace(path: string, place: Place): Promise<void> {
+  await invoke('write_file_content', { path, content: serializePlace(place) });
+}
+
+export interface PlaceEntry {
+  path: string;
+  place: Place;
+}
+
+/** Nach Schlüssel, dann Name; unlesbare Dateien fehlen. */
+export async function listPlaces(campaignPath: string): Promise<PlaceEntry[]> {
+  const dir = placesDir(campaignPath);
+  const files = await invoke<string[]>('list_json_files', { path: dir }).catch(() => [] as string[]);
+  const entries = await Promise.all(
+    files.map(async (file) => {
+      const path = `${dir}/${file}`;
+      return readPlace(path).then((place) => ({ path, place }), () => null);
+    }),
+  );
+  return entries
+    .filter((e): e is PlaceEntry => !!e)
+    .sort((a, b) => comparePlaces(a.place, b.place));
+}
+
+const collator = new Intl.Collator('de', { numeric: true, sensitivity: 'base' });
+
+export function comparePlaces(a: Pick<Place, 'key' | 'name'>, b: Pick<Place, 'key' | 'name'>): number {
+  if (!!a.key !== !!b.key) return a.key ? -1 : 1;
+  return collator.compare(a.key, b.key) || collator.compare(a.name, b.name);
+}
+
+/** Legt einen Ort an, ohne einen gleichnamigen zu überschreiben, und liefert seinen Pfad. */
+export async function createPlace(campaignPath: string, name: string, key = ''): Promise<string> {
+  const dir = placesDir(campaignPath);
+  const taken = new Set((await invoke<string[]>('list_json_files', { path: dir }).catch(() => [] as string[])).map((f) => f.replace(/\.json$/, '')));
+  const base = slugKeepUmlauts([key, name].filter(Boolean).join(' ')) || 'ort';
+  const path = `${dir}/${freeName(base, taken)}.json`;
+  await writePlace(path, newPlace(name, key));
+  return path;
+}

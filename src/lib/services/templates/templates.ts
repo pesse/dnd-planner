@@ -9,7 +9,7 @@ import { replaceFrontmatterCharacters } from '../../utils/frontmatter';
 import { characterAssetSrc } from '../characterSideFiles.svelte';
 import type { CampaignProgress } from '../../schemas/campaignProgress';
 import { setChapterCompleted, writeProgress } from './chapters';
-import { slugKeepUmlauts } from '../../utils/text';
+import { freeName, slugKeepUmlauts } from '../../utils/text';
 
 const TEMPLATES_PATH = './vault/templates';
 const CAMPAIGN_TEMPLATES = `${TEMPLATES_PATH}/campaigns`;
@@ -162,14 +162,6 @@ export async function instantiateCharacterTemplate(templateDir: string, level = 
   await invoke('write_file_content', { path, content: JSON.stringify({ ...JSON.parse(raw), uid }, null, 2) });
   await invoke('delete_path', { path: `${dir}/${LEVELS}` }).catch(() => {});
   return uid;
-}
-
-/** `hellfire-club`, sonst `hellfire-club-2`, `-3` … */
-export function freeName(base: string, taken: Set<string>): string {
-  if (!taken.has(base)) return base;
-  let n = 2;
-  while (taken.has(`${base}-${n}`)) n++;
-  return `${base}-${n}`;
 }
 
 export interface CampaignTemplateOptions {

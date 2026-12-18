@@ -6,7 +6,8 @@ import { invoke } from '@tauri-apps/api/core';
 import type { CampaignProgress } from '../../schemas/campaignProgress';
 import { parseFrontmatter } from '../../utils/frontmatter';
 import { readCampaignTemplate, readProgress, writeProgress } from './chapters';
-import { buildCampaign, CAMPAIGNS_PATH, freeName, subdirs, templateFingerprint, type CampaignTemplateRef } from './templates';
+import { freeName } from '../../utils/text';
+import { buildCampaign, CAMPAIGNS_PATH, subdirs, templateFingerprint, type CampaignTemplateRef } from './templates';
 
 export interface TemplateUpdate {
   template: CampaignTemplateRef;
