@@ -29,6 +29,7 @@ export interface TokenDraft {
   trapState?: Token['trapState'];
   trapTier?: number;
   light?: TokenLight | null;
+  place?: string;
 }
 
 export const KIND_COLOR: Record<TokenKind, string> = {
@@ -70,7 +71,7 @@ export function placeDrafts(drafts: TokenDraft[], origin: Point, taken: Set<stri
     const x = ox + (i % ROW);
     const y = oy + Math.floor(i / ROW);
     for (let dx = 0; dx < n; dx++) for (let dy = 0; dy < n; dy++) used.add(`${x + dx},${y + dy}`);
-    return { id: newUid(), x, y, trapState: 'armed', trapTier: 0, light: null, level, ...d };
+    return { id: newUid(), x, y, trapState: 'armed', trapTier: 0, light: null, level, place: '', ...d };
   });
 }
 
@@ -203,7 +204,7 @@ export async function resolveTokenImage(token: Token): Promise<string> {
 }
 
 /** Raumnummern wie „D3" oder „O7a" bleiben ganz — ihr Anfangsbuchstabe allein benennt keinen Raum. */
-const ROOM_CODE = /^\p{L}{0,2}\d+\p{L}?$/u;
+export const ROOM_CODE = /^\p{L}{0,2}\d+\p{L}?$/u;
 
 export const initialsOf = (name: string): string =>
   name

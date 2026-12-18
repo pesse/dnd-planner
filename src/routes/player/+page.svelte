@@ -195,11 +195,15 @@
   {/if}
   {#if handout}
     <figure class="handout" transition:fade={{ duration: 350 }}>
-      {#key handout.imageUrl}
+      {#key handout.imageUrl || handout.name}
         <div class="handout-body" in:scale|global={{ start: 0.92, duration: 450, easing: cubicOut }}>
-          <img src={handout.imageUrl} alt={handout.name} />
-          {#if handout.text}
-            <div class="text-slot" transition:widen><p class="handout-text">{handout.text}</p></div>
+          {#if handout.imageUrl}
+            <img src={handout.imageUrl} alt={handout.name} />
+            {#if handout.text}
+              <div class="text-slot" transition:widen><p class="handout-text">{handout.text}</p></div>
+            {/if}
+          {:else}
+            <p class="handout-text solo">{handout.text}</p>
           {/if}
         </div>
         <figcaption in:fade|global={{ delay: 200, duration: 400 }}>{handout.name}</figcaption>
@@ -303,6 +307,11 @@
     font-family: var(--font-display);
     font-size: clamp(1.1rem, 2.2vmin, 1.8rem);
     line-height: 1.5;
+  }
+  .handout-text.solo {
+    width: min(70vw, 60rem);
+    max-height: 100%;
+    margin: 0;
   }
   .handout figcaption {
     color: #d8c8a0;

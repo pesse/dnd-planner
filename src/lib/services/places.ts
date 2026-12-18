@@ -1,11 +1,18 @@
-/** Orte einer Kampagne lesen, schreiben und anlegen: `vault/campaigns/<kampagne>/places/<slug>.json`. */
+/**
+ * Orte einer Kampagne lesen, schreiben und anlegen: `<kampagne>/places/<slug>.json`. `campaignDir` ist der
+ * Kampagnenordner samt Vault-Pfad (`./vault/campaigns/<kampagne>`), wie ihn die Karte kennt.
+ */
 import { invoke } from '@tauri-apps/api/core';
 import { placeSchema, type Place } from '../schemas/place';
 import { freeName, slugKeepUmlauts } from '../utils/text';
 
 export const PLACES_SUBDIR = 'places';
 
-export const placesDir = (campaignPath: string): string => `./vault/campaigns/${campaignPath}/${PLACES_SUBDIR}`;
+export const placesDir = (campaignDir: string): string => `${campaignDir}/${PLACES_SUBDIR}`;
+
+/** Pfad relativ zur Kampagne, wie ihn eine Markierung speichert. */
+export const placeRef = (campaignDir: string, path: string): string => path.slice(campaignDir.length + 1);
+export const placePath = (campaignDir: string, ref: string): string => `${campaignDir}/${ref}`;
 
 export const newPlace = (name: string, key = ''): Place => placeSchema.parse({ name, key });
 
@@ -25,8 +32,8 @@ export interface PlaceEntry {
 }
 
 /** Nach Schlüssel, dann Name; unlesbare Dateien fehlen. */
-export async function listPlaces(campaignPath: string): Promise<PlaceEntry[]> {
-  const dir = placesDir(campaignPath);
+export async function listPlaces(campaignDir: string): Promise<PlaceEntry[]> {
+  const dir = placesDir(campaignDir);
   const files = await invoke<string[]>('list_json_files', { path: dir }).catch(() => [] as string[]);
   const entries = await Promise.all(
     files.map(async (file) => {
@@ -47,8 +54,8 @@ export function comparePlaces(a: Pick<Place, 'key' | 'name'>, b: Pick<Place, 'ke
 }
 
 /** Legt einen Ort an, ohne einen gleichnamigen zu überschreiben, und liefert seinen Pfad. */
-export async function createPlace(campaignPath: string, name: string, key = ''): Promise<string> {
-  const dir = placesDir(campaignPath);
+export async function createPlace(campaignDir: string, name: string, key = ''): Promise<string> {
+  const dir = placesDir(campaignDir);
   const taken = new Set((await invoke<string[]>('list_json_files', { path: dir }).catch(() => [] as string[])).map((f) => f.replace(/\.json$/, '')));
   const base = slugKeepUmlauts([key, name].filter(Boolean).join(' ')) || 'ort';
   const path = `${dir}/${freeName(base, taken)}.json`;

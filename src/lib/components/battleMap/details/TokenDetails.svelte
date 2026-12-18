@@ -17,6 +17,7 @@
   import HpTracker from './HpTracker.svelte';
   import ConditionPicker from './ConditionPicker.svelte';
   import TrapTokenInfo from './TrapTokenInfo.svelte';
+  import MarkerPlace from './MarkerPlace.svelte';
   import TokenLightControl from './TokenLightControl.svelte';
   import MonsterPresent from './MonsterPresent.svelte';
   import TokenEncounterPicker from './TokenEncounterPicker.svelte';
@@ -128,6 +129,10 @@
     </div>
   {/if}
 </div>
+
+{#if t.kind === 'marker'}
+  <MarkerPlace {editor} token={t} {campaignDir} />
+{/if}
 
 {#if t.kind === 'trap'}
   <div class="hp"><TrapTokenInfo {editor} token={t} /></div>

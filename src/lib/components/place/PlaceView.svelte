@@ -4,6 +4,7 @@
   import { PLACE_SECTIONS, type Place } from '../../schemas/place';
   import { readPlace, writePlace } from '../../services/places';
   import PlaceSheet from './PlaceSheet.svelte';
+  import PlaceForm from './PlaceForm.svelte';
 
   let { path }: { path: string } = $props();
 
@@ -38,15 +39,6 @@
       error = 'Der Ort konnte nicht gespeichert werden.';
     }
   }
-
-  function addHint() {
-    place?.hints.push('');
-  }
-
-  function removeHint(index: number) {
-    place?.hints.splice(index, 1);
-    void save();
-  }
 </script>
 
 <div class="place">
@@ -57,25 +49,7 @@
       <button class:active={editing} onclick={() => (editing = !editing)}>{editing ? 'Fertig' : 'Bearbeiten'}</button>
     </header>
     {#if editing}
-      <div class="form">
-        {#each PLACE_SECTIONS as section (section.field)}
-          <label>
-            <span>{section.label}</span>
-            <textarea bind:value={place[section.field]} onchange={() => save()} rows={section.field === 'readAloud' || section.field === 'notes' ? 6 : 3}></textarea>
-          </label>
-        {/each}
-        <fieldset>
-          <legend>Hinweise aus der Vorlage</legend>
-          <p class="help">Was die Vorlage für bestimmte Fälle vorsieht („Falls die Hexe geflohen ist …“). Sie werden nur angezeigt.</p>
-          {#each place.hints as _, i (i)}
-            <div class="hint-row">
-              <textarea bind:value={place.hints[i]} onchange={() => save()} rows="2" aria-label="Hinweis {i + 1}"></textarea>
-              <button class="remove" onclick={() => removeHint(i)} aria-label="Hinweis entfernen">✕</button>
-            </div>
-          {/each}
-          <button onclick={addHint}>Hinweis hinzufügen</button>
-        </fieldset>
-      </div>
+      <PlaceForm {place} onsave={() => save()} />
     {:else}
       <PlaceSheet {place} />
     {/if}
@@ -108,46 +82,6 @@
     flex: 1;
     font-family: var(--font-display);
     font-size: 1.2rem;
-  }
-  .form {
-    display: flex;
-    flex-direction: column;
-    gap: 0.7rem;
-  }
-  label {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    font-size: 0.85rem;
-  }
-  textarea {
-    font: inherit;
-    resize: vertical;
-  }
-  fieldset {
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-    border: 1px dashed var(--border);
-    border-radius: 4px;
-  }
-  legend {
-    font-size: 0.85rem;
-  }
-  .help {
-    margin: 0;
-    font-size: 0.8rem;
-    color: var(--ink-muted);
-  }
-  .hint-row {
-    display: flex;
-    gap: 0.4rem;
-  }
-  .hint-row textarea {
-    flex: 1;
-  }
-  fieldset > button {
-    align-self: flex-start;
   }
   button.active {
     border-color: var(--red);

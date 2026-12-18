@@ -83,7 +83,8 @@
         "radius": 4,
         "color": "#ffb347"
       },
-      "level": "string"
+      "level": "string",
+      "place": "string"
     }
   ],
   "parkedTokens": [
@@ -115,7 +116,8 @@
         "radius": 4,
         "color": "#ffb347"
       },
-      "level": "string"
+      "level": "string",
+      "place": "string"
     }
   ],
   "fog": {

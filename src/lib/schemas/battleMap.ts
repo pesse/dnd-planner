@@ -52,6 +52,7 @@ export const tokenSchema = z.object({
   trapTier: z.number().int().min(0).default(0).describe('Stufe einer Falle: 0 = Grundwerte, n = n-ter Eintrag in `tiers`.'),
   light: tokenLightSchema.nullable().default(null).describe('Das Token leuchtet und nimmt sein Licht mit; null = kein Licht.'),
   level: z.string().default('').describe('ID der Ebene, auf der das Token steht; leer = Grundebene.'),
+  place: z.string().default('').describe('Ort einer Markierung, relativ zur Kampagne (`places/<datei>.json`); leer ohne Ort.'),
 });
 
 const point = z.tuple([z.number(), z.number()]);
