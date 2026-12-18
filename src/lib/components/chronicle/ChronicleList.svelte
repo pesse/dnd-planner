@@ -3,6 +3,9 @@
   import Markdown from '../ui/Markdown.svelte';
   import type { ChronicleEntry } from '../../schemas/chronicle';
   import { removeEntry, updateEntry } from '../../services/chronicle';
+  import { createThread, newThread, threadNameFrom } from '../../services/threads';
+  import { navigateTo } from '../../app/navigation';
+  import { invalidateVault } from '../../stores/campaign';
 
   let {
     campaignDir,
@@ -35,6 +38,13 @@
     editing = null;
   }
 
+  async function toThread(entry: ChronicleEntry) {
+    const name = threadNameFrom(entry.text);
+    const path = await createThread(campaignDir, newThread(name, entry.text, entry.links));
+    invalidateVault();
+    await navigateTo({ name, path, type: 'thread' });
+  }
+
   async function remove(entry: ChronicleEntry) {
     if (confirm('Diesen Eintrag aus der Chronik löschen?')) await removeEntry(campaignDir, entry.id);
   }
@@ -46,6 +56,7 @@
       <header>
         <span class="meta">{showSession && entry.session ? `${entry.session} · ` : ''}{when(entry.at)}</span>
         <span class="tools">
+          <button title="Faden daraus machen" aria-label="Faden daraus machen" onclick={() => toThread(entry)}>🧵</button>
           <button title="Bearbeiten" aria-label="Eintrag bearbeiten" onclick={() => edit(entry)}>✎</button>
           <button title="Löschen" aria-label="Eintrag löschen" onclick={() => remove(entry)}>🗑</button>
         </span>

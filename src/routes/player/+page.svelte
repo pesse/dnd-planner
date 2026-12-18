@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ClockFace from '$lib/components/thread/ClockFace.svelte';
   /** Spieleransicht: zeigt nur, was die SL freigibt; Charaktere lassen sich ziehen und antippen. Doppelklick schaltet Vollbild. */
   import { onMount } from 'svelte';
   import { fade, scale } from 'svelte/transition';
@@ -202,6 +203,8 @@
             {#if handout.text}
               <div class="text-slot" transition:widen><p class="handout-text">{handout.text}</p></div>
             {/if}
+          {:else if handout.clock}
+            <div class="clock"><ClockFace clock={handout.clock} size={360} /></div>
           {:else}
             <p class="handout-text solo">{handout.text}</p>
           {/if}
@@ -307,6 +310,16 @@
     font-family: var(--font-display);
     font-size: clamp(1.1rem, 2.2vmin, 1.8rem);
     line-height: 1.5;
+  }
+  .clock {
+    --clock-empty: #1c140c;
+    --clock-line: #d8c8a0;
+    --clock-fill: #a8321e;
+    max-width: 60vmin;
+  }
+  .clock :global(svg) {
+    width: 100%;
+    height: auto;
   }
   .handout-text.solo {
     width: min(70vw, 60rem);

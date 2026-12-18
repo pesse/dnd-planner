@@ -13,7 +13,7 @@ export function plainText(markdown: string): string {
 }
 
 export const isReadAloudShown = (title: string): boolean =>
-  !!playerHandout.current && !playerHandout.current.imageUrl && playerHandout.current.name === title;
+  !!playerHandout.current && !playerHandout.current.imageUrl && !playerHandout.current.clock && playerHandout.current.name === title;
 
 export async function toggleReadAloud(title: string, markdown: string): Promise<void> {
   if (isReadAloudShown(title)) hideHandout();

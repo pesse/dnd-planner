@@ -15,6 +15,8 @@ export interface ShownHandout {
   imageUrl: string;
   /** Die Abschrift, sobald die SL sie einblendet. */
   text?: string;
+  /** Eine Uhr statt eines Bilds. */
+  clock?: { segments: number; filled: number };
 }
 
 /**

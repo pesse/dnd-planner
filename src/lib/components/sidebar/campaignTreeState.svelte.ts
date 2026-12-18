@@ -20,6 +20,7 @@ import { MAP_TEMPLATES_SUBDIR } from '../../services/battleMap/mapTemplates';
 import { handoutSchema } from '../../schemas/handout';
 import { placeTitle } from '../../schemas/place';
 import { newPlace, PLACES_SUBDIR, serializePlace } from '../../services/places';
+import { newThread, serializeThread, THREADS_SUBDIR } from '../../services/threads';
 
 interface EntryInfo { name: string; is_dir: boolean; }
 
@@ -30,6 +31,7 @@ export type CampaignSection = { label: string; newLabel: string; subdir: string;
 export const SECTIONS: CampaignSection[] = [
   { label: 'Akte', newLabel: 'Neuer Akt', subdir: 'acts', type: 'act' },
   { label: 'Orte', newLabel: 'Neuer Ort', subdir: PLACES_SUBDIR, type: 'place' },
+  { label: 'Fäden', newLabel: 'Neuer Faden', subdir: THREADS_SUBDIR, type: 'thread' },
   { label: 'Encounter', newLabel: 'Neuer Encounter', subdir: 'encounters', type: 'encounter' },
   { label: 'Sessions', newLabel: 'Neue Session', subdir: 'sessions', type: 'session' },
   { label: 'NPCs', newLabel: 'Neuer NPC', subdir: 'npcs', type: 'npc' },
@@ -41,7 +43,7 @@ export const SECTIONS: CampaignSection[] = [
 ];
 
 /** Sektionen, deren Einträge JSON-Dateien mit einem `name` sind. */
-const JSON_SECTION_TYPES = new Set<FileEntry['type']>(['npc', 'encounter', 'map', 'mapTemplate', 'handout', 'place']);
+const JSON_SECTION_TYPES = new Set<FileEntry['type']>(['npc', 'encounter', 'map', 'mapTemplate', 'handout', 'place', 'thread']);
 
 export const sectionKeyOf = (campaignPath: string, section: CampaignSection): string => `${campaignPath}/${section.subdir}`;
 export const actKeyOf = (campaignPath: string, actDirName: string): string => `${campaignPath}/${actDirName}`;
@@ -293,6 +295,7 @@ export class CampaignTreeState {
         : section.type === 'map' || section.type === 'mapTemplate' ? serializeBattleMap(newBattleMap(title))
         : section.type === 'handout' ? JSON.stringify(handoutSchema.parse({ name: title }), null, 2)
         : section.type === 'place' ? serializePlace(newPlace(title))
+        : section.type === 'thread' ? serializeThread(newThread(title))
         : `# ${title}\n\n` + (DOCUMENT_TEMPLATES[section.type] ?? '');
       await invoke('write_file_content', { path: fullPath, content: sectionTemplate });
       await this.loadSection(campaignPath, section);

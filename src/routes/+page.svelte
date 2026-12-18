@@ -10,6 +10,7 @@
   import PlaceView from '$lib/components/place/PlaceView.svelte';
   import ChronicleView from '$lib/components/chronicle/ChronicleView.svelte';
   import SessionLog from '$lib/components/chronicle/SessionLog.svelte';
+  import ThreadView from '$lib/components/thread/ThreadView.svelte';
   import JoinedCampaignView from '$lib/components/sharing/JoinedCampaignView.svelte';
   import CampaignSharePanel from '$lib/components/sharing/CampaignSharePanel.svelte';
   import VisibilityToggle from '$lib/components/sharing/VisibilityToggle.svelte';
@@ -164,6 +165,8 @@
       <HandoutView path={$activeFile.path} />
     {:else if $activeFile?.type === 'place'}
       <PlaceView path={$activeFile.path} />
+    {:else if $activeFile?.type === 'thread'}
+      <ThreadView path={$activeFile.path} />
     {:else if $activeFile?.type === 'chronicle'}
       <ChronicleView campaignDir={$activeFile.path.replace(/\/chronicle\.json$/, '')} />
     {:else if $activeFile?.type === 'joined'}
