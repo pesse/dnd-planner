@@ -10,6 +10,7 @@ import { characterAssetSrc } from '../characterSideFiles.svelte';
 import type { CampaignProgress } from '../../schemas/campaignProgress';
 import { setChapterCompleted, writeProgress } from './chapters';
 import { freeName, slugKeepUmlauts } from '../../utils/text';
+import { adoptMatching, fileHashes, packFiles, packHashes, type TemplateSource } from './templateOrigin';
 
 const TEMPLATES_PATH = './vault/templates';
 const CAMPAIGN_TEMPLATES = `${TEMPLATES_PATH}/campaigns`;
@@ -195,6 +196,13 @@ function templatePaths(template: CampaignTemplateRef): string[] {
   ];
 }
 
+/** Was in die Kampagne kopiert wird, mit Ziel: Vorlage, Charaktervorlagen, abgeschlossene Abenteuer. */
+export const templateSources = (template: CampaignTemplateRef, completed: string[]): TemplateSource[] => [
+  { from: `${CAMPAIGN_TEMPLATES}/${template.id}`, to: '' },
+  ...template.characters.map((id) => ({ from: `${CHARACTER_TEMPLATES}/${id}`, to: `${CHARACTER_TEMPLATES_SUBDIR}/${id}` })),
+  ...completed.map((chapter) => ({ from: `${CHAPTERS_PATH}/${template.id}/${chapter}`, to: '' })),
+];
+
 export const templateFingerprint = (template: CampaignTemplateRef): Promise<string> =>
   invoke<string>('dir_fingerprint', { paths: templatePaths(template) });
 
@@ -217,4 +225,7 @@ export async function buildCampaign(slug: string, template: CampaignTemplateRef,
   const campaignMd = `${dir}/campaign.md`;
   const md = await invoke<string>('read_file_content', { path: campaignMd });
   await invoke('write_file_content', { path: campaignMd, content: replaceFrontmatterCharacters(md, uids) });
+
+  const pack = packHashes(await packFiles(templateSources(template, progress.completed)));
+  await writeProgress(slug, { ...progress, origin: adoptMatching(progress.origin ?? {}, pack, await fileHashes(dir)) });
 }

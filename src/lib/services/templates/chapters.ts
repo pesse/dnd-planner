@@ -5,6 +5,7 @@
 import { invoke } from '@tauri-apps/api/core';
 import { campaignProgressSchema, type CampaignProgress } from '../../schemas/campaignProgress';
 import { campaignTemplateSchema, type CampaignTemplate } from '../../schemas/template';
+import { adoptMatching, fileHashes, packFiles, packHashes } from './templateOrigin';
 
 const CAMPAIGNS_PATH = './vault/campaigns';
 const CAMPAIGN_TEMPLATES = './vault/templates/campaigns';
@@ -48,8 +49,12 @@ export async function unlockChapter(slug: string, template: string, chapter: str
 /** Ein zurückgenommener Haken löscht nichts: was nachgeliefert wurde, gehört jetzt der Kampagne. */
 export async function setChapterCompleted(slug: string, progress: CampaignProgress, chapter: string, done: boolean): Promise<CampaignProgress> {
   const completed = done ? [...new Set([...progress.completed, chapter])] : progress.completed.filter((c) => c !== chapter);
-  const next = { ...progress, completed };
-  if (done) await unlockChapter(slug, progress.template, chapter);
+  const next: CampaignProgress = { ...progress, completed };
+  if (done) {
+    await unlockChapter(slug, progress.template, chapter);
+    const pack = packHashes(await packFiles([{ from: `${CHAPTERS_PATH}/${progress.template}/${chapter}`, to: '' }]));
+    next.origin = adoptMatching(progress.origin ?? {}, pack, await fileHashes(`${CAMPAIGNS_PATH}/${slug}`));
+  }
   await writeProgress(slug, next);
   return next;
 }

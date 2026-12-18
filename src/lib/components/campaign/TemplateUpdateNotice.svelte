@@ -1,86 +1,143 @@
 <script lang="ts">
-  /** Meldet beim Öffnen, dass ein Pack die Vorlage dieser Kampagne geändert hat, und baut sie auf Wunsch neu. */
-  import { activeCampaign, invalidateVault } from '../../stores/campaign';
-  import { confirmAction } from '../../platform/confirmDialog';
-  import { navigateTo } from '../../app/navigation';
-  import {
-    dismissTemplateUpdate, pendingTemplateUpdate, rebuildFromTemplate, type TemplateUpdate,
-  } from '../../services/templates/templateUpdate';
+  /**
+   * Meldet beim Öffnen, was ein Pack-Update in der Kampagne nachgezogen hat, und fragt bei
+   * Dateien, die Pack und Spielleitung beide geändert haben, welche Fassung gilt.
+   */
+  import { invoke } from '@tauri-apps/api/core';
+  import { invalidateVault } from '../../stores/campaign';
+  import { checkTemplate, resolveConflict, type TemplateCheck, type TemplateConflict } from '../../services/templates/templateUpdate';
   import { CAMPAIGNS_PATH } from '../../services/templates/templates';
-  import { slugToName } from '../../utils/text';
 
   let { campaignPath }: { campaignPath: string } = $props();
 
-  let update = $state<TemplateUpdate | null>(null);
+  let check = $state<TemplateCheck | null>(null);
+  let comparing = $state<{ conflict: TemplateConflict; ours: string; theirs: string } | null>(null);
   let busy = $state(false);
   let error = $state('');
 
   $effect(() => {
     const slug = campaignPath;
-    update = null;
+    check = null;
+    comparing = null;
     error = '';
-    void pendingTemplateUpdate(slug)
-      .then((u) => { if (slug === campaignPath) update = u; })
-      .catch(() => {});
+    void checkTemplate(slug)
+      .then((c) => {
+        if (slug !== campaignPath) return;
+        check = c;
+        if (c && (c.added.length || c.updated.length)) invalidateVault();
+      })
+      .catch((e) => console.error('Vorlagen-Abgleich fehlgeschlagen:', e));
   });
 
-  async function rebuild(replace: boolean) {
-    if (!update) return;
-    const ok = await confirmAction(replace
-      ? {
-          title: 'Kampagne überschreiben?',
-          message: `„${slugToName(campaignPath)}" wird aus der neuen Vorlage neu aufgebaut. Alles, was ihr in der Kampagne selbst angelegt oder geändert habt – Sessions, Notizen, Tokens auf Karten –, geht verloren. Charaktere und abgehakte Abenteuer bleiben.`,
-          confirmLabel: 'Überschreiben',
-          danger: true,
-        }
-      : {
-          title: 'Kampagne neu anlegen?',
-          message: `Aus der neuen Vorlage entsteht eine zweite Kampagne mit denselben Charakteren und abgehakten Abenteuern. „${slugToName(campaignPath)}" bleibt unverändert.`,
-          confirmLabel: 'Neu anlegen',
-        });
-    if (!ok) return;
+  const isText = (rel: string): boolean => /\.(md|json|txt)$/i.test(rel);
+  const read = (path: string): Promise<string> => invoke<string>('read_file_content', { path }).catch(() => '');
+
+  async function compare(conflict: TemplateConflict) {
+    if (!isText(conflict.rel)) return;
+    const [ours, theirs] = await Promise.all([read(`${CAMPAIGNS_PATH}/${campaignPath}/${conflict.rel}`), read(conflict.pack.path)]);
+    comparing = { conflict, ours, theirs };
+  }
+
+  async function resolve(conflict: TemplateConflict, take: boolean) {
+    if (!check) return;
     busy = true;
     error = '';
     try {
-      const slug = await rebuildFromTemplate(campaignPath, update, replace);
-      update = null;
-      invalidateVault();
-      activeCampaign.set({ id: slug, name: slugToName(slug), path: slug });
-      await navigateTo({ name: 'campaign', path: `${CAMPAIGNS_PATH}/${slug}/campaign.md`, type: 'campaign' });
+      await resolveConflict(campaignPath, conflict, take);
+      check = { ...check, conflicts: check.conflicts.filter((c) => c.rel !== conflict.rel) };
+      if (comparing?.conflict.rel === conflict.rel) comparing = null;
+      if (take) invalidateVault();
     } catch (e) {
-      console.error('Kampagne konnte nicht neu aufgebaut werden:', e);
-      error = 'Die Kampagne konnte nicht neu aufgebaut werden.';
+      console.error('Konflikt konnte nicht aufgelöst werden:', e);
+      error = 'Die Datei konnte nicht übernommen werden.';
     }
     busy = false;
   }
 
-  async function dismiss() {
-    if (!update) return;
-    await dismissTemplateUpdate(campaignPath, update).catch(() => {});
-    update = null;
-  }
+  const synced = $derived(check ? check.added.length + check.updated.length : 0);
 </script>
 
-{#if update}
+{#if check}
   <div class="legacy-banner notice" role="status">
-    <span class="legacy-banner-text">
-      Die Vorlage <strong>{update.template.name}</strong> wurde seit dem Anlegen dieser Kampagne durch ein
-      Pack-Update geändert. Neu aufgebaut übernimmt die Kampagne die Änderungen.
+    <div class="legacy-banner-text">
+      <p>
+        Die Vorlage <strong>{check.template.name}</strong> hat ein Pack-Update bekommen.
+        {#if synced}{synced === 1 ? 'Eine unberührte Datei wurde' : `${synced} unberührte Dateien wurden`} aktualisiert.{/if}
+        {#if check.discarded.length}{check.discarded.length === 1 ? 'Eine Datei, die ihr gelöscht habt, bleibt' : `${check.discarded.length} Dateien, die ihr gelöscht habt, bleiben`} gelöscht.{/if}
+      </p>
+      {#if check.conflicts.length}
+        <p>Diese Dateien habt ihr geändert, und das Pack auch. Welche Fassung soll gelten?</p>
+        <ul class="conflicts">
+          {#each check.conflicts as conflict (conflict.rel)}
+            <li>
+              <code>{conflict.rel}</code>
+              {#if isText(conflict.rel)}<button class="link" onclick={() => compare(conflict)}>Vergleichen</button>{/if}
+              <button class="legacy-banner-btn" disabled={busy} onclick={() => resolve(conflict, true)}>Neue übernehmen</button>
+              <button class="legacy-banner-btn" disabled={busy} onclick={() => resolve(conflict, false)}>Unsere behalten</button>
+            </li>
+          {/each}
+        </ul>
+      {/if}
+      {#if comparing}
+        <div class="compare">
+          <div><h4>Eure Fassung</h4><pre>{comparing.ours}</pre></div>
+          <div><h4>Neue Fassung aus dem Pack</h4><pre>{comparing.theirs}</pre></div>
+        </div>
+      {/if}
       {#if error}<span class="error" role="alert">{error}</span>{/if}
-    </span>
-    <button type="button" class="legacy-banner-btn" disabled={busy} onclick={() => rebuild(false)}>Neu anlegen</button>
-    <button type="button" class="legacy-banner-btn danger" disabled={busy} onclick={() => rebuild(true)}>Überschreiben</button>
-    <button type="button" class="dismiss" disabled={busy} onclick={dismiss} title="Erst die nächste Änderung der Vorlage meldet sich wieder">Ignorieren</button>
+    </div>
+    <button type="button" class="dismiss" onclick={() => (check = null)} title="Offene Fragen kommen beim nächsten Öffnen wieder">Schließen</button>
   </div>
 {/if}
 
 <style>
   .notice {
     margin: 0.4rem 1rem;
+    align-items: flex-start;
   }
-  .danger {
-    border-color: var(--danger);
-    background: var(--danger);
+  p {
+    margin: 0 0 0.3rem;
+  }
+  .conflicts {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .conflicts li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 0.25rem;
+  }
+  .link {
+    border: none;
+    background: none;
+    padding: 0;
+    font: inherit;
+    font-size: 0.8rem;
+    color: var(--arcane);
+    cursor: pointer;
+  }
+  .compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+    margin-top: 0.4rem;
+  }
+  .compare h4 {
+    margin: 0 0 0.2rem;
+    font-size: 0.8rem;
+  }
+  .compare pre {
+    max-height: 18rem;
+    overflow: auto;
+    margin: 0;
+    padding: 0.4rem;
+    background: var(--bg-panel);
+    border: 1px solid var(--surface);
+    font-size: 0.75rem;
+    white-space: pre-wrap;
   }
   .dismiss {
     flex-shrink: 0;

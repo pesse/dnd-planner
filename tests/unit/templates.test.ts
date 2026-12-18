@@ -2,7 +2,6 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { freeName } from '$lib/utils/text';
 
 const files = new Map<string, string>();
-let renameFails = false;
 
 const under = (dir: string) => [...files.keys()].filter((p) => p.startsWith(`${dir}/`));
 
@@ -34,11 +33,20 @@ vi.mock('@tauri-apps/api/core', () => ({
           .map((d) => under(d).sort().map((f) => `${f.slice(d.length)}=${files.get(f)}`).join('|'))
           .join('#');
       case 'rename_file':
-        if (renameFails) throw new Error('Zugriff verweigert (os error 5)');
         for (const q of under(args.oldPath)) {
           files.set(args.newPath + q.slice(args.oldPath.length), files.get(q)!);
           files.delete(q);
         }
+        return;
+      case 'file_hashes':
+        return Object.fromEntries(under(args.path).map((p) => [p.slice(args.path.length + 1), `h:${files.get(p)}`]));
+      case 'read_file_base64': {
+        const content = files.get(args.path);
+        if (content === undefined) throw new Error(`fehlt: ${args.path}`);
+        return content;
+      }
+      case 'write_file_base64':
+        files.set(args.path, args.data);
         return;
       case 'get_absolute_path':
         return `/abs/${args.path}`;
@@ -66,14 +74,14 @@ vi.mock('@tauri-apps/api/core', () => ({
 const { listCampaignTemplates, listCharacterTemplates, instantiateCampaignTemplate, instantiateCharacterTemplate } = await import('$lib/services/templates/templates');
 
 const { readProgress, setChapterCompleted, writeProgress } = await import('$lib/services/templates/chapters');
-const { pendingTemplateUpdate, dismissTemplateUpdate, rebuildFromTemplate } = await import('$lib/services/templates/templateUpdate');
+const { checkTemplate, resolveConflict } = await import('$lib/services/templates/templateUpdate');
+const { originStatus } = await import('$lib/services/templates/templateOrigin');
 const { listCampaignCharacterTemplates, listOfferedCharacterTemplates, saveCharacterAsTemplate } = await import('$lib/services/templates/campaignCharacterTemplates');
 
 const T = './vault/templates';
 
 beforeEach(() => {
   files.clear();
-  renameFails = false;
   files.set(`${T}/campaigns/hfc/template.json`, JSON.stringify({ name: 'Hellfire', characters: ['hfc-will'] }));
   files.set(`${T}/campaigns/hfc/campaign.md`, '---\ncharacters: []\n---\n# Hellfire\n');
   files.set(`${T}/campaigns/hfc/maps/karte.json`, '{}');
@@ -240,64 +248,65 @@ describe('Geänderte Vorlage', () => {
     return slug;
   }
 
-  it('meldet sich erst, wenn das Pack die Vorlage geändert hat', async () => {
+  const C = (slug: string) => `./vault/campaigns/${slug}`;
+
+  it('merkt sich die Herkunft und schweigt, solange das Pack gleich bleibt', async () => {
     const slug = await created();
-    expect(await pendingTemplateUpdate(slug)).toBeNull();
-    files.set(`${T}/campaigns/hfc/maps/karte.json`, '{"neu":true}');
-    expect(await pendingTemplateUpdate(slug)).toMatchObject({ template: { id: 'hfc' } });
+    expect(await checkTemplate(slug)).toBeNull();
+    const origin = (await readProgress(slug))!.origin!;
+    expect(Object.keys(origin).sort()).toEqual(['character-templates/hfc-will/character.json', 'character-templates/hfc-will/portrait.png', 'maps/karte.json', 'npcs/gnom.md']);
   });
 
-  it('nimmt eine Kampagne ohne Fingerabdruck mit dem heutigen Stand auf', async () => {
-    const slug = await created();
-    const { templateFingerprint: _, ...legacy } = (await readProgress(slug))!;
-    await writeProgress(slug, legacy);
-    expect(await pendingTemplateUpdate(slug)).toBeNull();
-    expect((await readProgress(slug))!.templateFingerprint).toBeTruthy();
-  });
-
-  it('schweigt nach „Ignorieren" bis zur nächsten Änderung', async () => {
+  it('zieht unberührte und neue Dateien still nach', async () => {
     const slug = await created();
     files.set(`${T}/campaigns/hfc/maps/karte.json`, '{"neu":true}');
-    await dismissTemplateUpdate(slug, (await pendingTemplateUpdate(slug))!);
-    expect(await pendingTemplateUpdate(slug)).toBeNull();
+    files.set(`${T}/campaigns/hfc/maps/zweite.json`, '{}');
+    const check = (await checkTemplate(slug))!;
+    expect(check).toMatchObject({ updated: ['maps/karte.json'], added: ['maps/zweite.json'], conflicts: [] });
+    expect(files.get(`${C(slug)}/maps/karte.json`)).toBe('{"neu":true}');
+    expect(files.get(`${C(slug)}/sessions/eins.md`)).toBe('# Unsere Session\n');
+    expect(await checkTemplate(slug)).toBeNull();
+  });
+
+  it('fragt bei Dateien, die beide geändert haben, und merkt sich die Antwort', async () => {
+    const slug = await created();
+    files.set(`${C(slug)}/maps/karte.json`, '{"unser":true}');
+    files.set(`${T}/campaigns/hfc/maps/karte.json`, '{"neu":true}');
+    const [conflict] = (await checkTemplate(slug))!.conflicts;
+    expect(conflict.rel).toBe('maps/karte.json');
+    expect(files.get(`${C(slug)}/maps/karte.json`)).toBe('{"unser":true}');
+    expect((await checkTemplate(slug))!.conflicts).toHaveLength(1);
+
+    await resolveConflict(slug, conflict, false);
+    expect(await checkTemplate(slug)).toBeNull();
+    expect(files.get(`${C(slug)}/maps/karte.json`)).toBe('{"unser":true}');
+
     files.set(`${T}/campaigns/hfc/maps/karte.json`, '{"neuer":true}');
-    expect(await pendingTemplateUpdate(slug)).not.toBeNull();
+    await resolveConflict(slug, (await checkTemplate(slug))!.conflicts[0], true);
+    expect(files.get(`${C(slug)}/maps/karte.json`)).toBe('{"neuer":true}');
+    expect(await checkTemplate(slug)).toBeNull();
   });
 
-  it('überschreibt an Ort und Stelle: neue Vorlage, dieselben Charaktere und Abenteuer, Eigenes weg', async () => {
+  it('lässt Gelöschtes gelöscht und die Kampagnenseite in Ruhe', async () => {
     const slug = await created();
-    const before = files.get(`./vault/campaigns/${slug}/campaign.md`);
+    files.delete(`${C(slug)}/maps/karte.json`);
     files.set(`${T}/campaigns/hfc/maps/karte.json`, '{"neu":true}');
-
-    expect(await rebuildFromTemplate(slug, (await pendingTemplateUpdate(slug))!, true)).toBe(slug);
-    expect(files.get(`./vault/campaigns/${slug}/maps/karte.json`)).toBe('{"neu":true}');
-    expect(files.get(`./vault/campaigns/${slug}/campaign.md`)).toBe(before);
-    expect(files.get(`./vault/campaigns/${slug}/npcs/gnom.md`)).toBe('# Gnom\n');
-    expect(files.has(`./vault/campaigns/${slug}/sessions/eins.md`)).toBe(false);
-    expect(await readProgress(slug)).toMatchObject({ completed: ['eins'] });
-    expect(await pendingTemplateUpdate(slug)).toBeNull();
-    expect(under('./vault/campaigns').some((p) => p.startsWith(`./vault/campaigns/${slug}-`))).toBe(false);
+    files.set(`${T}/campaigns/hfc/campaign.md`, '# Hellfire, neu\n');
+    expect(await checkTemplate(slug)).toMatchObject({ discarded: ['maps/karte.json'], updated: [], conflicts: [] });
+    expect(files.has(`${C(slug)}/maps/karte.json`)).toBe(false);
+    expect(files.get(`${C(slug)}/campaign.md`)).not.toContain('neu');
   });
 
-  it('überschreibt auch, wenn Windows das Umbenennen verweigert', async () => {
+  it('nimmt eine Kampagne ohne Vermerk mit dem heutigen Stand auf', async () => {
     const slug = await created();
+    const { templateFingerprint: _, origin: __, ...legacy } = (await readProgress(slug))!;
+    await writeProgress(slug, legacy);
+    files.set(`${C(slug)}/maps/karte.json`, '{"unser":true}');
+    expect(await checkTemplate(slug)).toBeNull();
+    expect(originStatus((await readProgress(slug))!.origin!, { 'maps/karte.json': 'h:{"unser":true}' })['maps/karte.json']).toBe('changed');
     files.set(`${T}/campaigns/hfc/maps/karte.json`, '{"neu":true}');
-    renameFails = true;
-
-    expect(await rebuildFromTemplate(slug, (await pendingTemplateUpdate(slug))!, true)).toBe(slug);
-    expect(files.get(`./vault/campaigns/${slug}/maps/karte.json`)).toBe('{"neu":true}');
-    expect(under('./vault/campaigns').some((p) => p.startsWith(`./vault/campaigns/${slug}-`))).toBe(false);
-  });
-
-  it('legt neu an und lässt die alte Kampagne stehen', async () => {
-    const slug = await created();
-    files.set(`${T}/campaigns/hfc/maps/karte.json`, '{"neu":true}');
-
-    const copy = await rebuildFromTemplate(slug, (await pendingTemplateUpdate(slug))!, false);
-    expect(copy).not.toBe(slug);
-    expect(files.get(`./vault/campaigns/${copy}/maps/karte.json`)).toBe('{"neu":true}');
-    expect(files.get(`./vault/campaigns/${slug}/sessions/eins.md`)).toBe('# Unsere Session\n');
-    expect(files.get(`./vault/campaigns/${copy}/campaign.md`)).toBe(files.get(`./vault/campaigns/${slug}/campaign.md`));
+    expect((await checkTemplate(slug))!.conflicts.map((c) => c.rel)).toEqual(['maps/karte.json']);
+    expect((await readProgress(slug))!.templateFingerprint).toBeTruthy();
   });
 });
 

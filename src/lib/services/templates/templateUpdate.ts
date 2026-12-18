@@ -1,65 +1,88 @@
 /**
- * Erkennt, dass ein Pack die Vorlage einer Kampagne seit deren Anlage geändert hat, und baut
- * die Kampagne auf Wunsch neu — an ihrer Stelle oder daneben.
+ * Pack-Update einer Vorlage in eine Kampagne nachziehen: unberührte Dateien still, von der
+ * Spielleitung geänderte nur auf Nachfrage. Was die Kampagne gelöscht hat, bleibt gelöscht.
  */
-import { invoke } from '@tauri-apps/api/core';
 import type { CampaignProgress } from '../../schemas/campaignProgress';
-import { parseFrontmatter } from '../../utils/frontmatter';
 import { readCampaignTemplate, readProgress, writeProgress } from './chapters';
-import { freeName } from '../../utils/text';
-import { buildCampaign, CAMPAIGNS_PATH, subdirs, templateFingerprint, type CampaignTemplateRef } from './templates';
+import { CAMPAIGNS_PATH, templateFingerprint, templateSources, type CampaignTemplateRef } from './templates';
+import { adoptMatching, copyPackFile, fileHashes, originStatus, packFiles, packHashes, planSync, type PackFile } from './templateOrigin';
+import { readChronicle } from '../chronicle';
 
-export interface TemplateUpdate {
-  template: CampaignTemplateRef;
-  progress: CampaignProgress;
-  fingerprint: string;
+export interface TemplateConflict {
+  /** Pfad relativ zur Kampagne. */
+  rel: string;
+  pack: PackFile;
 }
 
+export interface TemplateCheck {
+  template: CampaignTemplateRef;
+  /** Bei diesem Öffnen still nachgezogen. */
+  added: string[];
+  updated: string[];
+  /** Vom Pack geändert, aber in der Kampagne gelöscht: bleibt gelöscht. */
+  discarded: string[];
+  conflicts: TemplateConflict[];
+}
+
+const campaignDir = (slug: string): string => `${CAMPAIGNS_PATH}/${slug}`;
+
 /**
- * `null`, solange die Vorlage unverändert oder ihr Pack nicht mehr installiert ist. Eine Kampagne
- * von vor dem Fingerabdruck bekommt den heutigen Stand als Ausgangspunkt — was sich davor
- * geändert hat, lässt sich nicht mehr feststellen.
+ * Zieht ein Pack-Update nach und liefert, was zu melden ist; `null` ohne Vorlage oder ohne
+ * Neuigkeiten. Eine Kampagne ohne Herkunftsvermerk bekommt ihn hier: bei unveränderter Vorlage
+ * stammt jede Datei aus genau diesem Pack, sonst gilt das nur für die noch byte-gleichen.
  */
-export async function pendingTemplateUpdate(slug: string): Promise<TemplateUpdate | null> {
+export async function checkTemplate(slug: string): Promise<TemplateCheck | null> {
   const progress = await readProgress(slug);
   const raw = progress && (await readCampaignTemplate(progress.template));
   if (!progress || !raw) return null;
   const template = { id: progress.template, ...raw };
-  const fingerprint = await templateFingerprint(template);
-  if (!progress.templateFingerprint) {
-    await writeProgress(slug, { ...progress, templateFingerprint: fingerprint });
-    return null;
-  }
-  return progress.templateFingerprint === fingerprint ? null : { template, progress, fingerprint };
+  const [fingerprint, files, campaign] = await Promise.all([
+    templateFingerprint(template),
+    packFiles(templateSources(template, progress.completed)),
+    fileHashes(campaignDir(slug)),
+  ]);
+  const pack = packHashes(files);
+  const unchanged = !progress.templateFingerprint || progress.templateFingerprint === fingerprint;
+  const origin = progress.origin ?? (unchanged ? { ...pack } : adoptMatching({}, pack, campaign));
+
+  const plan = planSync(origin, pack, campaign);
+  for (const rel of [...plan.add, ...plan.update]) await copyPackFile(files[rel].path, `${campaignDir(slug)}/${rel}`);
+  const next: CampaignProgress = { ...progress, templateFingerprint: fingerprint, origin: plan.origin };
+  if (JSON.stringify(next) !== JSON.stringify(progress)) await writeProgress(slug, next);
+
+  const check = {
+    template,
+    added: plan.add,
+    updated: plan.update,
+    discarded: plan.discarded,
+    conflicts: plan.conflicts.map((rel) => ({ rel, pack: files[rel] })),
+  };
+  return check.added.length || check.updated.length || check.discarded.length || check.conflicts.length ? check : null;
 }
 
-/** Die Kampagne bleibt, wie sie ist; erst eine weitere Änderung der Vorlage meldet sich wieder. */
-export async function dismissTemplateUpdate(slug: string, update: TemplateUpdate): Promise<void> {
-  await writeProgress(slug, { ...update.progress, templateFingerprint: update.fingerprint });
+/** `take`: die Pack-Fassung ersetzt die der Kampagne. Sonst bleibt sie, und erst die nächste Pack-Änderung fragt wieder. */
+export async function resolveConflict(slug: string, conflict: TemplateConflict, take: boolean): Promise<void> {
+  if (take) await copyPackFile(conflict.pack.path, `${campaignDir(slug)}/${conflict.rel}`);
+  const progress = await readProgress(slug);
+  if (!progress) return;
+  await writeProgress(slug, { ...progress, origin: { ...progress.origin, [conflict.rel]: conflict.pack.hash } });
 }
+
+export type FileMark = 'untouched' | 'changed' | 'played';
 
 /**
- * Baut die Kampagne aus der heutigen Vorlage neu und liefert ihren Ordnernamen. Charaktere und
- * abgeschlossene Abenteuer übernimmt sie; alles, was in der Kampagne selbst geschrieben wurde, nicht.
- * `replace` entfernt die alte erst, wenn die neue fertig ist.
+ * Stand der Vorlagen-Dateien einer Kampagne, Schlüssel relativ zu ihr. Gespielt ist, was die
+ * Chronik nennt; selbst angelegte Dateien fehlen.
  */
-export async function rebuildFromTemplate(slug: string, update: TemplateUpdate, replace: boolean): Promise<string> {
-  const md = await invoke<string>('read_file_content', { path: `${CAMPAIGNS_PATH}/${slug}/campaign.md` }).catch(() => '');
-  const uids = parseFrontmatter(md).frontmatter.characters ?? [];
-  const target = freeName(slug, new Set(await subdirs(CAMPAIGNS_PATH)));
-  await buildCampaign(target, update.template, update.progress.completed, uids);
-  if (!replace) return target;
-  await invoke('delete_path', { path: `${CAMPAIGNS_PATH}/${slug}` });
-  await moveDir(`${CAMPAIGNS_PATH}/${target}`, `${CAMPAIGNS_PATH}/${slug}`);
-  return slug;
-}
-
-/** Windows verweigert das Umbenennen frisch kopierter Ordner, solange Virenscanner oder Indexer darin lesen. */
-async function moveDir(from: string, to: string): Promise<void> {
-  try {
-    await invoke('rename_file', { oldPath: from, newPath: to });
-  } catch {
-    await invoke('copy_dir', { from, to });
-    await invoke('delete_path', { path: from }).catch(() => {});
+export async function templateFileMarks(slug: string): Promise<Record<string, FileMark>> {
+  const progress = await readProgress(slug);
+  if (!progress?.origin) return {};
+  const [hashes, chronicle] = await Promise.all([fileHashes(campaignDir(slug)), readChronicle(campaignDir(slug))]);
+  const played = new Set(chronicle.entries.flatMap((e) => e.links));
+  const marks: Record<string, FileMark> = {};
+  for (const [rel, status] of Object.entries(originStatus(progress.origin, hashes))) {
+    if (status === 'discarded') continue;
+    marks[rel] = played.has(rel) ? 'played' : status;
   }
+  return marks;
 }

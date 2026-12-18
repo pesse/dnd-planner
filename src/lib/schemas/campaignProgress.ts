@@ -8,6 +8,10 @@ export const campaignProgressSchema = z.object({
     .string()
     .optional()
     .describe('Inhalts-Fingerabdruck der Vorlage beim Anlegen; weicht der heutige ab, hat ein Pack sie geändert'),
+  origin: z
+    .record(z.string(), z.string())
+    .optional()
+    .describe('Herkunftsvermerk: je Datei der Kampagne (Pfad relativ zu ihr) der Hash der Pack-Fassung, aus der sie kopiert wurde'),
 });
 
 export type CampaignProgress = z.infer<typeof campaignProgressSchema>;

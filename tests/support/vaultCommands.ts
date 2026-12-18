@@ -164,6 +164,13 @@ export const READ_COMMANDS = {
   load_spells_index: (a: Args) => loadSpellsIndex(s(a, 'path')),
   get_absolute_path: (a: Args) => resolveVaultPath(s(a, 'path')),
   dir_fingerprint: (a: Args) => dirFingerprint((a.paths as string[]) ?? []),
+  file_hashes: (a: Args) => {
+    const dir = resolveVaultPath(s(a, 'path'));
+    if (!existsSync(dir) || !statSync(dir).isDirectory()) return {};
+    const files: string[] = [];
+    walkFiles(dir, files);
+    return Object.fromEntries(files.map((f) => [relSlash(dir, f), createHash('sha256').update(readFileSync(f)).digest('hex')]));
+  },
   list_art: () => {
     const dir = resolveVaultPath('./vault/art');
     const files: string[] = [];

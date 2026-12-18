@@ -3,5 +3,8 @@
   "completed": [
     "string"
   ],
-  "templateFingerprint": "string"
+  "templateFingerprint": "string",
+  "origin": {
+    "<key>": "string"
+  }
 }

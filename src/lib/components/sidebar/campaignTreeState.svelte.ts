@@ -16,6 +16,7 @@ import { encounterSchema } from '../../schemas/encounter';
 import { DOCUMENT_TEMPLATES } from '../../templates';
 import { newBattleMap, serializeBattleMap } from '../../services/battleMap/mapFiles';
 import { instantiateCampaignTemplate, type CampaignTemplateOptions, type CampaignTemplateRef } from '../../services/templates/templates';
+import { templateFileMarks, type FileMark } from '../../services/templates/templateUpdate';
 import { MAP_TEMPLATES_SUBDIR } from '../../services/battleMap/mapTemplates';
 import { handoutSchema } from '../../schemas/handout';
 import { placeTitle } from '../../schemas/place';
@@ -68,6 +69,9 @@ export class CampaignTreeState {
   expanded: Record<string, boolean> = $state({});
   sectionFiles: Record<string, string[]> = $state({});
   fileTitles: Record<string, string> = $state({});
+
+  /** Vollständiger Pfad → Stand gegenüber der Vorlage. */
+  fileMarks: Record<string, FileMark> = $state({});
 
   encounterFiles: Record<string, string[]> = $state({});
   encounterNames: Record<string, string> = $state({});
@@ -243,7 +247,16 @@ export class CampaignTreeState {
   async toggleSection(campaignPath: string, section: CampaignSection): Promise<void> {
     const key = sectionKeyOf(campaignPath, section);
     this.expanded[key] = !this.expanded[key];
-    if (this.expanded[key]) await this.loadSection(campaignPath, section);
+    if (!this.expanded[key]) return;
+    void this.loadFileMarks(campaignPath);
+    await this.loadSection(campaignPath, section);
+  }
+
+  async loadFileMarks(campaignPath: string): Promise<void> {
+    const marks = await templateFileMarks(campaignPath).catch(() => ({}));
+    const base = `${VAULT_BASE}/${campaignPath}/`;
+    for (const path of Object.keys(this.fileMarks)) if (path.startsWith(base)) delete this.fileMarks[path];
+    for (const [rel, mark] of Object.entries(marks)) this.fileMarks[base + rel] = mark;
   }
 
   /** Für Dateien, die nicht über den Baum entstanden sind. */

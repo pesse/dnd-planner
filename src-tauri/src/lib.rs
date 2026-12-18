@@ -545,6 +545,43 @@ fn fingerprint_dir(root: &Path, dir: &Path, hasher: &mut Sha256) -> Result<(), S
     Ok(())
 }
 
+/// Inhalts-Hash (SHA-256, hex) jeder Datei unter `path`, Schlüssel relativ zu `path` mit `/`.
+/// Ein fehlender Ordner liefert eine leere Liste.
+#[tauri::command]
+async fn file_hashes(path: String) -> Result<HashMap<String, String>, String> {
+    blocking(move || {
+        let root = resolve_path(&path);
+        let mut out = HashMap::new();
+        if root.is_dir() {
+            hash_files(&root, &root, &mut out)?;
+        }
+        Ok(out)
+    })
+    .await
+}
+
+fn hash_files(root: &Path, dir: &Path, out: &mut HashMap<String, String>) -> Result<(), String> {
+    for entry in fs::read_dir(dir).map_err(|e| e.to_string())?.filter_map(|e| e.ok()) {
+        if is_hidden(&entry.file_name().to_string_lossy()) {
+            continue;
+        }
+        let path = entry.path();
+        if path.is_dir() {
+            hash_files(root, &path, out)?;
+        } else if path.is_file() {
+            let rel = path
+                .strip_prefix(root)
+                .map_err(|e| e.to_string())?
+                .to_string_lossy()
+                .replace('\\', "/");
+            let bytes = fs::read(&path).map_err(|e| e.to_string())?;
+            let hash: String = Sha256::digest(&bytes).iter().map(|b| format!("{:02x}", b)).collect();
+            out.insert(rel, hash);
+        }
+    }
+    Ok(())
+}
+
 /// Kopiert einen Ordner in einen vorhandenen hinein und lässt bestehende Dateien stehen.
 /// Liefert die Zahl neuer Dateien; ein fehlender Quellordner bringt 0.
 #[tauri::command]
@@ -1240,6 +1277,7 @@ pub fn run() {
             copy_dir,
             merge_dir,
             dir_fingerprint,
+            file_hashes,
             delete_path,
             write_file_base64,
             load_spells_index,
