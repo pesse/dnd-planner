@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { battleMapSchema } from '../../src/lib/schemas/battleMap';
-import { addLevel, layerOf, levelBelow, levelStack, mapImageSlots, moveToLevel, partyOn, removeLevel, resolveLevel, withLevelImage } from '../../src/lib/services/battleMap/levels';
+import { addLevel, layerOf, levelBelow, levelStack, mapImageSlots, moveToLevel, partyOn, removeLevel, resolveLevel, withLevelImage, levelImageBase } from '../../src/lib/services/battleMap/levels';
 import { toPlayerState } from '../../src/lib/services/battleMap/playerState';
 import { asMapTemplate } from '../../src/lib/services/battleMap/mapTemplates';
 
@@ -90,6 +90,16 @@ describe('Kartenebenen', () => {
     expect(mapImageSlots(map).map((s) => s.level)).toEqual(['', 'og', 'gruft']);
     expect(withLevelImage(map, 'og', 'neu.webp').levels[0].image).toBe('neu.webp');
     expect(withLevelImage(map, '', 'neu.jpg').image).toBe('neu.jpg');
+  });
+
+  it('führt die Spielerfassung als eigenes Bild je Ebene', () => {
+    const map = withLevelImage(tower(), 'og', 'turm-og-spieler.webp', true);
+    expect(map.levels[0].playerImage).toBe('turm-og-spieler.webp');
+    expect(map.levels[0].image).not.toBe('turm-og-spieler.webp');
+    expect(mapImageSlots(map).filter((s) => s.player)).toEqual([{ level: 'og', file: 'turm-og-spieler.webp', player: true }]);
+    expect(layerOf(map, 'og').playerImage).toBe('turm-og-spieler.webp');
+    expect(levelImageBase('turm', 'og', true)).toBe('turm-og-spieler');
+    expect(levelImageBase('turm', '', true)).toBe('turm-spieler');
   });
 
   it('deckt als Vorlage auch den Nebel aller Ebenen wieder zu und behält die Startebene', () => {

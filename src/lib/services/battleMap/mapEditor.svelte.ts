@@ -123,12 +123,13 @@ export class MapEditor {
     await this.saver.flush();
   }
 
-  async chooseImage(): Promise<void> {
+  /** `player`: die Spielerfassung der Ebene, die das Spielerfenster statt des SL-Bilds zeigt. */
+  async chooseImage(player = false): Promise<void> {
     if (!this.map) return;
     try {
       const level = this.level;
-      const file = await pickMapImage(this.path, level);
-      if (file) await this.#useImage(level, file);
+      const file = await pickMapImage(this.path, level, player);
+      if (file) await this.#useImage(level, file, player);
     } catch (e) {
       this.error = `Bild konnte nicht übernommen werden: ${e}`;
     }
@@ -141,10 +142,15 @@ export class MapEditor {
     await this.#useImage(level, await writeMapImage(this.path, level, image.b64, image.ext));
   }
 
-  async #useImage(level: string, file: string): Promise<void> {
+  /** Die Datei bleibt liegen, damit Rückgängig sie wiederfindet. */
+  async dropPlayerImage(): Promise<void> {
+    await this.#useImage(this.level, '', true);
+  }
+
+  async #useImage(level: string, file: string, player = false): Promise<void> {
     if (!this.map) return;
     this.checkpoint();
-    this.map = withLevelImage(this.map, level, file);
+    this.map = withLevelImage(this.map, level, file, player);
     await this.images.refreshLevel(this.path, this.map, level);
     this.changed();
   }

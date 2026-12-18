@@ -21,6 +21,14 @@
     <button onclick={() => editor.chooseImage()}>{layer.image ? 'Bild ersetzen…' : 'Kartenbild wählen…'}</button>
     <MapImageGenerator {editor} />
   </span>
+  {#if layer.image}
+    <span class="pair">
+      <button title="Dasselbe Bild ohne Beschriftungen und Geheimnisse; das Spielerfenster zeigt es statt des Kartenbilds" onclick={() => editor.chooseImage(true)}>
+        {layer.playerImage ? 'Spielerfassung ersetzen…' : 'Spielerfassung wählen…'}
+      </button>
+      {#if layer.playerImage}<button onclick={() => editor.dropPlayerImage()}>Entfernen</button>{/if}
+    </span>
+  {/if}
   <label>
     <span>Nebel aktiv</span>
     <input type="checkbox" checked={layer.fog.enabled} onchange={(e) => { editor.checkpoint(); layer.fog.enabled = e.currentTarget.checked; editor.changed(); }} />

@@ -7,11 +7,13 @@ import { resolveTokenImage } from './tokenSources';
 
 export class MapImages {
   levels = $state<Record<string, string>>({});
+  playerLevels = $state<Record<string, string>>({});
   tokens = $state<Record<string, string>>({});
   frame = $state({ w: 0, h: 0 });
 
   reset(): void {
     this.levels = {};
+    this.playerLevels = {};
     this.tokens = {};
   }
 
@@ -21,8 +23,10 @@ export class MapImages {
   }
 
   async refreshLevel(mapPath: string, map: BattleMap, level: string): Promise<void> {
-    const url = await mapImageUrl(mapPath, layerOf(map, level).image);
+    const layer = layerOf(map, level);
+    const [url, playerUrl] = await Promise.all([mapImageUrl(mapPath, layer.image), mapImageUrl(mapPath, layer.playerImage)]);
     this.levels[level] = url;
+    this.playerLevels[level] = playerUrl;
     if (level === BASE_LEVEL) this.frame = await measureImage(url);
   }
 
@@ -37,6 +41,7 @@ export class MapImages {
   }
 
   snapshot(): PlayerImages {
-    return { levels: $state.snapshot(this.levels), tokens: $state.snapshot(this.tokens), frame: $state.snapshot(this.frame) };
+    const levels = Object.fromEntries(Object.entries($state.snapshot(this.levels)).map(([l, url]) => [l, this.playerLevels[l] || url]));
+    return { levels, tokens: $state.snapshot(this.tokens), frame: $state.snapshot(this.frame) };
   }
 }

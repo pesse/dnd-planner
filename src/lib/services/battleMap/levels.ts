@@ -4,7 +4,7 @@ import { fogSchema, lightingSchema } from '../../schemas/battleMap';
 
 export const BASE_LEVEL = '';
 
-export type LevelLayer = Pick<MapLevel, 'image' | 'offsetX' | 'offsetY' | 'fog' | 'lighting'>;
+export type LevelLayer = Pick<MapLevel, 'image' | 'playerImage' | 'offsetX' | 'offsetY' | 'fog' | 'lighting'>;
 
 /** Ein Ebenenbild in Pixeln der Grundebene. */
 export interface PlacedImage {
@@ -26,7 +26,7 @@ export const resolveLevel = (map: BattleMap, id: string): string => (levelOf(map
 
 /** `fog` und `lighting` sind dieselben Objekte wie in der Karte, Änderungen daran landen also in ihr. */
 export function layerOf(map: BattleMap, id: string): LevelLayer {
-  return levelOf(map, id) ?? { image: map.image, offsetX: 0, offsetY: 0, fog: map.fog, lighting: map.lighting };
+  return levelOf(map, id) ?? { image: map.image, playerImage: map.playerImage, offsetX: 0, offsetY: 0, fog: map.fog, lighting: map.lighting };
 }
 
 export const baseLevelName = (map: BattleMap): string => map.baseLevelName || 'Grundebene';
@@ -104,6 +104,7 @@ export function addLevel(map: BattleMap, direction: 1 | -1, id: string): MapLeve
     name: defaultName(elevation),
     elevation,
     image: '',
+    playerImage: '',
     offsetX: 0,
     offsetY: 0,
     fog: fogSchema.parse({}),
@@ -123,12 +124,29 @@ export function removeLevel(map: BattleMap, id: string): string[] {
   return gone;
 }
 
+export interface MapImageSlot {
+  level: string;
+  file: string;
+  /** Die Spielerfassung der Ebene statt ihres SL-Bilds. */
+  player: boolean;
+}
+
 /** Alle Bilddateien der Karte, Grundebene zuerst — für Kopieren und Umbenennen. */
-export const mapImageSlots = (map: BattleMap): { level: string; file: string }[] =>
-  [{ level: BASE_LEVEL, file: map.image }, ...map.levels.map((l) => ({ level: l.id, file: l.image }))].filter((s) => s.file);
+export const mapImageSlots = (map: BattleMap): MapImageSlot[] =>
+  [
+    { level: BASE_LEVEL, file: map.image, player: false },
+    { level: BASE_LEVEL, file: map.playerImage, player: true },
+    ...map.levels.flatMap((l) => [
+      { level: l.id, file: l.image, player: false },
+      { level: l.id, file: l.playerImage, player: true },
+    ]),
+  ].filter((s) => s.file);
 
-export const withLevelImage = (map: BattleMap, level: string, file: string): BattleMap =>
-  level === BASE_LEVEL ? { ...map, image: file } : { ...map, levels: map.levels.map((l) => (l.id === level ? { ...l, image: file } : l)) };
+export function withLevelImage(map: BattleMap, level: string, file: string, player = false): BattleMap {
+  const field = player ? 'playerImage' : 'image';
+  return level === BASE_LEVEL ? { ...map, [field]: file } : { ...map, levels: map.levels.map((l) => (l.id === level ? { ...l, [field]: file } : l)) };
+}
 
-/** `<karte>.<endung>` für die Grundebene, `<karte>-<ebene>.<endung>` für die übrigen. */
-export const levelImageBase = (mapBase: string, level: string): string => (level ? `${mapBase}-${level}` : mapBase);
+/** `<karte>.<endung>` für die Grundebene, `<karte>-<ebene>.<endung>` für die übrigen, mit `-spieler` für die Spielerfassung. */
+export const levelImageBase = (mapBase: string, level: string, player = false): string =>
+  `${level ? `${mapBase}-${level}` : mapBase}${player ? '-spieler' : ''}`;

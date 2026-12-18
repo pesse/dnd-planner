@@ -3,6 +3,7 @@
   "name": "string",
   "elevation": -9007199254740991,
   "image": "string",
+  "playerImage": "string",
   "offsetX": 0,
   "offsetY": 0,
   "fog": {

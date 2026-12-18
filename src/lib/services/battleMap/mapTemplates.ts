@@ -40,10 +40,10 @@ const extOf = (file: string): string => file.split('.').pop() ?? '';
 async function writeMapCopy(srcPath: string, map: BattleMap, targetDir: string, base: string): Promise<string> {
   let copy = map;
   for (const slot of mapImageSlots(map)) {
-    const image = `${levelImageBase(base, slot.level)}.${extOf(slot.file)}`;
+    const image = `${levelImageBase(base, slot.level, slot.player)}.${extOf(slot.file)}`;
     const data = await invoke<string>('read_file_base64', { path: `${dirOf(srcPath)}/${slot.file}` });
     await invoke('write_file_base64', { path: `${targetDir}/${image}`, data });
-    copy = withLevelImage(copy, slot.level, image);
+    copy = withLevelImage(copy, slot.level, image, slot.player);
   }
   const path = `${targetDir}/${base}.json`;
   await invoke('write_file_content', { path, content: serializeBattleMap(copy) });
@@ -94,10 +94,10 @@ export async function renameMap(path: string, map: BattleMap, name: string): Pro
   let renamed = { ...map, name };
   for (const slot of base === oldBase ? [] : mapImageSlots(map)) {
     const ext = extOf(slot.file);
-    if (slot.file !== `${levelImageBase(oldBase, slot.level)}.${ext}`) continue;
-    const image = `${levelImageBase(base, slot.level)}.${ext}`;
+    if (slot.file !== `${levelImageBase(oldBase, slot.level, slot.player)}.${ext}`) continue;
+    const image = `${levelImageBase(base, slot.level, slot.player)}.${ext}`;
     await invoke('rename_file', { oldPath: `${dir}/${slot.file}`, newPath: `${dir}/${image}` });
-    renamed = withLevelImage(renamed, slot.level, image);
+    renamed = withLevelImage(renamed, slot.level, image, slot.player);
   }
   const newPath = `${dir}/${base}.json`;
   if (newPath !== path) await invoke('rename_file', { oldPath: path, newPath });

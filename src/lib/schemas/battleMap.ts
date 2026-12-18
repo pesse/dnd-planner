@@ -102,6 +102,7 @@ export const mapLevelSchema = z.object({
   name: z.string(),
   elevation: z.number().int().describe('Stockwerk relativ zur Grundebene (0): 1 = darüber, −1 = darunter.'),
   image: z.string().default('').describe('Dateiname neben der Kartendatei. Transparente Stellen zeigen die Ebene darunter.'),
+  playerImage: z.string().default('').describe('Spielerfassung der Ebene im selben Format, ohne Beschriftungen; leer = das Spielerfenster zeigt `image`.'),
   offsetX: z.number().default(0).describe('Linke obere Bildecke in Pixeln der Grundebene; Bildpixel und Raster entsprechen denen der Grundebene.'),
   offsetY: z.number().default(0),
   fog: fogSchema.default(fogSchema.parse({})),
@@ -111,6 +112,7 @@ export const mapLevelSchema = z.object({
 export const battleMapSchema = z.object({
   name: z.string(),
   image: z.string().default('').describe('Dateiname des Kartenbilds neben der Kartendatei. Sein Format ist der Rahmen aller Ebenen.'),
+  playerImage: z.string().default('').describe('Spielerfassung der Grundebene im selben Format, ohne Beschriftungen; leer = das Spielerfenster zeigt `image`.'),
   baseLevelName: z.string().default('').describe('Anzeigename der Grundebene, sobald es weitere Ebenen gibt.'),
   levels: z.array(mapLevelSchema).default([]).describe('Weitere Stockwerke, auch als Teilkarten; Raster und Spieleransicht teilen sie mit der Grundebene.'),
   playerLevel: z.string().default('').describe('Ebene, die das Spielerfenster zeigt, in einer Vorlage die Startebene; leer = Grundebene.'),
