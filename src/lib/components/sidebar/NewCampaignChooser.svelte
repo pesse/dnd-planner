@@ -86,7 +86,7 @@
     <div class="options">
       <button class="option" onclick={() => (view = 'name')}>
         <span class="title">Leere Kampagne</span>
-        <span class="sub">Akte, Sessions, NPCs und Welt selbst anlegen</span>
+        <span class="sub">Orte, Figuren, Karten und Sessions selbst anlegen</span>
       </button>
       <button class="option" disabled={!templates?.length} onclick={() => (view = 'templates')}>
         <span class="title">Aus Vorlage erstellen</span>
@@ -126,7 +126,7 @@
       <div class="roles" role="radiogroup" aria-label="Rolle">
         <button class="option" role="radio" aria-checked={role === 'gm'} onclick={() => setRole('gm')}>
           <span class="title">Als Spielleitung</span>
-          <span class="sub">Das ganze Abenteuer: Akte, Encounter, Karten mit versteckten Tokens, NSCs und Handouts</span>
+          <span class="sub">Das ganze Abenteuer: Orte, Encounter, Karten mit versteckten Tokens, NSCs und Handouts</span>
         </button>
         <button class="option" role="radio" aria-checked={role === 'player'} onclick={() => setRole('player')}>
           <span class="title">Als Spieler</span>

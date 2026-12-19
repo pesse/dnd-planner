@@ -1,5 +1,5 @@
 <script lang="ts">
-  /** Eine Karte gehört zu mindestens einem Akt; ältere Karten haben noch keinen. */
+  /** Nur in älteren Kampagnen mit Akten: eine Karte einem Akt zuordnen. */
   import type { MapEditor } from '../../services/battleMap/mapEditor.svelte';
   import { actSummaries } from '../../stores/context';
 
@@ -14,15 +14,11 @@
 </script>
 
 <div class="banner" role="status">
-  {#if $actSummaries.length}
-    <span>Diese Karte gehört noch zu keinem Akt — bis dahin stehen nur die Encounter der Kampagne zur Auswahl.</span>
-    <select aria-label="Akt der Karte" onchange={(e) => choose(e.currentTarget.value)}>
-      <option value="">Akt wählen…</option>
-      {#each $actSummaries as a (a.name)}<option value={a.name}>{a.title || a.name}</option>{/each}
-    </select>
-  {:else}
-    <span>Diese Karte gehört noch zu keinem Akt. Lege in der Kampagne einen Akt an, um ihn hier zuzuordnen.</span>
-  {/if}
+  <span>Diese Karte gehört noch zu keinem Akt — bis dahin stehen nur die Encounter der Kampagne zur Auswahl.</span>
+  <select aria-label="Akt der Karte" onchange={(e) => choose(e.currentTarget.value)}>
+    <option value="">Akt wählen…</option>
+    {#each $actSummaries as a (a.name)}<option value={a.name}>{a.title || a.name}</option>{/each}
+  </select>
 </div>
 
 <style>

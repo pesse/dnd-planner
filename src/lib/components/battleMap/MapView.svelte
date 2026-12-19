@@ -16,6 +16,7 @@
   import TokenPanel from './TokenPanel.svelte';
   import TokenListPanel from './TokenListPanel.svelte';
   import MapSettingsPanel from './MapSettingsPanel.svelte';
+  import { actSummaries } from '../../stores/context';
   import MapActBanner from './MapActBanner.svelte';
   import InitiativePanel from './InitiativePanel.svelte';
   import ChroniclePanel from './ChroniclePanel.svelte';
@@ -157,7 +158,7 @@
     </div>
   {/if}
 
-  {#if editor.map && !isTemplate && !editor.map.acts.length}
+  {#if editor.map && !isTemplate && !editor.map.acts.length && $actSummaries.length}
     <MapActBanner {editor} />
   {/if}
 

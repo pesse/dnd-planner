@@ -1,5 +1,6 @@
 <script lang="ts">
   import { activeCampaign, activeFile } from '../../stores/campaign';
+  import { actSummaries } from '../../stores/context';
   import { navigateTo } from '../../app/navigation';
   import { CHRONICLE_FILE } from '../../services/chronicle';
   import SectionBlock from './SectionBlock.svelte';
@@ -10,6 +11,8 @@
 
   let { tree, campaign }: { tree: CampaignTreeState; campaign: Campaign } = $props();
 
+  /** Akte gibt es nur noch in älteren Kampagnen; neue arbeiten mit Orten. */
+  const sections = $derived(SECTIONS.filter((s) => s.type !== 'act' || $actSummaries.length));
   const chroniclePath = $derived(`${VAULT_BASE}/${campaign.path}/${CHRONICLE_FILE}`);
 </script>
 
@@ -30,7 +33,7 @@
         onclick={() => navigateTo({ name: 'Chronik', path: chroniclePath, type: 'chronicle' })}
       ><span class="arrow">·</span>Chronik</button>
     </div>
-    {#each SECTIONS as section}
+    {#each sections as section}
       <SectionBlock {tree} {campaign} {section} />
     {/each}
     <CharacterTemplatesBlock {campaign} />
