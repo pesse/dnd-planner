@@ -90,7 +90,7 @@
   async function create() {
     const name = newName.trim() || newKey.trim();
     if (!name) return;
-    const path = await createPlace(campaignDir, name, newKey.trim());
+    const path = await createPlace(campaignDir, name, newKey.trim(), editor.map?.place ?? '');
     invalidateVault();
     editNext = true;
     link(path, await readPlace(path));

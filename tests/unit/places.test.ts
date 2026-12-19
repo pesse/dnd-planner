@@ -7,6 +7,7 @@ describe('Orte', () => {
     expect(newPlace('Thronsaal')).toEqual({
       name: 'Thronsaal',
       key: '',
+      parent: '',
       readAloud: '',
       notes: '',
       creatures: '',

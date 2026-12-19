@@ -27,6 +27,7 @@ export const encounterSchema = z.object({
   party_size: z.number().int().default(4),
   party_level: z.number().int().default(1),
   location: z.string().default(''),
+  place: z.string().default('').describe('Ort, zu dem der Encounter gehört, relativ zur Kampagne (`places/<datei>.json`); leer = keinem Ort zugeordnet.'),
   loot: z.string().default('').describe('Beute/Belohnungen als Fließtext.'),
   notes: z.string().default('').describe('Spielleiter-Notizen, PC-Integration, Konsequenzen.'),
   status: z.enum(ENCOUNTER_STATUSES).default('planned'),

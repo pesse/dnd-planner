@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { activeCampaign } from '../stores/campaign';
+  import { activeCampaign, invalidateVault } from '../stores/campaign';
+  import PlacePicker from './place/PlacePicker.svelte';
   import type { Encounter } from '../schemas/types';
   import MonsterMiniCard from './MonsterMiniCard.svelte';
   import EncounterHeader from './encounter/EncounterHeader.svelte';
@@ -13,6 +14,8 @@
   import './encounter/encounterCard.css';
 
   let actMonsterBasePath = $state<string | undefined>(undefined);
+  /** Nur Encounter direkt in einer Kampagne hängen an Orten; in Akten bleiben sie beim Akt. */
+  let campaignDir = $state('');
   const scopeDir = $derived(actMonsterBasePath?.replace(/\/monsters$/, ''));
   let showJson = $state(false);
   let rawJson = $state('');
@@ -22,9 +25,11 @@
     type: 'encounter',
     label: 'Encounter',
     parse: jsonParser(parseEncounter),
+    onSaved: () => invalidateVault(),
     onLoad: (content, path) => {
       const match = path.match(/^(.*\/acts\/[^/]+|.*\/campaigns\/[^/]+)\/encounters\//);
       actMonsterBasePath = match ? `${match[1]}/monsters` : undefined;
+      campaignDir = path.match(/^(.*\/campaigns\/[^/]+)\/encounters\/[^/]+$/)?.[1] ?? '';
       loadEncounterMonsters(content, path);
     },
   });
@@ -101,6 +106,11 @@
                 <span class="meta-label">Ort</span>
                 <input class="editable-field meta-input" bind:value={draft.location} placeholder="—" />
               </div>
+              {#if campaignDir}
+                <div class="enc-meta-item">
+                  <PlacePicker {campaignDir} value={draft.place} label="Gehört zu" onchange={(ref) => (draft.place = ref)} />
+                </div>
+              {/if}
               <div class="enc-meta-item">
                 <span class="meta-label">Gruppe</span>
                 <input class="editable-field meta-num-input" type="number" bind:value={draft.party_size} />

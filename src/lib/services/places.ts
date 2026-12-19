@@ -14,7 +14,7 @@ export const placesDir = (campaignDir: string): string => `${campaignDir}/${PLAC
 export const placeRef = (campaignDir: string, path: string): string => path.slice(campaignDir.length + 1);
 export const placePath = (campaignDir: string, ref: string): string => `${campaignDir}/${ref}`;
 
-export const newPlace = (name: string, key = ''): Place => placeSchema.parse({ name, key });
+export const newPlace = (name: string, key = '', parent = ''): Place => placeSchema.parse({ name, key, parent });
 
 export const serializePlace = (place: Place): string => JSON.stringify(place, null, 2) + '\n';
 
@@ -54,11 +54,11 @@ export function comparePlaces(a: Pick<Place, 'key' | 'name'>, b: Pick<Place, 'ke
 }
 
 /** Legt einen Ort an, ohne einen gleichnamigen zu überschreiben, und liefert seinen Pfad. */
-export async function createPlace(campaignDir: string, name: string, key = ''): Promise<string> {
+export async function createPlace(campaignDir: string, name: string, key = '', parent = ''): Promise<string> {
   const dir = placesDir(campaignDir);
   const taken = new Set((await invoke<string[]>('list_json_files', { path: dir }).catch(() => [] as string[])).map((f) => f.replace(/\.json$/, '')));
   const base = slugKeepUmlauts([key, name].filter(Boolean).join(' ')) || 'ort';
   const path = `${dir}/${freeName(base, taken)}.json`;
-  await writePlace(path, newPlace(name, key));
+  await writePlace(path, newPlace(name, key, parent));
   return path;
 }

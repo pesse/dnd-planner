@@ -118,6 +118,7 @@ export const battleMapSchema = z.object({
   playerLevel: z.string().default('').describe('Ebene, die das Spielerfenster zeigt, in einer Vorlage die Startebene; leer = Grundebene.'),
   acts: z.array(z.string()).default([]).describe('Akt-Ordner der Karte, mindestens einer; angeboten werden deren Encounter und die der ganzen Kampagne. Eine Vorlage hat keine.'),
   hiddenEncounters: z.array(z.string()).default([]).describe('Encounter-Schlüssel, die diese Karte nicht anbietet.'),
+  place: z.string().default('').describe('Ort, den die Karte zeigt, relativ zur Kampagne (`places/<datei>.json`); ihre Markierungen zeigen meist auf seine Unterorte.'),
   grid: gridSchema.default(gridSchema.parse({})),
   tokens: z.array(tokenSchema).default([]),
   parkedTokens: z.array(tokenSchema).default([]).describe('Tokens ausgeblendeter Encounter; kommen beim Einblenden an ihren Platz zurück.'),

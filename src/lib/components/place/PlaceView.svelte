@@ -5,6 +5,7 @@
   import { readPlace, writePlace } from '../../services/places';
   import PlaceSheet from './PlaceSheet.svelte';
   import PlaceForm from './PlaceForm.svelte';
+  import PlacePicker from './PlacePicker.svelte';
   import ChronicleList from '../chronicle/ChronicleList.svelte';
   import { entriesAbout, watchChronicle } from '../../services/chronicle';
   import type { Chronicle } from '../../schemas/chronicle';
@@ -57,6 +58,7 @@
       <input class="name" bind:value={place.name} onchange={() => save(true)} aria-label="Name" />
       <button class:active={editing} onclick={() => (editing = !editing)}>{editing ? 'Fertig' : 'Bearbeiten'}</button>
     </header>
+    <PlacePicker {campaignDir} value={place.parent} label="Liegt in" none="– oberste Ebene –" exclude={path.slice(campaignDir.length + 1)} onchange={(ref) => { place!.parent = ref; void save(true); }} />
     {#if editing}
       <PlaceForm {place} onsave={() => save()} />
     {:else}

@@ -1,6 +1,7 @@
 {
   "name": "string",
   "key": "string",
+  "parent": "string",
   "readAloud": "string",
   "notes": "string",
   "creatures": "string",

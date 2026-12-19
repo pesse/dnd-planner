@@ -4,6 +4,7 @@ import { z } from 'zod';
 export const placeSchema = z.object({
   name: z.string(),
   key: z.string().default('').describe('Schlüssel wie auf der Karte, z. B. „P14a“; leer ohne Schlüssel.'),
+  parent: z.string().default('').describe('Übergeordneter Ort, relativ zur Kampagne (`places/<datei>.json`); leer = oberste Ebene.'),
   readAloud: z.string().default('').describe('Markdown zum Vorlesen.'),
   notes: z.string().default('').describe('Markdown, nur für die Spielleitung.'),
   creatures: z.string().default('').describe('Markdown: wer hier ist, mit Werten oder Verweisen.'),

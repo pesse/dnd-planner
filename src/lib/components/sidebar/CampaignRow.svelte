@@ -4,8 +4,9 @@
   import { navigateTo } from '../../app/navigation';
   import { CHRONICLE_FILE } from '../../services/chronicle';
   import SectionBlock from './SectionBlock.svelte';
+  import PlaceTreeBlock from './PlaceTreeBlock.svelte';
   import CharacterTemplatesBlock from './CharacterTemplatesBlock.svelte';
-  import { SECTIONS, VAULT_BASE, type CampaignTreeState } from './campaignTreeState.svelte';
+  import { groupKeyOf, isGroupOpen, SECTION_GROUPS, SECTIONS, VAULT_BASE, type CampaignTreeState } from './campaignTreeState.svelte';
   import type { Campaign } from '../../schemas/types';
   import './tree.css';
 
@@ -26,23 +27,56 @@
   </button>
 
   {#if $activeCampaign?.id === campaign.id}
-    <div class="section-row">
-      <button
-        class="section-toggle chronicle-link"
-        class:current={$activeFile?.path === chroniclePath}
-        onclick={() => navigateTo({ name: 'Chronik', path: chroniclePath, type: 'chronicle' })}
-      ><span class="arrow">·</span>Chronik</button>
-    </div>
-    {#each sections as section}
-      <SectionBlock {tree} {campaign} {section} />
+    {#each SECTION_GROUPS as group (group.id)}
+      {@const open = isGroupOpen(tree.expanded, campaign.path, group.id)}
+      <button class="group-toggle" onclick={() => (tree.expanded[groupKeyOf(campaign.path, group.id)] = !open)}>
+        <span class="arrow" class:open>›</span>{group.label}
+      </button>
+      {#if open}
+        {#if group.id === 'table'}
+          <div class="section-row">
+            <button
+              class="section-toggle chronicle-link"
+              class:current={$activeFile?.path === chroniclePath}
+              onclick={() => navigateTo({ name: 'Chronik', path: chroniclePath, type: 'chronicle' })}
+            ><span class="arrow">·</span>Chronik</button>
+          </div>
+        {/if}
+        {#each sections.filter((s) => s.group === group.id) as section (section.subdir)}
+          {#if section.type === 'place'}
+            <PlaceTreeBlock {tree} {campaign} {section} />
+          {:else}
+            <SectionBlock {tree} {campaign} {section} />
+          {/if}
+        {/each}
+        {#if group.id === 'material'}<CharacterTemplatesBlock {campaign} />{/if}
+      {/if}
     {/each}
-    <CharacterTemplatesBlock {campaign} />
   {/if}
 </div>
 
 <style>
   :global(.sidebar) .chronicle-link.current {
     color: var(--arcane);
+  }
+
+  .group-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    width: 100%;
+    padding: 0.35rem 0.5rem 0.2rem 1rem;
+    background: none;
+    border: none;
+    color: var(--ink-soft);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .group-toggle:hover {
+    color: var(--ink);
   }
 
   .campaign-section {

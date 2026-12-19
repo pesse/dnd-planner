@@ -15,6 +15,16 @@
 
   const key = $derived(sectionKeyOf(campaign.path, section));
 
+  /** Encounter und Karten mit Ort stehen im Ortsbaum. */
+  const atPlaces = $derived.by(() => {
+    const data = tree.placeData[campaign.path];
+    if (!data || (section.type !== 'encounter' && section.type !== 'map')) return new Set<string>();
+    const places = new Set(data.places.map((p) => p.ref));
+    const items = section.type === 'map' ? data.maps : data.encounters;
+    return new Set(items.filter((i) => places.has(i.place)).map((i) => i.ref.slice(section.subdir.length + 1)));
+  });
+  const files = $derived((tree.sectionFiles[key] ?? []).filter((f) => !atPlaces.has(f)));
+
   async function create() {
     const name = await askName({ title: section.newLabel });
     if (!name) return;
@@ -36,17 +46,20 @@
 
   {#if tree.expanded[key]}
     <div class="file-list">
-      {#if tree.sectionFiles[key]?.length}
-        {#each tree.sectionFiles[key] as filename, i}
+      {#if files.length}
+        {#each files as filename, i}
           {@const filePath = sectionEntryPath(campaign.path, section, filename)}
           {#if section.type === 'act'}
-            <ActRow {tree} {campaign} {section} {filePath} {filename} index={i} count={tree.sectionFiles[key].length} />
+            <ActRow {tree} {campaign} {section} {filePath} {filename} index={i} count={files.length} />
           {:else}
             <FileRow {tree} {campaign} {section} {filePath} {filename} />
           {/if}
         {/each}
-      {:else}
+      {:else if !atPlaces.size}
         <span class="empty">Keine Dateien</span>
+      {/if}
+      {#if atPlaces.size}
+        <span class="empty">{atPlaces.size} weitere bei Orten</span>
       {/if}
     </div>
   {/if}

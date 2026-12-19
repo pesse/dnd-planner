@@ -5,6 +5,9 @@
   import MapLevelsSection from './MapLevelsSection.svelte';
   import MapImageGenerator from './MapImageGenerator.svelte';
   import { levelName } from '../../services/battleMap/levels';
+  import { campaignDirOf } from '../../services/battleMap/tokenDetails';
+  import { invalidateVault } from '../../stores/campaign';
+  import PlacePicker from '../place/PlacePicker.svelte';
 
   let { editor }: { editor: MapEditor } = $props();
 
@@ -17,6 +20,9 @@
 </script>
 
 <PanelSection title={map.levels.length ? `Karte · ${levelName(map, editor.level)}` : 'Karte'}>
+  {#if editor.path.includes('/maps/')}
+    <PlacePicker campaignDir={campaignDirOf(editor.path)} value={map.place} label="Zeigt" onchange={async (ref) => { editor.checkpoint(); map.place = ref; editor.changed(); await editor.saver.flush(); invalidateVault(); }} />
+  {/if}
   <span class="pair">
     <button onclick={() => editor.chooseImage()}>{layer.image ? 'Bild ersetzen…' : 'Kartenbild wählen…'}</button>
     <MapImageGenerator {editor} />

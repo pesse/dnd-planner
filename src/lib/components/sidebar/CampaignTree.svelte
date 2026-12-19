@@ -2,7 +2,7 @@
   import { untrack } from 'svelte';
   import { activeCampaign, activeFile, vaultVersion } from '../../stores/campaign';
   import { loadActSummaries, loadEncounterContext, loadCampaignContent } from '../../stores/context';
-  import { campaignTree as tree, sectionKeyOf, VAULT_BASE, SECTIONS } from './campaignTreeState.svelte';
+  import { campaignTree as tree, groupKeyOf, sectionKeyOf, VAULT_BASE, SECTIONS } from './campaignTreeState.svelte';
   import CampaignRow from './CampaignRow.svelte';
   import NewCampaignChooser from './NewCampaignChooser.svelte';
   import './tree.css';
@@ -43,11 +43,15 @@
     if (!campaign) return;
     const base = `${VAULT_BASE}/${campaign.path}/`;
     if (!path.startsWith(base)) return; // nur Dateien der aktiven Kampagne
-    const subdir = path.slice(base.length).split('/')[0]; // acts | world | npcs | sessions | notes
-    const section = SECTIONS.find((s) => s.subdir === subdir);
-    if (!section) return; // z.B. campaign.md selbst → kein Überpunkt
-    const key = sectionKeyOf(campaign.path, section);
+    const rel = path.slice(base.length);
+    const subdir = rel.split('/')[0]; // acts | world | npcs | sessions | notes
     untrack(() => {
+      const data = tree.placeData[campaign.path];
+      const atPlace = !!data && [...data.maps, ...data.encounters].some((i) => i.ref === rel && data.places.some((p) => p.ref === i.place));
+      const section = SECTIONS.find((s) => s.subdir === (atPlace ? 'places' : subdir));
+      if (!section) return; // z.B. campaign.md selbst → kein Überpunkt
+      const key = sectionKeyOf(campaign.path, section);
+      tree.expanded[groupKeyOf(campaign.path, section.group)] = true;
       if (!tree.expanded[key]) {
         tree.expanded[key] = true;
         tree.loadSection(campaign.path, section);

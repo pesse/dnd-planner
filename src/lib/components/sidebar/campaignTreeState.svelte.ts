@@ -22,26 +22,47 @@ import { handoutSchema } from '../../schemas/handout';
 import { placeTitle } from '../../schemas/place';
 import { newPlace, PLACES_SUBDIR, serializePlace } from '../../services/places';
 import { newThread, serializeThread, THREADS_SUBDIR } from '../../services/threads';
+import type { AttachedItem, PlaceItem } from '../../services/placeTree';
 
 interface EntryInfo { name: string; is_dir: boolean; }
 
 export const VAULT_BASE = './vault/campaigns';
 
-export type CampaignSection = { label: string; newLabel: string; subdir: string; type: FileEntry['type'] };
+export const SECTION_GROUPS = [
+  { id: 'table', label: 'Am Tisch' },
+  { id: 'world', label: 'Welt' },
+  { id: 'material', label: 'Material' },
+] as const;
+
+export type SectionGroup = (typeof SECTION_GROUPS)[number]['id'];
+
+export type CampaignSection = { label: string; newLabel: string; subdir: string; type: FileEntry['type']; group: SectionGroup };
 
 export const SECTIONS: CampaignSection[] = [
-  { label: 'Akte', newLabel: 'Neuer Akt', subdir: 'acts', type: 'act' },
-  { label: 'Orte', newLabel: 'Neuer Ort', subdir: PLACES_SUBDIR, type: 'place' },
-  { label: 'Fäden', newLabel: 'Neuer Faden', subdir: THREADS_SUBDIR, type: 'thread' },
-  { label: 'Encounter', newLabel: 'Neuer Encounter', subdir: 'encounters', type: 'encounter' },
-  { label: 'Sessions', newLabel: 'Neue Session', subdir: 'sessions', type: 'session' },
-  { label: 'NPCs', newLabel: 'Neuer NPC', subdir: 'npcs', type: 'npc' },
-  { label: 'Welt', newLabel: 'Neuer Welt-Eintrag', subdir: 'world', type: 'world' },
-  { label: 'Notizen', newLabel: 'Neue Notiz', subdir: 'notes', type: 'notes' },
-  { label: 'Handouts', newLabel: 'Neues Handout', subdir: 'handouts', type: 'handout' },
-  { label: 'Karten', newLabel: 'Neue Karte', subdir: 'maps', type: 'map' },
-  { label: 'Kartenvorlagen', newLabel: 'Neue Kartenvorlage', subdir: MAP_TEMPLATES_SUBDIR, type: 'mapTemplate' },
+  { label: 'Sessions', newLabel: 'Neue Session', subdir: 'sessions', type: 'session', group: 'table' },
+  { label: 'Fäden', newLabel: 'Neuer Faden', subdir: THREADS_SUBDIR, type: 'thread', group: 'table' },
+  { label: 'Orte', newLabel: 'Neuer Ort', subdir: PLACES_SUBDIR, type: 'place', group: 'world' },
+  { label: 'Figuren', newLabel: 'Neue Figur', subdir: 'npcs', type: 'npc', group: 'world' },
+  { label: 'Hintergrund', newLabel: 'Neuer Hintergrund-Text', subdir: 'world', type: 'world', group: 'world' },
+  { label: 'Akte', newLabel: 'Neuer Akt', subdir: 'acts', type: 'act', group: 'material' },
+  { label: 'Encounter', newLabel: 'Neuer Encounter', subdir: 'encounters', type: 'encounter', group: 'material' },
+  { label: 'Karten', newLabel: 'Neue Karte', subdir: 'maps', type: 'map', group: 'material' },
+  { label: 'Kartenvorlagen', newLabel: 'Neue Kartenvorlage', subdir: MAP_TEMPLATES_SUBDIR, type: 'mapTemplate', group: 'material' },
+  { label: 'Handouts', newLabel: 'Neues Handout', subdir: 'handouts', type: 'handout', group: 'material' },
+  { label: 'Notizen', newLabel: 'Neue Notiz', subdir: 'notes', type: 'notes', group: 'material' },
 ];
+
+export const groupKeyOf = (campaignPath: string, group: SectionGroup): string => `${campaignPath}#${group}`;
+
+/** Gruppen sind offen, bis man sie zuklappt; nur das Material startet zu. */
+export const isGroupOpen = (expanded: Record<string, boolean>, campaignPath: string, group: SectionGroup): boolean =>
+  expanded[groupKeyOf(campaignPath, group)] ?? group !== 'material';
+
+export interface PlaceData {
+  places: PlaceItem[];
+  maps: AttachedItem[];
+  encounters: AttachedItem[];
+}
 
 /** Sektionen, deren Einträge JSON-Dateien mit einem `name` sind. */
 const JSON_SECTION_TYPES = new Set<FileEntry['type']>(['npc', 'encounter', 'map', 'mapTemplate', 'handout', 'place', 'thread']);
@@ -72,6 +93,9 @@ export class CampaignTreeState {
 
   /** Vollständiger Pfad → Stand gegenüber der Vorlage. */
   fileMarks: Record<string, FileMark> = $state({});
+
+  /** Je Kampagne: Orte mit Elternort, Karten und Encounter mit ihrem Ort. */
+  placeData: Record<string, PlaceData> = $state({});
 
   encounterFiles: Record<string, string[]> = $state({});
   encounterNames: Record<string, string> = $state({});
@@ -174,8 +198,32 @@ export class CampaignTreeState {
     }
   }
 
+  async loadPlaceData(campaignPath: string): Promise<void> {
+    const base = `${VAULT_BASE}/${campaignPath}`;
+    const read = async (subdir: string) => {
+      const files = await invoke<string[]>('list_json_files', { path: `${base}/${subdir}` }).catch(() => [] as string[]);
+      const items = await Promise.all(files.map(async (file) => {
+        try {
+          const data = JSON.parse(await invoke<string>('read_file_content', { path: `${base}/${subdir}/${file}` }));
+          return { ref: `${subdir}/${file}`, data };
+        } catch {
+          return null;
+        }
+      }));
+      return items.filter((i): i is { ref: string; data: Record<string, unknown> } => !!i);
+    };
+    const str = (v: unknown) => (typeof v === 'string' ? v : '');
+    const [places, maps, encounters] = await Promise.all([read(PLACES_SUBDIR), read('maps'), read('encounters')]);
+    this.placeData[campaignPath] = {
+      places: places.map(({ ref, data }) => ({ ref, name: str(data.name) || ref, key: str(data.key), parent: str(data.parent) })),
+      maps: maps.map(({ ref, data }) => ({ ref, name: str(data.name) || ref, place: str(data.place) })),
+      encounters: encounters.map(({ ref, data }) => ({ ref, name: str(data.name) || ref, place: str(data.place) })),
+    };
+  }
+
   async loadSection(campaignPath: string, section: CampaignSection): Promise<void> {
     const key = sectionKeyOf(campaignPath, section);
+    if (section.type === 'place' || section.type === 'encounter' || section.type === 'map') void this.loadPlaceData(campaignPath);
     if (section.type === 'act') {
       try {
         const actDirs = await listActDirs(actsDirPath(campaignPath));
