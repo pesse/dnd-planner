@@ -2,6 +2,7 @@
  * Pack-Update einer Vorlage in eine Kampagne nachziehen: unberührte Dateien still, von der
  * Spielleitung geänderte nur auf Nachfrage. Was die Kampagne gelöscht hat, bleibt gelöscht.
  */
+import { invoke } from '@tauri-apps/api/core';
 import type { CampaignProgress } from '../../schemas/campaignProgress';
 import { readCampaignTemplate, readProgress, writeProgress } from './chapters';
 import { CAMPAIGNS_PATH, templateFingerprint, templateSources, type CampaignTemplateRef } from './templates';
@@ -21,6 +22,8 @@ export interface TemplateCheck {
   updated: string[];
   /** Vom Pack geändert, aber in der Kampagne gelöscht: bleibt gelöscht. */
   discarded: string[];
+  /** Aus dem Pack entfernt und unberührt: gelöscht. */
+  retired: string[];
   conflicts: TemplateConflict[];
 }
 
@@ -47,6 +50,7 @@ export async function checkTemplate(slug: string): Promise<TemplateCheck | null>
 
   const plan = planSync(origin, pack, campaign);
   for (const rel of [...plan.add, ...plan.update]) await copyPackFile(files[rel].path, `${campaignDir(slug)}/${rel}`);
+  for (const rel of plan.retired) await invoke('delete_path', { path: `${campaignDir(slug)}/${rel}` });
   const next: CampaignProgress = { ...progress, templateFingerprint: fingerprint, origin: plan.origin };
   if (JSON.stringify(next) !== JSON.stringify(progress)) await writeProgress(slug, next);
 
@@ -55,9 +59,23 @@ export async function checkTemplate(slug: string): Promise<TemplateCheck | null>
     added: plan.add,
     updated: plan.update,
     discarded: plan.discarded,
+    retired: plan.retired,
     conflicts: plan.conflicts.map((rel) => ({ rel, pack: files[rel] })),
   };
-  return check.added.length || check.updated.length || check.discarded.length || check.conflicts.length ? check : null;
+  if (!(check.added.length || check.updated.length || check.discarded.length || check.retired.length || check.conflicts.length)) return null;
+  recent.set(slug, check);
+  return check;
+}
+
+const recent = new Map<string, TemplateCheck>();
+
+/** Das letzte gemeldete Update dieser Sitzung, auch wenn die Seitenleiste es schon nachgezogen hat. */
+export function recentCheck(slug: string): TemplateCheck | null {
+  return recent.get(slug) ?? null;
+}
+
+export function forgetCheck(slug: string): void {
+  recent.delete(slug);
 }
 
 /** `take`: die Pack-Fassung ersetzt die der Kampagne. Sonst bleibt sie, und erst die nächste Pack-Änderung fragt wieder. */
@@ -66,6 +84,8 @@ export async function resolveConflict(slug: string, conflict: TemplateConflict, 
   const progress = await readProgress(slug);
   if (!progress) return;
   await writeProgress(slug, { ...progress, origin: { ...progress.origin, [conflict.rel]: conflict.pack.hash } });
+  const last = recent.get(slug);
+  if (last) recent.set(slug, { ...last, conflicts: last.conflicts.filter((c) => c.rel !== conflict.rel) });
 }
 
 export type FileMark = 'untouched' | 'changed' | 'played';

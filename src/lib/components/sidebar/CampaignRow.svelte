@@ -1,5 +1,10 @@
+<script lang="ts" module>
+  const synced = new Set<string>();
+</script>
+
 <script lang="ts">
-  import { activeCampaign, activeFile } from '../../stores/campaign';
+  import { activeCampaign, activeFile, invalidateVault } from '../../stores/campaign';
+  import { checkTemplate } from '../../services/templates/templateUpdate';
   import { actSummaries } from '../../stores/context';
   import { navigateTo } from '../../app/navigation';
   import { CHRONICLE_FILE } from '../../services/chronicle';
@@ -15,6 +20,17 @@
   /** Akte gibt es nur noch in älteren Kampagnen; neue arbeiten mit Orten. */
   const sections = $derived(SECTIONS.filter((s) => s.type !== 'act' || $actSummaries.length));
   const chroniclePath = $derived(`${VAULT_BASE}/${campaign.path}/${CHRONICLE_FILE}`);
+
+  /** Ein Pack-Update kommt an, sobald die Kampagne aufgeklappt wird, nicht erst auf ihrer Seite. */
+  $effect(() => {
+    if ($activeCampaign?.id !== campaign.id) return;
+    const slug = campaign.path.split('/').pop()!;
+    if (synced.has(slug)) return;
+    synced.add(slug);
+    void checkTemplate(slug)
+      .then((c) => { if (c && (c.added.length || c.updated.length || c.retired.length)) invalidateVault(); })
+      .catch((e) => console.error('Vorlagen-Abgleich fehlgeschlagen:', e));
+  });
 </script>
 
 <div class="campaign-section">

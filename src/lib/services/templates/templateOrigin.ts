@@ -54,6 +54,8 @@ export interface SyncPlan {
   conflicts: string[];
   /** Vom Pack geändert, in der Kampagne gelöscht. */
   discarded: string[];
+  /** Aus dem Pack entfernt und in der Kampagne unberührt: kommt weg. Geänderte bleiben als eigene Dateien. */
+  retired: string[];
   /** Herkunft nach dem Nachziehen von `add` und `update`; Konflikte behalten ihren alten Stand. */
   origin: Hashes;
 }
@@ -63,7 +65,10 @@ export interface SyncPlan {
  * Konflikt: ob sie unberührt ist, lässt sich nicht mehr feststellen.
  */
 export function planSync(origin: Hashes, pack: Hashes, campaign: Hashes): SyncPlan {
-  const plan: SyncPlan = { add: [], update: [], conflicts: [], discarded: [], origin: {} };
+  const plan: SyncPlan = { add: [], update: [], conflicts: [], discarded: [], retired: [], origin: {} };
+  for (const [rel, o] of Object.entries(origin)) {
+    if (!(rel in pack) && campaign[rel] === o) plan.retired.push(rel);
+  }
   for (const [rel, p] of Object.entries(pack)) {
     const o = origin[rel];
     const c = campaign[rel];

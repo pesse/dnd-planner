@@ -5,7 +5,7 @@
    */
   import { invoke } from '@tauri-apps/api/core';
   import { invalidateVault } from '../../stores/campaign';
-  import { checkTemplate, resolveConflict, type TemplateCheck, type TemplateConflict } from '../../services/templates/templateUpdate';
+  import { checkTemplate, forgetCheck, recentCheck, resolveConflict, type TemplateCheck, type TemplateConflict } from '../../services/templates/templateUpdate';
   import { CAMPAIGNS_PATH } from '../../services/templates/templates';
 
   let { campaignPath }: { campaignPath: string } = $props();
@@ -23,8 +23,8 @@
     void checkTemplate(slug)
       .then((c) => {
         if (slug !== campaignPath) return;
-        check = c;
-        if (c && (c.added.length || c.updated.length)) invalidateVault();
+        check = c ?? recentCheck(slug);
+        if (c && (c.added.length || c.updated.length || c.retired.length)) invalidateVault();
       })
       .catch((e) => console.error('Vorlagen-Abgleich fehlgeschlagen:', e));
   });
@@ -64,6 +64,7 @@
         Die Vorlage <strong>{check.template.name}</strong> hat ein Pack-Update bekommen.
         {#if synced}{synced === 1 ? 'Eine unberührte Datei wurde' : `${synced} unberührte Dateien wurden`} aktualisiert.{/if}
         {#if check.discarded.length}{check.discarded.length === 1 ? 'Eine Datei, die ihr gelöscht habt, bleibt' : `${check.discarded.length} Dateien, die ihr gelöscht habt, bleiben`} gelöscht.{/if}
+        {#if check.retired.length}{check.retired.length === 1 ? 'Eine unberührte Datei, die das Pack nicht mehr hat, wurde' : `${check.retired.length} unberührte Dateien, die das Pack nicht mehr hat, wurden`} entfernt.{/if}
       </p>
       {#if check.conflicts.length}
         <p>Diese Dateien habt ihr geändert, und das Pack auch. Welche Fassung soll gelten?</p>
@@ -86,7 +87,7 @@
       {/if}
       {#if error}<span class="error" role="alert">{error}</span>{/if}
     </div>
-    <button type="button" class="dismiss" onclick={() => (check = null)} title="Offene Fragen kommen beim nächsten Öffnen wieder">Schließen</button>
+    <button type="button" class="dismiss" onclick={() => { forgetCheck(campaignPath); check = null; }} title="Offene Fragen kommen beim nächsten Öffnen wieder">Schließen</button>
   </div>
 {/if}
 

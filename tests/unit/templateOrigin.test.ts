@@ -15,6 +15,12 @@ describe('Herkunftsvermerk', () => {
     expect(planSync({}, { a: '2', b: '2' }, { a: '1', b: '2' })).toMatchObject({ conflicts: ['a'], update: [] });
   });
 
+  it('räumt aus dem Pack entfernte Dateien nur weg, wenn sie unberührt sind', () => {
+    const plan = planSync({ alt: '1', geaendert: '1', weg: '1' }, {}, { alt: '1', geaendert: '2' });
+    expect(plan.retired).toEqual(['alt']);
+    expect(plan.origin).toEqual({});
+  });
+
   it('übernimmt nur byte-gleiche Dateien in den Vermerk', () => {
     expect(adoptMatching({ alt: '0' }, { a: '1', b: '1' }, { a: '1', b: '2' })).toEqual({ alt: '0', a: '1' });
   });
