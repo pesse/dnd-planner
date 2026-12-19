@@ -69,7 +69,7 @@
   {#if draft.links.length}
     <ul class="links" aria-label="Verknüpft">
       {#each draft.links as ref (ref)}
-        <li>{labelOf(ref)}<button aria-label="Verknüpfung {labelOf(ref)} entfernen" onclick={() => (draft.links = draft.links.filter((l) => l !== ref))}>✕</button></li>
+        <li class="chip">{labelOf(ref)}<button aria-label="Verknüpfung {labelOf(ref)} entfernen" onclick={() => (draft.links = draft.links.filter((l) => l !== ref))}>✕</button></li>
       {/each}
     </ul>
   {/if}
@@ -86,7 +86,7 @@
         {#each sessions as s (s)}<option value={s}>{s}</option>{/each}
       </select>
     {/if}
-    <button class="primary" disabled={!draft.text.trim() || busy} title="Strg+Enter" onclick={submit}>Eintragen</button>
+    <button class="primary primary-btn" disabled={!draft.text.trim() || busy} title="Strg+Enter" onclick={submit}>Eintragen</button>
   </div>
   {#if error}<p class="error" role="alert">{error}</p>{/if}
 </div>
@@ -96,10 +96,6 @@
     display: flex;
     flex-direction: column;
     gap: 0.4rem;
-  }
-  textarea {
-    font: inherit;
-    resize: vertical;
   }
   .compact {
     font-size: 0.85rem;
@@ -124,22 +120,6 @@
     margin: 0;
     padding: 0;
     list-style: none;
-  }
-  .links li {
-    display: flex;
-    align-items: center;
-    gap: 0.2rem;
-    padding: 0.05rem 0.2rem 0.05rem 0.5rem;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    font-size: 0.78rem;
-  }
-  .links button {
-    border: none;
-    background: none;
-    padding: 0 0.2rem;
-    font-size: 0.7rem;
-    cursor: pointer;
   }
   .error {
     margin: 0;

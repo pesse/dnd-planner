@@ -6,6 +6,7 @@
   import { pickMapImage, vaultFileUrl } from '../../services/battleMap/mapFiles';
   import VisibilityToggle from '../sharing/VisibilityToggle.svelte';
   import AudiencePicker from '../sharing/AudiencePicker.svelte';
+  import './campaignDoc.css';
   import { hideHandout, isShownImage, playerHandout, setHandoutText, showHandout } from '../../services/handouts/playerHandout.svelte';
 
   let { path }: { path: string } = $props();
@@ -61,10 +62,10 @@
   }
 </script>
 
-<div class="handout">
+<div class="handout doc-page campaign-doc">
   {#if handout}
-    <header>
-      <input class="name" bind:value={handout.name} onchange={() => save(true)} aria-label="Name" />
+    <header class="doc-header">
+      <input class="doc-title" bind:value={handout.name} onchange={() => save(true)} aria-label="Name" />
       <button class="primary-btn" disabled={!imageUrl} onclick={toggleShown}>
         {shown ? 'Bei den Spielern ausblenden' : 'Den Spielern zeigen'}
       </button>
@@ -80,13 +81,13 @@
         <AudiencePicker campaignDir={path} audience={handout.audience} onchange={(a) => { handout!.audience = a; void save(); }} />
       {/if}
     </header>
-    <div class="body">
+    <div class="body doc-content">
       {#if imageUrl}
         <img src={imageUrl} alt={handout.name} />
       {:else}
         <p class="empty">Noch kein Bild.</p>
       {/if}
-      <label class="text">
+      <label class="field">
         <span>Abschrift</span>
         <textarea bind:value={handout.text} onchange={() => save()} rows="12" placeholder="Was auf dem Handout steht"></textarea>
       </label>
@@ -96,30 +97,11 @@
 </div>
 
 <style>
-  .handout {
-    display: flex;
-    flex-direction: column;
-    gap: 0.8rem;
-    height: 100%;
-    padding: 1rem;
-    overflow: auto;
-    box-sizing: border-box;
-  }
-  header {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-  }
-  .name {
-    flex: 1;
-    font-family: var(--font-display);
-    font-size: 1.2rem;
-  }
   .body {
     display: grid;
     grid-template-columns: minmax(0, 3fr) minmax(16rem, 2fr);
-    gap: 1rem;
     align-items: start;
+    max-width: none;
   }
   img {
     width: 100%;
@@ -136,21 +118,12 @@
     border: 1px dashed var(--border);
     border-radius: 4px;
   }
-  .text {
-    display: flex;
-    flex-direction: column;
-    gap: 0.3rem;
-    font-size: 0.85rem;
-  }
-  textarea {
-    font: inherit;
-    resize: vertical;
-  }
   button.active {
     border-color: var(--red);
     color: var(--red);
   }
   .error {
     color: var(--danger);
+    padding: 0 1.5rem;
   }
 </style>

@@ -12,13 +12,13 @@
 
 <div class="form" class:compact>
   {#each PLACE_SECTIONS as section (section.field)}
-    <label>
+    <label class="field">
       <span>{section.label}</span>
       <textarea bind:value={place[section.field]} onchange={onsave} rows={section.field === 'readAloud' || section.field === 'notes' ? 6 : 3}></textarea>
     </label>
   {/each}
   <fieldset>
-    <legend>Hinweise aus der Vorlage</legend>
+    <legend class="field-name">Hinweise aus der Vorlage</legend>
     <p class="help">Was die Vorlage für bestimmte Fälle vorsieht („Falls die Hexe geflohen ist …“). Sie werden nur angezeigt.</p>
     {#each place.hints as _, i (i)}
       <div class="hint-row">
@@ -40,25 +40,14 @@
     gap: 0.5rem;
     font-size: 0.85em;
   }
-  label {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    font-size: 0.85rem;
-  }
-  textarea {
-    font: inherit;
-    resize: vertical;
-  }
   fieldset {
     display: flex;
     flex-direction: column;
     gap: 0.4rem;
+    margin: 0;
+    padding: 0.5rem 0.7rem 0.7rem;
     border: 1px dashed var(--border);
     border-radius: 4px;
-  }
-  legend {
-    font-size: 0.85rem;
   }
   .help {
     margin: 0;

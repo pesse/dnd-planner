@@ -4,6 +4,7 @@
   import { listPlanTargets, readSessionPlan, writeSessionPlan, type PlanTarget } from '../../services/sessionPlan';
   import SessionFolderDialog from './SessionFolderDialog.svelte';
   import { invoke } from '@tauri-apps/api/core';
+  import '../campaign/campaignDoc.css';
 
   let { sessionPath }: { sessionPath: string } = $props();
 
@@ -58,7 +59,7 @@
   }
 </script>
 
-<details class="session-plan" bind:open>
+<details class="session-plan campaign-doc" bind:open>
   <summary>
     <span>Plan für diesen Abend{count ? ` (${count})` : ''}</span>
     <button class="folder" onclick={(e) => { e.preventDefault(); folderOpen = true; }}>Spielmappe …</button>
@@ -108,14 +109,6 @@
     width: 100%;
     box-sizing: border-box;
     margin-bottom: 0.4rem;
-    background: var(--bg-panel);
-    border: 1px solid var(--surface);
-    border-radius: 4px;
-    color: var(--ink);
-    font: inherit;
-    font-size: 0.85rem;
-    padding: 0.3rem 0.5rem;
-    resize: vertical;
   }
   .kinds {
     display: flex;
@@ -135,22 +128,6 @@
     color: var(--ink-muted);
     text-transform: uppercase;
     letter-spacing: 0.04em;
-  }
-  .chip {
-    display: flex;
-    align-items: center;
-    gap: 0.2rem;
-    padding: 0.05rem 0.2rem 0.05rem 0.5rem;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    font-size: 0.8rem;
-  }
-  .chip button {
-    border: none;
-    background: none;
-    padding: 0 0.2rem;
-    font-size: 0.7rem;
-    cursor: pointer;
   }
   select {
     font-size: 0.8rem;

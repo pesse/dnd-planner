@@ -8,6 +8,7 @@
   import ClockFace from './ClockFace.svelte';
   import VisibilityToggle from '../sharing/VisibilityToggle.svelte';
   import AudiencePicker from '../sharing/AudiencePicker.svelte';
+  import '../campaign/campaignDoc.css';
 
   let { path }: { path: string } = $props();
 
@@ -51,11 +52,11 @@
   }
 </script>
 
-<div class="thread">
+<div class="thread doc-page campaign-doc">
   {#if thread}
-    <header>
-      <input class="name" bind:value={thread.name} onchange={() => save(true)} aria-label="Faden" placeholder="Der Faden in einem Satz" />
-      <select bind:value={thread.status} onchange={() => save(true)} aria-label="Stand" class={thread.status}>
+    <header class="doc-header">
+      <input class="doc-title" bind:value={thread.name} onchange={() => save(true)} aria-label="Faden" placeholder="Der Faden in einem Satz" />
+      <select bind:value={thread.status} onchange={() => save(true)} aria-label="Stand" class="pill {thread.status}">
         {#each THREAD_STATUSES as s (s)}<option value={s}>{THREAD_STATUS_LABEL[s]}</option>{/each}
       </select>
       <VisibilityToggle value={thread.visibility} label="Im Spieler-Journal" onchange={(v) => { thread!.visibility = v; void save(); }} />
@@ -64,6 +65,7 @@
       {/if}
     </header>
 
+    <div class="doc-content">
     <div class="clock-row">
       {#if thread.clock}
         <ClockFace clock={thread.clock} size={96} label={thread.name} onset={(filled) => { thread!.clock = { ...thread!.clock!, filled }; void save(); }} />
@@ -87,20 +89,20 @@
       {/if}
     </div>
 
-    <label>
+    <label class="field">
       <span>Frist</span>
       <input bind:value={thread.deadline} onchange={() => save()} placeholder="bis Vollmond, Session 5 …" />
     </label>
-    <label>
+    <label class="field">
       <span>Mehr dazu</span>
       <textarea bind:value={thread.text} onchange={() => save()} rows="6"></textarea>
     </label>
 
     <div class="links">
-      <span>Betrifft</span>
+      <span class="field-name">Betrifft</span>
       <ul>
         {#each thread.links as ref (ref)}
-          <li>{labelOf(ref)}<button aria-label="Verknüpfung {labelOf(ref)} entfernen" onclick={() => { thread!.links = thread!.links.filter((l) => l !== ref); void save(); }}>✕</button></li>
+          <li class="chip">{labelOf(ref)}<button aria-label="Verknüpfung {labelOf(ref)} entfernen" onclick={() => { thread!.links = thread!.links.filter((l) => l !== ref); void save(); }}>✕</button></li>
         {/each}
       </ul>
       {#if free.length}
@@ -110,36 +112,19 @@
         </select>
       {/if}
     </div>
+    </div>
   {/if}
   {#if error}<p class="error" role="alert">{error}</p>{/if}
 </div>
 
 <style>
-  .thread {
-    display: flex;
-    flex-direction: column;
-    gap: 0.9rem;
-    height: 100%;
-    max-width: 52rem;
-    padding: 1rem;
-    overflow: auto;
-    box-sizing: border-box;
-  }
-  header {
-    display: flex;
-    gap: 0.5rem;
-    align-items: center;
-  }
-  .name {
-    flex: 1;
-    font-family: var(--font-display);
-    font-size: 1.3rem;
-  }
   select.fulfilled {
-    color: var(--green, #205c50);
+    color: var(--green);
+    border-color: var(--green);
   }
   select.broken {
     color: var(--red);
+    border-color: var(--red);
   }
   select.dropped {
     color: var(--ink-muted);
@@ -154,6 +139,7 @@
     flex-wrap: wrap;
     gap: 0.4rem;
     align-items: center;
+    font-size: 0.85rem;
   }
   .pair {
     display: flex;
@@ -163,48 +149,23 @@
     border-color: var(--red);
     color: var(--red);
   }
-  label {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    font-size: 0.85rem;
-  }
   .clock-tools label {
-    flex-direction: row;
+    display: flex;
     align-items: center;
     gap: 0.3rem;
-  }
-  textarea {
-    font: inherit;
-    resize: vertical;
   }
   .links {
     display: flex;
     flex-wrap: wrap;
     gap: 0.4rem;
     align-items: center;
-    font-size: 0.85rem;
   }
   .links ul {
     display: contents;
     list-style: none;
   }
-  .links li {
-    display: flex;
-    align-items: center;
-    gap: 0.2rem;
-    padding: 0.05rem 0.2rem 0.05rem 0.5rem;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-  }
-  .links li button {
-    border: none;
-    background: none;
-    padding: 0 0.2rem;
-    font-size: 0.7rem;
-    cursor: pointer;
-  }
   .error {
     color: var(--red);
+    padding: 0 1.5rem;
   }
 </style>

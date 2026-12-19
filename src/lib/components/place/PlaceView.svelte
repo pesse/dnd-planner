@@ -6,6 +6,7 @@
   import PlaceSheet from './PlaceSheet.svelte';
   import PlaceForm from './PlaceForm.svelte';
   import PlacePicker from './PlacePicker.svelte';
+  import '../campaign/campaignDoc.css';
   import ChronicleList from '../chronicle/ChronicleList.svelte';
   import { entriesAbout, watchChronicle } from '../../services/chronicle';
   import type { Chronicle } from '../../schemas/chronicle';
@@ -51,13 +52,14 @@
   }
 </script>
 
-<div class="place">
+<div class="place doc-page campaign-doc">
   {#if place}
-    <header>
-      <input class="key" bind:value={place.key} onchange={() => save(true)} placeholder="Schlüssel" aria-label="Schlüssel" />
-      <input class="name" bind:value={place.name} onchange={() => save(true)} aria-label="Name" />
+    <header class="doc-header">
+      <input class="key doc-title" bind:value={place.key} onchange={() => save(true)} placeholder="Schlüssel" aria-label="Schlüssel" />
+      <input class="doc-title" bind:value={place.name} onchange={() => save(true)} aria-label="Name" />
       <button class:active={editing} onclick={() => (editing = !editing)}>{editing ? 'Fertig' : 'Bearbeiten'}</button>
     </header>
+    <div class="doc-content">
     <PlacePicker {campaignDir} value={place.parent} label="Liegt in" none="– oberste Ebene –" exclude={path.slice(campaignDir.length + 1)} onchange={(ref) => { place!.parent = ref; void save(true); }} />
     {#if editing}
       <PlaceForm {place} onsave={() => save()} />
@@ -65,43 +67,18 @@
       <PlaceSheet {place} />
     {/if}
     {#if history.length}
-      <h2 class="history">Chronik</h2>
+      <h2 class="doc-section">Chronik</h2>
       <ChronicleList {campaignDir} entries={history} />
     {/if}
+    </div>
   {/if}
   {#if error}<p class="error" role="alert">{error}</p>{/if}
 </div>
 
 <style>
-  .history {
-    margin: 0.5rem 0 0;
-    font-family: var(--font-display);
-    font-size: 1.05rem;
-  }
-  .place {
-    display: flex;
-    flex-direction: column;
-    gap: 0.8rem;
-    height: 100%;
-    max-width: 52rem;
-    padding: 1rem;
-    overflow: auto;
-    box-sizing: border-box;
-  }
-  header {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-  }
   .key {
-    width: 6rem;
-    font-family: var(--font-display);
-    font-size: 1.2rem;
-  }
-  .name {
-    flex: 1;
-    font-family: var(--font-display);
-    font-size: 1.2rem;
+    flex: 0 0 5rem;
+    min-width: 0;
   }
   button.active {
     border-color: var(--red);
@@ -109,5 +86,6 @@
   }
   .error {
     color: var(--danger);
+    padding: 0 1.5rem;
   }
 </style>

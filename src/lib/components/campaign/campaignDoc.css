@@ -1,0 +1,127 @@
+/* Feldsprache der Kampagnenseiten (Faden, Ort, Chronik, Handout, Session-Plan),
+   abgeleitet vom NPC-Bogen. Global unter `.campaign-doc`, weil Unterkomponenten
+   wie PlaceForm, ChronicleList und AudiencePicker dieselben Felder zeigen.
+   Die Elementregeln stehen in :where(), damit Regeln der Komponenten gewinnen. */
+
+.doc-page {
+  flex: 1;
+  height: 100%;
+  overflow-y: auto;
+  box-sizing: border-box;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 0.9rem;
+}
+
+.campaign-doc .doc-header {
+  padding: 0.9rem 1.5rem 0.6rem;
+  border-bottom: 1px solid var(--surface);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.campaign-doc .doc-title {
+  flex: 1;
+  min-width: 12rem;
+  margin: 0;
+  background: none;
+  border: none;
+  border-bottom: 1px solid transparent;
+  border-radius: 0;
+  color: var(--arcane);
+  font-family: inherit;
+  font-size: 1.4rem;
+  font-weight: 700;
+  padding: 0;
+  outline: none;
+}
+.campaign-doc input.doc-title:focus { border-bottom-color: var(--red); }
+
+.campaign-doc .doc-content {
+  padding: 1rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  max-width: 60rem;
+}
+
+.campaign-doc .doc-section {
+  margin: 0 0 0.4rem;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+  border-bottom: 1px solid var(--surface);
+  padding-bottom: 0.2rem;
+}
+
+.campaign-doc .field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.campaign-doc .field > span:first-child,
+.campaign-doc .field-name {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.campaign-doc :where(input:not([type='checkbox']):not([type='radio']), textarea, select) {
+  background: var(--bg-panel);
+  border: 1px solid var(--surface);
+  border-radius: 4px;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.85rem;
+  padding: 0.3rem 0.5rem;
+  outline: none;
+}
+.campaign-doc :where(input, textarea, select):focus { border-color: var(--red); }
+.campaign-doc :where(textarea) { line-height: 1.5; resize: vertical; }
+.campaign-doc :where(select) { cursor: pointer; }
+.campaign-doc :where(select option) { background: var(--bg); color: var(--ink); }
+
+.campaign-doc :where(button:not(.primary-btn)) {
+  background: none;
+  border: 1px solid var(--surface);
+  border-radius: 4px;
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 0.75rem;
+  padding: 0.2rem 0.55rem;
+  cursor: pointer;
+}
+.campaign-doc :where(button:not(.primary-btn):not(:disabled)):hover { border-color: var(--ink-muted); color: var(--ink); }
+.campaign-doc :where(button:disabled) { opacity: 0.5; cursor: not-allowed; }
+
+/* Stand-Auswahl als Pille wie der Status eines NSC. */
+.campaign-doc .pill {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  font-size: 0.75rem;
+  padding: 0.2rem 0.6rem;
+}
+
+.campaign-doc .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.05rem 0.2rem 0.05rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-panel);
+  font-size: 0.8rem;
+}
+.campaign-doc .chip button {
+  border: none;
+  background: none;
+  padding: 0 0.2rem;
+  font-size: 0.7rem;
+}

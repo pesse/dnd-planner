@@ -4,6 +4,7 @@
   import type { Chronicle } from '../../schemas/chronicle';
   import ChronicleComposer from './ChronicleComposer.svelte';
   import ChronicleList from './ChronicleList.svelte';
+  import '../campaign/campaignDoc.css';
 
   let { campaignDir }: { campaignDir: string } = $props();
 
@@ -24,9 +25,9 @@
   );
 </script>
 
-<div class="chronicle-view">
-  <header>
-    <h1>Chronik</h1>
+<div class="chronicle-view doc-page campaign-doc">
+  <header class="doc-header">
+    <h1 class="doc-title">Chronik</h1>
     <select bind:value={filter} aria-label="Einträge eingrenzen">
       <option value="">Alle Einträge</option>
       {#if sessions.length}
@@ -38,30 +39,9 @@
       {/if}
     </select>
   </header>
-  <ChronicleComposer {campaignDir} bind:draft />
-  <ChronicleList {campaignDir} entries={shown} />
+  <div class="doc-content">
+    <ChronicleComposer {campaignDir} bind:draft />
+    <ChronicleList {campaignDir} entries={shown} />
+  </div>
 </div>
 
-<style>
-  .chronicle-view {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    height: 100%;
-    max-width: 52rem;
-    padding: 1rem;
-    overflow: auto;
-    box-sizing: border-box;
-  }
-  header {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
-  h1 {
-    flex: 1;
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: 1.4rem;
-  }
-</style>

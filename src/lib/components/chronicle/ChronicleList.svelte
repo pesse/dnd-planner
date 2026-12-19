@@ -143,8 +143,6 @@
   textarea {
     width: 100%;
     box-sizing: border-box;
-    font: inherit;
-    resize: vertical;
   }
   .edit-row {
     display: flex;
