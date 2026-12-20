@@ -1,13 +1,37 @@
 <script lang="ts">
   import type { Npc } from '../../schemas/npc';
   import VisibilityToggle from '../sharing/VisibilityToggle.svelte';
+  import { pickMapImage, mapImageUrl } from '../../services/battleMap/mapFiles';
+  import { hideHandout, isShownImage, showHandout } from '../../services/handouts/playerHandout.svelte';
 
-  let { npc, dirty, saveError, onopenjson }: {
+  let { npc, path, dirty, saveError, onopenjson }: {
     npc: Npc;
+    path: string;
     dirty: boolean;
     saveError: string | null;
     onopenjson: () => void;
   } = $props();
+
+  let imageUrl = $state('');
+  const shown = $derived(!!imageUrl && isShownImage(imageUrl));
+
+  $effect(() => {
+    const p = path;
+    const image = npc.image;
+    let live = true;
+    void mapImageUrl(p, image).then((url) => { if (live) imageUrl = url; });
+    return () => { live = false; };
+  });
+
+  async function pickImage() {
+    const file = await pickMapImage(path).catch(() => null);
+    if (file) npc.image = file;
+  }
+
+  function toggleShown() {
+    if (shown) hideHandout();
+    else void showHandout({ name: npc.name, imageUrl });
+  }
 
   const STATUS_LABELS: Record<Npc['status'], string> = {
     lebendig: 'Lebendig', tot: 'Tot', vermisst: 'Vermisst', unbekannt: 'Unbekannt',
@@ -15,6 +39,7 @@
 </script>
 
 <div class="npc-header">
+  {#if imageUrl}<img class="portrait" src={imageUrl} alt={npc.name} />{/if}
   <div class="name-block">
     <input class="npc-name" bind:value={npc.name} placeholder="Name" />
     <input class="npc-role" bind:value={npc.role} placeholder="Rolle" />
@@ -26,6 +51,10 @@
       {/each}
     </select>
     <div class="header-foot">
+      {#if imageUrl}
+        <button class="json-btn" class:on={shown} onclick={toggleShown}>{shown ? 'Bei den Spielern ausblenden' : 'Den Spielern zeigen'}</button>
+      {/if}
+      <button class="json-btn" onclick={pickImage}>{npc.image ? 'Bild ersetzen…' : 'Bild wählen…'}</button>
       <VisibilityToggle value={npc.visibility} label="Spieler sehen Name, Rolle, Aussehen" onchange={(v) => (npc.visibility = v)} />
       {#if saveError}<span class="save-error-msg">{saveError}</span>{/if}
       <span class="dirty-dot">{dirty ? '●' : ''}</span>
@@ -41,6 +70,16 @@
     display: flex;
     align-items: flex-start;
     gap: 1rem;
+  }
+
+  .portrait {
+    width: 5rem;
+    height: 5rem;
+    object-fit: cover;
+    object-position: top;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    flex-shrink: 0;
   }
 
   .name-block { flex: 1; display: flex; flex-direction: column; gap: 0.2rem; }
@@ -115,4 +154,5 @@
     font-family: inherit;
   }
   .json-btn:hover { border-color: var(--ink-muted); color: var(--ink); }
+  .json-btn.on { background: var(--red); border-color: var(--red); color: #fff; }
 </style>

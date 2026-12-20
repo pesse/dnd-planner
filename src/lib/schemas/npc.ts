@@ -27,6 +27,7 @@ export const npcSchema = z.object({
   role: z.string().default(''),
   status: z.enum(NPC_STATUS).default('lebendig'),
   appearance: z.string().default(''),
+  image: z.string().default('').describe('Dateiname des Porträts neben der NSC-Datei.'),
   personality: z.string().default(''),
   motivation: z.string().default(''),
   secret: z.string().default(''),

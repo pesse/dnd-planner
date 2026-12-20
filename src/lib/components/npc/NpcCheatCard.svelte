@@ -3,6 +3,8 @@
   import Markdown from '../ui/Markdown.svelte';
   import { recordTold, writeNpc, type NpcEntry } from '../../services/npcs';
   import type { Npc } from '../../schemas/npc';
+  import { mapImageUrl } from '../../services/battleMap/mapFiles';
+  import { hideHandout, isShownImage, showHandout } from '../../services/handouts/playerHandout.svelte';
 
   let { entry, campaignDir, open = false }: { entry: NpcEntry; campaignDir: string; open?: boolean } = $props();
 
@@ -14,6 +16,23 @@
     void entry;
     changed = null;
   });
+
+  let imageUrl = $state('');
+  const shown = $derived(!!imageUrl && isShownImage(imageUrl));
+
+  $effect(() => {
+    const { path, npc: n } = entry;
+    let live = true;
+    imageUrl = '';
+    void mapImageUrl(path, n.image).then((url) => { if (live) imageUrl = url; });
+    return () => { live = false; };
+  });
+
+  function toggleShown(e: MouseEvent) {
+    e.preventDefault();
+    if (shown) hideHandout();
+    else void showHandout({ name: npc.name, imageUrl });
+  }
 
   async function toggleTold(id: string, told: boolean) {
     const item = npc.knowledge.find((k) => k.id === id);
@@ -31,7 +50,13 @@
     {#if npc.role}<span class="role">{npc.role}</span>{/if}
     {#if npc.status !== 'lebendig'}<span class="status">{npc.status}</span>{/if}
     {#if untold}<span class="count" title="Noch nicht erzählt">{untold}</span>{/if}
+    {#if imageUrl}
+      <button class="present" class:on={shown} title="Porträt groß im Spielerfenster zeigen" onclick={toggleShown}>
+        {shown ? 'Ausblenden' : 'Zeigen'}
+      </button>
+    {/if}
   </summary>
+  {#if imageUrl}<img class="portrait" src={imageUrl} alt={npc.name} />{/if}
   <dl>
     {#if npc.appearance}<dt>Aussehen</dt><dd>{npc.appearance}</dd>{/if}
     {#if npc.voice}<dt>Auftreten</dt><dd>{npc.voice}</dd>{/if}
@@ -53,6 +78,31 @@
 </details>
 
 <style>
+  .present {
+    margin-left: auto;
+    padding: 0.05rem 0.45rem;
+    font-size: 0.72rem;
+    background: var(--bg-raised);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--ink-soft);
+    cursor: pointer;
+  }
+  .count + .present {
+    margin-left: 0;
+  }
+  .present.on {
+    background: var(--red);
+    border-color: var(--red);
+    color: #fff;
+  }
+  .portrait {
+    display: block;
+    max-width: 100%;
+    max-height: 12rem;
+    margin: 0 auto 0.3rem;
+    border-radius: 3px;
+  }
   .cheat {
     border: 1px solid var(--border);
     border-radius: 4px;

@@ -3,6 +3,7 @@
   "role": "string",
   "status": "lebendig",
   "appearance": "string",
+  "image": "string",
   "personality": "string",
   "motivation": "string",
   "secret": "string",

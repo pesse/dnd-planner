@@ -60,10 +60,13 @@ describe.each(templates)('Kampagnen-Vorlage %s', (id) => {
   });
 
   // Die Abschnitte NSCs und Handouts listen nur JSON – eine .md-Datei dort bliebe unsichtbar.
-  it('NSCs und Handouts sind gültiges JSON, Handouts mit vorhandenem Bild', () => {
+  it('NSCs und Handouts sind gültiges JSON, ihre Bilder vorhanden', () => {
     const all = [dir, ...(existsSync(join(CHAPTERS, id)) ? [join(CHAPTERS, id)] : [])].flatMap(walk);
     expect(all.filter((p) => /\/(npcs|handouts)\/[^/]+\.md$/.test(p))).toEqual([]);
-    for (const f of all.filter((p) => /\/npcs\/[^/]+\.json$/.test(p))) npcSchema.parse(JSON.parse(readFileSync(f, 'utf8')));
+    for (const f of all.filter((p) => /\/npcs\/[^/]+\.json$/.test(p))) {
+      const n = npcSchema.parse(JSON.parse(readFileSync(f, 'utf8')));
+      if (n.image) expect(existsSync(join(f, '..', n.image)), f).toBe(true);
+    }
     for (const f of all.filter((p) => /\/handouts\/[^/]+\.json$/.test(p))) {
       const h = handoutSchema.parse(JSON.parse(readFileSync(f, 'utf8')));
       expect(h.image && existsSync(join(f, '..', h.image)), f).toBe(true);
@@ -90,7 +93,7 @@ describe.each(templates)('Kampagnen-Vorlage %s', (id) => {
     if (!existsSync(unlocks)) return;
     expect(readdirSync(unlocks).filter((c) => !t.chapters.some((ch) => ch.id === c))).toEqual([]);
     const rel = walk(unlocks).map((p) => p.slice(unlocks.length + 1).split('/').slice(1).join('/'));
-    expect(rel.filter((p) => !/^((world|notes)\/[^/]+\.md|npcs\/[^/]+\.json|handouts\/[^/]+\.(json|png|jpg|webp|avif))$/.test(p))).toEqual([]);
+    expect(rel.filter((p) => !/^((world|notes)\/[^/]+\.md|npcs\/[^/]+\.(json|png|jpg|webp|avif)|handouts\/[^/]+\.(json|png|jpg|webp|avif))$/.test(p))).toEqual([]);
     if (t.playerEditionOf) expect(rel.filter((p) => existsSync(join(dir, p)))).toEqual([]);
   });
 });

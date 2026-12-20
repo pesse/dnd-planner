@@ -32,7 +32,7 @@
   </div>
 {:else}
   <div class="npc-sheet">
-    <NpcHeader npc={draft} dirty={ed.dirty} saveError={ed.saveError} onopenjson={() => nc.openJson()} />
+    <NpcHeader npc={draft} path={$activeFile?.path ?? ''} dirty={ed.dirty} saveError={ed.saveError} onopenjson={() => nc.openJson()} />
 
     <div class="npc-content">
       <NpcAttributesBlock npc={draft} />
