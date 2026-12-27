@@ -7,7 +7,7 @@
 
   let { ui }: { ui: LevelUpAssistantUi } = $props();
   const st = $derived(ui.st);
-  const offer = $derived(st.styleOffer);
+  const offer = $derived(ui.effects.styleOffer);
 
   function toggleStyle(key: string) {
     st.chosenStyles = st.chosenStyles.includes(key)
@@ -26,7 +26,7 @@
 
   /** Was wählbar und weder neu gewählt noch Ziel eines anderen Tauschs ist. */
   const freeTargets = (i: number) =>
-    pickableFeats(offer?.options ?? [], st.ownedFeats).filter(
+    pickableFeats(offer?.options ?? [], ui.effects.ownedFeats).filter(
       (o) => !st.chosenStyles.includes(o.sourceKey) && !st.styleSwaps.some((s, j) => j !== i && s.to === o.sourceKey),
     );
 
@@ -43,7 +43,7 @@
       heading="Kampfstil — {offer.allowance} neu"
       missingHint="Talente brauchen die Kategorie „Kampfstil“ (vault/feats)."
       selected={st.chosenStyles}
-      owned={st.ownedFeats}
+      owned={ui.effects.ownedFeats}
       onToggle={toggleStyle}
     />
   {/if}

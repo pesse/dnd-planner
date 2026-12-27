@@ -190,7 +190,7 @@
 
   {#if isPausedAt(st.run, 'feat-choice')}
     <FightingStylePanel {ui} />
-    {#if st.featsToPick > 0}<FeatChoicePanel {ui} />{/if}
+    {#if run.effects.featsToPick > 0}<FeatChoicePanel {ui} />{/if}
   {/if}
 
   <SpellCreatorPanel {ui} />

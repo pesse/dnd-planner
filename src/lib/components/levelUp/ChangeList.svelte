@@ -32,10 +32,10 @@
 </script>
 
 <FactList title="Was sich ändert" {groups} emptyText="Noch keine Änderungen.">
-  {#if st.flagged.length}
+  {#if ui.effects.flagged.length}
     <div class="flagged">
       <p class="warn">Nicht in der Bibliothek gefunden</p>
-      {#each st.flagged as f}
+      {#each ui.effects.flagged as f}
         <div class="flagged-line">⚠ {f}
           <button type="button" class="link-btn" onclick={() => ui.openSpellCreator(f, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], null)}>anlegen</button>
         </div>

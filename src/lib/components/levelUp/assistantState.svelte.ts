@@ -7,10 +7,11 @@ import { stepOf } from '$lib/services/levelUp/runState';
 import type { LevelUpRun } from '$lib/services/levelUp/run.svelte';
 import { computeLevelUpDelta, type LevelUpDelta } from '$lib/services/levelUp';
 import { baseDeltaChanges, speciesTraitChanges } from '$lib/services/levelUp/changes';
-import { speciesTraitsGained } from '$lib/services/levelUp/features';
+import { gainedFeaturesFor, speciesTraitsGained } from '$lib/services/levelUp/features';
 import { totalLevel } from '$lib/schemas/classLevelText';
 import type { Trait } from '$lib/schemas/species';
 import { hitPointChanges } from '$lib/services/levelUp/hitPoints';
+import { hpSourcesOf } from '$lib/services/levelUp/hpSources';
 import { loadBaseClasses } from '$lib/services/wizard/originCatalog';
 import type { ClassProgression } from '$lib/schemas/types';
 import { blankSpell, createSpellInline } from '$lib/libraries/spellLibrary';
@@ -108,6 +109,7 @@ export class LevelUpAssistantUi {
   get character() { return this.#getCharacter(); }
   get st() { return this.#run.st; }
   get choices() { return this.#run.choices; }
+  get effects() { return this.#run.effects; }
   get run() { return this.#run; }
 
   classList = $derived.by(() => this.#getCharacter().classes ?? []);
@@ -118,7 +120,7 @@ export class LevelUpAssistantUi {
   selectedClassKey = $derived(this.isNewClass ? this.newClassKey : (this.classList[this.classIndex]?.sourceKey ?? ''));
   effectiveFrom = $derived(this.isNewClass ? 0 : (this.classList[this.classIndex]?.level ?? 1));
 
-  allAnswered = $derived.by(() => this.#run.choices.isAnswered(this.st.decisions));
+  allAnswered = $derived.by(() => this.#run.choices.isAnswered(this.effects.decisions));
 
   selectNewClass(key: string) {
     this.newClassKey = key;
@@ -207,13 +209,6 @@ export class LevelUpAssistantUi {
           const [read, write] = this.pickBinding(s.targetQ);
           if (!read().includes(key)) write([...read(), key]);
         }
-      } else {
-        if (s.level === 0) {
-          if (!st.validatedBase.grantedCantrips.includes(canonical)) st.validatedBase.grantedCantrips = [...st.validatedBase.grantedCantrips, canonical];
-        } else if (!st.validatedBase.grantedPrepared.some((p) => p.name === canonical)) {
-          st.validatedBase.grantedPrepared = [...st.validatedBase.grantedPrepared, { level: s.level, name: canonical }];
-        }
-        st.flagged = st.flagged.filter((f) => f.toLowerCase() !== s.name.toLowerCase() && f.toLowerCase() !== s.nameEn.toLowerCase());
       }
       this.spellCreator = null;
     } catch (e) {
@@ -228,15 +223,15 @@ export class LevelUpAssistantUi {
 
   /** Neue Kampfstile sind Pflicht, soweit die Bibliothek sie hergibt; ein Tausch braucht beide Seiten. */
   get stylesDone(): boolean {
-    const offer = this.st.styleOffer;
+    const offer = this.effects.styleOffer;
     if (!offer) return true;
-    const need = Math.min(offer.allowance, pickableFeats(offer.options, this.st.ownedFeats).length);
+    const need = Math.min(offer.allowance, pickableFeats(offer.options, this.effects.ownedFeats).length);
     return this.st.chosenStyles.length === need && this.st.styleSwaps.every((s) => !s.from === !s.to);
   }
 
   /** Talentwahlen ohne Kategorie — die beschränkten (`featSlots`) wählt je ihr eigener Picker. */
   get openFeats(): number {
-    return this.st.featsToPick - slotTotal(this.st.featSlots);
+    return this.effects.featsToPick - slotTotal(this.effects.featSlots);
   }
 
   slotOffer(slot: CategorySlot): { allowance: number; options: FightingStyleOption[] } {
@@ -251,13 +246,13 @@ export class LevelUpAssistantUi {
   get featsDone(): boolean {
     const chosen = this.st.chosenFeats;
     return chosen.filter((f) => !f.slot).length === this.openFeats
-      && this.st.featSlots.every((s) =>
-        chosen.filter((f) => f.slot === s.category).length === Math.min(s.count, pickableFeats(this.slotOffer(s).options, this.st.ownedFeats).length));
+      && this.effects.featSlots.every((s) =>
+        chosen.filter((f) => f.slot === s.category).length === Math.min(s.count, pickableFeats(this.slotOffer(s).options, this.effects.ownedFeats).length));
   }
 
   /** `owned` (✓ vorhanden) oder `blocked` (vorhanden, nicht wiederholbar) — für die freie Suche. */
   featMark(entry: FeatEntry): { owned: boolean; blocked: boolean } {
-    const owned = !!entry.sourceKey && this.st.ownedFeats.includes(entry.sourceKey);
+    const owned = !!entry.sourceKey && this.effects.ownedFeats.includes(entry.sourceKey);
     return { owned, blocked: owned && !entry.repeatable };
   }
 
@@ -270,8 +265,8 @@ export class LevelUpAssistantUi {
       ability: (k) => this.abilityBefore(k),
       spellcasting: [st.delta?.casterType, ...others.map((c) => casterOf(c.sourceKey))].some((t) => t && t !== 'NONE'),
       // Das Merkmal selbst steht nirgends; wer es hat, hat auch einen Kampfstil gewählt oder wählt jetzt einen.
-      fightingStyle: (st.styleOffer?.allowance ?? 0) > 0
-        || st.featLib.some((f) => f.category === FIGHTING_STYLE_CATEGORY && !!f.sourceKey && st.ownedFeats.includes(f.sourceKey)),
+      fightingStyle: (this.effects.styleOffer?.allowance ?? 0) > 0
+        || st.featLib.some((f) => f.category === FIGHTING_STYLE_CATEGORY && !!f.sourceKey && this.effects.ownedFeats.includes(f.sourceKey)),
     };
   });
 
@@ -341,13 +336,20 @@ export class LevelUpAssistantUi {
     const d = this.classPreview;
     if (!d) return [];
     const c = this.#getCharacter();
+    const rules = this.#run.rules;
+    const hp = rules
+      ? hpSourcesOf(c, rules, [
+          ...gainedFeaturesFor(d).map((f) => ({ key: f.key ?? '', name: f.nameDe || f.name, grants: f.grants, classKey: d.sourceKey })),
+          ...this.previewSpeciesTraits.map((t) => ({ key: t.key, name: t.nameDe || t.name, grants: t.grants })),
+        ])
+      : { sources: [], maxDiceBefore: undefined };
     return [
       ...baseDeltaChanges(d),
       ...speciesTraitChanges(this.previewSpeciesTraits),
       // Ohne Antworten: Trefferpunkte nach Durchschnitt, bis die Entscheidung fällt.
       ...hitPointChanges({
-        delta: d, answers: {}, sources: [], others: [],
-        before: { classes: c.classes, hpMax: c.hpMax, hpDiceTotal: c.hpDiceTotal, combatAdjustments: c.combatAdjustments, conScore: c.abilities.con, abilityEffects: this.st.abilityEffects },
+        delta: d, answers: {}, sources: hp.sources, others: [],
+        before: { classes: c.classes, hpMax: c.hpMax, hpDiceTotal: c.hpDiceTotal, combatAdjustments: c.combatAdjustments, conScore: c.abilities.con, abilityEffects: this.st.abilityEffects, maxDice: hp.maxDiceBefore },
       }),
     ];
   });
@@ -370,8 +372,8 @@ export class LevelUpAssistantUi {
     };
     d.featuresGained.forEach((f) => add(f, ''));
     d.subclassFeaturesGained.forEach((f) => add(f, 'Unterklasse'));
-    if (!this.#atClassChoice) this.st.subFeatures.forEach((f) => add(f, 'Unterklasse'));
-    (this.#atClassChoice ? this.previewSpeciesTraits : this.st.speciesTraits).forEach((t) => add(t, 'Volk'));
+    if (!this.#atClassChoice) this.effects.subFeatures.forEach((f) => add(f, 'Unterklasse'));
+    (this.#atClassChoice ? this.previewSpeciesTraits : this.effects.speciesTraits).forEach((t) => add(t, 'Volk'));
     return out;
   });
 

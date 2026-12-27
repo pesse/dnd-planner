@@ -142,9 +142,10 @@ export function buildDoc(p: DocInput): LevelUpDoc {
     ...speciesTraitsTextChanges(p.speciesNotes),
     ...classFeaturesChanges(p.featuresText),
   ];
-  // Die TP brauchen den KON-Endstand, also alle übrigen Änderungen.
-  insertByStep(changes, hitPointChanges({ delta: p.delta, answers: p.answers, before: p.hpBefore, sources: p.hpPerLevelSources, others: changes }));
   const visible = p.upTo ? changes.filter((c) => stepReached(p.upTo!, c.step)) : changes;
+  // Die TP brauchen den KON-Endstand, also alle übrigen Änderungen. Bewusst nach dem Filter:
+  // sie stehen ab der Klassenwahl da, bis zur Entscheidung mit dem Durchschnitt.
+  insertByStep(visible, hitPointChanges({ delta: p.delta, answers: p.answers, before: p.hpBefore, sources: p.hpPerLevelSources, others: visible }));
   return { fromLevel: p.delta.fromLevel, toLevel: p.delta.toLevel, klasse: p.delta.klasseName, summary: p.summaryLine, changes: visible };
 }
 

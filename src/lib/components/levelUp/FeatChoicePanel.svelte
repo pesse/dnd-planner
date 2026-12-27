@@ -13,13 +13,13 @@ import { featDisplayName, featPrereq } from '$lib/domain/feats';
   const openChosen = $derived(st.chosenFeats.filter((f) => !f.slot).length);
 </script>
 
-{#each st.featSlots as slot (slot.category)}
+{#each ui.effects.featSlots as slot (slot.category)}
   <FeatPicker
     offer={ui.slotOffer(slot)}
     heading="{FEAT_CATEGORY_DE[slot.category]}-Talent — {slot.count} neu"
     missingHint="Talente brauchen die Kategorie „{FEAT_CATEGORY_DE[slot.category]}“ (vault/feats)."
     selected={ui.slotChosen(slot.category)}
-    owned={st.ownedFeats}
+    owned={ui.effects.ownedFeats}
     onToggle={(key) => ui.toggleSlotFeat(slot, key)}
   />
 {/each}

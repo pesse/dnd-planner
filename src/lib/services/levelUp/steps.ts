@@ -96,7 +96,7 @@ export function advance(from: StepId, ctx: AdvanceCtx): StepId {
 
 /**
  * Zeitliche Gesamtreihenfolge ALLER Schritte — verhindert, dass das Dokument Einträge
- * künftiger Schritte zeigt (Trefferpunkte VOR dem Entscheidungs-Checkpoint).
+ * künftiger Schritte zeigt.
  */
 const TIMELINE: StepId[] = [
   'choose-class', 'base-delta', 'subclass-choice', 'subclass-delta', 'new-features',
@@ -118,6 +118,14 @@ export function plannedCheckpoints(ctx: AdvanceCtx): StepId[] {
     if (isCheckpoint(s)) out.push(s);
   }
   return out;
+}
+
+/** Der letzte Schritt, dessen Wirkung an `at` schon feststeht: alles bis zum nächsten Checkpoint. */
+export function effectsUntil(at: StepId, ctx: AdvanceCtx): StepId {
+  let last = at;
+  if (!isCheckpoint(at)) return last;
+  for (let next = advance(at, ctx); !isCheckpoint(next); next = advance(next, ctx)) last = next;
+  return last;
 }
 
 export function stepReached(current: StepId, step: string): boolean {

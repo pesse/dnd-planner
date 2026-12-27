@@ -1,22 +1,16 @@
 /**
- * Was ein Aufstiegs-Lauf anhäuft: Eingaben des Spielers, Ergebnisse der Schritte und der
- * Stand der Maschine. Reine Datenform — gefüllt von `runSteps`, getrieben von `run`.
+ * Was ein Aufstiegs-Lauf sich merkt: Eingaben des Spielers, geladene Bibliotheken und der
+ * Stand der Maschine. Was daraus folgt, gehört nach `effects.svelte.ts`, nicht hierher.
  */
-import type { GainedFeature } from '../../domain/core/analysisTypes';
 import type { PastChoice } from '../../domain/derived/characterFeatures';
 import type { LevelUpDelta } from '../levelUp';
-import type { SpellAccessGrant } from '../../domain/spellcasting/access';
 import type { OptionPoolOffer } from '../../domain/declaration/optionPool';
 import type { WornAbilityEffect } from '../../domain/derived/effectiveAbilities';
 import type { OptionPick } from '../../schemas/characterSchema';
-import type { Trait } from '../../schemas/species';
-import type { FeatureNote, FeatureRider, LevelUpQuestion } from '../../schemas/levelUp';
 import type { FeatEntry } from '../../domain/feats';
 import type { ToolItem } from '../../domain/declaration/toolProficiency';
 import type { SpellInfo } from '../../domain/spells';
 import type { ChosenFeat } from './features';
-import type { CategorySlot, LevelUpStyleOffer } from './featUnlocks';
-import { noDeclaredSpells, type DeclaredSpells, type ValidatedRiders } from './spells';
 import type { StepId } from './steps';
 import type { PerLevelSource } from '../../domain/derived/perLevelEffects';
 
@@ -51,20 +45,6 @@ export interface LevelUpRunState {
   run: RunPhase;
   delta: LevelUpDelta | null;
   chosenSubclass: { key: string; name: string } | null;
-  subFeatures: GainedFeature[];    // NUR Subklassen-Merkmale (Info-Einträge im Dokument)
-  gainedFeatures: GainedFeature[]; // Klassen- + Subklassen-Merkmale (Notiz-Eingang + UI-Liste)
-  /** Speziesmerkmale, deren CHARAKTERstufe dieser Aufstieg erreicht (Drachenflug auf 5). */
-  speciesTraits: Trait[];
-  /**
-   * Immer-vorbereitete Zauber aus Merkmalstabellen — nicht in `validatedBase`, weil sie am
-   * Subklassen-Schritt hängen.
-   */
-  declaredSpells: DeclaredSpells;
-  /** Deren Stufentabelle hängt an der CHARAKTERstufe, nicht an der Klassenstufe. */
-  charLevelSpells: DeclaredSpells;
-  riders: FeatureRider[];
-  validatedBase: ValidatedRiders;
-  decisions: LevelUpQuestion[];
   answers: Record<string, string | string[]>;
   /** Pools, die dieser Aufstieg wachsen lässt oder offen vorfindet — sonst leer. */
   optionPools: OptionPoolOffer[];
@@ -73,39 +53,11 @@ export interface LevelUpRunState {
    * schneidet daraus, und der Picker schreibt über denselben Weg wie am Bogen.
    */
   optionPicks: OptionPick[];
-  /** Aus der Progression gelesen — damit fällt das Klassenmerkmal aus dem Notiz-Eingang. */
-  baseAccess: SpellAccessGrant[];
-  /** Bogenzeilen des Notiz-Passes, Basis- und Talentmerkmale in einem Satz. */
-  notes: FeatureNote[];
-  /** Getrennt von `notes`: sie gehen in die Volksmerkmale, nicht ins Klassenmerkmale-Feld. */
-  speciesNotes: FeatureNote[];
-  /**
-   * Merkmale, deren Prosa eine Mechanik ankündigt, für die keine Deklaration steht — sie
-   * fällt aus, und das darf nicht still passieren (`declarationGapLines`).
-   */
-  gaps: string[];
-  featsToPick: number;
-  /** Auf eine Kategorie beschränkte Talentwahlen, die erst dieser Aufstieg freischaltet (`featUnlocks`); in `featsToPick` enthalten. */
-  featSlots: CategorySlot[];
   chosenFeats: ChosenFeat[];
-  /** Talent-Keys, die der Charakter vor dem Aufstieg hat (`featInstances`). */
-  ownedFeats: string[];
-  styleOffer: LevelUpStyleOffer | null;
   /** Talent-Keys der neuen Kampfstile. */
   chosenStyles: string[];
   styleSwaps: { from: string; to: string }[];
-  /** Aus der Bibliothek gelesen — damit fällt das Talent aus dem Notiz-Eingang. */
-  featAccess: SpellAccessGrant[];
-  featRiders: FeatureRider[];
-  validatedFeats: ValidatedRiders;
-  flagged: string[];
-  hpPerLevelSources: HpPerLevelSource[];
-  /** Höchste Würfelsumme der Klassenstufen VOR dem Aufstieg (`maxDiceTotal`). */
-  hpMaxDiceBefore: number | undefined;
-  summaryLine: string;
-  featuresText: string; // Bogentext der Klassenmerkmale
   pins: string[];
-  steps: string[];
   // Pro Schritt hochgezählt, damit Teilschritte im Dokument erscheinen, bevor der Lauf endet.
   reachedStep: StepId;
   spellLib: readonly SpellInfo[];
@@ -119,45 +71,18 @@ export interface LevelUpRunState {
   abilityEffects: WornAbilityEffect[];
 }
 
-export const emptyRiders = (): ValidatedRiders => ({ riders: [], flagged: [], grantedCantrips: [], grantedPrepared: [] });
-
 export function emptyRunState(): LevelUpRunState {
   return {
     run: { kind: 'idle' },
     delta: null,
     chosenSubclass: null,
-    subFeatures: [],
-    gainedFeatures: [],
-    speciesTraits: [],
-    declaredSpells: noDeclaredSpells(),
-    charLevelSpells: noDeclaredSpells(),
-    riders: [],
-    validatedBase: emptyRiders(),
-    decisions: [],
     answers: {},
     optionPools: [],
     optionPicks: [],
-    baseAccess: [],
-    notes: [],
-    speciesNotes: [],
-    gaps: [],
-    featsToPick: 0,
-    featSlots: [],
     chosenFeats: [],
-    ownedFeats: [],
-    styleOffer: null,
     chosenStyles: [],
     styleSwaps: [],
-    featAccess: [],
-    featRiders: [],
-    validatedFeats: emptyRiders(),
-    flagged: [],
-    hpPerLevelSources: [],
-    hpMaxDiceBefore: undefined,
-    summaryLine: '',
-    featuresText: '',
     pins: [],
-    steps: [],
     reachedStep: 'choose-class',
     spellLib: [],
     featLib: [],

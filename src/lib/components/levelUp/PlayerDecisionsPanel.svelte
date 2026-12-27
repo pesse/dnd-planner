@@ -6,14 +6,14 @@
 
   let { ui }: { ui: LevelUpAssistantUi } = $props();
   const st = $derived(ui.st);
-  const hpRoll = $derived(st.decisions.find((q) => q.type === 'hp-roll'));
+  const hpRoll = $derived(ui.effects.decisions.find((q) => q.type === 'hp-roll'));
 </script>
 
-{#if st.decisions.length === 0}
+{#if ui.effects.decisions.length === 0}
   <p class="hint">Keine offenen Entscheidungen — direkt zum Vorschlag.</p>
 {/if}
 <div class="questions">
-  {#each st.decisions.filter((q) => q.type !== 'hp-roll') as q (q.id)}
+  {#each ui.effects.decisions.filter((q) => q.type !== 'hp-roll') as q (q.id)}
     <section class="decision">
       <h3>{q.prompt}{#if !q.required}<span class="hint"> (optional)</span>{/if}</h3>
       {#if q.help}<p class="hint">{q.help}</p>{/if}
