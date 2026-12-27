@@ -96,7 +96,8 @@ const server = await createServer({
   // Ohne die Vite-Config gibt es keinen `$lib`-Alias; ein Schema, das über eine
   // Zwischenstufe darauf trifft (skills → `$lib/schemas/abilities`), lädt sonst nicht.
   resolve: { alias: { $lib: join(ROOT, 'src/lib') } },
-  server: { middlewareMode: true },
+  // Der Watcher liefe sonst durch alle Worktrees und Bilder und hielte das Laden bis zum Timeout auf.
+  server: { middlewareMode: true, watch: null },
   appType: 'custom',
   logLevel: 'error',
   optimizeDeps: { noDiscovery: true },
