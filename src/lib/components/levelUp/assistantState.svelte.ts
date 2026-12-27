@@ -5,6 +5,7 @@
 import { type StepId, STEP_META } from '$lib/services/levelUp/steps';
 import { stepOf } from '$lib/services/levelUp/runState';
 import type { LevelUpRun } from '$lib/services/levelUp/run.svelte';
+import { fromLevelOf, nextLevelOf } from '$lib/services/levelUp/targetLevel';
 import { computeLevelUpDelta, type LevelUpDelta } from '$lib/services/levelUp';
 import { baseDeltaChanges, speciesTraitChanges } from '$lib/services/levelUp/changes';
 import { gainedFeaturesFor, speciesTraitsGained } from '$lib/services/levelUp/features';
@@ -102,7 +103,7 @@ export class LevelUpAssistantUi {
       return () => { cancelled = true; };
     });
     $effect(() => {
-      if (this.targetLevel <= this.effectiveFrom || this.targetLevel > 20) this.targetLevel = Math.min(20, this.effectiveFrom + 1);
+      if (this.targetLevel <= this.effectiveFrom || this.targetLevel > 20) this.targetLevel = nextLevelOf(this.classList, this.classChoice);
     });
   }
 
@@ -118,9 +119,16 @@ export class LevelUpAssistantUi {
   classIndex = $derived(this.isNewClass ? this.classList.length : Number(this.classChoice));
   /** Bibliotheks-Key der Klasse, die aufsteigt — Detailspalte und Bild hängen daran. */
   selectedClassKey = $derived(this.isNewClass ? this.newClassKey : (this.classList[this.classIndex]?.sourceKey ?? ''));
-  effectiveFrom = $derived(this.isNewClass ? 0 : (this.classList[this.classIndex]?.level ?? 1));
+  effectiveFrom = $derived(fromLevelOf(this.classList, this.classChoice));
 
   allAnswered = $derived.by(() => this.#run.choices.isAnswered(this.effects.decisions));
+
+  /** Setzt die Zielstufe neu: die der vorigen Klasse läge sonst oft im gültigen Bereich und bliebe stehen. */
+  selectClass(choice: string) {
+    if (choice === this.classChoice) return;
+    this.classChoice = choice;
+    this.targetLevel = nextLevelOf(this.classList, choice);
+  }
 
   selectNewClass(key: string) {
     this.newClassKey = key;

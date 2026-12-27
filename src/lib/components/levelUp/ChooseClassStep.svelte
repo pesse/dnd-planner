@@ -35,9 +35,9 @@
   {#each ui.classList as c, i}
     <ChoiceOption title={c.name} subtitle="Stufe {c.level}{c.subclassName ? ` · ${c.subclassName}` : ''}"
       selected={ui.classChoice === String(i)} art={classArt(c.sourceKey ?? '')}
-      onselect={() => (ui.classChoice = String(i))} />
+      onselect={() => ui.selectClass(String(i))} />
   {/each}
-  <ChoiceOption title="Neue Klasse" subtitle="Multiclassing" selected={ui.isNewClass} onselect={() => (ui.classChoice = 'new')} />
+  <ChoiceOption title="Neue Klasse" subtitle="Multiclassing" selected={ui.isNewClass} onselect={() => ui.selectClass('new')} />
 </ChoiceGroup>
 
 {#if ui.isNewClass}
