@@ -3,7 +3,7 @@
  * je Volk und Äußerem unter `figures/<volk>-<äußeres>/{species,classes/<k>,backgrounds/<h>}`; für
  * Charaktere ohne Äußeres `classes/`, `backgrounds/`.
  */
-import { PRESENTATIONS, type Presentation } from '$lib/schemas/characterSchema';
+import { PRESENTATIONS, type Character, type Presentation } from '$lib/schemas/characterSchema';
 import { artUrl } from '$lib/libraries/artUrl';
 
 export type OriginKind = 'class' | 'background' | 'species';
@@ -36,6 +36,15 @@ export function originArtNames(kind: OriginKind, k: OriginArtKeys): string[] {
 
 export const originArtCandidates = (kind: OriginKind, k: OriginArtKeys): string[] =>
   originArtNames(kind, k).map(artUrl);
+
+/** Ersatz für ein fehlendes eigenes Portrait. */
+export const portraitArtNames = (c: Character): string[] =>
+  originArtNames('class', {
+    classKey: c.classes[0]?.sourceKey ?? '',
+    speciesKey: c.species.sourceKey,
+    backgroundKey: '',
+    presentation: c.presentation,
+  });
 
 /**
  * Frontale Figur fürs Ausrüstungsmodell, in derselben Pose für alle Völker; zuletzt die

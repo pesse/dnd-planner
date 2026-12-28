@@ -2,13 +2,15 @@
 import { invoke } from '@tauri-apps/api/core';
 import {
   joinedCampaignSchema, memberBlobSchema, partyCardsSchema, playerBundleSchema, SHARE_FORMAT,
-  type JoinedCampaign, type MemberBlob, type PartyCards, type PlayerBundle, type SharedCharacter,
+  type JoinedCampaign, type MemberBlob, type PartyCards, type PlayerBundle, type SharedCharacter, type SharedImage,
 } from '../../schemas/sharing';
+import type { Character } from '../../schemas/characterSchema';
 import { normalizeCharacter } from '../../schemas/schemaValidation';
 import { CHARACTERS_PATH } from '../characterDirectory';
 import { CampaignMailbox, GM_SLOT, memberSlot } from './shareClient';
 import { campaignIdOf, isValidCode, normalizeCode, randomId } from './shareCrypto';
 import { loadCampaignCode, saveCampaignCode, writerSecret } from './writerSecret';
+import { portraitArtNames } from '../art/originArt';
 import { characterCard } from './characterCard';
 import { readSharedImage } from './sharedImages';
 import { defangHtml } from './defang';
@@ -102,6 +104,16 @@ export async function setJoinedCharacters(joined: JoinedCampaign, characterUids:
   return next;
 }
 
+/** Das Stimmungsbild reist mit, weil Mitspieler das Bild-Pack nicht haben müssen. */
+async function sharedPortrait(character: Character, dir: string): Promise<SharedImage | undefined> {
+  if (character.portraitFile) return readSharedImage(`${dir}/${character.portraitFile}`);
+  for (const name of portraitArtNames(character)) {
+    const image = await readSharedImage(`./vault/art/${name}.avif`);
+    if (image) return image;
+  }
+  return undefined;
+}
+
 async function sharedCharacter(uid: string): Promise<SharedCharacter | null> {
   const dir = `${CHARACTERS_PATH}/${uid}`;
   let sheet: Record<string, unknown>;
@@ -111,8 +123,7 @@ async function sharedCharacter(uid: string): Promise<SharedCharacter | null> {
     return null;
   }
   const character = normalizeCharacter(sheet);
-  const portrait = character.portraitFile ? await readSharedImage(`${dir}/${character.portraitFile}`) : undefined;
-  return { card: characterCard({ ...character, uid }, portrait), sheet: { ...sheet, uid } };
+  return { card: characterCard({ ...character, uid }, await sharedPortrait(character, dir)), sheet: { ...sheet, uid } };
 }
 
 async function readOwnBlob(box: CampaignMailbox, slot: string): Promise<MemberBlob | null> {
