@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { deathSaved, exhaustionPenalty, hitDieSpent } from '$lib/domain/derived/playState';
-import { checkRoll, secondDie } from '$lib/services/dice/rollMath';
+import { checkRoll, damageRoll, isRollable, secondDie } from '$lib/services/dice/rollMath';
 import type { Roll } from '$lib/services/dice/diceLog.svelte';
 import { rollDeathSave, rollHitDie, rollSheetCheck } from '$lib/services/sheetRolls';
 import type { Character } from '$lib/schemas/characterSchema';
@@ -40,6 +40,25 @@ describe('Proben', () => {
     expect(exhaustionPenalty({ exhaustion: 2 })).toBe(-4);
     vi.spyOn(Math, 'random').mockReturnValue(face(10));
     expect(rollSheetCheck(hero({ exhaustion: 2 }), { title: 'Religion', bonus: 1 }).total).toBe(7);
+  });
+});
+
+describe('Angriffe', () => {
+  const swing = (n: number) => ({ id: 1, ...checkRoll({ title: 'Dolch', attack: 'Dolch', bonus: 5 }, sequence(face(n))) });
+  it('verdoppelt nach einer natürlichen 20 die Würfel, nicht den Zuschlag', () => {
+    const roll = damageRoll('Dolch', '1W4+3', swing(20), sequence(face(2, 4), face(4, 4)))!;
+    expect(roll).toMatchObject({ label: 'Dolch, kritischer Schaden: 2W4 + 3', total: 9, damageOf: 'Dolch' });
+  });
+  it('sonst und bei einem anderen Angriff einfach', () => {
+    expect(damageRoll('Dolch', '1W4+3', swing(19))!.dice).toHaveLength(1);
+    expect(damageRoll('Bogen', '1W6', swing(20))!.dice).toHaveLength(1);
+  });
+  it('erkennt den kritischen Treffer auch nach nachträglichem Vorteil', () => {
+    const pair = { id: 2, ...secondDie(swing(4), 'adv', sequence(face(20)))! };
+    expect(damageRoll('Dolch', '1W4', pair)!.dice).toHaveLength(2);
+  });
+  it('kennt Schaden ohne Würfel', () => {
+    expect([isRollable('1W6-1'), isRollable('1d4+1'), isRollable(''), isRollable('5')]).toEqual([true, true, false, false]);
   });
 });
 

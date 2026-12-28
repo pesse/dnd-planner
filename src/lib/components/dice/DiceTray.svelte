@@ -16,8 +16,8 @@
   import { diceTray, rollFormula, rollMode } from '../../services/dice/diceTray.svelte';
 
   let { target, sharable = false, tip = textTip, onclose }: {
-    /** Wer den Wurf als Schaden oder Heilung bekommt; null = niemand gewählt. */
-    target: { name: string; apply: (sign: 1 | -1, amount: number) => void } | null;
+    /** Wer den Wurf als Schaden oder Heilung bekommt; null = niemand gewählt, undefined = gibt es hier nicht. */
+    target: { name: string; apply: (sign: 1 | -1, amount: number) => void } | null | undefined;
     /** Es gibt ein Spielerfenster, das die Würfe zeigen kann. */
     sharable?: boolean;
     tip?: typeof textTip;
@@ -97,7 +97,7 @@
   </header>
 
   <DiceStage roll={latest} empty="Würfel wählen, dann werfen">
-    {#if latest && !latest.noHp}
+    {#if latest && !latest.noHp && target !== undefined}
       <div class="apply">
         <button class="hurt" disabled={!target || latest.total <= 0} title={target ? `${latest.total} Schaden auf ${target.name}` : 'Erst eine Figur auswählen'} onclick={() => target?.apply(-1, latest.total)}>⚔</button>
         <button class="mend" disabled={!target || latest.total <= 0} title={target ? `${latest.total} TP Heilung für ${target.name}` : 'Erst eine Figur auswählen'} onclick={() => target?.apply(1, latest.total)}>✚</button>

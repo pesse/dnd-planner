@@ -12,7 +12,11 @@ export interface Roll {
   /** Probe oder schon verrechneter Wurf: weder Schaden noch Heilung zum Übernehmen. */
   noHp?: boolean;
   /** Eine Probe, die sich nachträglich mit Vorteil oder Nachteil werfen lässt. */
-  check?: { title: string; bonus: number };
+  check?: { title: string; bonus: number; attack?: string };
+  /** Angriffswurf mit diesem Angriff. */
+  attack?: string;
+  /** Schadenswurf dieses Angriffs — er trifft andere, nicht die Figur am Bogen. */
+  damageOf?: string;
   /** So viele führende Würfel lagen schon (Strg+Klick addiert) und rollen nicht noch einmal. */
   landed?: number;
 }

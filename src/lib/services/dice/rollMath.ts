@@ -38,6 +38,8 @@ export function addedRoll(latest: Roll | undefined, formula: string, random?: ()
 export interface Check {
   title: string;
   bonus: number;
+  /** Name des Angriffs, wenn die Probe ein Angriffswurf ist. */
+  attack?: string;
   advantage?: boolean;
   /** Der Wurf ist schon verrechnet und lässt sich nicht mehr um einen zweiten W20 ergänzen. */
   booked?: boolean;
@@ -49,29 +51,42 @@ const MODE_DE: Record<RollMode, string> = { adv: 'Vorteil', dis: 'Nachteil' };
 
 const d20 = (random?: () => number) => ({ sides: 20, value: throwDice({ count: 1, sides: 20, bonus: 0 }, random).total });
 
-function pairRoll(title: string, dice: Roll['dice'], bonus: number, mode: RollMode): Omit<Roll, 'id'> {
+function pairRoll({ title, bonus, attack }: Check, dice: Roll['dice'], mode: RollMode): Omit<Roll, 'id'> {
   const values = dice.map((d) => d.value);
   const kept = mode === 'adv' ? Math.max(...values) : Math.min(...values);
   const what = `${poolDe({ dice: [{ count: 1, sides: 20 }], bonus })} mit ${MODE_DE[mode]}`;
-  return { formula: '', label: title ? `${title}: ${what}` : what, dice, kept, bonus, total: kept + bonus, crit: critOf(kept), ...(title ? { noHp: true } : {}) };
+  return { formula: '', label: title ? `${title}: ${what}` : what, dice, kept, bonus, total: kept + bonus, crit: critOf(kept), ...(title ? { noHp: true } : {}), ...(attack ? { attack } : {}) };
 }
 
 /** Zwei W20 ohne Probe. */
 export const modeRoll = (mode: RollMode, random?: () => number): Omit<Roll, 'id'> =>
-  pairRoll('', [d20(random), d20(random)], 0, mode);
+  pairRoll({ title: '', bonus: 0 }, [d20(random), d20(random)], mode);
 
-export function checkRoll({ title, bonus, advantage, booked }: Check, random?: () => number): Omit<Roll, 'id'> {
-  if (advantage) return pairRoll(title, [d20(random), d20(random)], bonus, 'adv');
+export function checkRoll(check: Check, random?: () => number): Omit<Roll, 'id'> {
+  const { title, bonus, attack, advantage, booked } = check;
+  if (advantage) return pairRoll(check, [d20(random), d20(random)], 'adv');
   const die = d20(random);
   const formula = poolDe({ dice: [{ count: 1, sides: 20 }], bonus });
   return {
     formula, label: `${title}: ${formula}`, dice: [die], kept: null, bonus, total: die.value + bonus, crit: critOf(die.value), noHp: true,
-    ...(booked ? {} : { check: { title, bonus } }),
+    ...(attack ? { attack } : {}),
+    ...(booked ? {} : { check: { title, bonus, attack } }),
   };
 }
 
 /** Der zweite W20 zu einer Probe, die schon liegt. */
 export function secondDie(latest: Roll | undefined, mode: RollMode, random?: () => number): Omit<Roll, 'id'> | null {
   if (!latest?.check) return null;
-  return { ...pairRoll(latest.check.title, [...latest.dice, d20(random)], latest.check.bonus, mode), landed: 1 };
+  return { ...pairRoll(latest.check, [...latest.dice, d20(random)], mode), landed: 1 };
+}
+
+export const isRollable = (formula: string): boolean => rollable(parsePool(formula));
+
+/** SRD 5.2: Ein kritischer Treffer verdoppelt die Schadenswürfel, nicht den Zuschlag. */
+export function damageRoll(attack: string, formula: string, latest?: Roll, random?: () => number): Omit<Roll, 'id'> | null {
+  const pool = parsePool(formula);
+  if (!pool) return null;
+  const crit = latest?.attack === attack && latest.crit === 'hit';
+  const roll = thrownRoll(poolDe(crit ? { ...pool, dice: pool.dice.map((d) => ({ ...d, count: d.count * 2 })) } : pool), random);
+  return roll && { ...roll, crit: null, damageOf: attack, label: `${attack}, ${crit ? 'kritischer Schaden' : 'Schaden'}: ${roll.label}` };
 }

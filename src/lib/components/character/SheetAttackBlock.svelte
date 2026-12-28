@@ -1,6 +1,6 @@
 <script lang="ts">
   import './sheet.css';
-  import { withSign } from '../../utils/num';
+  import { int, withSign } from '../../utils/num';
   import { MASTERY_INFO, masteryLabel } from '../../domain/core/itemLabels';
   import { textTip } from '../ui/textTip.svelte';
   import GlossaryTerm from '../ui/GlossaryTerm.svelte';
@@ -9,6 +9,9 @@
     attackBonusPartsTip, attackBonusTip, attackDamagePartsTip, attackDamageTip,
   } from '../../services/characterSheetTips';
   import { attackBaseDice, attackBonusParts, attackDamageParts, computeAttackBonus, computeAttackDamage } from '../../services/attackCalc';
+  import { rollDamage } from '../../services/dice/diceTray.svelte';
+  import { isRollable } from '../../services/dice/rollMath';
+  import { rollSheetCheck } from '../../services/sheetRolls';
   import type { AttackCalcContext } from '../../services/attackContext';
   import type { WeaponMastery } from '../../schemas/vocabulary';
   import type { Character } from '../../schemas/characterSchema';
@@ -23,6 +26,10 @@
     /** Leer ohne erweiterten Bereich. */
     attackNotes: AttackFootnote[];
   } = $props();
+
+  /** Zauber mit „SG 15“ haben keinen Angriffswurf, dort würfelt das Ziel. */
+  const hits = (bonus: string): boolean => /^[+-]?\d+$/.test(bonus.trim());
+  const attack = (name: string, bonus: string) => rollSheetCheck(character, { title: name, attack: name, bonus: int(bonus) });
 
   const ownNotes = $derived(character.attacks.map((a) => ownWeaponNotes(a, attackCtx?.declared)));
 </script>
@@ -42,7 +49,7 @@
           {@const count = attackCountOf(atk, attackCtx?.declared)}
           <tr>
             <td>
-              {#if origin}{@html attackOriginIcon(origin)}{/if}{atk.name}
+              {#if origin}{@html attackOriginIcon(origin)}{/if}{#if hits(bonus)}<button type="button" class="roll-btn" title="Angriffswurf" onclick={() => attack(atk.name, bonus)}>{atk.name}</button>{:else}{atk.name}{/if}
               {#if atkMastery}
                 <span class="mastery-tag" use:textTip={MASTERY_INFO[atkMastery].descDe}>{masteryLabel(atkMastery)}</span>
               {/if}
@@ -55,13 +62,13 @@
             </td>
             <td>{#if atk.range === 'Nah'}<GlossaryTerm term="Nahkampfreichweite">Nah</GlossaryTerm>{:else}{atk.range || '—'}{/if}</td>
             <td class="has-tip">
-              {withSign(bonus)}{#if count}<span class="attack-count" use:textTip={attackCountTip(count)}>{count.count}×</span>{/if}
+              {#if hits(bonus)}<button type="button" class="roll-btn num" aria-label="{atk.name}: Angriffswurf" onclick={() => attack(atk.name, bonus)}>{withSign(bonus)}</button>{:else}{bonus}{/if}{#if count}<span class="attack-count" use:textTip={attackCountTip(count)}>{count.count}×</span>{/if}
               <span class="tip tip-right">{@html calc
                 ? attackBonusPartsTip(attackBonusParts(atk, calc), bonus)
                 : attackBonusTip(atk.bonus)}</span>
             </td>
             <td class="has-tip">
-              {damage} {atk.type}
+              {#if isRollable(damage)}<button type="button" class="roll-btn num" aria-label="{atk.name}: Schaden würfeln" onclick={() => rollDamage(atk.name, damage)}>{damage}</button>{:else}{damage}{/if} {atk.type}
               <span class="tip tip-right">{@html calc && dice
                 ? attackDamagePartsTip(attackDamageParts(atk, calc), dice, damage, atk.type)
                 : attackDamageTip(damage, atk.type)}</span>
@@ -99,6 +106,8 @@
   .attack-footnote :global(.atk-origin svg), table :global(.atk-origin svg) { display: block; }
   table :global(.atk-origin-spell) { color: var(--arcane); }
 
+  .attack-table .roll-btn { padding: 0.1rem 0.2rem; margin: -0.1rem -0.2rem; }
+  .attack-table .num { font-weight: 700; }
   .attack-count { margin-left: 0.3rem; font-size: 0.7rem; font-weight: 600; color: var(--copper); cursor: help; }
 
   .attack-note {

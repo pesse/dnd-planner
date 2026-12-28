@@ -1,6 +1,6 @@
 /** Würfel-Box von Kampfkarte und Charakterbogen: ob sie offen ist, welcher Wurf in ihr liegt, und das Werfen selbst. */
 import { diceLog, logRoll, type Roll } from './diceLog.svelte';
-import { addedRoll, checkRoll, modeRoll, secondDie, thrownRoll, type Check, type RollMode } from './rollMath';
+import { addedRoll, checkRoll, damageRoll, modeRoll, secondDie, thrownRoll, type Check, type RollMode } from './rollMath';
 
 /** `shared`: Würfe erscheinen auch im Spielerfenster. */
 export const diceTray = $state({ open: false, formula: '', shared: false });
@@ -37,6 +37,12 @@ export function showRoll<T extends Omit<Roll, 'id'>>(roll: T): T {
 }
 
 export const rollCheck = (check: Check): Omit<Roll, 'id'> => showRoll(checkRoll(check));
+
+/** Nach einer natürlichen 20 mit demselben Angriff kritisch. */
+export function rollDamage(attack: string, formula: string): void {
+  const roll = damageRoll(attack, formula, diceLog.rolls[0]);
+  if (roll) showRoll(roll);
+}
 
 /** Vorteil oder Nachteil: ergänzt die letzte Probe, sonst zwei freie W20. */
 export function rollMode(mode: RollMode): void {

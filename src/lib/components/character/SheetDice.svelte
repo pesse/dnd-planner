@@ -2,6 +2,7 @@
   /** Die Würfel-Box über dem Bogen; Schaden und Heilung gehen an diese Figur. */
   import type { Character } from '../../schemas/characterSchema';
   import { damaged, healed, type PlayPatch } from '../../domain/derived/playState';
+  import { diceLog } from '../../services/dice/diceLog.svelte';
   import { diceTray } from '../../services/dice/diceTray.svelte';
   import DiceTray from '../dice/DiceTray.svelte';
 
@@ -19,7 +20,7 @@
 
 <div class="lay" style="--dice-right: {right}">
   {#if diceTray.open}
-    <DiceTray target={{ name: character.name, apply }} {sharable} onclose={() => (diceTray.open = false)} />
+    <DiceTray target={diceLog.rolls[0]?.damageOf ? undefined : { name: character.name, apply }} {sharable} onclose={() => (diceTray.open = false)} />
   {:else}
     <button type="button" title="Würfel" aria-label="Würfel öffnen" onclick={() => (diceTray.open = true)}>🎲</button>
   {/if}
