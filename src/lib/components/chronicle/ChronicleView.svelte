@@ -5,6 +5,7 @@
   import ChronicleComposer from './ChronicleComposer.svelte';
   import ChronicleList from './ChronicleList.svelte';
   import ContributionInbox from './ContributionInbox.svelte';
+  import KnockoutPanel from '../knockouts/KnockoutPanel.svelte';
   import '../campaign/campaignDoc.css';
 
   let { campaignDir }: { campaignDir: string } = $props();
@@ -43,6 +44,7 @@
   <div class="doc-content">
     <ContributionInbox {campaignDir} />
     <ChronicleComposer {campaignDir} bind:draft />
+    <KnockoutPanel {campaignDir} />
     <ChronicleList {campaignDir} entries={shown} />
   </div>
 </div>

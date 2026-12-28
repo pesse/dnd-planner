@@ -1,10 +1,9 @@
 <script lang="ts">
-  /** Die K.O.-Tafel auf der Kampagnenseite: nachtragen, korrigieren, Gründe vor den Spielern verbergen. */
+  /** Die K.O.-Tafel in der Chronik: nachtragen, korrigieren, Gründe vor den Spielern verbergen. */
   import type { Knockout } from '../../schemas/knockout';
   import { listSessions } from '../../services/chronicle';
   import { listCharacterRefs } from '../../services/characterDirectory';
   import { addKnockouts, readKnockouts, removeKnockout, updateKnockout, watchKnockouts } from '../../services/knockouts';
-  import { CAMPAIGNS_PATH } from '../../services/sharing/campaignSource';
   import { loadPartyCards } from '../../services/sharing/gmShare';
   import { sharingVersion } from '../../stores/sharing';
   import { pushError } from '../../platform/toasts';
@@ -12,9 +11,8 @@
   import KnockoutForm from './KnockoutForm.svelte';
   import KnockoutTally from './KnockoutTally.svelte';
 
-  let { campaignPath }: { campaignPath: string } = $props();
+  let { campaignDir }: { campaignDir: string } = $props();
 
-  const campaignDir = $derived(`${CAMPAIGNS_PATH}/${campaignPath}`);
   let knockouts = $state<Knockout[]>([]);
   let sessions = $state<string[]>([]);
   let characters = $state<{ uid: string; name: string }[]>([]);
@@ -22,10 +20,10 @@
   $effect(() => watchKnockouts(campaignDir, (list) => (knockouts = list)));
 
   $effect(() => {
-    const path = campaignPath;
+    const dir = campaignDir;
     void $sharingVersion;
-    void Promise.all([loadPartyCards(path), listCharacterRefs(), listSessions(campaignDir)]).then(([party, own, s]) => {
-      if (path !== campaignPath) return;
+    void Promise.all([loadPartyCards(dir.split('/').at(-1)!), listCharacterRefs(), listSessions(dir)]).then(([party, own, s]) => {
+      if (dir !== campaignDir) return;
       sessions = s;
       const all = [...party.members.flatMap((m) => m.cards), ...own].map(({ uid, name }) => ({ uid, name }));
       characters = [...new Map(all.reverse().map((c) => [c.uid, c])).values()].reverse();
@@ -61,7 +59,6 @@
 
 <style>
   .panel {
-    margin: 0.4rem 1rem;
     padding: 0.4rem 0.7rem;
     border: 1px solid var(--border);
     border-radius: 6px;

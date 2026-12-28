@@ -33,7 +33,7 @@
 <div class="knockout">
   <button class="toggle" aria-expanded={open} title="K.O. eintragen und „Bewusstlos“ setzen" onclick={toggle}>K.O. gegangen{count ? ` · bisher ${count}×` : ''}</button>
   {#if open}
-    <KnockoutForm {sessions} session={sessions.at(-1)} characters={[{ uid: t.ref, name: t.name }]} causes={[...new Set(monsters.map((m) => m.name))]} initialCause={attacker} onadd={add} />
+    <KnockoutForm fixed {sessions} session={sessions.at(-1)} characters={[{ uid: t.ref, name: t.name }]} causes={[...new Set(monsters.map((m) => m.name))]} initialCause={attacker} onadd={add} />
   {/if}
 </div>
 

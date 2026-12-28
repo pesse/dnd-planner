@@ -13,7 +13,6 @@
   import { bumpSharing } from '../../stores/sharing';
   import CharacterCardView from './CharacterCardView.svelte';
   import { isForCharacters } from '../../services/sharing/playerBundle';
-  import JoinedKnockouts from './JoinedKnockouts.svelte';
   import JoinedJournal from './JoinedJournal.svelte';
   import SegmentedToggle from '../ui/SegmentedToggle.svelte';
   import '../../utils/ruleText.css';
@@ -114,7 +113,7 @@
     <SegmentedToggle options={tabs} value={tab} onselect={(t) => (tab = t)} />
 
     {#if tab === 'journal'}
-      <JoinedJournal {joined} {bundle} {ownCharacters} version={contributionVersion} />
+      <JoinedJournal {joined} {bundle} {party} {ownCharacters} version={contributionVersion} />
     {:else if tab === 'documents'}
       {#if bundle?.documents.length}
         <div class="docs">
@@ -169,7 +168,6 @@
       {:else}
         <p class="empty">Noch keine Mitspieler — „Aktualisieren" holt den neuesten Stand.</p>
       {/if}
-      <JoinedKnockouts {joined} {bundle} {party} version={contributionVersion} />
     {/if}
   {/if}
 </div>

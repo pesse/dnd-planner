@@ -3,6 +3,7 @@ import type { ChronicleEntry } from '../../schemas/chronicle';
 import type {
   Chronicler, Contribution, ContributionDecision, ContributionState, MemberContributions, OwnContribution,
 } from '../../schemas/contribution';
+import type { SharedKnockout } from '../../schemas/knockout';
 import type { SharedEntry } from '../../schemas/sharing';
 import { defangHtml } from './defang';
 
@@ -87,17 +88,25 @@ export function journalWithChroniclers(
   return entries;
 }
 
-export interface JournalGroup<T> { session: string; summaries: T[]; events: T[] }
+export interface JournalGroup<T> { session: string; summaries: T[]; events: T[]; knockouts: SharedKnockout[] }
 
-/** Nach Sessions, neueste zuerst; die Zusammenfassung steht über den Ereignissen. */
-export function groupBySession<T extends { session: string; at: string; kind: SharedEntry['kind'] }>(entries: T[]): JournalGroup<T>[] {
-  const groups = new Map<string, JournalGroup<T>>();
+/** Nach Sessions, neueste zuerst; die Zusammenfassung steht über den Ereignissen. K.O.s ohne Session stehen nur in der Tafel. */
+export function groupBySession<T extends { session: string; at: string; kind: SharedEntry['kind'] }>(
+  entries: T[], knockouts: SharedKnockout[] = [],
+): JournalGroup<T>[] {
+  const groups = new Map<string, JournalGroup<T> & { latest: string }>();
+  const groupFor = (session: string, at: string) => {
+    const group = groups.get(session) ?? { session, summaries: [], events: [], knockouts: [], latest: '' };
+    if (at > group.latest) group.latest = at;
+    groups.set(session, group);
+    return group;
+  };
   for (const e of [...entries].sort((a, b) => b.at.localeCompare(a.at))) {
-    const group = groups.get(e.session) ?? { session: e.session, summaries: [], events: [] };
-    groups.set(e.session, group);
+    const group = groupFor(e.session, e.at);
     (e.kind === 'summary' ? group.summaries : group.events).push(e);
   }
-  return [...groups.values()];
+  for (const k of knockouts) if (k.session) groupFor(k.session, k.at).knockouts.push(k);
+  return [...groups.values()].sort((a, b) => b.latest.localeCompare(a.latest)).map(({ latest: _, ...group }) => group);
 }
 
 export type ContributionStatus = 'draft' | 'pending' | 'live' | 'accepted' | 'rejected';

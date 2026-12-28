@@ -95,6 +95,13 @@ describe('Journal der Spieler', () => {
     expect(groups.map((g) => [g.session, g.summaries.map((x) => x.id), g.events.map((x) => x.id)])).toEqual([['s2', ['b'], ['c']], ['s1', [], ['a']]]);
   });
 
+  it('ordnet K.O.s ihrer Session zu, auch wenn dort sonst nichts steht, und lässt solche ohne Session weg', () => {
+    const e = sharedEntrySchema.parse({ id: 'a', session: 's1', at: T(1), text: 'a' });
+    const k = (id: string, session: string, at = '') => ({ id, character: 'c', name: 'C', session, at, cause: '' });
+    const groups = groupBySession([e], [k('k1', 's1'), k('k2', 's2', T(2)), k('k3', '')]);
+    expect(groups.map((g) => [g.session, g.events.length, g.knockouts.map((x) => x.id)])).toEqual([['s2', 0, ['k2']], ['s1', 1, ['k1']]]);
+  });
+
   it('meldet den Stand eines eigenen Beitrags', () => {
     const own = { ...contribution(), sentVersion: T(0) };
     expect(statusOf({ ...own, sentVersion: '' }, [], [])).toBe('draft');

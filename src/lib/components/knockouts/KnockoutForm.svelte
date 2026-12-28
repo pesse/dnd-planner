@@ -3,7 +3,7 @@
   import type { NewKnockout } from '../../services/knockouts';
   import { pushError } from '../../platform/toasts';
 
-  let { characters, sessions, causes = [], initialCause = '', session: initialSession = '', freeSession = false, multiple = false, onadd }: {
+  let { characters, sessions, causes = [], initialCause = '', session: initialSession = '', freeSession = false, multiple = false, fixed = false, onadd }: {
     characters: { uid: string; name: string }[];
     sessions: string[];
     /** Vorschläge für den Grund. */
@@ -14,6 +14,8 @@
     freeSession?: boolean;
     /** Nachtragen: mit Anzahl, ohne Zeitpunkt. */
     multiple?: boolean;
+    /** Der eine Charakter steht fest, keine Auswahl. */
+    fixed?: boolean;
     onadd: (entry: NewKnockout, count: number) => Promise<void>;
   } = $props();
 
@@ -46,8 +48,8 @@
 </script>
 
 <form onsubmit={submit}>
-  {#if characters.length > 1}
-    <select bind:value={picked} aria-label="Charakter">
+  {#if !fixed}
+    <select value={character?.uid ?? ''} onchange={(e) => (picked = e.currentTarget.value)} aria-label="Charakter">
       <option value="">Wer?</option>
       {#each characters as c (c.uid)}<option value={c.uid}>{c.name || 'Unbenannter Charakter'}</option>{/each}
     </select>
