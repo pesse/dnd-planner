@@ -61,11 +61,11 @@
   <p class="hint">Wird sofort gesendet; die Mitspieler sehen es nach „Aktualisieren".</p>
 {/snippet}
 
-<KnockoutHall {knockouts} {sessions} {cards} {row} form={grant ? form : undefined} />
+<KnockoutHall {knockouts} {sessions} {cards} row={grant ? row : undefined} form={grant ? form : undefined} />
 
 <style>
   .hint { color: var(--ink-muted); font-size: 0.78rem; margin: 0.4rem 0 0; }
-  input { font: inherit; color: var(--ink); background: transparent; border: 1px solid transparent; border-bottom-color: var(--border); padding: 0.1rem 0.3rem; width: min(22rem, 55%); }
+  input { font: inherit; color: var(--ink); background: transparent; border: 1px solid transparent; border-bottom-color: var(--border); padding: 0.1rem 0.3rem; flex: 1 1 8rem; min-width: 0; }
   button { background: none; border: none; color: var(--ink-muted); cursor: pointer; padding: 0.1rem 0.3rem; }
   button:hover { color: var(--red); }
 </style>
