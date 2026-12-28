@@ -81,8 +81,6 @@
     <div class="main">
       <SheetVitalsBlock {character} tips={combatTips} {hpTipHtml} {hitDice} {saves} {saveNotes} {deathSaveAdvantage} {onPlay} />
       <SheetAttackBlock {character} {masteryOf} {attackCtx} {attackNotes} />
-      <SheetResourceRow resources={resourceViews(spellcasting?.state.resources ?? [])} spent={character.resourcesSpent} {classValues} {pools}
-        picks={character.optionPicks ?? []} {onPlay} />
       {#if movement.length}<SheetMovementBlock lines={movement} />{/if}
       {#if defenses.length}<SheetDefenseBlock {defenses} />{/if}
       {#if auras.length}<SheetAuraBlock {auras} />{/if}
@@ -91,6 +89,8 @@
   </div>
 
   <SheetInventoryBlock {character} {itemIndex} {figureUrl} dexMod={attackCtx?.mods.dex ?? character.mods.dex} {onPlay} />
+  <SheetResourceRow resources={resourceViews(spellcasting?.state.resources ?? [])} spent={character.resourcesSpent} {classValues} {pools}
+    picks={character.optionPicks ?? []} {onPlay} />
   <SheetSpellBlock characterName={character.name} casting={spellcasting} {spellIndex} />
   <SheetPersonalBlock {character} {companionImageUrl} />
 </div>

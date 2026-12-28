@@ -55,7 +55,7 @@
   {#if ids.length}
     <section class="box id-box">
       {#each ids as [label, value] (label)}
-        <div class="id"><span class="id-val">{value}</span><span class="lbl">{label}</span></div>
+        <div class="id" class:wide={value.length > 12}><span class="id-val">{value}</span><span class="lbl">{label}</span></div>
       {/each}
     </section>
   {/if}
@@ -102,9 +102,9 @@
   .head :global(.speed-box .box-cap) { letter-spacing: 0; padding-inline: 0.25rem; max-width: none; }
   .speed { height: 100%; display: flex; align-items: center; justify-content: center; }
 
-  .id-box { display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem 0.6rem; align-content: center; }
+  .id-box { display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem 0.6rem; grid-auto-flow: dense; align-content: center; }
   .id { min-width: 0; border-bottom: 1px solid var(--border-strong); }
-  .id:first-child { grid-column: 1 / -1; }
+  .id:first-child, .id.wide { grid-column: 1 / -1; }
   .id-val { display: block; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
 
   @container card (max-width: 760px) {
