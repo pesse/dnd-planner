@@ -23,8 +23,9 @@ describe('Trefferpunkte am Tisch', () => {
     expect(damaged({ ...hp('-2'), deathSaves: { successes: 3, failures: 0 } }, 4).deathSaves).toEqual({ successes: 0, failures: 1 });
     expect(damaged(hp('0', '5'), 4)).toEqual({ hpCurrent: '0', hpTemp: '1' });
   });
-  it('heilt aus dem Minus ab 0', () => {
-    expect(healed(hp('-9'), 5).hpCurrent).toBe('5');
+  it('trägt erst das Minus ab und lässt die Todesrettungswürfe bis über 0 stehen', () => {
+    expect(healed(hp('-9'), 5)).toEqual({ hpCurrent: '-4' });
+    expect(healed(hp('-4'), 5)).toEqual({ hpCurrent: '1', deathSaves: undefined });
   });
   it('heilt höchstens bis zum Maximum und löscht die Todesrettungswürfe', () => {
     expect(healed(hp('0'), 5)).toEqual({ hpCurrent: '5', deathSaves: undefined });

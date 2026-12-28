@@ -42,11 +42,12 @@ export function damaged(c: HitPoints & Pick<Character, 'deathSaves'>, amount: nu
   };
 }
 
-/** SRD 5.2: Wer Trefferpunkte zurückerhält, fängt bei den Todesrettungswürfen neu an. */
+/** Erst über 0 verfallen die Todesrettungswürfe — sonst müsste ein Stabiler nach Heilung im Minus wieder würfeln. */
 export function healed(c: HitPoints, amount: number): PlayPatch {
   const hp = currentHp(c);
   if (hp === null) return {};
-  return { hpCurrent: healedHp(String(hp), numberIn(c.hpMax), amount), ...(amount > 0 ? { deathSaves: undefined } : {}) };
+  const hpCurrent = healedHp(String(hp), numberIn(c.hpMax), amount);
+  return { hpCurrent, ...(amount > 0 && Number(hpCurrent) > 0 ? { deathSaves: undefined } : {}) };
 }
 
 export function withDeathSaves(saves: Character['deathSaves'], patch: Partial<NonNullable<Character['deathSaves']>>): Character['deathSaves'] {
@@ -59,7 +60,7 @@ export const exhaustionPenalty = (c: Pick<Character, 'exhaustion'>): number => -
 
 /** SRD 5.2: ab 10 ein Erfolg, bei einer gewürfelten 1 zwei Fehlschläge, bei einer 20 ein Trefferpunkt. */
 export function deathSaved(c: HitPoints & Pick<Character, 'deathSaves'>, natural: number, total: number): PlayPatch {
-  if (natural === 20) return healed(c, 1);
+  if (natural === 20) return { hpCurrent: '1', deathSaves: undefined };
   const { successes = 0, failures = 0 } = c.deathSaves ?? {};
   return {
     deathSaves: withDeathSaves(c.deathSaves, natural !== 1 && total >= 10
