@@ -4,6 +4,7 @@ import type { AppliedKnockout, Knockout, KnockoutChange, MemberKnockouts, Shared
 import type { JoinedCampaign } from '../../schemas/sharing';
 import { newUid } from '../../utils/uid';
 import { changeKnockouts, type NewKnockout } from '../knockouts';
+import { linkSessions } from '../sessions';
 import { mayChronicle, sameText } from './contributions';
 import { updateSentKnockouts } from './playerShare';
 
@@ -41,10 +42,10 @@ export function applyKnockoutChanges(
 export async function receiveKnockouts(campaignDir: string, chroniclers: Chronicler[], members: MemberKnockouts): Promise<number> {
   if (!members.some((m) => m.changes.length)) return 0;
   let adopted = 0;
-  await changeKnockouts(campaignDir, (file) => {
+  await changeKnockouts(campaignDir, async (file) => {
     const result = applyKnockoutChanges(file.knockouts, file.applied, chroniclers, members);
     adopted = result.adopted;
-    return { knockouts: result.knockouts, applied: result.applied };
+    return { knockouts: await linkSessions(campaignDir, file.knockouts, result.knockouts), applied: result.applied };
   });
   return adopted;
 }

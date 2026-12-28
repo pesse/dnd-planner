@@ -65,6 +65,12 @@
           "string"
         ]
       }
+    ],
+    "sessions": [
+      {
+        "name": "string",
+        "title": "string"
+      }
     ]
   },
   "chroniclers": [

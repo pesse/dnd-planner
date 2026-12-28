@@ -21,6 +21,7 @@ import { MAP_TEMPLATES_SUBDIR } from '../../services/battleMap/mapTemplates';
 import { handoutSchema } from '../../schemas/handout';
 import { placeTitle } from '../../schemas/place';
 import { newPlace, PLACES_SUBDIR, serializePlace } from '../../services/places';
+import { listSessions, placeNewSession } from '../../services/sessions';
 import { newThread, serializeThread, THREADS_SUBDIR } from '../../services/threads';
 import type { AttachedItem, PlaceItem } from '../../services/placeTree';
 
@@ -261,7 +262,9 @@ export class CampaignTreeState {
       }
     } else {
       try {
-        const files = await invoke<string[]>('list_directory', { path: `${VAULT_BASE}/${campaignPath}/${section.subdir}` });
+        const files = section.type === 'session'
+          ? (await listSessions(`${VAULT_BASE}/${campaignPath}`)).map((s) => `${s}.md`)
+          : await invoke<string[]>('list_directory', { path: `${VAULT_BASE}/${campaignPath}/${section.subdir}` });
         this.sectionFiles[key] = files;
         files.forEach(async (filename) => {
           const path = `${VAULT_BASE}/${campaignPath}/${section.subdir}/${filename}`;
@@ -359,6 +362,7 @@ export class CampaignTreeState {
         : section.type === 'thread' ? serializeThread(newThread(title))
         : `# ${title}\n\n` + (DOCUMENT_TEMPLATES[section.type] ?? '');
       await invoke('write_file_content', { path: fullPath, content: sectionTemplate });
+      if (section.type === 'session') await placeNewSession(`${VAULT_BASE}/${campaignPath}`, slug);
       await this.loadSection(campaignPath, section);
       await this.openFile(campaignPath, section, entryName);
       if (section.type === 'act') loadActSummaries(campaignPath);

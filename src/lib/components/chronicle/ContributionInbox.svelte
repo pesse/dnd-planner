@@ -3,19 +3,20 @@
   import type { ContributionState } from '../../schemas/contribution';
   import type { Chronicle } from '../../schemas/chronicle';
   import type { CampaignShare } from '../../schemas/sharing';
-  import { listSessions, watchChronicle } from '../../services/chronicle';
+  import { watchChronicle } from '../../services/chronicle';
+  import type { SessionRef } from '../../utils/session';
+  import SessionSelect from '../journal/SessionSelect.svelte';
   import { fetchParty, loadCampaignShare } from '../../services/sharing/gmShare';
   import { acceptContribution, readContributions, rejectContribution } from '../../services/sharing/gmContributions';
   import { pushError, pushNotice } from '../../platform/toasts';
   import Markdown from '../ui/Markdown.svelte';
   import MarkdownField from '../ui/MarkdownField.svelte';
 
-  let { campaignDir }: { campaignDir: string } = $props();
+  let { campaignDir, sessions }: { campaignDir: string; sessions: SessionRef[] } = $props();
 
   let share = $state<CampaignShare | null>(null);
   let inbox = $state<ContributionState['inbox']>([]);
   let chronicle = $state<Chronicle>({ entries: [] });
-  let sessions = $state<string[]>([]);
   let edits = $state<Record<string, { text: string; session: string }>>({});
   let busy = $state(false);
 
@@ -23,10 +24,8 @@
 
   $effect(() => {
     const dir = campaignDir;
-    void Promise.all([loadCampaignShare(campaignPath), listSessions(dir)]).then(([s, list]) => {
-      if (dir !== campaignDir) return;
-      share = s;
-      sessions = list;
+    void loadCampaignShare(campaignPath).then((s) => {
+      if (dir === campaignDir) share = s;
     });
     return watchChronicle(dir, (c) => {
       chronicle = c;
@@ -78,10 +77,7 @@
         {/if}
         <MarkdownField value={final.text} onChange={(md) => edit(c, { text: md })} label="Beitrag von {c.author}" />
         <div class="row">
-          <select value={final.session} aria-label="Session" onchange={(e) => edit(c, { session: e.currentTarget.value })}>
-            <option value="">Ohne Session</option>
-            {#each [...new Set([...sessions, c.session])].filter(Boolean) as s (s)}<option value={s}>{s}</option>{/each}
-          </select>
+          <SessionSelect value={final.session} {sessions} onchange={(session) => edit(c, { session })} />
           <button class="secondary-btn" disabled={busy} onclick={() => run(() => rejectContribution(campaignDir, c))}>Ablehnen</button>
           <button class="primary-btn" disabled={busy || !final.text.trim()} onclick={() => run(() => acceptContribution(campaignDir, c, { ...final, text: final.text.trim() }))}>Übernehmen</button>
         </div>

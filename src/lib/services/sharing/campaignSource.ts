@@ -9,13 +9,14 @@ import { readSharedImage } from './sharedImages';
 import { readChronicle } from '../chronicle';
 import { listPlaces, placeRef } from '../places';
 import { listThreads } from '../threads';
+import { loadSessions, SESSIONS_SUBDIR } from '../sessions';
 import { readContributions } from './gmContributions';
 import { readKnockoutsFile } from '../knockouts';
 
 export const CAMPAIGNS_PATH = './vault/campaigns';
 
 const MD_SECTIONS = [
-  { subdir: 'sessions', kind: 'session' },
+  { subdir: SESSIONS_SUBDIR, kind: 'session' },
   { subdir: 'world', kind: 'world' },
   { subdir: 'notes', kind: 'notes' },
 ] as const;
@@ -39,8 +40,10 @@ export async function loadCampaignSource(campaignPath: string, campaignName: str
     if (md) documents.push({ kind: 'act', title: extractActTitle(md, dir), markdown: md });
   }
 
+  const sessions = await loadSessions(base);
   for (const { subdir, kind } of MD_SECTIONS) {
-    for (const file of (await listFiles('list_directory', `${base}/${subdir}`)).filter((f) => f.endsWith('.md'))) {
+    const files = kind === 'session' ? sessions.map((s) => `${s.name}.md`) : await listFiles('list_directory', `${base}/${subdir}`);
+    for (const file of files.filter((f) => f.endsWith('.md'))) {
       const md = await read(`${base}/${subdir}/${file}`).catch(() => '');
       if (md) documents.push({ kind, title: titleOf(md, file.replace(/\.md$/, '')), markdown: md });
     }
@@ -72,5 +75,5 @@ export async function loadCampaignSource(campaignPath: string, campaignName: str
     readKnockoutsFile(base),
   ]);
 
-  return { campaignName, documents, npcs, handouts, chronicle, places, threads, contributions, knockouts, knockoutsApplied };
+  return { campaignName, documents, npcs, handouts, chronicle, places, threads, sessions, contributions, knockouts, knockoutsApplied };
 }

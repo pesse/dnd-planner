@@ -1,6 +1,7 @@
 <script lang="ts">
   import { untrack } from 'svelte';
-  import { activeCampaign, activeFile, vaultVersion } from '../../stores/campaign';
+  import { activeCampaign, activeFile, invalidateVault, vaultVersion } from '../../stores/campaign';
+  import { onSessionsChange } from '../../services/sessions';
   import { loadActSummaries, loadEncounterContext, loadCampaignContent } from '../../stores/context';
   import { campaignTree as tree, groupKeyOf, sectionKeyOf, VAULT_BASE, SECTIONS } from './campaignTreeState.svelte';
   import CampaignRow from './CampaignRow.svelte';
@@ -18,6 +19,8 @@
       loadEncounterContext(campaign.path);
     }
   });
+
+  $effect(() => onSessionsChange(invalidateVault));
 
   $effect(() => {
     const _v = $vaultVersion;

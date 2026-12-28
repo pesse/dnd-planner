@@ -10,13 +10,16 @@
   import { pushError, pushNotice } from '../../platform/toasts';
   import { newUid } from '../../utils/uid';
   import { renderUntrustedMarkdown } from '../../utils/markdown';
+  import { titleOfSession, type SessionRef } from '../../utils/session';
   import MarkdownField from '../ui/MarkdownField.svelte';
+  import SessionSelect from '../journal/SessionSelect.svelte';
 
   let { joined, authors, sessions, grant, decisions, published, journal, onsent }: {
     joined: JoinedCampaign;
     /** Unter welchen Namen dieser Spieler schreiben kann. */
     authors: string[];
-    sessions: string[];
+    /** Älteste zuerst. */
+    sessions: SessionRef[];
     grant: Chronicler | undefined;
     decisions: ContributionDecision[];
     /** Was die SL veröffentlicht hat, ohne das noch nicht Abgeholte der Chronisten. */
@@ -29,7 +32,7 @@
   const blank = (session: string): Draft => ({ id: '', at: '', text: '', session, kind: 'event', base: null });
 
   let items = $state<OwnContribution[]>([]);
-  let draft = $state<Draft>(blank(untrack(() => grant?.session || sessions[0] || '')));
+  let draft = $state<Draft>(blank(untrack(() => grant?.session || sessions.at(-1)?.name || '')));
   let chosen = $state('');
   let busy = $state(false);
   let open = $state(false);
@@ -115,7 +118,7 @@
     </header>
     <p class="muted">
       {#if grant}
-        Du bist Chronist{grant.session ? ` für „${grant.session}"` : ''}: Was du sendest, steht ohne Prüfung im Journal, und du kannst vorhandene Einträge ändern.
+        Du bist Chronist{grant.session ? ` für „${titleOfSession(grant.session, sessions)}"` : ''}: Was du sendest, steht ohne Prüfung im Journal, und du kannst vorhandene Einträge ändern.
       {:else}
         Die Spielleitung entscheidet, was ins Journal kommt.
       {/if}
@@ -125,8 +128,7 @@
     {:else}
       <MarkdownField bind:this={field} value={draft.text} onChange={(md) => (draft.text = md)} label="Beitrag zur Chronik" placeholder="Was ist passiert?" onsubmit={() => { if (draft.text.trim() && !busy) void save(); }} />
       <div class="row">
-        <input list="contribution-sessions" bind:value={draft.session} placeholder="Session" aria-label="Session" />
-        <datalist id="contribution-sessions">{#each sessions as s (s)}<option value={s}></option>{/each}</datalist>
+        <SessionSelect value={draft.session} {sessions} onchange={(s) => (draft.session = s)} />
         <label><input type="checkbox" checked={draft.kind === 'summary'} onchange={(e) => (draft.kind = e.currentTarget.checked ? 'summary' : 'event')} /> Zusammenfassung der Session</label>
         {#if authors.length > 1}
           <label>Schreibt als
@@ -146,7 +148,7 @@
           {#each [...items].reverse() as item (item.id)}
             <li>
               <header>
-                <span class="muted">{item.session ? `${item.session} · ` : ''}{item.kind === 'summary' ? 'Zusammenfassung · ' : ''}{item.author} · {STATUS[statusOf(item, decisions, journal)]}</span>
+                <span class="muted">{item.session ? `${titleOfSession(item.session, sessions)} · ` : ''}{item.kind === 'summary' ? 'Zusammenfassung · ' : ''}{item.author} · {STATUS[statusOf(item, decisions, journal)]}</span>
                 <span>
                   <button class="icon" title="Bearbeiten" aria-label="Beitrag bearbeiten" onclick={() => editOwn(item)}>✎</button>
                   <button class="icon" title="Entfernen; schon Übernommenes bleibt im Journal" aria-label="Beitrag entfernen" disabled={busy} onclick={() => withdraw(item.id)}>🗑</button>

@@ -2,6 +2,7 @@
 import { invoke } from '@tauri-apps/api/core';
 import { knockoutsFileSchema, type Knockout, type KnockoutsFile, type SharedKnockout } from '../schemas/knockout';
 import { newUid } from '../utils/uid';
+import { ensureSession } from './sessions';
 
 const knockoutsPath = (campaignDir: string): string => `${campaignDir}/knockouts.json`;
 
@@ -16,8 +17,8 @@ export const readKnockouts = async (campaignDir: string): Promise<Knockout[]> =>
 
 const listeners = new Set<() => void>();
 
-export async function changeKnockouts(campaignDir: string, fn: (file: KnockoutsFile) => KnockoutsFile): Promise<void> {
-  const file = fn(await load(campaignDir));
+export async function changeKnockouts(campaignDir: string, fn: (file: KnockoutsFile) => KnockoutsFile | Promise<KnockoutsFile>): Promise<void> {
+  const file = await fn(await load(campaignDir));
   await invoke('write_file_content', { path: knockoutsPath(campaignDir), content: `${JSON.stringify(file, null, 2)}\n` });
   for (const notify of listeners) notify();
 }
@@ -28,14 +29,18 @@ const change = (campaignDir: string, fn: (list: Knockout[]) => Knockout[]): Prom
 export type NewKnockout = Omit<Knockout, 'id' | 'causeHidden'>;
 
 /** `count` > 1 trägt mehrere gleiche nach. */
-export const addKnockouts = (campaignDir: string, entry: NewKnockout, count = 1): Promise<void> =>
-  change(campaignDir, (list) => [
+export const addKnockouts = async (campaignDir: string, entry: NewKnockout, count = 1): Promise<void> => {
+  const session = await ensureSession(campaignDir, entry.session);
+  await change(campaignDir, (list) => [
     ...list,
-    ...Array.from({ length: count }, () => ({ ...entry, cause: entry.cause.trim(), id: newUid(), causeHidden: false })),
+    ...Array.from({ length: count }, () => ({ ...entry, session, cause: entry.cause.trim(), id: newUid(), causeHidden: false })),
   ]);
+};
 
-export const updateKnockout = (campaignDir: string, id: string, patch: Partial<Omit<Knockout, 'id'>>): Promise<void> =>
-  change(campaignDir, (list) => list.map((k) => (k.id === id ? { ...k, ...patch } : k)));
+export const updateKnockout = async (campaignDir: string, id: string, patch: Partial<Omit<Knockout, 'id'>>): Promise<void> => {
+  if (patch.session) patch = { ...patch, session: await ensureSession(campaignDir, patch.session) };
+  await change(campaignDir, (list) => list.map((k) => (k.id === id ? { ...k, ...patch } : k)));
+};
 
 export const removeKnockout = (campaignDir: string, id: string): Promise<void> =>
   change(campaignDir, (list) => list.filter((k) => k.id !== id));

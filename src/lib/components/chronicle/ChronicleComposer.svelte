@@ -1,22 +1,30 @@
 <script lang="ts">
   /** Einen Chronik-Eintrag schreiben: freier Text, Session, verknüpfte Orte und NSCs. */
-  import { addEntry, listLinkTargets, listSessions, newEntry, type LinkTarget } from '../../services/chronicle';
+  import { addEntry, listLinkTargets, newEntry, type LinkTarget } from '../../services/chronicle';
+  import { watchSessions } from '../../services/sessions';
+  import type { SessionRef } from '../../utils/session';
+  import SessionSelect from '../journal/SessionSelect.svelte';
   import MarkdownField from '../ui/MarkdownField.svelte';
 
   let {
     campaignDir,
     draft = $bindable({ text: '', links: [] }),
     compact = false,
+    initialSession,
     oncreated,
   }: {
     campaignDir: string;
     draft?: { text: string; links: string[] };
     compact?: boolean;
+    /** Vorausgewählt; ohne Angabe die neueste. */
+    initialSession?: string;
     oncreated?: () => void;
   } = $props();
 
-  let sessions = $state<string[]>([]);
-  let session = $state('');
+  let sessions = $state<SessionRef[]>([]);
+  /** Unberührt folgt die Auswahl der Vorgabe. */
+  let picked = $state<string>();
+  const session = $derived(picked ?? initialSession ?? sessions.at(-1)?.name ?? '');
   let targets = $state<LinkTarget[]>([]);
   let summary = $state(false);
   let busy = $state(false);
@@ -25,13 +33,13 @@
   $effect(() => {
     const dir = campaignDir;
     let live = true;
-    void Promise.all([listSessions(dir), listLinkTargets(dir)]).then(([s, t]) => {
-      if (!live) return;
-      sessions = s;
-      if (!s.includes(session)) session = s.at(-1) ?? '';
-      targets = t;
-    });
-    return () => { live = false; };
+    picked = undefined;
+    void listLinkTargets(dir).then((t) => { if (live) targets = t; });
+    const off = watchSessions(dir, (s) => (sessions = s));
+    return () => {
+      live = false;
+      off();
+    };
   });
 
   const labelOf = (ref: string): string => targets.find((t) => t.ref === ref)?.label ?? ref.replace(/^.*\//, '').replace(/\.json$/, '');
@@ -77,12 +85,7 @@
         {#each free as t (t.ref)}<option value={t.ref}>{t.kind === 'npc' ? '👤' : '📍'} {t.label}</option>{/each}
       </select>
     {/if}
-    {#if sessions.length}
-      <select aria-label="Session" bind:value={session}>
-        <option value="">Ohne Session</option>
-        {#each sessions as s (s)}<option value={s}>{s}</option>{/each}
-      </select>
-    {/if}
+    <SessionSelect value={session} {sessions} onchange={(s) => (picked = s)} />
     {#if !compact}<label class="kind"><input type="checkbox" bind:checked={summary} /> Zusammenfassung der Session</label>{/if}
     <button class="primary primary-btn" disabled={!draft.text.trim() || busy} title="Strg+Enter" onclick={submit}>Eintragen</button>
   </div>

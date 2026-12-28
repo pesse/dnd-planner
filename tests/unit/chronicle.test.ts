@@ -26,7 +26,7 @@ vi.mock('@tauri-apps/api/core', () => ({
   },
 }));
 
-const { addEntry, entriesAbout, entriesOfSession, listLinkTargets, listSessions, newEntry, onChronicleChange, readChronicle, removeEntry, updateEntry } =
+const { addEntry, entriesAbout, entriesOfSession, listLinkTargets, newEntry, onChronicleChange, readChronicle, removeEntry, updateEntry } =
   await import('$lib/services/chronicle');
 
 const DIR = './vault/campaigns/test';
@@ -58,11 +58,6 @@ describe('Chronik', () => {
     expect(chronicle.entries).toHaveLength(1);
     expect(heard).toHaveBeenCalledTimes(4);
     off();
-  });
-
-  it('sortiert Sessions nach ihrer Nummer', async () => {
-    for (const s of ['session-10.md', 'session-2.md', 'session-1.md', 'notiz.txt']) files.set(`${DIR}/sessions/${s}`, '');
-    expect(await listSessions(DIR)).toEqual(['session-1', 'session-2', 'session-10']);
   });
 
   it('bietet Orte und NSCs als Verknüpfung an', async () => {

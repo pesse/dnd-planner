@@ -5,6 +5,7 @@ import type {
 } from '../../schemas/contribution';
 import type { SharedKnockout } from '../../schemas/knockout';
 import type { SharedEntry } from '../../schemas/sharing';
+import { orderSessions, resolveSession, sameSession, titleOfSession, type SessionRef } from '../../utils/session';
 import { defangHtml } from './defang';
 
 export const authorLabel = (c: { name: string; playerName: string }): string => c.playerName.trim() || c.name.trim();
@@ -14,7 +15,7 @@ export const sameText = (a: string, b: string): boolean => defangHtml(a).trim() 
 
 /** Eine Ernennung für eine Session deckt nur deren Einträge, auch nicht das Umhängen fremder dorthin. */
 export function mayChronicle(chroniclers: Chronicler[], memberId: string, session: string, entrySession = session): boolean {
-  return chroniclers.some((c) => c.memberId === memberId && (!c.session || (c.session === session && c.session === entrySession)));
+  return chroniclers.some((c) => c.memberId === memberId && (!c.session || (sameSession(c.session, session) && sameSession(c.session, entrySession))));
 }
 
 const isDecided = (decisions: ContributionDecision[], c: Contribution): boolean =>
@@ -88,28 +89,29 @@ export function journalWithChroniclers(
   return entries;
 }
 
-export interface JournalGroup<T> { session: string; summaries: T[]; events: T[]; knockouts: SharedKnockout[] }
+export interface JournalGroup<T, K = SharedKnockout> { session: string; title: string; summaries: T[]; events: T[]; knockouts: K[] }
 
-/** `session-07` und `7` lesen sich als „Session 7", alles andere bleibt, wie es benannt ist. */
-export const sessionTitle = (session: string): string => session.trim().replace(/^(?:session[-_ ]*)?0*(\d+)$/i, 'Session $1');
-
-/** Nach Sessions, neueste zuerst; die Zusammenfassung steht über den Ereignissen. K.O.s ohne Session stehen nur in der Tafel. */
-export function groupBySession<T extends { session: string; at: string; kind: SharedEntry['kind'] }>(
-  entries: T[], knockouts: SharedKnockout[] = [],
-): JournalGroup<T>[] {
-  const groups = new Map<string, JournalGroup<T> & { latest: string }>();
-  const groupFor = (session: string, at: string) => {
-    const group = groups.get(session) ?? { session, summaries: [], events: [], knockouts: [], latest: '' };
-    if (at > group.latest) group.latest = at;
+/**
+ * Die Kapitel des Journals, neueste Session zuerst, innerhalb in der Reihenfolge des Geschehens.
+ * `sessions` gibt Titel und Reihenfolge vor (älteste zuerst); Einträge ohne Session stehen zuletzt,
+ * K.O.s ohne Session nur in der Tafel.
+ */
+export function groupBySession<T extends { session: string; at: string; kind: SharedEntry['kind'] }, K extends { session: string } = SharedKnockout>(
+  entries: T[], knockouts: K[] = [], sessions: readonly SessionRef[] = [], withEmpty = false,
+): JournalGroup<T, K>[] {
+  const groups = new Map<string, JournalGroup<T, K>>();
+  const groupFor = (raw: string) => {
+    const known = resolveSession(raw, sessions);
+    const session = [...groups.keys()].find((name) => sameSession(name, known)) ?? known;
+    const group = groups.get(session) ?? { session, title: titleOfSession(session, sessions), summaries: [], events: [], knockouts: [] };
     groups.set(session, group);
     return group;
   };
-  for (const e of [...entries].sort((a, b) => b.at.localeCompare(a.at))) {
-    const group = groupFor(e.session, e.at);
-    (e.kind === 'summary' ? group.summaries : group.events).push(e);
-  }
-  for (const k of knockouts) if (k.session) groupFor(k.session, k.at).knockouts.push(k);
-  return [...groups.values()].sort((a, b) => b.latest.localeCompare(a.latest)).map(({ latest: _, ...group }) => group);
+  if (withEmpty) for (const s of sessions) groupFor(s.name);
+  for (const e of [...entries].sort((a, b) => a.at.localeCompare(b.at))) groupFor(e.session)[e.kind === 'summary' ? 'summaries' : 'events'].push(e);
+  for (const k of knockouts) if (k.session) groupFor(k.session).knockouts.push(k);
+  const order = orderSessions([...groups.keys()].filter(Boolean), sessions.map((s) => s.name)).reverse();
+  return [...order, ''].flatMap((name) => groups.get(name) ?? []);
 }
 
 export type ContributionStatus = 'draft' | 'pending' | 'live' | 'accepted' | 'rejected';

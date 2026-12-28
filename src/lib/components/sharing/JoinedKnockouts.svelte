@@ -7,6 +7,7 @@
   import { mayChronicle } from '../../services/sharing/contributions';
   import { sendKnockoutChange, sendNewKnockouts } from '../../services/sharing/knockoutChanges';
   import { pushError } from '../../platform/toasts';
+  import type { SessionRef } from '../../utils/session';
   import KnockoutForm from '../knockouts/KnockoutForm.svelte';
   import KnockoutHall from '../knockouts/KnockoutHall.svelte';
 
@@ -18,7 +19,7 @@
     chroniclers: Chronicler[];
     cards: CharacterCard[];
     characters: { uid: string; name: string }[];
-    sessions: string[];
+    sessions: SessionRef[];
     onsent: () => void | Promise<void>;
   } = $props();
 
@@ -55,12 +56,12 @@
 {#snippet form()}
   {#if !characters.length}<p class="hint">Wähle zuerst unter „Gruppe" den Charakter, mit dem du mitspielst.</p>{/if}
   {#key grant?.session}
-    <KnockoutForm {characters} {sessions} session={grant?.session} freeSession={!grant?.session} multiple onadd={add} />
+    <KnockoutForm {characters} {sessions} session={grant?.session} fixedSession={!!grant?.session} multiple onadd={add} />
   {/key}
   <p class="hint">Wird sofort gesendet; die Mitspieler sehen es nach „Aktualisieren".</p>
 {/snippet}
 
-<KnockoutHall {knockouts} {cards} {row} form={grant ? form : undefined} />
+<KnockoutHall {knockouts} {sessions} {cards} {row} form={grant ? form : undefined} />
 
 <style>
   .hint { color: var(--ink-muted); font-size: 0.78rem; margin: 0.4rem 0 0; }

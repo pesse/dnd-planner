@@ -30,5 +30,11 @@
         "string"
       ]
     }
+  ],
+  "sessions": [
+    {
+      "name": "string",
+      "title": "string"
+    }
   ]
 }

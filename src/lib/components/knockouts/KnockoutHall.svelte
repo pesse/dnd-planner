@@ -5,15 +5,18 @@
   import type { CharacterCard } from '../../schemas/sharing';
   import { causesOf, tallyKnockouts, type KnockoutTally } from '../../services/knockouts';
   import { portraitUrls } from '../../services/sharing/portraits';
-  import { sessionTitle } from '../../services/sharing/contributions';
+  import { titleOfSession, type SessionRef } from '../../utils/session';
 
-  let { knockouts, cards, row, form }: {
+  let { knockouts, sessions, cards, row, form, sessionInRow = false }: {
     knockouts: K[];
+    sessions: readonly SessionRef[];
     cards: CharacterCard[];
     /** Ersetzt den Text einer Zeile, etwa zum Bearbeiten. */
     row?: Snippet<[K]>;
     /** Zum Eintragen; erscheint erst auf Wunsch. */
     form?: Snippet;
+    /** `row` zeigt die Session selbst. */
+    sessionInRow?: boolean;
   } = $props();
 
   let adding = $state(false);
@@ -32,7 +35,7 @@
     return () => { live = false; };
   });
 
-  const when = (k: K) => [sessionTitle(k.session), k.at && new Date(k.at).toLocaleDateString('de-DE', { dateStyle: 'short' })].filter(Boolean).join(' · ');
+  const when = (k: K) => [!sessionInRow && titleOfSession(k.session, sessions), k.at && new Date(k.at).toLocaleDateString('de-DE', { dateStyle: 'short' })].filter(Boolean).join(' · ');
 </script>
 
 {#snippet hero(t: KnockoutTally<K>, leads: boolean)}

@@ -4,13 +4,16 @@
  */
 import { invoke } from '@tauri-apps/api/core';
 import { get } from 'svelte/store';
-import { activeCampaign, activeFile, invalidateVault } from '../stores/campaign';
+import { activeCampaign, activeFile, fileContent, invalidateVault, replaceContent } from '../stores/campaign';
 import { replaceActive } from './navigation';
 import { confirmAction } from '../platform/confirmDialog';
 import { pushError } from '../platform/toasts';
 import { invalidateItemCache } from '../libraries/itemLibrary';
 import type { FileEntry } from '../schemas/types';
 import { slugKeepUmlauts } from '../utils/text';
+import { sameSession, sessionTitle } from '../utils/session';
+import { listSessions, parseSessionDoc } from '../services/sessions';
+import { renameSessionRefs } from '../services/sharing/renameSession';
 
 /** Startwert des Eingabefelds: der Name ohne die Endung, die der Typ mitbringt. */
 export function renameStartValue(file: FileEntry | null): string {
@@ -89,6 +92,11 @@ export async function renameFile(file: FileEntry, value: string): Promise<void> 
   const dir = file.path.substring(0, file.path.lastIndexOf('/'));
   const newPath = `${dir}/${newName}`;
 
+  if (file.type === 'session') {
+    await renameSession(file, value.trim());
+    return;
+  }
+
   try {
     await invoke('rename_file', { oldPath: file.path, newPath });
     replaceActive({ ...file, name: newName, path: newPath });
@@ -96,4 +104,25 @@ export async function renameFile(file: FileEntry, value: string): Promise<void> 
   } catch (e) {
     console.error('Umbenennen fehlgeschlagen:', e);
   }
+}
+
+async function renameSession(file: FileEntry, to: string): Promise<void> {
+  const from = file.path.replace(/^.*\//, '').replace(/\.md$/, '');
+  const campaignDir = file.path.replace(/\/sessions\/[^/]+$/, '');
+  if (!to || to === from) return;
+  try {
+    if (/[\\/]/.test(to)) throw new Error('Der Name darf keinen Schrägstrich enthalten.');
+    if ((await listSessions(campaignDir)).some((s) => s !== from && sameSession(s, to))) throw new Error(`Die Session „${to}“ gibt es schon.`);
+    const newPath = `${campaignDir}/sessions/${to}.md`;
+    await invoke('rename_file', { oldPath: file.path, newPath });
+    replaceActive({ ...file, name: `${to}.md`, path: newPath });
+    // Eine eigens vergebene Überschrift bleibt.
+    const content = get(fileContent);
+    const { title } = parseSessionDoc(from, content);
+    if (sameSession(title, from) || slugKeepUmlauts(title) === from) replaceContent(content.replace(/^#[ \t]+.+$/m, () => `# ${sessionTitle(to)}`));
+    await renameSessionRefs(campaignDir, from, to);
+  } catch (e) {
+    pushError(`Umbenennen fehlgeschlagen: ${e instanceof Error ? e.message : e}`);
+  }
+  invalidateVault();
 }

@@ -2,19 +2,20 @@
   /** Wer ohne Prüfung an der Chronik schreiben darf: Spieler ernennen, auf eine Session begrenzen, entlassen. */
   import type { Chronicler } from '../../schemas/contribution';
   import type { PartyCards } from '../../schemas/sharing';
-  import { listSessions } from '../../services/chronicle';
+  import { loadSessions } from '../../services/sessions';
+  import { resolveSession, titleOfSession, type SessionRef } from '../../utils/session';
   import { readContributions, setChroniclers } from '../../services/sharing/gmContributions';
 
   let { campaignDir, party, publishedAt }: { campaignDir: string; party: PartyCards; publishedAt: string } = $props();
 
   let chroniclers = $state<Chronicler[]>([]);
-  let sessions = $state<string[]>([]);
+  let sessions = $state<SessionRef[]>([]);
   let changed = $state(false);
 
   $effect(() => {
     const dir = campaignDir;
     void publishedAt;
-    void Promise.all([readContributions(dir), listSessions(dir)]).then(([state, s]) => {
+    void Promise.all([readContributions(dir), loadSessions(dir)]).then(([state, s]) => {
       if (dir !== campaignDir) return;
       chroniclers = state.chroniclers;
       sessions = s;
@@ -37,9 +38,10 @@
   {#each chroniclers as c (c.memberId)}
     <div class="row">
       <span>{nameOf(c.memberId)}</span>
-      <select value={c.session} aria-label="Ernennung gilt für" onchange={(e) => set(chroniclers.map((x) => (x.memberId === c.memberId ? { ...x, session: e.currentTarget.value } : x)))}>
+      <select value={resolveSession(c.session, sessions)} aria-label="Ernennung gilt für" onchange={(e) => set(chroniclers.map((x) => (x.memberId === c.memberId ? { ...x, session: e.currentTarget.value } : x)))}>
         <option value="">bis auf Widerruf</option>
-        {#each [...new Set([...sessions, c.session])].filter(Boolean) as s (s)}<option value={s}>nur für {s}</option>{/each}
+        {#if c.session && !sessions.some((s) => s.name === resolveSession(c.session, sessions))}<option value={c.session}>nur für {titleOfSession(c.session, sessions)}</option>{/if}
+        {#each sessions as s (s.name)}<option value={s.name}>nur für {s.title}</option>{/each}
       </select>
       <button class="secondary-btn small" onclick={() => set(chroniclers.filter((x) => x.memberId !== c.memberId))}>Entlassen</button>
     </div>

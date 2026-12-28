@@ -7,10 +7,11 @@ import { chronicleSchema, type Chronicle, type ChronicleEntry } from '../schemas
 import type { EntryKind } from '../schemas/contribution';
 import { newUid } from '../utils/uid';
 import { placeTitle } from '../schemas/place';
+import { sameSession } from '../utils/session';
 import { listPlaces, placeRef } from './places';
+import { ensureSession } from './sessions';
 
 export const CHRONICLE_FILE = 'chronicle.json';
-export const SESSIONS_SUBDIR = 'sessions';
 
 export const chroniclePath = (campaignDir: string): string => `${campaignDir}/${CHRONICLE_FILE}`;
 
@@ -32,14 +33,16 @@ export function newEntry(text: string, session: string, links: string[] = [], no
 
 /** Liest frisch, damit zwei offene Ansichten sich nicht gegenseitig Einträge überschreiben. */
 export async function addEntry(campaignDir: string, entry: ChronicleEntry): Promise<Chronicle> {
+  const session = await ensureSession(campaignDir, entry.session);
   const chronicle = await readChronicle(campaignDir);
-  chronicle.entries.push(entry);
+  chronicle.entries.push({ ...entry, session });
   await writeChronicle(campaignDir, chronicle);
   notifyChronicle();
   return chronicle;
 }
 
 export async function updateEntry(campaignDir: string, id: string, patch: Partial<Omit<ChronicleEntry, 'id'>>): Promise<Chronicle> {
+  if (patch.session) patch = { ...patch, session: await ensureSession(campaignDir, patch.session) };
   const chronicle = await readChronicle(campaignDir);
   chronicle.entries = chronicle.entries.map((e) => (e.id === id ? { ...e, ...patch } : e));
   await writeChronicle(campaignDir, chronicle);
@@ -58,20 +61,7 @@ export async function removeEntry(campaignDir: string, id: string): Promise<Chro
 export const entriesAbout = (chronicle: Chronicle, ref: string): ChronicleEntry[] => chronicle.entries.filter((e) => e.links.includes(ref));
 
 export const entriesOfSession = (chronicle: Chronicle, session: string): ChronicleEntry[] =>
-  chronicle.entries.filter((e) => e.session === session);
-
-/** Sessions der Kampagne, neueste zuletzt — die Dateinamen sortieren nach ihrer Nummer. */
-export async function listSessions(campaignDir: string): Promise<string[]> {
-  try {
-    const files = await invoke<string[]>('list_directory', { path: `${campaignDir}/${SESSIONS_SUBDIR}` });
-    return files
-      .filter((f) => f.endsWith('.md'))
-      .map((f) => f.replace(/\.md$/, ''))
-      .sort(new Intl.Collator('de', { numeric: true }).compare);
-  } catch {
-    return [];
-  }
-}
+  chronicle.entries.filter((e) => sameSession(e.session, session));
 
 const listeners = new Set<() => void>();
 

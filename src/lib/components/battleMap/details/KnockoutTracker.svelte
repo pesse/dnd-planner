@@ -3,7 +3,8 @@
   import type { Token } from '../../../schemas/battleMap';
   import type { Knockout } from '../../../schemas/knockout';
   import type { MapEditor } from '../../../services/battleMap/mapEditor.svelte';
-  import { listSessions } from '../../../services/chronicle';
+  import { loadSessions } from '../../../services/sessions';
+  import type { SessionRef } from '../../../utils/session';
   import { addKnockouts, watchKnockouts, type NewKnockout } from '../../../services/knockouts';
   import KnockoutForm from '../../knockouts/KnockoutForm.svelte';
 
@@ -17,9 +18,9 @@
   const monsters = $derived((editor.map?.tokens ?? []).filter((x) => x.kind === 'monster'));
   const attacker = $derived(monsters.find((m) => m.id === editor.map?.combat.turn)?.name ?? '');
 
-  let sessions = $state<string[]>([]);
+  let sessions = $state<SessionRef[]>([]);
   async function toggle() {
-    if (!open) sessions = await listSessions(campaignDir);
+    if (!open) sessions = await loadSessions(campaignDir);
     open = !open;
   }
 
@@ -33,7 +34,7 @@
 <div class="knockout">
   <button class="toggle" aria-expanded={open} title="K.O. eintragen und „Bewusstlos“ setzen" onclick={toggle}>K.O. gegangen{count ? ` · bisher ${count}×` : ''}</button>
   {#if open}
-    <KnockoutForm fixed {sessions} session={sessions.at(-1)} characters={[{ uid: t.ref, name: t.name }]} causes={[...new Set(monsters.map((m) => m.name))]} initialCause={attacker} onadd={add} />
+    <KnockoutForm fixed {sessions} session={sessions.at(-1)?.name} characters={[{ uid: t.ref, name: t.name }]} causes={[...new Set(monsters.map((m) => m.name))]} initialCause={attacker} onadd={add} />
   {/if}
 </div>
 

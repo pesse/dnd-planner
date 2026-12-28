@@ -3,7 +3,7 @@ import { chronicleEntrySchema } from '../../src/lib/schemas/chronicle';
 import { contributionSchema, contributionStateSchema, type Contribution } from '../../src/lib/schemas/contribution';
 import { sharedEntrySchema } from '../../src/lib/schemas/sharing';
 import {
-  authorLabel, groupBySession, sessionTitle, journalWithChroniclers, recordDecision, statusOf, triage,
+  authorLabel, groupBySession, journalWithChroniclers, mayChronicle, recordDecision, statusOf, triage,
 } from '../../src/lib/services/sharing/contributions';
 
 const T = (n: number) => `2026-12-28T1${n}:00:00.000Z`;
@@ -102,8 +102,19 @@ describe('Journal der Spieler', () => {
     expect(groups.map((g) => [g.session, g.events.length, g.knockouts.map((x) => x.id)])).toEqual([['s2', 0, ['k2']], ['s1', 1, ['k1']]]);
   });
 
-  it('macht aus Dateinamen lesbare Session-Titel', () => {
-    expect(['session-07', '7', 'Session 12', 'Das Fest', ''].map(sessionTitle)).toEqual(['Session 7', 'Session 7', 'Session 12', 'Das Fest', '']);
+  it('folgt Reihenfolge und Titeln der Spielleitung und erkennt anders geschriebene Sessions', () => {
+    const e = (id: string, session: string, at: string) => sharedEntrySchema.parse({ id, session, at, text: id });
+    const sessions = [{ name: 'session-02', title: 'Das Fest' }, { name: 'session-01', title: 'Session 1' }, { name: 'session-03', title: 'Session 3' }];
+    const entries = [e('c', '', T(3)), e('b', '2', T(2)), e('a', 'session-02', T(1)), e('d', '1', T(0))];
+    expect(groupBySession(entries, [], sessions).map((g) => [g.session, g.title, g.events.map((x) => x.id)])).toEqual([
+      ['session-01', 'Session 1', ['d']], ['session-02', 'Das Fest', ['a', 'b']], ['', '', ['c']],
+    ]);
+    expect(groupBySession(entries, [], sessions, true)[0]).toMatchObject({ session: 'session-03', events: [] });
+  });
+
+  it('erkennt die Session einer Ernennung auch in anderer Schreibweise', () => {
+    expect(mayChronicle([{ memberId: 'm', session: 'session-07' }], 'm', '7')).toBe(true);
+    expect(mayChronicle([{ memberId: 'm', session: 'session-07' }], 'm', '')).toBe(false);
   });
 
   it('meldet den Stand eines eigenen Beitrags', () => {

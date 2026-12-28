@@ -67,10 +67,13 @@ export const sharedEntrySchema = z.object({
 });
 export type SharedEntry = z.infer<typeof sharedEntrySchema>;
 
+export const sharedSessionSchema = z.object({ name: z.string(), title: z.string() });
+
 export const sharedJournalSchema = z.object({
   entries: z.array(sharedEntrySchema).default([]).describe('Freigegebene Chronik, älteste zuerst.'),
   places: z.array(z.object({ name: z.string(), readAloud: z.string(), audience: audienceField() })).default([]).describe('Orte aus freigegebenen Einträgen, mit dem, was vorgelesen wurde.'),
   threads: z.array(z.object({ name: z.string(), status: z.string(), deadline: z.string(), audience: audienceField() })).default([]),
+  sessions: z.array(sharedSessionSchema).default([]).describe('Sessions mit freigegebenen Einträgen oder K.O.s, älteste zuerst.'),
 });
 export type SharedJournal = z.infer<typeof sharedJournalSchema>;
 
@@ -82,7 +85,7 @@ export const playerBundleSchema = z.object({
   documents: z.array(sharedDocumentSchema).default([]),
   npcs: z.array(sharedNpcSchema).default([]),
   handouts: z.array(sharedHandoutSchema).default([]),
-  journal: sharedJournalSchema.default({ entries: [], places: [], threads: [] }),
+  journal: sharedJournalSchema.default({ entries: [], places: [], threads: [], sessions: [] }),
   chroniclers: z.array(chroniclerSchema).default([]).describe('Wessen Beiträge ohne Prüfung im Journal stehen.'),
   decisions: z.array(contributionDecisionSchema).default([]),
   knockouts: z.array(sharedKnockoutSchema).default([]),

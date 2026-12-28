@@ -9,6 +9,7 @@ import { THREAD_STATUS_LABEL, type Thread } from '../../schemas/thread';
 import {
   SHARE_FORMAT, type PlayerBundle, type SharedDocument, type SharedImage, type SharedJournal,
 } from '../../schemas/sharing';
+import { sameSession, type SessionRef } from '../../utils/session';
 import { playerKnockouts } from '../knockouts';
 import { playerMarkdown } from './visibleMarkdown';
 
@@ -21,13 +22,15 @@ export interface CampaignSource {
   /** `ref` relativ zur Kampagne, wie die Chronik verknüpft. */
   places: { ref: string; place: Place }[];
   threads: Thread[];
+  /** Älteste zuerst. */
+  sessions: SessionRef[];
   contributions: Pick<ContributionState, 'chroniclers' | 'decisions'>;
   knockouts: Knockout[];
   knockoutsApplied: AppliedKnockout[];
 }
 
 /** Freigegebene Einträge, die Orte, auf die sie verweisen, und die Fäden, die die Gruppe kennt. */
-export function buildJournal(src: Pick<CampaignSource, 'chronicle' | 'places' | 'threads'>): SharedJournal {
+export function buildJournal(src: Pick<CampaignSource, 'chronicle' | 'places' | 'threads' | 'sessions' | 'knockouts'>): SharedJournal {
   const shared = src.chronicle.entries.filter((e) => e.shared).sort((a, b) => a.at.localeCompare(b.at));
   const places = src.places.flatMap(({ ref, place }) => {
     const audiences = shared.filter((e) => e.links.includes(ref)).map((e) => e.audience);
@@ -41,6 +44,9 @@ export function buildJournal(src: Pick<CampaignSource, 'chronicle' | 'places' | 
     threads: src.threads
       .filter((t) => t.visibility === 'players')
       .map((t) => ({ name: t.name, status: THREAD_STATUS_LABEL[t.status], deadline: t.deadline, audience: t.audience })),
+    sessions: src.sessions
+      .filter((s) => [...shared, ...src.knockouts].some((x) => sameSession(x.session, s.name)))
+      .map(({ name, title }) => ({ name, title })),
   };
 }
 
