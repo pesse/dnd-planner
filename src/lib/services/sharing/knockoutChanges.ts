@@ -69,10 +69,10 @@ export function knockoutsWithChroniclers(
   return list;
 }
 
-export const sendNewKnockouts = (joined: JoinedCampaign, entry: NewKnockout, count: number, now = new Date()): Promise<void> =>
+export const sendNewKnockout = (joined: JoinedCampaign, entry: NewKnockout, now = new Date()): Promise<void> =>
   updateSentKnockouts(joined, (sent) => [
     ...sent,
-    ...Array.from({ length: count }, () => ({ ...entry, cause: entry.cause.trim(), id: newUid(), updatedAt: now.toISOString(), base: null, removed: false })),
+    { ...entry, cause: entry.cause.trim(), id: newUid(), updatedAt: now.toISOString(), base: null, removed: false },
   ]);
 
 /** An Ort und Stelle, sonst spränge die geänderte Zeile in der Tafel ans Ende. */

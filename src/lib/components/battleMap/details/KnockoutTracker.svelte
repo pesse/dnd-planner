@@ -5,7 +5,7 @@
   import type { MapEditor } from '../../../services/battleMap/mapEditor.svelte';
   import { loadSessions } from '../../../services/sessions';
   import type { SessionRef } from '../../../utils/session';
-  import { addKnockouts, watchKnockouts, type NewKnockout } from '../../../services/knockouts';
+  import { addKnockout, watchKnockouts, type NewKnockout } from '../../../services/knockouts';
   import KnockoutForm from '../../knockouts/KnockoutForm.svelte';
 
   let { editor, token: t, campaignDir }: { editor: MapEditor; token: Token; campaignDir: string } = $props();
@@ -25,7 +25,7 @@
   }
 
   async function add(entry: NewKnockout) {
-    await addKnockouts(campaignDir, entry);
+    await addKnockout(campaignDir, entry);
     open = false;
     if (!t.conditions.includes('unconscious')) editor.toggleCondition(t.id, 'unconscious');
   }

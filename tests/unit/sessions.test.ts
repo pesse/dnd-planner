@@ -31,7 +31,7 @@ vi.mock('@tauri-apps/api/core', () => ({
 
 const { ensureSession, listSessions, loadSessions, parseSessionDoc, writeSessionOrder } = await import('$lib/services/sessions');
 const { addEntry, newEntry, readChronicle, updateEntry } = await import('$lib/services/chronicle');
-const { addKnockouts, readKnockouts } = await import('$lib/services/knockouts');
+const { addKnockout, readKnockouts } = await import('$lib/services/knockouts');
 const { receiveContributions, readContributions, setChroniclers } = await import('$lib/services/sharing/gmContributions');
 const { renameSessionRefs } = await import('$lib/services/sharing/renameSession');
 
@@ -106,7 +106,7 @@ describe('Chronik und Session-Dokumente', () => {
     await writeSessionOrder(DIR, ['session-2', 'session-1']);
     await addEntry(DIR, newEntry('Tanz', 'session-2'));
     await addEntry(DIR, newEntry('Rast', ''));
-    await addKnockouts(DIR, { character: 'a', name: 'A', session: '2', cause: '', at: '' });
+    await addKnockout(DIR, { character: 'a', name: 'A', session: '2', cause: '', at: '' });
     await setChroniclers(DIR, [{ memberId: 'm', session: 'session-2' }]);
     files.set(`${DIR}/session-plans/session-2.json`, '{}');
     files.set(`${DIR}/sessions/Das Fest.md`, '');

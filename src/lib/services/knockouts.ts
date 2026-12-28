@@ -28,12 +28,11 @@ const change = (campaignDir: string, fn: (list: Knockout[]) => Knockout[]): Prom
 
 export type NewKnockout = Omit<Knockout, 'id' | 'causeHidden'>;
 
-/** `count` > 1 trägt mehrere gleiche nach. */
-export const addKnockouts = async (campaignDir: string, entry: NewKnockout, count = 1): Promise<void> => {
+export const addKnockout = async (campaignDir: string, entry: NewKnockout): Promise<void> => {
   const session = await ensureSession(campaignDir, entry.session);
   await change(campaignDir, (list) => [
     ...list,
-    ...Array.from({ length: count }, () => ({ ...entry, session, cause: entry.cause.trim(), id: newUid(), causeHidden: false })),
+    { ...entry, session, cause: entry.cause.trim(), id: newUid(), causeHidden: false },
   ]);
 };
 

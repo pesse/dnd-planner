@@ -5,7 +5,7 @@
   import type { CharacterCard, JoinedCampaign } from '../../schemas/sharing';
   import type { NewKnockout } from '../../services/knockouts';
   import { mayChronicle } from '../../services/sharing/contributions';
-  import { sendKnockoutChange, sendNewKnockouts } from '../../services/sharing/knockoutChanges';
+  import { sendKnockoutChange, sendNewKnockout } from '../../services/sharing/knockoutChanges';
   import { pushError } from '../../platform/toasts';
   import type { SessionRef } from '../../utils/session';
   import KnockoutForm from '../knockouts/KnockoutForm.svelte';
@@ -38,8 +38,8 @@
     }
   }
 
-  const add = async (entry: NewKnockout, count: number) => {
-    await sendNewKnockouts(joined, entry, count);
+  const add = async (entry: NewKnockout) => {
+    await sendNewKnockout(joined, entry);
     await onsent();
   };
   const change = (k: SharedKnockout, patch: { cause?: string; removed?: boolean }) =>
@@ -56,7 +56,7 @@
 {#snippet form()}
   {#if !characters.length}<p class="hint">Wähle zuerst unter „Gruppe" den Charakter, mit dem du mitspielst.</p>{/if}
   {#key grant?.session}
-    <KnockoutForm {characters} {sessions} session={grant?.session} fixedSession={!!grant?.session} multiple onadd={add} />
+    <KnockoutForm {characters} {sessions} session={grant?.session} fixedSession={!!grant?.session} past onadd={add} />
   {/key}
   <p class="hint">Wird sofort gesendet; die Mitspieler sehen es nach „Aktualisieren".</p>
 {/snippet}

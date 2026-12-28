@@ -3,7 +3,7 @@
   import type { Knockout } from '../../schemas/knockout';
   import type { CharacterCard } from '../../schemas/sharing';
   import { listCharacterRefs } from '../../services/characterDirectory';
-  import { addKnockouts, readKnockouts, removeKnockout, updateKnockout, watchKnockouts } from '../../services/knockouts';
+  import { addKnockout, readKnockouts, removeKnockout, updateKnockout, watchKnockouts } from '../../services/knockouts';
   import { loadPartyCards } from '../../services/sharing/gmShare';
   import { sharingVersion } from '../../stores/sharing';
   import { pushError } from '../../platform/toasts';
@@ -54,7 +54,7 @@
 {/snippet}
 
 {#snippet form()}
-  <KnockoutForm {characters} {sessions} multiple onadd={(entry, count) => addKnockouts(campaignDir, entry, count)} />
+  <KnockoutForm {characters} {sessions} past onadd={(entry) => addKnockout(campaignDir, entry)} />
   <p class="hint">Im Kampf trägst du ein K.O. am Token des Charakters ein. Ist die Kampagne geteilt, sehen es die Spieler nach dem nächsten Veröffentlichen.</p>
 {/snippet}
 
