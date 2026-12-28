@@ -45,4 +45,7 @@
   @container card (max-width: 640px) {
     .attrs { grid-template-columns: repeat(3, 1fr); }
   }
+  @container card (max-width: 360px) {
+    .attrs { grid-template-columns: repeat(2, 1fr); }
+  }
 </style>

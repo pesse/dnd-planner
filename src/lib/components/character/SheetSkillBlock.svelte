@@ -6,13 +6,20 @@
   import { skillCheckEffects, type CheckSource } from '../../domain/derived/abilityChecks';
   import { effectiveProficiencyBonus } from '../../domain/core/classProgression';
   import { skillTip, type CombatTips } from '../../services/characterSheetTips';
+  import type { PlayPatch } from '../../domain/derived/playState';
   import type { Character } from '../../schemas/characterSchema';
   import GlossaryTerm from '../ui/GlossaryTerm.svelte';
   import SheetBox from './SheetBox.svelte';
+  import SheetNumber from './SheetNumber.svelte';
   import SheetPill from './SheetPill.svelte';
   import SheetValueLine from './SheetValueLine.svelte';
 
-  let { character, checks, tips }: { character: Character; checks: readonly CheckSource[]; tips: CombatTips } = $props();
+  let { character, checks, tips, onPlay }: {
+    character: Character;
+    checks: readonly CheckSource[];
+    tips: CombatTips;
+    onPlay: (patch: PlayPatch) => void;
+  } = $props();
 
   const profBonus = $derived(effectiveProficiencyBonus(character));
   const known = new Set<string>(SKILL_DEFS.map((d) => d.key));
@@ -21,14 +28,17 @@
 </script>
 
 <div class="mid">
-  <SheetPill value={character.heroicInspiration ? '✦' : ''}><GlossaryTerm term="Heldische Inspiration">Inspiration</GlossaryTerm></SheetPill>
+  <SheetPill value={character.heroicInspiration ? '✦' : ''} pressed={character.heroicInspiration}
+    onclick={() => onPlay({ heroicInspiration: !character.heroicInspiration })}><GlossaryTerm term="Heldische Inspiration">Inspiration</GlossaryTerm></SheetPill>
   <SheetPill value={sign(profBonus)} tipHtml={tips.proficiencyBonus}>Übungsbonus</SheetPill>
   <SheetPill value={withSign(character.initiative) || '—'} tipHtml={tips.initiative}>
     Initiative{#if tips.initiativeAdvantage}{' '}<span class="badge good">Vorteil</span>{/if}
   </SheetPill>
-  {#if character.exhaustion > 0}
-    <SheetPill value={String(character.exhaustion)}><GlossaryTerm term="Erschöpfung" /></SheetPill>
-  {/if}
+  <div class="exhaustion">
+    <span class="lbl"><GlossaryTerm term="Erschöpfung" /></span>
+    <SheetNumber label="Erschöpfung" value={String(character.exhaustion)} max={6} steps size="1.6rem"
+      onchange={(v) => onPlay({ exhaustion: Number(v) || 0 })} />
+  </div>
 
   <div class="panel">
     <SheetBox title="Fertigkeiten">
@@ -50,4 +60,5 @@
 
 <style>
   .mid { grid-area: mid; display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; }
+  .exhaustion { display: flex; align-items: center; justify-content: space-between; padding: 0 0.6rem; font-weight: 700; }
 </style>

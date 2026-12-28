@@ -45,8 +45,8 @@ export interface ResourceView {
   label: string;
   /** Auffüll-Rast und, wo eine krumme Zahl es verlangt, ihre Herkunft. */
   hint: string;
-  /** Plätze: eine Zelle je Grad. Zähler und Punkte: genau eine. */
-  cells: { label: string; count: number }[];
+  /** Plätze: eine Zelle je Grad. Zähler und Punkte: genau eine. `index` zeigt in `resourcesSpent`. */
+  cells: { label: string; count: number; index: number }[];
 }
 
 /** Plätze zuerst — sie stehen am Tisch obenan und sind die breiteste Zeile. */
@@ -67,9 +67,9 @@ export function resourceViews(pools: ResolvedResource[]): ResourceView[] {
         .join(' · '),
       cells:
         pool.kind === 'slots'
-          ? pool.max.flatMap((count, i) => (count > 0 ? [{ label: `Grad ${i + 1}`, count }] : []))
+          ? pool.max.flatMap((count, i) => (count > 0 ? [{ label: `Grad ${i + 1}`, count, index: i }] : []))
           : (pool.max[0] ?? 0) > 0
-            ? [{ label: '', count: pool.max[0] }]
+            ? [{ label: '', count: pool.max[0], index: 0 }]
             : [],
     }))
     .filter((v) => v.cells.length > 0);

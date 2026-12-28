@@ -9,14 +9,16 @@
   import { createItemHover } from '../ui/itemHover.svelte';
   import ItemTooltip from '../tooltips/ItemTooltip.svelte';
   import EquipmentFigure from './EquipmentFigure.svelte';
+  import type { PlayPatch } from '../../domain/derived/playState';
   import SheetBox from './SheetBox.svelte';
+  import SheetNumber from './SheetNumber.svelte';
   import { textTip } from '../ui/textTip.svelte';
   import { itemTrainingNote, type ItemTrainingNote } from '../../services/itemProficiency';
   import type { Character } from '../../schemas/characterSchema';
   import type { ItemInfo } from '../../domain/items';
 
-  let { character, itemIndex, figureUrl, dexMod }: {
-    character: Character; itemIndex: ItemIndex; figureUrl: string; dexMod: number;
+  let { character, itemIndex, figureUrl, dexMod, onPlay }: {
+    character: Character; itemIndex: ItemIndex; figureUrl: string; dexMod: number; onPlay: (patch: PlayPatch) => void;
   } = $props();
 
   const trainingOf = (lib: ItemInfo) =>
@@ -85,8 +87,10 @@
     </div>
     <div class="money">
       {#each COINS as [key, label, tip] (key)}
-        <div class="coin" class:empty={!character.currency[key]} use:textTip={tip}>
-          <span class="lbl">{label}</span><strong>{character.currency[key] || '—'}</strong>
+        <div class="coin" class:empty={!character.currency[key]}>
+          <span class="lbl" use:textTip={tip}>{label}</span><strong>
+            <SheetNumber {label} value={character.currency[key]} size="100%"
+              onchange={(v) => onPlay({ currency: { ...character.currency, [key]: v } })} /></strong>
         </div>
       {/each}
     </div>
@@ -123,8 +127,8 @@
     padding-left: 0.9rem;
     border-left: 1px dotted var(--border-strong);
   }
-  .coin { border: 1px solid var(--ink-soft); border-radius: 5px; padding: 0.1rem 0.3rem 0.2rem; text-align: center; cursor: help; }
-  .coin .lbl { display: block; letter-spacing: 0; }
+  .coin { border: 1px solid var(--ink-soft); border-radius: 5px; padding: 0.1rem 0.3rem 0.2rem; text-align: center; }
+  .coin .lbl { display: block; cursor: help; letter-spacing: 0; }
   .coin strong { color: var(--gold); }
   .coin.empty { border-color: var(--border-strong); }
   .coin.empty strong { color: var(--ink-faint); }

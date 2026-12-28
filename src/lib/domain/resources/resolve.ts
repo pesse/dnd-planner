@@ -1,6 +1,6 @@
 /**
  * Vorräte eines Charakters: `grantsResource` an Merkmalen → aufgelöste Pools mit Maximum.
- * Kein Verbrauch — was am Tisch abgestrichen wird, steht auf dem gedruckten Bogen.
+ * Kein Verbrauch — den führt `character.resourcesSpent` (`spent.ts`).
  */
 import { abilityRecordOf, type AbilityKey } from '$lib/schemas/abilities';
 import type { CharacterInventoryEntry } from '$lib/schemas/characterSchema';

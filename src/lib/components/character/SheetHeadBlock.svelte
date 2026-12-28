@@ -116,4 +116,8 @@
     .name-box { grid-column: 1 / -1; }
     .shield { width: 8.2rem; justify-self: center; }
   }
+  @container card (max-width: 360px) {
+    .head { grid-template-columns: minmax(0, 1fr); }
+    .head :global(.speed-box) { min-height: 4rem; }
+  }
 </style>

@@ -43,6 +43,8 @@ export interface CardEditorConfig<T> {
   location?: LocationConfig<T>;
   onSaved?: (path: string, info: { moved: boolean; oldPath?: string }) => void;
   onLoad?: (content: string, path: string) => void;
+  /** Läuft vor jedem Lesen und Schreiben der Datei, damit verzögerte Teilschreiber fertig sind. */
+  beforeFileAccess?: () => Promise<void>;
 }
 
 export class CardEditor<T> {
@@ -116,6 +118,7 @@ export class CardEditor<T> {
   async #load(path: string) {
     const arrived = this.#readArrival();
     try {
+      await this.#cfg.beforeFileAccess?.();
       const content = await invoke<string>('read_file_content', { path });
       this.applyContent(content);
       this.isNew = false;
@@ -137,6 +140,22 @@ export class CardEditor<T> {
     this.captureBaseline();
   }
 
+  /**
+   * Feldwerte, die ein anderer Schreiber in die Datei bringt: Draft und Dateistand ziehen gleich,
+   * ohne dass die Karte ungespeichert wirkt oder offene Änderungen als gespeichert gelten.
+   */
+  absorb(patch: Partial<T>) {
+    if (this.draft == null) return;
+    const clean = this.#snapshot(this.draft) === this.#baseline;
+    Object.assign(this.draft, patch);
+    if (this.isNew) return;
+    const merged = (json: string) => JSON.stringify({ ...JSON.parse(json), ...patch }, null, 2);
+    this.lastSavedContent = merged(this.lastSavedContent);
+    setFileContent(this.lastSavedContent);
+    if (clean) this.captureBaseline();
+    else this.#baseline = merged(this.#baseline);
+  }
+
   startNew(draft: T) {
     this.draft = structuredClone(draft) as T;
     this.lastSavedContent = '';
@@ -152,6 +171,7 @@ export class CardEditor<T> {
 
     const file = get(activeFile);
     if (!file?.path) return;
+    await this.#cfg.beforeFileAccess?.();
     const content = this.#serialize(this.draft);
 
     try {
@@ -230,6 +250,7 @@ export class CardEditor<T> {
   async saveJson(rawJson: string) {
     const file = get(activeFile);
     if (!file?.path) return;
+    await this.#cfg.beforeFileAccess?.();
     await invoke('write_file_content', { path: file.path, content: rawJson });
     this.lastSavedContent = rawJson;
     setFileContent(rawJson);

@@ -55,6 +55,16 @@
   "hitDiceSpent": {
     "<key>": 0
   },
+  "resourcesSpent": {
+    "<key>": [
+      0
+    ]
+  },
+  "deathSaves": {
+    "successes": 0,
+    "failures": 0
+  },
+  "sessionNotes": "string",
   "hpDiceTotal": -9007199254740991,
   "combatAdjustments": {
     "ac": [

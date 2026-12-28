@@ -27,7 +27,7 @@
   const ownNotes = $derived(character.attacks.map((a) => ownWeaponNotes(a, attackCtx?.declared)));
 </script>
 
-<SheetBox title="Waffen &amp; Angriffszauber" cls="attacks">
+<SheetBox title="Waffen &amp; Angriffszauber">
   {#if character.attacks.length}
     <table class="attack-table">
       <thead><tr><th>Angriff</th><th>Reichweite</th><th>Bonus</th><th>Schaden</th></tr></thead>

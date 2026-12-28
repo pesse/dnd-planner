@@ -134,6 +134,7 @@ export function createCharacterSheetModel(read: () => Character | null, rules: (
     get acSituational() { return acTip.situational; },
     get shown() { return shown; },
     get tips() { return tips; },
+    get hitDice() { return fallbacks?.hitDice ?? []; },
     get defenses() { return defenses; },
     get attackNotes() { return attackNotes; },
     get checks() { return checks; },

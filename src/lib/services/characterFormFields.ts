@@ -99,9 +99,10 @@ export interface CharacterFormCarry {
 
 // `uid` ist Identität, kein Formularfeld — stünde es hier, schriebe jeder Tastendruck
 // die Identität des Charakters mit dem Formularzustand über. `features` und `pinnedFeatures`
-// gehören der Merkmals-Seitenleiste, aus demselben Grund wie bei `formDraftPatch`.
+// gehören der Merkmals-Seitenleiste, aus demselben Grund wie bei `formDraftPatch`; Verbrauch,
+// Todesrettungswürfe und Sitzungsnotizen gehören der Karte.
 export type CharacterFormPatch =
-  Omit<Character, 'uid' | 'features' | 'pinnedFeatures' | '_version' | '_importedFrom' | '_importedAt'>
+  Omit<Character, 'uid' | 'features' | 'pinnedFeatures' | 'resourcesSpent' | 'deathSaves' | 'sessionNotes' | '_version' | '_importedFrom' | '_importedAt'>
   & { portraitFile: string | undefined; figureFile: string | undefined; presentation: Presentation | undefined };
 
 export const mod = (score: number) => Math.floor((score - 10) / 2);

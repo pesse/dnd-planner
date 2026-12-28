@@ -5,20 +5,21 @@
   import type { ClassValues } from '../../domain/derived/classValues';
   import type { OptionPoolOffer } from '../../domain/declaration/optionPool';
   import type { OptionPick } from '../../schemas/characterSchema';
-  import { textTip } from '../ui/textTip.svelte';
+  import type { PlayPatch } from '../../domain/derived/playState';
+  import { resourceLeft, withResourceLeft, type ResourcesSpent } from '../../domain/resources/spent';
   import SheetBox from './SheetBox.svelte';
   import SheetClassValuesBlock from './SheetClassValuesBlock.svelte';
   import SheetOptionPoolBlock from './SheetOptionPoolBlock.svelte';
+  import SheetStock from './SheetStock.svelte';
 
-  let { resources, classValues, pools, picks }: {
+  let { resources, spent, classValues, pools, picks, onPlay }: {
     resources: ResourceView[];
+    spent: ResourcesSpent | undefined;
     classValues: ClassValues[];
     pools: OptionPoolOffer[];
     picks: readonly OptionPick[];
+    onPlay: (patch: PlayPatch) => void;
   } = $props();
-
-  /** Darüber zählt niemand mehr Punkte ab. */
-  const MAX_DOTS = 10;
 </script>
 
 {#if resources.length || classValues.length || pools.length}
@@ -27,12 +28,9 @@
       <SheetBox title={pool.label} hint={pool.hint}>
         <div class="cells">
           {#each pool.cells as cell (cell.label)}
-            <div class="cell" use:textTip={`${pool.label}${cell.label ? ` ${cell.label}` : ''}: ${cell.count}`}>
-              {#if cell.label}<span class="lbl">{cell.label}</span>{/if}
-              {#if cell.count <= MAX_DOTS}
-                <span class="dots">{#each { length: cell.count } as _}<i class="ring on"></i>{/each}</span>
-              {:else}<strong>{cell.count}</strong>{/if}
-            </div>
+            <SheetStock label={`${pool.label} ${cell.label}`.trim()} name={cell.label} max={cell.count}
+              left={resourceLeft(spent, pool.id, cell.index, cell.count)}
+              onchange={(left) => onPlay({ resourcesSpent: withResourceLeft(spent, pool.id, cell.index, cell.count, left) })} />
           {/each}
         </div>
       </SheetBox>
@@ -51,7 +49,4 @@
   .top :global(.box-hint) { bottom: 0; margin-top: auto; margin-bottom: -1.15rem; }
   .top > :global(.box.grow) { flex: 1 1 18rem; }
   .cells { margin-bottom: 0.3rem; display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; justify-content: center; }
-  .cell { cursor: help; text-align: center; }
-  .cell .lbl { display: block; }
-  .dots { display: inline-flex; gap: 0.2rem; }
 </style>

@@ -259,6 +259,15 @@ export const characterSchema = z.object({
     .record(z.string(), z.number().int().min(0))
     .optional()
     .describe('Spielstand: verbrauchte Trefferwürfel je Würfelgröße, etwa {"10": 2}. Fehlt = keiner verbraucht.'),
+  resourcesSpent: z
+    .record(z.string(), z.array(z.number().int().min(0)))
+    .optional()
+    .describe('Spielstand: Verbrauchtes je Vorrats-Id; bei Zauberplätzen Index 0 = Grad 1, sonst genau ein Wert. Fehlt = alles voll.'),
+  deathSaves: z
+    .object({ successes: z.number().int().min(0).max(3), failures: z.number().int().min(0).max(3) })
+    .optional()
+    .describe('Spielstand: laufende Todesrettungswürfe. Fehlt = keine gewürfelt.'),
+  sessionNotes: z.string().optional().describe('Spielstand: Notizen vom Tisch, auf der Karte geschrieben.'),
   // Ohne Default: fehlt das Feld, ist die Summe noch nie festgestellt worden (`hpDiceTotalOf`).
   hpDiceTotal: z.number().int().optional().describe('Summe der Trefferwürfel aller Stufen, Stufe 1 mit Maximum — ohne KON und Boni je Stufe.'),
   combatAdjustments: combatAdjustmentsSchema

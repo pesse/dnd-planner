@@ -6,7 +6,10 @@ import { tick } from 'svelte';
 import { createCardEditor, type CardEditor } from './cardEditor.svelte';
 import { parseCharacter } from '../schemas/schemaValidation';
 import { pendingCharacterUpgrade, type PendingCharacterUpgrade } from '../schemas/characterUpgrades';
-import { invalidateVault } from '../stores/campaign';
+import { get } from 'svelte/store';
+import { activeFile, invalidateVault } from '../stores/campaign';
+import { flushPlayState, savePlayState } from '../services/playStateFile';
+import type { PlayPatch } from '../domain/derived/playState';
 import { matchWeaponName, type ItemIndex } from '../domain/items';
 import { matchSpell, type SpellIndex } from '../domain/spells';
 import { type ApplyContext } from '../services/applyChanges';
@@ -30,6 +33,8 @@ export interface CharacterEditor {
    * sonst simulieren sie einen Freitext-Schreib, den `resolveWeaponName` gar nicht ausführt.
    */
   readonly applyContext: ApplyContext;
+  /** Spielwerte von der Karte: sofort in die Datei, an der Speichern-Leiste vorbei. */
+  play(patch: PlayPatch): void;
   acceptUpgrade(): void;
   discard(): void;
   apply(changes: Change[]): Promise<void>;
@@ -54,6 +59,9 @@ export function createCharacterEditor(deps: {
     // `pendingUpgrade` seinerseits `card.lastSavedContent` liest (Inferenzkreis).
     extraDirty: (): boolean => upgradeAccepted && !!pendingUpgrade,
     onSaved: () => invalidateVault(),
+    // Sonst wirkt der nächste Charakter ungespeichert.
+    onLoad: () => { upgradeAccepted = false; },
+    beforeFileAccess: flushPlayState,
   });
 
   // `save()` ersetzt `card.draft` nicht, setzt aber `lastSavedContent` neu — dieser Derived
@@ -80,11 +88,6 @@ export function createCharacterEditor(deps: {
   });
 
   let upgradeAccepted = $state(false);
-  // Beim Dateiwechsel zurücksetzen, sonst wirkt der nächste Charakter ungespeichert.
-  $effect(() => {
-    void card.lastSavedContent;
-    upgradeAccepted = false;
-  });
 
   /** Die Auflöser lesen die Bibliotheken bei jedem Aufruf — sie laden asynchron nach. */
   function context(): ApplyContext {
@@ -115,6 +118,12 @@ export function createCharacterEditor(deps: {
     get pendingUpgrade() { return pendingUpgrade; },
     get upgradeAccepted() { return upgradeAccepted; },
     get applyContext() { return context(); },
+    play(change) {
+      const patch = $state.snapshot(change) as PlayPatch;
+      card.absorb(patch);
+      const path = get(activeFile)?.path;
+      if (!card.isNew && path) savePlayState(path, patch);
+    },
     acceptUpgrade() { upgradeAccepted = true; },
     discard() {
       upgradeAccepted = false;

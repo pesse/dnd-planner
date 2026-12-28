@@ -50,6 +50,14 @@ export function returnHitDie(spent: HitDiceSpent | undefined, die: number): HitD
   return out;
 }
 
+/** Ein voller Vorrat fällt aus der Datei; undefined = kein Würfel mehr verbraucht. */
+export function withHitDiceLeft(spent: HitDiceSpent | undefined, s: HitDieStock, left: number): HitDiceSpent | undefined {
+  const { [s.die]: _, ...rest } = spent ?? {};
+  const used = s.total - Math.max(0, Math.min(s.total, left));
+  const out: HitDiceSpent = used ? { ...rest, [s.die]: used } : rest;
+  return Object.keys(out).length ? out : undefined;
+}
+
 /** SRD 5.2, kurze Rast: Wurf plus KON-Modifikator, mindestens 1 je Würfel. */
 export const hitDieHealing = (roll: number, conMod: number): number => Math.max(1, roll + conMod);
 

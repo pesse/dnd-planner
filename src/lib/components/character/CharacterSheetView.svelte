@@ -3,6 +3,8 @@
   import './sheet.css';
   import { CORNER, frameUrl } from '../../print/character/css/frames';
   import { resourceViews } from '../../domain/resources/project';
+  import type { PlayPatch } from '../../domain/derived/playState';
+  import type { HitDieStock } from '../../domain/derived/hitDice';
   import type { CheckSource } from '../../domain/derived/abilityChecks';
   import type { AbilityKey } from '../../schemas/abilities';
   import type { ItemIndex } from '../../domain/items';
@@ -31,13 +33,14 @@
   import SheetDefenseBlock from './SheetDefenseBlock.svelte';
   import SheetMovementBlock from './SheetMovementBlock.svelte';
   import SheetResourceRow from './SheetResourceRow.svelte';
+  import SheetSessionNotes from './SheetSessionNotes.svelte';
   import SheetPersonalBlock from './SheetPersonalBlock.svelte';
   import SheetInventoryBlock from './SheetInventoryBlock.svelte';
   import SheetSpellBlock from './SheetSpellBlock.svelte';
 
   let { character, itemIndex, spellIndex, spellcasting, masteryOf, masteryChips, portraitUrl, companionImageUrl, figureUrl,
         abilities, combatTips, hpTipHtml, acTipHtml, acForms, acSituational, attackCtx, saves, saveNotes, deathSaveAdvantage,
-        auras, defenses, movement, attackNotes, checks, classValues, pools }: {
+        auras, defenses, movement, attackNotes, checks, classValues, pools, hitDice, onPlay }: {
     character: Character;
     itemIndex: ItemIndex;
     spellIndex: SpellIndex;
@@ -64,6 +67,8 @@
     checks: readonly CheckSource[];
     classValues: ClassValues[];
     pools: OptionPoolOffer[];
+    hitDice: readonly HitDieStock[];
+    onPlay: (patch: PlayPatch) => void;
   } = $props();
 </script>
 
@@ -71,20 +76,21 @@
   <div class="overview">
     <SheetHeadBlock {character} {portraitUrl} {acTipHtml} speedTipHtml={combatTips.speed} {acForms} {acSituational} />
     <SheetAbilityColumn {character} {abilities} />
-    <SheetSkillBlock {character} {checks} tips={combatTips} />
+    <SheetSkillBlock {character} {checks} tips={combatTips} {onPlay} />
     <div class="extra"><SheetProficiencyBlock {character} {masteryChips} /></div>
     <div class="main">
-      <SheetVitalsBlock {character} tips={combatTips} {hpTipHtml} {saves} {saveNotes} {deathSaveAdvantage} />
+      <SheetVitalsBlock {character} tips={combatTips} {hpTipHtml} {hitDice} {saves} {saveNotes} {deathSaveAdvantage} {onPlay} />
       <SheetAttackBlock {character} {masteryOf} {attackCtx} {attackNotes} />
-      <SheetResourceRow resources={resourceViews(spellcasting?.state.resources ?? [])} {classValues} {pools}
-        picks={character.optionPicks ?? []} />
+      <SheetResourceRow resources={resourceViews(spellcasting?.state.resources ?? [])} spent={character.resourcesSpent} {classValues} {pools}
+        picks={character.optionPicks ?? []} {onPlay} />
       {#if movement.length}<SheetMovementBlock lines={movement} />{/if}
       {#if defenses.length}<SheetDefenseBlock {defenses} />{/if}
       {#if auras.length}<SheetAuraBlock {auras} />{/if}
+      <SheetSessionNotes notes={character.sessionNotes ?? ''} {onPlay} />
     </div>
   </div>
 
-  <SheetInventoryBlock {character} {itemIndex} {figureUrl} dexMod={attackCtx?.mods.dex ?? character.mods.dex} />
+  <SheetInventoryBlock {character} {itemIndex} {figureUrl} dexMod={attackCtx?.mods.dex ?? character.mods.dex} {onPlay} />
   <SheetSpellBlock characterName={character.name} casting={spellcasting} {spellIndex} />
   <SheetPersonalBlock {character} {companionImageUrl} />
 </div>
@@ -112,8 +118,8 @@
       'extra extra main';
     gap: 0.9rem 0.8rem;
   }
-  /* Wie auf dem Papier nimmt der Angriffskasten die Höhe, die übrig bleibt. */
-  .main :global(.attacks) { flex: 1; }
+  /* Wie auf dem Papier nehmen die Schreiblinien die Höhe, die übrig bleibt. */
+  .main :global(.session-notes) { flex: 1; display: flex; flex-direction: column; }
   .extra { grid-area: extra; }
   .main { grid-area: main; min-width: 0; }
   .extra, .main { display: flex; flex-direction: column; gap: 0.9rem; }

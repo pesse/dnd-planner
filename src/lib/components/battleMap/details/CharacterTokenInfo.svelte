@@ -6,6 +6,8 @@
   import { createRulesView } from '../../../stores/rulesContext.svelte';
   import { createCharacterSheetModel } from '../../../services/characterSheetModel.svelte';
   import { createCharacterSideFiles } from '../../../services/characterSideFiles.svelte';
+  import { flushPlayState, savePlayState } from '../../../services/playStateFile';
+  import type { PlayPatch } from '../../../domain/derived/playState';
   import { characterEntry } from '../../../services/battleMap/tokenDetails';
   import CharacterPeekCard from '../../character/CharacterPeekCard.svelte';
   import ModelSheetView from '../../character/ModelSheetView.svelte';
@@ -23,7 +25,8 @@
     character = null;
     failed = false;
     let live = true;
-    invoke<string>('read_file_content', { path })
+    flushPlayState()
+      .then(() => invoke<string>('read_file_content', { path }))
       .then((raw) => {
         if (!live) return;
         const r = parseCharacter(JSON.parse(raw));
@@ -33,6 +36,12 @@
       .catch(() => live && (failed = true));
     return () => { live = false; };
   });
+
+  function play(patch: PlayPatch) {
+    if (!character || !entry.path) return;
+    Object.assign(character, patch);
+    savePlayState(entry.path, $state.snapshot(patch) as PlayPatch);
+  }
 
   const rules = createRulesView();
   const model = createCharacterSheetModel(() => character, () => rules.current);
@@ -61,7 +70,7 @@
           <button onclick={() => (sheetOpen = false)} title="Schließen (Esc)">✕</button>
         </header>
         <div class="popup-body">
-          <ModelSheetView {model} portraitUrl={side.portraitUrl} companionImageUrl={side.companionImageUrl} figureUrl={side.figureUrl} />
+          <ModelSheetView {model} portraitUrl={side.portraitUrl} companionImageUrl={side.companionImageUrl} figureUrl={side.figureUrl} onPlay={play} />
         </div>
       </div>
     </div>

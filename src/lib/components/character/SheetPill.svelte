@@ -3,11 +3,19 @@
   import './sheet.css';
   import type { Snippet } from 'svelte';
 
-  let { value, tipHtml = '', children }: { value: string; tipHtml?: string; children: Snippet } = $props();
+  let { value, tipHtml = '', pressed = false, onclick, children }: {
+    value: string;
+    tipHtml?: string;
+    /** Mit `onclick` ist der Kreis ein Schalter. */
+    pressed?: boolean;
+    onclick?: () => void;
+    children: Snippet;
+  } = $props();
 </script>
 
 <div class="pill" class:has-tip={tipHtml}>
-  <span class="val">{value}</span>
+  {#if onclick}<button type="button" class="val" aria-label="Umschalten" aria-pressed={pressed} title={pressed ? 'Ausgeben' : 'Erhalten'} {onclick}>{value}</button>
+  {:else}<span class="val">{value}</span>{/if}
   <span class="lbl">{@render children()}</span>
   {#if tipHtml}<span class="tip tip-left">{@html tipHtml}</span>{/if}
 </div>
@@ -32,5 +40,7 @@
     border-radius: 99px;
     font-weight: 700;
   }
+  button.val { padding: 0; background: none; color: var(--arcane); font-size: 1.1rem; cursor: pointer; }
+  button.val:hover { background: var(--surface); }
   .lbl { flex: 1; text-align: center; }
 </style>
