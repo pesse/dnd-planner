@@ -10,6 +10,7 @@
   import type { PlayPatch } from '../../../domain/derived/playState';
   import { characterEntry } from '../../../services/battleMap/tokenDetails';
   import CharacterPeekCard from '../../character/CharacterPeekCard.svelte';
+  import SheetDice from '../../character/SheetDice.svelte';
   import ModelSheetView from '../../character/ModelSheetView.svelte';
   import CharacterTableBlock from './CharacterTableBlock.svelte';
 
@@ -72,6 +73,7 @@
         <div class="popup-body">
           <ModelSheetView {model} portraitUrl={side.portraitUrl} companionImageUrl={side.companionImageUrl} figureUrl={side.figureUrl} onPlay={play} />
         </div>
+        {#if model.shown}<SheetDice character={model.shown} sharable onPlay={play} />{/if}
       </div>
     </div>
   {/if}
@@ -100,6 +102,7 @@
     background: rgba(10, 6, 2, 0.55);
   }
   .popup {
+    position: relative;
     display: flex;
     flex-direction: column;
     width: min(1100px, 94vw);

@@ -2,7 +2,7 @@
   /** Eine Falle auf der Karte: Zustand, Aufdecken für die Spieler und die Werte zum Würfeln. */
   import { TRAP_STATES, type Token, type TrapState } from '../../../schemas/battleMap';
   import type { MapEditor } from '../../../services/battleMap/mapEditor.svelte';
-  import { rollNow } from '../../../services/battleMap/diceTray.svelte';
+  import { rollNow } from '../../../services/dice/diceTray.svelte';
   import { getTrapByKey, type TrapInfo } from '../../../libraries/trapsLibrary';
   import { checkDe, damageDe, damageFormula, saveDe, trapTiers } from '../../../services/trapFormat';
   import { TRAP_SEVERITIES } from '../../../schemas/trap';

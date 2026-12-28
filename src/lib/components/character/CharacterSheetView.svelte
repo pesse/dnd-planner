@@ -75,7 +75,7 @@
 <div class="sheet card" style='--frame:{frameUrl('#000')};--frame-slice:{CORNER}'>
   <div class="overview">
     <SheetHeadBlock {character} {portraitUrl} {acTipHtml} speedTipHtml={combatTips.speed} {acForms} {acSituational} />
-    <SheetAbilityColumn {character} {abilities} />
+    <SheetAbilityColumn {character} {abilities} {checks} />
     <SheetSkillBlock {character} {checks} tips={combatTips} {onPlay} />
     <div class="extra"><SheetProficiencyBlock {character} {masteryChips} /></div>
     <div class="main">

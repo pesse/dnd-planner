@@ -1,6 +1,6 @@
 /** Der Spielstand: was sich am Tisch ändert und die Karte sofort speichert. */
 import type { Character } from '../../schemas/characterSchema';
-import { healedHp } from './hitDice';
+import { healedHp, spendHitDie } from './hitDice';
 
 export type PlayPatch = Partial<Pick<Character,
   | 'hpCurrent' | 'hpTemp' | 'heroicInspiration' | 'exhaustion' | 'hitDiceSpent' | 'currency'
@@ -38,4 +38,23 @@ export function healed(c: HitPoints, amount: number): PlayPatch {
 export function withDeathSaves(saves: Character['deathSaves'], patch: Partial<NonNullable<Character['deathSaves']>>): Character['deathSaves'] {
   const next = { successes: 0, failures: 0, ...saves, ...patch };
   return next.successes || next.failures ? next : undefined;
+}
+
+/** SRD 5.2: Jede W20-Prüfung sinkt um das Doppelte der Erschöpfungsstufe. */
+export const exhaustionPenalty = (c: Pick<Character, 'exhaustion'>): number => -2 * (c.exhaustion || 0);
+
+/** SRD 5.2: ab 10 ein Erfolg, bei einer gewürfelten 1 zwei Fehlschläge, bei einer 20 ein Trefferpunkt. */
+export function deathSaved(c: HitPoints & Pick<Character, 'deathSaves'>, natural: number, total: number): PlayPatch {
+  if (natural === 20) return healed(c, 1);
+  const { successes = 0, failures = 0 } = c.deathSaves ?? {};
+  return {
+    deathSaves: withDeathSaves(c.deathSaves, natural !== 1 && total >= 10
+      ? { successes: Math.min(3, successes + 1) }
+      : { failures: Math.min(3, failures + (natural === 1 ? 2 : 1)) }),
+  };
+}
+
+/** Wer unverletzt ist, verbraucht den Würfel ohne Heilung. */
+export function hitDieSpent(c: HitPoints & Pick<Character, 'hitDiceSpent'>, die: number, heal: number): PlayPatch {
+  return { hitDiceSpent: spendHitDie(c.hitDiceSpent, die), ...(c.hpCurrent.trim() ? healed(c, heal) : {}) };
 }

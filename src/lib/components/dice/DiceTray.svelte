@@ -5,20 +5,24 @@
 </script>
 
 <script lang="ts">
-  /** Würfe der SL — verdeckt oder für die Spieler sichtbar — als frei verschiebbare Box über der Karte; der letzte Wurf rollt in 3D. */
-  import { isFighter } from '../../schemas/battleMap';
-  import { pinnableTip } from './tips/pinnableTip';
+  /** Frei verschiebbare Würfel-Box über Kampfkarte oder Bogen; der letzte Wurf rollt in 3D. Lage über `--dice-top/-right/-bottom`. */
+  import { onMount } from 'svelte';
+  import { textTip } from '../ui/textTip.svelte';
   import { withRule } from '../ui/ruleTips.svelte';
-  import { addToPool, EMPTY_POOL, parsePool, poolDe, throwDice } from '../../utils/dice';
+  import { addToPool, EMPTY_POOL, parsePool, poolDe } from '../../utils/dice';
   import DiceStage from './DiceStage.svelte';
   import EyeIcon from '../ui/EyeIcon.svelte';
-  import { diceLog, logRoll, type Roll } from '../../services/battleMap/diceLog.svelte';
-  import { diceTray, rollFormula } from '../../services/battleMap/diceTray.svelte';
-  import { critOf } from '../../services/battleMap/rollMath';
-  import type { MapEditor } from '../../services/battleMap/mapEditor.svelte';
-  import { hpAfter } from '../../services/battleMap/tokenDetails';
+  import { diceLog, type Roll } from '../../services/dice/diceLog.svelte';
+  import { diceTray, rollFormula, rollMode } from '../../services/dice/diceTray.svelte';
 
-  let { editor, campaignDir, onclose }: { editor: MapEditor; campaignDir: string; onclose: () => void } = $props();
+  let { target, sharable = false, tip = textTip, onclose }: {
+    /** Wer den Wurf als Schaden oder Heilung bekommt; null = niemand gewählt. */
+    target: { name: string; apply: (sign: 1 | -1, amount: number) => void } | null;
+    /** Es gibt ein Spielerfenster, das die Würfe zeigen kann. */
+    sharable?: boolean;
+    tip?: typeof textTip;
+    onclose: () => void;
+  } = $props();
 
   const QUICK = [4, 6, 8, 10, 12, 20, 100];
   const GLYPHS: Record<number, string> = {
@@ -45,26 +49,9 @@
     diceTray.formula = poolDe(addToPool(pool, sides));
   }
 
-  function rollD20(mode: 'adv' | 'dis') {
-    const { rolls } = throwDice({ count: 2, sides: 20, bonus: 0 });
-    const kept = mode === 'adv' ? Math.max(...rolls) : Math.min(...rolls);
-    const dice = rolls.map((value) => ({ sides: 20, value }));
-    logRoll({ formula: '', label: mode === 'adv' ? 'W20 Vorteil' : 'W20 Nachteil', dice, kept, bonus: 0, total: kept, crit: critOf(kept) });
-  }
-
   function rollPool() {
     invalid = !rollFormula(diceTray.formula);
     if (!invalid) diceTray.formula = '';
-  }
-
-  const target = $derived(editor.selected && isFighter(editor.selected) ? editor.selected : null);
-
-  async function applyHp(sign: 1 | -1) {
-    if (!target || !latest) return;
-    if (target.kind === 'character') return editor.showHp(target.id, sign * latest.total);
-    const next = await hpAfter(target, campaignDir, sign * latest.total);
-    if (!next) return;
-    editor.setHp(target.id, next);
   }
 
   function grab(e: PointerEvent) {
@@ -74,15 +61,23 @@
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
   }
 
+  function place(x: number, y: number) {
+    if (!box?.offsetParent) return;
+    const area = box.offsetParent.getBoundingClientRect();
+    const clamp = (v: number, max: number) => Math.min(Math.max(0, v), Math.max(0, max));
+    pos = { x: clamp(x, area.width - box.offsetWidth), y: clamp(y, area.height - box.offsetHeight) };
+  }
+
   function move(e: PointerEvent) {
     if (!drag || !box?.offsetParent) return;
     const area = box.offsetParent.getBoundingClientRect();
-    const clamp = (v: number, max: number) => Math.min(Math.max(0, v), Math.max(0, max));
-    pos = {
-      x: clamp(e.clientX - drag.dx - area.left, area.width - box.offsetWidth),
-      y: clamp(e.clientY - drag.dy - area.top, area.height - box.offsetHeight),
-    };
+    place(e.clientX - drag.dx - area.left, e.clientY - drag.dy - area.top);
   }
+
+  // Die gemerkte Lage kann von einer größeren Fläche stammen.
+  onMount(() => pos && place(pos.x, pos.y));
+
+  const adding = $derived(latest?.check ? `Wirft einen zweiten W20 zu „${latest.check.title}“` : 'Zwei W20');
 </script>
 
 {#snippet detail(r: Roll)}
@@ -92,20 +87,20 @@
   {/if}
 {/snippet}
 
-<section bind:this={box} class="tray" data-no-dice-refs style={pos ? `left: ${pos.x}px; top: ${pos.y}px; right: auto;` : ''} aria-label="Würfel">
+<section bind:this={box} class="tray" data-no-dice-refs style={pos ? `left: ${pos.x}px; top: ${pos.y}px; right: auto; bottom: auto;` : ''} aria-label="Würfel">
   <!-- svelte-ignore a11y_no_static_element_interactions -->
   <header onpointerdown={grab} onpointermove={move} onpointerup={() => (drag = null)}>
     <span class="title">Würfel</span>
-    <button class="share" class:on={diceTray.shared} aria-pressed={diceTray.shared} title={diceTray.shared ? 'Spieler sehen die Würfe — verdeckt würfeln' : 'Würfe im Spielerfenster zeigen'} onclick={() => (diceTray.shared = !diceTray.shared)}><EyeIcon closed={!diceTray.shared} /></button>
+    {#if sharable}<button class="share" class:on={diceTray.shared} aria-pressed={diceTray.shared} title={diceTray.shared ? 'Spieler sehen die Würfe — verdeckt würfeln' : 'Würfe im Spielerfenster zeigen'} onclick={() => (diceTray.shared = !diceTray.shared)}><EyeIcon closed={!diceTray.shared} /></button>{/if}
     {#if history.length}<button title="Verlauf leeren" onclick={() => (diceLog.rolls = [])}>🧹</button>{/if}
-    <button title="Würfel schließen (W)" onclick={onclose}>✕</button>
+    <button title="Würfel schließen" onclick={onclose}>✕</button>
   </header>
 
   <DiceStage roll={latest} empty="Würfel wählen, dann werfen">
-    {#if latest}
+    {#if latest && !latest.noHp}
       <div class="apply">
-        <button class="hurt" disabled={!target} title={target ? `${latest.total} Schaden auf ${target.name}` : 'Erst ein Token auswählen'} onclick={() => applyHp(-1)}>⚔</button>
-        <button class="mend" disabled={!target} title={target ? `${latest.total} TP Heilung für ${target.name}` : 'Erst ein Token auswählen'} onclick={() => applyHp(1)}>✚</button>
+        <button class="hurt" disabled={!target || latest.total <= 0} title={target ? `${latest.total} Schaden auf ${target.name}` : 'Erst eine Figur auswählen'} onclick={() => target?.apply(-1, latest.total)}>⚔</button>
+        <button class="mend" disabled={!target || latest.total <= 0} title={target ? `${latest.total} TP Heilung für ${target.name}` : 'Erst eine Figur auswählen'} onclick={() => target?.apply(1, latest.total)}>✚</button>
       </div>
     {/if}
   </DiceStage>
@@ -130,8 +125,8 @@
       <button type="submit" class="go" disabled={!diceTray.formula.trim()}>Würfeln</button>
     </form>
     <div class="row">
-      <button class="d20" use:pinnableTip={withRule('Zwei W20, der höhere zählt.', 'srd-2024_advantage')} onclick={() => rollD20('adv')}>▲ Vorteil</button>
-      <button class="d20" use:pinnableTip={withRule('Zwei W20, der niedrigere zählt.', 'srd-2024_disadvantage')} onclick={() => rollD20('dis')}>▼ Nachteil</button>
+      <button class="d20" use:tip={withRule(`${adding}, der höhere zählt.`, 'srd-2024_advantage')} onclick={() => rollMode('adv')}>▲ Vorteil</button>
+      <button class="d20" use:tip={withRule(`${adding}, der niedrigere zählt.`, 'srd-2024_disadvantage')} onclick={() => rollMode('dis')}>▼ Nachteil</button>
       {#if history.length > 1}
         <button class="toggle" aria-expanded={historyOpen} title="Verlauf {historyOpen ? 'zuklappen' : 'aufklappen'}" onclick={() => (historyOpen = !historyOpen)}>
           <span class="caret">▸</span>{history.length - 1}
@@ -158,8 +153,9 @@
 <style>
   .tray {
     position: absolute;
-    top: 0.75rem;
-    right: calc(clamp(20rem, 26vw, 28rem) + 0.75rem);
+    top: var(--dice-top, 0.75rem);
+    right: var(--dice-right, 0.75rem);
+    bottom: var(--dice-bottom, auto);
     z-index: 20;
     width: 17rem;
     max-height: calc(100% - 1.5rem);
@@ -312,7 +308,12 @@
   }
   .pool input {
     width: 100%;
-    padding-right: 1.4rem;
+    box-sizing: border-box;
+    padding: 0.2rem 1.4rem 0.2rem 0.35rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--ink);
     font-size: 0.8rem;
   }
   .clear {
@@ -336,7 +337,7 @@
     opacity: 0.45;
     cursor: default;
   }
-  input.invalid {
+  .pool input.invalid {
     border-color: var(--danger);
   }
   .toggle {

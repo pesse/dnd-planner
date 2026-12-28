@@ -1,7 +1,7 @@
 /** Spiegelt den letzten Wurf ins Spielerfenster, solange die SL ihre Würfe teilt. */
 import { onPlayerMessage, sendToPlayer } from './channel';
-import { diceLog } from './diceLog.svelte';
-import { diceTray } from './diceTray.svelte';
+import { diceLog } from '../dice/diceLog.svelte';
+import { diceTray } from '../dice/diceTray.svelte';
 
 export function shareDice(): () => void {
   const send = () => {

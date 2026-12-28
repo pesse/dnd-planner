@@ -4,7 +4,7 @@
   import { badgeTip } from '../ui/ruleTips.svelte';
   import { CONDITIONS } from '../../schemas/vocabulary';
   import { isFighter, TOKEN_EFFECTS } from '../../schemas/battleMap';
-  import { rollNow } from '../../services/battleMap/diceTray.svelte';
+  import { rollNow } from '../../services/dice/diceTray.svelte';
   import { badgeIconUrl } from '../../libraries/conditionIcon';
   import { isBloodied } from '../../services/battleMap/tokenDetails';
   import type { MapEditor } from '../../services/battleMap/mapEditor.svelte';

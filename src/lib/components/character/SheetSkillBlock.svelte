@@ -6,6 +6,7 @@
   import { skillCheckEffects, type CheckSource } from '../../domain/derived/abilityChecks';
   import { effectiveProficiencyBonus } from '../../domain/core/classProgression';
   import { skillTip, type CombatTips } from '../../services/characterSheetTips';
+  import { rollSheetCheck } from '../../services/sheetRolls';
   import type { PlayPatch } from '../../domain/derived/playState';
   import type { Character } from '../../schemas/characterSchema';
   import GlossaryTerm from '../ui/GlossaryTerm.svelte';
@@ -31,7 +32,8 @@
   <SheetPill value={character.heroicInspiration ? '✦' : ''} pressed={character.heroicInspiration}
     onclick={() => onPlay({ heroicInspiration: !character.heroicInspiration })}><GlossaryTerm term="Heldische Inspiration">Inspiration</GlossaryTerm></SheetPill>
   <SheetPill value={sign(profBonus)} tipHtml={tips.proficiencyBonus}>Übungsbonus</SheetPill>
-  <SheetPill value={withSign(character.initiative) || '—'} tipHtml={tips.initiative}>
+  <SheetPill value={withSign(character.initiative) || '—'} tipHtml={tips.initiative}
+    onroll={() => rollSheetCheck(character, { title: 'Initiative', bonus: Number.parseInt(character.initiative, 10) || 0, advantage: !!tips.initiativeAdvantage })}>
     Initiative{#if tips.initiativeAdvantage}{' '}<span class="badge good">Vorteil</span>{/if}
   </SheetPill>
   <div class="exhaustion">
@@ -46,10 +48,12 @@
         {@const skill = character.skills[def.key] ?? { value: 0, prof: false, exp: false }}
         {@const fx = skillCheckEffects(def, checks, { mods: character.mods, profBonus })}
         <SheetValueLine label={def.label} value={skill.value} prof={skill.prof} exp={skill.exp}
-          advantage={fx.advantage} noted={fx.notes.length > 0} tipHtml={skillTip(character, def.attr, skill, fx)} />
+          advantage={fx.advantage} noted={fx.notes.length > 0} tipHtml={skillTip(character, def.attr, skill, fx)}
+          onroll={() => rollSheetCheck(character, { title: def.label, bonus: skill.value, advantage: fx.advantage })} />
       {/each}
       {#each foreign as [key, skill] (key)}
-        <SheetValueLine label={key} value={skill.value} prof={skill.prof} exp={skill.exp} />
+        <SheetValueLine label={key} value={skill.value} prof={skill.prof} exp={skill.exp}
+          onroll={() => rollSheetCheck(character, { title: key, bonus: skill.value })} />
       {/each}
       {#if character.alleskoenner}
         <p class="note">Alleskönner: halber Übungsbonus auf Fertigkeiten ohne Übung</p>

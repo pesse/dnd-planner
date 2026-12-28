@@ -1,8 +1,8 @@
 <script lang="ts">
-  /** Der letzte Wurf im Würfelkasten — in der Würfel-Box der SL und, wenn sie es teilt, im Spielerfenster. */
+  /** Der letzte Wurf im Würfelkasten — in der Würfel-Box und, wenn die SL es teilt, im Spielerfenster. */
   import type { Snippet } from 'svelte';
   import Dice from '../ui/die/Dice.svelte';
-  import type { Roll } from '../../services/battleMap/diceLog.svelte';
+  import type { Roll } from '../../services/dice/diceLog.svelte';
 
   let { roll, empty, size = 52, children }: { roll: Roll | undefined; empty: string; size?: number; children?: Snippet } = $props();
 

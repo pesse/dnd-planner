@@ -1,6 +1,6 @@
-/** Würfel-Box der Karte: ob sie offen ist, welcher Wurf in ihr liegt, und das Werfen selbst. */
-import { diceLog, logRoll } from './diceLog.svelte';
-import { addedRoll, thrownRoll } from './rollMath';
+/** Würfel-Box von Kampfkarte und Charakterbogen: ob sie offen ist, welcher Wurf in ihr liegt, und das Werfen selbst. */
+import { diceLog, logRoll, type Roll } from './diceLog.svelte';
+import { addedRoll, checkRoll, modeRoll, secondDie, thrownRoll, type Check, type RollMode } from './rollMath';
 
 /** `shared`: Würfe erscheinen auch im Spielerfenster. */
 export const diceTray = $state({ open: false, formula: '', shared: false });
@@ -27,4 +27,21 @@ export function rollNow(formula: string, add = false): void {
   diceTray.open = true;
   if (add) addToLatest(formula);
   else rollFormula(formula);
+}
+
+/** Box auf und den fertigen Wurf hinein. */
+export function showRoll<T extends Omit<Roll, 'id'>>(roll: T): T {
+  diceTray.open = true;
+  logRoll(roll);
+  return roll;
+}
+
+export const rollCheck = (check: Check): Omit<Roll, 'id'> => showRoll(checkRoll(check));
+
+/** Vorteil oder Nachteil: ergänzt die letzte Probe, sonst zwei freie W20. */
+export function rollMode(mode: RollMode): void {
+  const [latest, ...rest] = diceLog.rolls;
+  const pair = secondDie(latest, mode);
+  if (pair) diceLog.rolls = rest;
+  logRoll(pair ?? modeRoll(mode));
 }

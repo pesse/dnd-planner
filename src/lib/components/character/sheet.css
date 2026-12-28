@@ -210,3 +210,16 @@
   padding-left: 0.15rem;
   white-space: normal;
 }
+
+/* Ein Wert, der beim Anklicken würfelt. */
+.sheet .roll-btn {
+  border: none;
+  border-radius: 3px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+.sheet .roll-btn:hover { background: color-mix(in srgb, var(--arcane) 14%, transparent); }
+.sheet .roll-btn:focus-visible { outline: 2px solid var(--arcane); }

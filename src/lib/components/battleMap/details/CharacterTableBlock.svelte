@@ -6,7 +6,7 @@
   import { SKILL_DEFS } from '../../../schemas/skills';
   import { computeAttackBonus, computeAttackDamage } from '../../../services/attackCalc';
   import { groupedSpellcasting } from '../../../domain/spellcasting/grouped';
-  import { rollNow } from '../../../services/battleMap/diceTray.svelte';
+  import { rollNow } from '../../../services/dice/diceTray.svelte';
   import { sign } from '../../../utils/num';
 
   let { character: c, model: m }: { character: Character; model: CharacterSheetModel } = $props();

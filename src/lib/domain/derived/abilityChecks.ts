@@ -49,11 +49,14 @@ export function conditionalCheckNotes(sources: readonly CheckSource[]): CheckNot
   });
 }
 
-const applies = (e: CheckEffect, def: Pick<SkillDef, 'en' | 'attr'>): boolean =>
-  (!e.abilities.length && !e.skills.length) || e.abilities.includes(def.attr) || e.skills.includes(def.en);
+/** Ohne `en` ein Attributswurf ohne Fertigkeit. */
+type CheckDef = Pick<SkillDef, 'attr'> & Partial<Pick<SkillDef, 'en'>>;
+
+const applies = (e: CheckEffect, def: CheckDef): boolean =>
+  (!e.abilities.length && !e.skills.length) || e.abilities.includes(def.attr) || (!!def.en && e.skills.includes(def.en));
 
 export function skillCheckEffects(
-  def: Pick<SkillDef, 'en' | 'attr'>,
+  def: CheckDef,
   sources: readonly CheckSource[],
   ctx: { mods: AbilityScores; profBonus: number },
 ): SkillCheckEffects {

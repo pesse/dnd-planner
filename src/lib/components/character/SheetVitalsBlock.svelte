@@ -3,10 +3,13 @@
   import './sheet.css';
   import { ABILITY_KEYS, ABILITY_LABEL, type AbilityKey } from '../../schemas/abilities';
   import { saveTip, type CombatTips } from '../../services/characterSheetTips';
+  import { sign } from '../../utils/num';
   import { linkLabels } from '../../utils/text';
   import type { Character } from '../../schemas/characterSchema';
   import type { SavingThrowDerivation, SavingThrowNote } from '../../domain/derived/savingThrows';
   import type { PlayPatch } from '../../domain/derived/playState';
+  import { rollHitDie, rollSheetCheck } from '../../services/sheetRolls';
+  import { currentHp } from '../../domain/derived/playState';
   import { leftOf, withHitDiceLeft, type HitDieStock } from '../../domain/derived/hitDice';
   import SheetBox from './SheetBox.svelte';
   import SheetDeathSaves from './SheetDeathSaves.svelte';
@@ -38,17 +41,19 @@
     <div class="pair">
       <SheetBox title="Temporär" tip="Temporäre Trefferpunkte werden bei Schaden zuerst abgezogen."><div class="mid-val">
         <SheetNumber label="Temporäre Trefferpunkte" value={c.hpTemp} onchange={(hpTemp) => onPlay({ hpTemp })} /></div></SheetBox>
-      <SheetBox title="Trefferwürfel" tip="Trefferwürfel setzt du bei einer Kurzen Rast ein, um dich zu heilen."><div class="mid-val dice">
+      <SheetBox title="Trefferwürfel" tip="Trefferwürfel setzt du bei einer Kurzen Rast ein, um dich zu heilen. Ein Klick würfelt, rechnet den Konstitutionsmodifikator dazu und heilt."><div class="mid-val dice" data-no-dice-refs>
         {#each hitDice as s (s.die)}
           <SheetStock label="Trefferwürfel W{s.die}" name="W{s.die}" left={leftOf(s, c.hitDiceSpent)} max={s.total}
-            onchange={(left) => onPlay({ hitDiceSpent: withHitDiceLeft(c.hitDiceSpent, s, left) })} />
+            onchange={(left) => onPlay({ hitDiceSpent: withHitDiceLeft(c.hitDiceSpent, s, left) })}
+            spend={{ title: `W${s.die} ${sign(c.mods.con)} würfeln und heilen`, blocked: currentHp(c) === 0 ? 'Eine Kurze Rast braucht mindestens 1 Trefferpunkt' : '', run: () => onPlay(rollHitDie(c, s.die)) }} />
         {:else}{c.hitDice || '—'}{/each}</div></SheetBox>
     </div>
   </div>
   <SheetBox title="Rettungswürfe">
     {#each ABILITY_KEYS as key (key)}
       <SheetValueLine label={ABILITY_LABEL[key]} value={saves[key].total} prof={c.saveProfs[key]}
-        noted={saveNotes.some((n) => n.abilities.includes(key))} tipHtml={saveTip(saves[key])} tipSide="right" />
+        noted={saveNotes.some((n) => n.abilities.includes(key))} tipHtml={saveTip(saves[key])} tipSide="right"
+        onroll={() => rollSheetCheck(c, { title: `Rettungswurf ${ABILITY_LABEL[key]}`, bonus: saves[key].total, advantage: saves[key].advantage })} />
     {/each}
     {#each shared as note (note.text)}<p class="note">{linkLabels(note.text)}</p>{/each}
     <SheetDeathSaves character={c} advantage={deathSaveAdvantage} {onPlay} />

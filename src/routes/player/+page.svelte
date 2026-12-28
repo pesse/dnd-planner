@@ -12,8 +12,8 @@
   }
   import { getCurrentWindow } from '@tauri-apps/api/window';
   import MapStage from '$lib/components/battleMap/MapStage.svelte';
-  import DiceStage from '$lib/components/battleMap/DiceStage.svelte';
-  import type { Roll } from '$lib/services/battleMap/diceLog.svelte';
+  import DiceStage from '$lib/components/dice/DiceStage.svelte';
+  import type { Roll } from '$lib/services/dice/diceLog.svelte';
   import PlayerBadgeMenu from '$lib/components/battleMap/PlayerBadgeMenu.svelte';
   import { onGmMessage, sendToGm, type ShownHandout } from '$lib/services/battleMap/channel';
   import { hpPops, popHp } from '$lib/services/battleMap/hpPops.svelte';

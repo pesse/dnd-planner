@@ -23,10 +23,10 @@
   import ThreadsPanel from './ThreadsPanel.svelte';
   import FiguresPanel from './FiguresPanel.svelte';
   import RulesPanel from './RulesPanel.svelte';
-  import DiceTray from './DiceTray.svelte';
+  import MapDice from './MapDice.svelte';
   import PinnedTips from './tips/PinnedTips.svelte';
   import { mapRefs } from './tips/mapRefs';
-  import { diceTray } from '../../services/battleMap/diceTray.svelte';
+  import { diceTray } from '../../services/dice/diceTray.svelte';
   import { shareDice } from '../../services/battleMap/diceShare.svelte';
   import MapDetailsPanel from './details/MapDetailsPanel.svelte';
   import { isMapTemplatePath } from '../../services/battleMap/mapTemplates';
@@ -227,7 +227,7 @@
 
       <MapCanvas bind:this={canvas} {editor} />
 
-      {#if diceTray.open}<DiceTray {editor} campaignDir={campaignDirOf(editor.path)} onclose={() => (diceTray.open = false)} />{/if}
+      <MapDice {editor} campaignDir={campaignDirOf(editor.path)} />
 
       <PanelEdge layout={rightPanel} side="right" label="Detailleiste" />
       <aside class="panel right" class:collapsed={rightPanel.collapsed} class:no-transition={rightPanel.dragging} style:width="{rightPanel.width}px" aria-label="Details">

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { addedRoll, thrownRoll } from '../../src/lib/services/battleMap/rollMath';
-import type { Roll } from '../../src/lib/services/battleMap/diceLog.svelte';
+import { addedRoll, thrownRoll } from '../../src/lib/services/dice/rollMath';
+import type { Roll } from '../../src/lib/services/dice/diceLog.svelte';
 
 const roll = (formula: string): Roll => ({ id: 0, ...thrownRoll(formula)! });
 

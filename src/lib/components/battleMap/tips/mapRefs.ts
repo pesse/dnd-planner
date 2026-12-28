@@ -5,7 +5,7 @@
 import { getRuleByKey } from '../../../libraries/rulesLibrary';
 import { RULE_REF_SCHEME } from '../../../app/vaultLinks';
 import { pinTip, tooltipSpot } from '../../../services/battleMap/pinnedTips.svelte';
-import { rollNow } from '../../../services/battleMap/diceTray.svelte';
+import { rollNow } from '../../../services/dice/diceTray.svelte';
 import { ruleTipMarkdown } from '../../../services/ruleTip';
 
 /** Großes „D“ nur mit Anzahl davor — „D4“ allein ist eine Raumnummer. */

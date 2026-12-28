@@ -33,6 +33,8 @@ export interface SavingThrowDerivation {
   rows: DerivationRow[];
   total: number;
   notes: string[];
+  /** Vorteil ohne Bedingung. */
+  advantage: boolean;
 }
 
 export function savingThrowSources(
@@ -103,13 +105,15 @@ function derivation(
   const rows: DerivationRow[] = [{ labelDe: `${ABILITY_ABBR_DE[key]}-Mod`, value: input.mods[key], notes: [] }];
   if (input.proficient) rows.push({ labelDe: 'Übungsbonus', value: input.profBonus, notes: [] });
   const notes: string[] = [];
+  let advantage = false;
   for (const { labelDe, effect } of input.sources) {
     if (!applies(effect, key)) continue;
     if (effect.kind === 'bonus')
       rows.push({ labelDe, value: resolveSaveBonus(effect.value, input.mods, input.profBonus), notes: [] });
     else notes.push(noteOf(labelDe, effect, input.mods, input.profBonus)!);
+    if (effect.kind === 'advantage' && !situationalLabelDe(effect)) advantage = true;
   }
-  return { rows, total: rows.reduce((n, r) => n + r.value, 0), notes };
+  return { rows, total: rows.reduce((n, r) => n + r.value, 0), notes, advantage };
 }
 
 export function savingThrowDerivations(input: {

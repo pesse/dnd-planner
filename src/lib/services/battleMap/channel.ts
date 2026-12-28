@@ -8,7 +8,7 @@ import { emit, listen } from '@tauri-apps/api/event';
 import { isTauri } from '../../platform/httpFetch';
 import type { PlayerState } from './playerState';
 import type { Badge } from '../../libraries/conditionIcon';
-import type { Roll } from './diceLog.svelte';
+import type { Roll } from '../dice/diceLog.svelte';
 
 export interface ShownHandout {
   name: string;

@@ -9,6 +9,10 @@ export interface Roll {
   bonus: number;
   total: number;
   crit: 'hit' | 'miss' | null;
+  /** Probe oder schon verrechneter Wurf: weder Schaden noch Heilung zum Übernehmen. */
+  noHp?: boolean;
+  /** Eine Probe, die sich nachträglich mit Vorteil oder Nachteil werfen lässt. */
+  check?: { title: string; bonus: number };
   /** So viele führende Würfel lagen schon (Strg+Klick addiert) und rollen nicht noch einmal. */
   landed?: number;
 }

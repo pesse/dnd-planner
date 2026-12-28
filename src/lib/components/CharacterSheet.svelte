@@ -16,6 +16,7 @@
   import CharacterEditForm from './CharacterEditForm.svelte';
   import ModelSheetView from './character/ModelSheetView.svelte';
   import { createCharacterSheetModel } from '../services/characterSheetModel.svelte';
+  import SheetDice from './character/SheetDice.svelte';
   import SheetHeader from './character/SheetHeader.svelte';
   import SheetFeatureSidebar from './character/SheetFeatureSidebar.svelte';
   import SheetFreetextTab from './character/SheetFreetextTab.svelte';
@@ -140,6 +141,8 @@
         {/if}
         {/snippet}
       </EditorPanel>
+
+      {#if ed.tab === 'karte' && model.shown}<SheetDice character={model.shown} right="calc({feats.width}px + 2.4rem)" onPlay={editor.play} />{/if}
 
       <SheetFeatureSidebar {feats} {dirPath} draft={ed.draft} rules={rules.current} saved={editor.saved}
         applyContext={editor.applyContext} onApplyChanges={editor.apply}
