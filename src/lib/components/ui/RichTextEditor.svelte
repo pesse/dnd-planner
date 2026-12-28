@@ -40,6 +40,9 @@
 
   let tick = $state(0);
 
+  // Verzögert: verschwindet das Feld mit dem Cursor darin, meldet es den blur mitten im Abbau, wo Svelte keine Änderung erlaubt.
+  const bump = () => queueMicrotask(() => { tick++; });
+
   let isBold       = $derived(tick >= 0 && (editor?.isActive('bold') ?? false));
   let isItalic     = $derived(tick >= 0 && (editor?.isActive('italic') ?? false));
   let isStrike     = $derived(tick >= 0 && (editor?.isActive('strike') ?? false));
@@ -75,8 +78,8 @@
         const md = markdownStorage(ed).getMarkdown();
         emit(md);
       },
-      onSelectionUpdate: () => { tick++; },
-      onTransaction:    () => { tick++; },
+      onSelectionUpdate: bump,
+      onTransaction: bump,
     });
     editor = ed;
 
