@@ -16,7 +16,7 @@ export type EditSectionId = (typeof EDIT_SECTIONS)[number]['id'];
 // Total typisiert: ein neues Charakterfeld ohne Tab ist ein Compile-Fehler, kein
 // Änderungspunkt, der nie erscheint. `null` = in keinem Tab sichtbar.
 const SECTION_OF: Record<keyof Character, EditSectionId | null> = {
-  uid: null, _version: null, _importedFrom: null, _importedAt: null,
+  uid: null, _version: null, levelLog: null, _importedFrom: null, _importedAt: null,
   gallery: null, printImages: null, resourcesSpent: null, deathSaves: null, sessionNotes: null,
   name: 'general', classes: 'general', classLevel: 'general', playerName: 'general',
   backgroundRef: 'general', background: 'general', species: 'general', race: 'general', xp: 'general',

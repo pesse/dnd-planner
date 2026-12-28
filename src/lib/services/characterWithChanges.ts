@@ -7,7 +7,9 @@ import { formatClassLevel } from '../schemas/classLevelText';
 import { applyChanges, type ApplyContext } from './applyChanges';
 import { proficiencyBonus } from '../domain/core/classProgression';
 import type { Character } from '../schemas/characterSchema';
-import type { Change } from '../schemas/levelUp';
+import type { Change, LevelUpChangeSet } from '../schemas/levelUp';
+import type { LevelUpInputs } from '../schemas/levelLog';
+import { withLevelLog } from '../domain/levelLog/levelLog';
 import type { LevelUpDelta } from './levelUp';
 
 /** `base` muss ein schlichtes Objekt sein (`$state.snapshot`) — `structuredClone` scheitert an Proxys. */
@@ -19,6 +21,16 @@ export function characterWithChanges(base: Character, changes: readonly Change[]
 
   const r = parseCharacter(next);
   return r.ok ? r.data : next;
+}
+
+/** Der übernommene Aufstieg samt Protokolleintrag — die Vorschau braucht den Eintrag nicht. */
+export function characterAfterLevelUp(
+  base: Character,
+  levelUp: { changeSet: LevelUpChangeSet; delta: LevelUpDelta; inputs: LevelUpInputs },
+  ctx: ApplyContext,
+): Character {
+  const next = characterWithChanges(base, levelUp.changeSet.changes, ctx, levelUp.delta);
+  return withLevelLog(base, next, levelUp.delta, levelUp.inputs);
 }
 
 /** Nicht additiv, anders als das `changeSet`: Klassenstufe und Multiclass sind Identität. */

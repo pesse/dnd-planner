@@ -3,6 +3,7 @@
  * `effects.svelte.ts` ab.
  */
 import { levelUpPools } from './pools';
+import { presetOptionPicks } from './inputs';
 import { getItemsByDir } from '../../libraries/itemLibrary';
 import type { LevelUpQuestion } from '../../schemas/levelUp';
 import { spellInfoByKey } from '../../domain/spells';
@@ -75,6 +76,7 @@ export function createRunSteps(ctx: RunStepsDeps) {
       d.toLevel,
       await ctx.rules(),
     );
+    if (st.preset) st.optionPicks = presetOptionPicks(st.preset, st.optionPools, st.optionPicks);
   }
 
   function gatherLearned(): { key: string; name: string; level: number }[] {

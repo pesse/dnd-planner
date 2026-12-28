@@ -13,11 +13,12 @@ import type { PlayPatch } from '../domain/derived/playState';
 import { matchWeaponName, type ItemIndex } from '../domain/items';
 import { matchSpell, type SpellIndex } from '../domain/spells';
 import { type ApplyContext } from '../services/applyChanges';
-import { characterWithChanges } from '../services/characterWithChanges';
+import { characterAfterLevelUp, characterWithChanges } from '../services/characterWithChanges';
 import { wornAbilityEffects } from '../domain/derived/effectiveAbilities';
 import { wornItemsIn } from '../domain/core/wornItems';
 import type { Character } from '../schemas/characterSchema';
 import type { Change, LevelUpChangeSet } from '../schemas/levelUp';
+import type { LevelUpInputs } from '../schemas/levelLog';
 import type { LevelUpDelta } from '../services/levelUp';
 
 export interface CharacterEditor {
@@ -38,7 +39,10 @@ export interface CharacterEditor {
   acceptUpgrade(): void;
   discard(): void;
   apply(changes: Change[]): Promise<void>;
-  applyLevelUp(changeSet: LevelUpChangeSet, delta: LevelUpDelta): Promise<void>;
+  /** `base` ersetzt den Draft als Ausgangsstand — der zurückgenommene Stand beim erneuten Bearbeiten. */
+  applyLevelUp(levelUp: { changeSet: LevelUpChangeSet; delta: LevelUpDelta; inputs: LevelUpInputs }, base?: Character): Promise<void>;
+  /** Den Draft durch einen fertig gerechneten Stand ersetzen (zurückgenommener Aufstieg). */
+  replace(next: Character): Promise<void>;
 }
 
 export function createCharacterEditor(deps: {
@@ -90,12 +94,12 @@ export function createCharacterEditor(deps: {
   let upgradeAccepted = $state(false);
 
   /** Die Auflöser lesen die Bibliotheken bei jedem Aufruf — sie laden asynchron nach. */
-  function context(): ApplyContext {
+  function context(of: Character | null = card.draft): ApplyContext {
     return {
       classIndex: 0,
       resolveSpellKey: (name) => matchSpell(deps.spellIndex(), { name })?.key,
       resolveWeaponName: (name) => matchWeaponName(deps.itemIndex(), name),
-      abilityEffects: wornAbilityEffects(wornItemsIn(deps.itemIndex(), card.draft?.inventory ?? [])),
+      abilityEffects: wornAbilityEffects(wornItemsIn(deps.itemIndex(), of?.inventory ?? [])),
     };
   }
 
@@ -105,10 +109,10 @@ export function createCharacterEditor(deps: {
    * Sync-$effect des Formulars muss seine Runes im Draft haben, sonst verliert der Swap
    * die letzten Eingaben.
    */
-  async function mutate(changes: Change[], delta?: LevelUpDelta): Promise<void> {
+  async function swap(next: (draft: Character) => Character): Promise<void> {
     if (!card.draft) return;
     await tick();
-    card.draft = characterWithChanges($state.snapshot(card.draft) as Character, changes, context(), delta);
+    card.draft = next($state.snapshot(card.draft) as Character);
   }
 
   return {
@@ -131,10 +135,13 @@ export function createCharacterEditor(deps: {
     },
     async apply(changes) {
       if (!changes.length) return;
-      await mutate(changes);
+      await swap((draft) => characterWithChanges(draft, changes, context()));
     },
-    applyLevelUp(changeSet, delta) {
-      return mutate(changeSet.changes, delta);
+    applyLevelUp(levelUp, base) {
+      return swap((draft) => characterAfterLevelUp(base ?? draft, levelUp, context(base)));
+    },
+    replace(next) {
+      return swap(() => next);
     },
   };
 }

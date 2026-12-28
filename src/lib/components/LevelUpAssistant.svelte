@@ -5,12 +5,11 @@
    * Wahlen in `levelUp/choices.svelte.ts`, der UI-Zustand dieser Oberfläche in
    * `levelUp/assistantState.svelte.ts`.
    */
-  import { onDestroy } from 'svelte';
+  import { onDestroy, untrack } from 'svelte';
   import { createLevelUpRun } from '../services/levelUp/run.svelte';
   import { isPausedAt, stepOf } from '../services/levelUp/runState';
   import { STEP_META, timelineIndex, type StepId } from '../services/levelUp/steps';
-  import { type LevelUpDelta } from '../services/levelUp';
-  import { type LevelUpChangeSet } from '../schemas/levelUp';
+  import type { LevelLogEntry } from '../schemas/levelLog';
   import { type Character } from '../schemas/characterSchema';
   import { type ApplyContext } from '../services/applyChanges';
   import { characterWithChanges } from '../services/characterWithChanges';
@@ -19,7 +18,7 @@
   import FullscreenWizard, { CHOICE_LIST_WIDTH } from './wizard/FullscreenWizard.svelte';
   import SubclassDetail from './levelUp/SubclassDetail.svelte';
   import FeatChoiceDetail from './levelUp/FeatChoiceDetail.svelte';
-  import { createLevelUpAssistantUi } from './levelUp/assistantState.svelte';
+  import { createLevelUpAssistantUi, type ApplyLevelUp } from './levelUp/assistantState.svelte';
   import ChooseClassStep from './levelUp/ChooseClassStep.svelte';
   import ChooseClassDetail from './levelUp/ChooseClassDetail.svelte';
   import SubclassChoiceStep from './levelUp/SubclassChoiceStep.svelte';
@@ -34,10 +33,12 @@
   import './wizard/wizard.css';
   import './levelUp/levelUp.css';
 
-  let { character, applyContext, onApply, onclose }: {
+  let { character, redo = null, applyContext, onApply, onclose }: {
     character: Character;
+    /** Protokollierter Aufstieg, dessen Eingaben vorbelegt werden; `character` ist dann der Stand davor. */
+    redo?: LevelLogEntry | null;
     applyContext: ApplyContext;
-    onApply: (changeSet: LevelUpChangeSet, delta: LevelUpDelta) => void;
+    onApply: ApplyLevelUp;
     onclose: () => void;
   } = $props();
 
@@ -45,7 +46,7 @@
   const st = run.st;
   onDestroy(() => run.destroy());
 
-  const ui = createLevelUpAssistantUi(run, () => character, (changeSet, delta) => onApply(changeSet, delta), () => onclose());
+  const ui = createLevelUpAssistantUi(run, () => character, (levelUp) => onApply(levelUp), () => onclose(), untrack(() => redo));
 
   // Der geplante Weg plus alles schon Besuchte: ein Zähler kann nach dem Besuch wieder auf 0
   // fallen, der Schritt bleibt trotzdem in der Leiste.

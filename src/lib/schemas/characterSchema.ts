@@ -10,6 +10,8 @@ import { DAMAGE_TYPES } from './vocabulary';
 import { resourceAdjustmentSchema } from './resource';
 import { combatAdjustmentsSchema } from './combatAdjustment';
 import { manualDefenseSchema } from './defense';
+import { optionPickSchema } from './optionPick';
+import { levelLogEntrySchema } from './levelLog';
 
 export const CHARACTER_VERSION = 11;
 
@@ -139,17 +141,6 @@ const characterFeatureSchema = z.object({
    */
   grantedBy: z.string().optional(),
   desc: z.string().default(''),
-});
-
-/**
- * Eine Wahl aus einem Options-Pool. `value` ist das kanonische ENGLISCHE Label der Deklaration
- * (`choiceOptionSchema.value`) und damit der Anker, `valueDe` das Zitat fürs Anzeigen —
- * dieselbe Aufteilung wie `choice`/`choiceDe` im Ledger.
- */
-const optionPickSchema = z.object({
-  sourceKey: z.string().default('').describe('Key des Merkmals, dessen Pool die Option stellt.'),
-  value: z.string().default(''),
-  valueDe: z.string().default(''),
 });
 
 const characterClassSchema = z.object({
@@ -362,6 +353,12 @@ export const characterSchema = z.object({
     .describe('Handeingetragene Zu- und Abschläge auf Vorräte, z. B. durch einen Spielleiter-Segen.'),
   // Merkmals-Ledger, additiv zum Freitext: Berechnungsgrundlage, keine Anzeigequelle.
   features: z.array(characterFeatureSchema).default([]),
+  // Kein Upgrade-Schritt: Aufstiege von früher lassen sich nicht nachtragen. Ein künftiger Schritt,
+  // der ein Feld umbaut, muss die Pfade in `patches` mitziehen.
+  levelLog: z
+    .array(levelLogEntrySchema)
+    .optional()
+    .describe('Protokoll der Stufenaufstiege, ältester zuerst; zurückgenommen wird immer der letzte.'),
   /**
    * Reine Ausgabe-Auswahl, ohne Regelwirkung — deshalb nicht ins Merkmals-Ledger, das die
    * Anker der Mechanik trägt. Ein Key ohne Merkmal (getauschter Klassen-Link) bleibt stehen.

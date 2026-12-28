@@ -16,6 +16,7 @@ import { traitsBetween } from '../../domain/core/traitLevel';
 import { withoutSheetValueTraits } from '../sheetValueTraits';
 import type { GainedFeature } from '../../domain/core/analysisTypes';
 import type { FeatCategory } from '../../schemas/vocabulary';
+import { featDesc, featDisplayName, type FeatEntry } from '../../domain/feats';
 
 /** Englisch geführt, deutsche Fassung als Beilage. */
 export interface ChosenFeat extends DeclarationFields {
@@ -27,6 +28,20 @@ export interface ChosenFeat extends DeclarationFields {
   descDe?: string;
   /** Gewählt in eine bedingte Talentwahl dieser Kategorie — sonst zählt es zu den freien. */
   slot?: FeatCategory;
+}
+
+/**
+ * `grantsChoice`/`grants` reisen mit — nur damit lesen `feat-links` Zauber-Zugang und
+ * pro-Stufe-Effekte aus der Bibliothek.
+ */
+export function chosenFeatOf(entry: FeatEntry, gainedAt: number, slot?: FeatCategory): ChosenFeat {
+  const nameDe = featDisplayName(entry);
+  return {
+    key: entry.sourceKey ?? '', name: entry.name || nameDe, nameDe, gainedAt,
+    desc: entry.desc || featDesc(entry), descDe: entry.descDe,
+    grantsChoice: entry.grantsChoice, grants: entry.grants, grantsSpells: entry.grantsSpells, grantsCasting: entry.grantsCasting,
+    slot,
+  };
 }
 
 function featureToGained(f: ClassFeature, source: 'class' | 'subclass', fromLevel: number, toLevel: number): GainedFeature {

@@ -1,0 +1,52 @@
+[
+  {
+    "kind": "value",
+    "path": [
+      "string"
+    ],
+    "before": null,
+    "after": null
+  },
+  {
+    "kind": "list",
+    "path": [
+      "string"
+    ],
+    "removed": [
+      {
+        "index": 0,
+        "value": null
+      }
+    ],
+    "added": [
+      {
+        "index": 0,
+        "value": null
+      }
+    ]
+  },
+  {
+    "kind": "lines",
+    "path": [
+      "string"
+    ],
+    "removed": [
+      {
+        "index": 0,
+        "value": null
+      }
+    ],
+    "added": [
+      {
+        "index": 0,
+        "value": null
+      }
+    ]
+  },
+  {
+    "kind": "created",
+    "path": [
+      "string"
+    ]
+  }
+]

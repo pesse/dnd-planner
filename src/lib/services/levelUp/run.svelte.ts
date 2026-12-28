@@ -13,6 +13,9 @@ import { createLevelUpChoices } from './choices.svelte';
 import { createLevelUpEffects, type LevelUpEffects } from './effects.svelte';
 import { createLevelUpKnownSpells } from './knownSpells.svelte';
 import { createRunSteps } from './runSteps';
+import { levelUpInputs, presetFeatPicks } from './inputs';
+import { slotTotal } from './featUnlocks';
+import type { LevelUpInputs } from '../../schemas/levelLog';
 import { emptyRunState, stepOf, type LevelUpRunState } from './runState';
 import type { LevelUpDoc } from '../../schemas/levelUp';
 import { inventoryAbilityEffects } from '../../domain/derived/effectiveAbilities';
@@ -152,7 +155,18 @@ export function createLevelUpRun(ctx: { character: Character }) {
   function onEnterCheckpoint(step: StepId) {
     if (step === 'feat-choice') {
       clearFeatPicks();
-      void rules.then((r) => { st.featLib = r.feats; });
+      const token = runToken;
+      void rules.then((r) => {
+        st.featLib = r.feats;
+        if (!st.preset || token !== runToken) return;
+        Object.assign(st, presetFeatPicks(st.preset, r.feats, {
+          slots: effects.featSlots,
+          open: effects.featsToPick - slotTotal(effects.featSlots),
+          styles: effects.styleOffer?.allowance ?? 0,
+          swaps: effects.styleOffer?.swaps ?? 0,
+          gainedAt: st.delta!.toLevel,
+        }));
+      });
     }
   }
 
@@ -195,11 +209,16 @@ export function createLevelUpRun(ctx: { character: Character }) {
     ensureSpellLib,
     refreshRules,
     get rules() { return resolvedRules; },
+    /** Was dieser Lauf gefragt und beantwortet bekam, fürs Protokoll. */
+    inputs(hpRolls: Record<string, number[]>): LevelUpInputs {
+      return levelUpInputs(st, [...choices.baseChoiceQs, ...choices.featChoiceQs, ...effects.decisions], hpRolls);
+    },
 
-    start(classIndex: number, targetLevel: number, newClass?: { sourceKey: string; name: string }) {
+    start(classIndex: number, targetLevel: number, newClass?: { sourceKey: string; name: string }, preset: LevelUpInputs | null = null) {
       if (st.run.kind === 'running') return;
-      st.chosenSubclass = null; st.answers = {};
-      st.optionPools = []; st.optionPicks = []; st.toolLib = []; st.pins = [];
+      st.preset = preset;
+      st.chosenSubclass = null; st.answers = { ...preset?.answers };
+      st.optionPools = []; st.optionPicks = []; st.toolLib = []; st.pins = [...(preset?.pins ?? [])];
       clearFeatPicks();
 
       runSegment('choose-class', async (alive) => {
@@ -208,6 +227,8 @@ export function createLevelUpRun(ctx: { character: Character }) {
         const d = computeLevelUpDelta(ctx.character, classIndex, await rules, targetLevel, newClass);
         if (!alive()) return;
         st.delta = d;
+        const sub = preset?.subclass;
+        if (sub && d.subclassOptions.some((o) => o.key === sub.key)) st.chosenSubclass = { ...sub };
         if (d.atLevelCap) {
           st.run = { kind: 'error', at: 'choose-class', message: 'Diese Klasse ist bereits auf Stufe 20.' };
           return;

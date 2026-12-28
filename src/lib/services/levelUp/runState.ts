@@ -7,6 +7,7 @@ import type { LevelUpDelta } from '../levelUp';
 import type { OptionPoolOffer } from '../../domain/declaration/optionPool';
 import type { WornAbilityEffect } from '../../domain/derived/effectiveAbilities';
 import type { OptionPick } from '../../schemas/characterSchema';
+import type { LevelUpInputs } from '../../schemas/levelLog';
 import type { FeatEntry } from '../../domain/feats';
 import type { ToolItem } from '../../domain/declaration/toolProficiency';
 import type { SpellInfo } from '../../domain/spells';
@@ -44,6 +45,8 @@ export function isPausedAt(run: RunPhase, step: StepId): boolean {
 export interface LevelUpRunState {
   run: RunPhase;
   delta: LevelUpDelta | null;
+  /** Die Eingaben eines protokollierten Aufstiegs, der neu bearbeitet wird; Schritte setzen ihre Wahl daraus auf. */
+  preset: LevelUpInputs | null;
   chosenSubclass: { key: string; name: string } | null;
   answers: Record<string, string | string[]>;
   /** Pools, die dieser Aufstieg wachsen lässt oder offen vorfindet — sonst leer. */
@@ -75,6 +78,7 @@ export function emptyRunState(): LevelUpRunState {
   return {
     run: { kind: 'idle' },
     delta: null,
+    preset: null,
     chosenSubclass: null,
     answers: {},
     optionPools: [],

@@ -1,0 +1,98 @@
+{
+  "classKey": "string",
+  "className": "string",
+  "fromLevel": 0,
+  "toLevel": 1,
+  "inputs": {
+    "subclass": {
+      "key": "string",
+      "name": "string"
+    },
+    "answers": {
+      "<key>": "string"
+    },
+    "optionPicks": [
+      {
+        "sourceKey": "string",
+        "value": "string",
+        "valueDe": "string"
+      }
+    ],
+    "feats": [
+      {
+        "key": "string",
+        "name": "string",
+        "slot": "Origin"
+      }
+    ],
+    "styles": [
+      "string"
+    ],
+    "styleSwaps": [
+      {
+        "from": "string",
+        "to": "string"
+      }
+    ],
+    "pins": [
+      "string"
+    ],
+    "hpRolls": {
+      "<key>": [
+        -9007199254740991
+      ]
+    }
+  },
+  "patches": [
+    {
+      "kind": "value",
+      "path": [
+        "string"
+      ],
+      "before": null,
+      "after": null
+    },
+    {
+      "kind": "list",
+      "path": [
+        "string"
+      ],
+      "removed": [
+        {
+          "index": 0,
+          "value": null
+        }
+      ],
+      "added": [
+        {
+          "index": 0,
+          "value": null
+        }
+      ]
+    },
+    {
+      "kind": "lines",
+      "path": [
+        "string"
+      ],
+      "removed": [
+        {
+          "index": 0,
+          "value": null
+        }
+      ],
+      "added": [
+        {
+          "index": 0,
+          "value": null
+        }
+      ]
+    },
+    {
+      "kind": "created",
+      "path": [
+        "string"
+      ]
+    }
+  ]
+}

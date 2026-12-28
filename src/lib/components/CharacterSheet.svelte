@@ -23,6 +23,9 @@
   import CharacterImagesTab from './character/CharacterImagesTab.svelte';
   import SheetPrintDialog from './character/SheetPrintDialog.svelte';
   import LevelUpAssistant from './LevelUpAssistant.svelte';
+  import LevelUndoDialog from './levelUp/LevelUndoDialog.svelte';
+  import type { Character } from '../schemas/characterSchema';
+  import type { LevelLogEntry } from '../schemas/levelLog';
 
   interface Props {
     dirPath: string;   // z.B. "./vault/characters/carric_galanodel"
@@ -56,6 +59,9 @@
   let featBadge = $state<CoverageBadge | null>(null);
   let featOpenCount = $state(0);
   let showLevelUp = $state(false);
+  let showLevelUndo = $state(false);
+  /** Der Draft bleibt bis zum Übernehmen unberührt, damit „Abbrechen" den alten Aufstieg behält. */
+  let redo = $state.raw<{ before: Character; entry: LevelLogEntry } | null>(null);
   let showPrint = $state(false);
   let editSection = $state<EditSectionId>('general');
   const readSection = arrivalReader('characterSection');
@@ -72,7 +78,7 @@
 <div class="sheet">
   {#if character}
     <SheetHeader {character} portraitUrl={portraitUrl()}
-      onPrint={() => (showPrint = true)} onLevelUp={() => (showLevelUp = true)}
+      onPrint={() => (showPrint = true)} onLevelUp={() => (showLevelUp = true)} onUndoLevelUp={() => (showLevelUndo = true)}
       onDelete={() => deleteActiveEntry(character!.name)} />
 
     {#if showPrint}
@@ -91,7 +97,20 @@
     {/if}
 
     {#if showLevelUp && ed.draft}
-      <LevelUpAssistant character={ed.draft} applyContext={editor.applyContext} onApply={editor.applyLevelUp} onclose={() => (showLevelUp = false)} />
+      <LevelUpAssistant character={ed.draft} applyContext={editor.applyContext} onApply={(levelUp) => editor.applyLevelUp(levelUp)} onclose={() => (showLevelUp = false)} />
+    {/if}
+
+    {#if showLevelUndo && ed.draft}
+      <LevelUndoDialog character={ed.draft} rules={rules.current} abilityEffects={editor.applyContext.abilityEffects ?? []}
+        onundo={(before) => { showLevelUndo = false; void editor.replace(before); }}
+        onredo={(before, entry) => { showLevelUndo = false; redo = { before, entry }; }}
+        onclose={() => (showLevelUndo = false)} />
+    {/if}
+
+    {#if redo}
+      {@const { before, entry } = redo}
+      <LevelUpAssistant character={before} redo={entry} applyContext={editor.applyContext}
+        onApply={(levelUp) => editor.applyLevelUp(levelUp, before)} onclose={() => (redo = null)} />
     {/if}
 
     <!-- Die Leiste liegt AUSSERHALB des {#key ed.draft} und übersteht damit den

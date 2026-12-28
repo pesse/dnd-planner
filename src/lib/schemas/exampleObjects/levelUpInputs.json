@@ -1,0 +1,40 @@
+{
+  "subclass": {
+    "key": "string",
+    "name": "string"
+  },
+  "answers": {
+    "<key>": "string"
+  },
+  "optionPicks": [
+    {
+      "sourceKey": "string",
+      "value": "string",
+      "valueDe": "string"
+    }
+  ],
+  "feats": [
+    {
+      "key": "string",
+      "name": "string",
+      "slot": "Origin"
+    }
+  ],
+  "styles": [
+    "string"
+  ],
+  "styleSwaps": [
+    {
+      "from": "string",
+      "to": "string"
+    }
+  ],
+  "pins": [
+    "string"
+  ],
+  "hpRolls": {
+    "<key>": [
+      -9007199254740991
+    ]
+  }
+}

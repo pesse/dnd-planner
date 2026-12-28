@@ -2,11 +2,12 @@
   import { formatSpecies } from '../../schemas/classLevelText';
   import type { Character } from '../../schemas/characterSchema';
 
-  let { character, portraitUrl, onPrint, onLevelUp, onDelete }: {
+  let { character, portraitUrl, onPrint, onLevelUp, onUndoLevelUp, onDelete }: {
     character: Character;
     portraitUrl: string;
     onPrint(): void;
     onLevelUp(): void;
+    onUndoLevelUp(): void;
     onDelete(): void;
   } = $props();
 </script>
@@ -29,6 +30,10 @@
             aria-label="Charakterbogen drucken" title="Charakterbogen drucken (Vorschau)">🖨</button>
     <button class="icon-btn levelup" onclick={onLevelUp}
             aria-label="Stufenaufstieg" title="Stufenaufstieg">⬆</button>
+    {#if character.levelLog?.length}
+      <button class="icon-btn" onclick={onUndoLevelUp}
+              aria-label="Letzten Stufenaufstieg zurücknehmen" title="Letzten Stufenaufstieg zurücknehmen oder neu bearbeiten">↶</button>
+    {/if}
     <button class="icon-btn delete" onclick={onDelete}>🗑 Löschen</button>
   </div>
 </div>

@@ -34,7 +34,7 @@ function stableStringify(v: unknown): string {
   return `{${parts.join(',')}}`;
 }
 
-function deepEqual(a: unknown, b: unknown): boolean {
+export function deepEqual(a: unknown, b: unknown): boolean {
   if (a === b) return true;
   if (typeof a !== 'object' || typeof b !== 'object' || a == null || b == null) return false;
   // Werte hier sind einfache Snapshots (keine Proxies) — JSON-Vergleich genügt.

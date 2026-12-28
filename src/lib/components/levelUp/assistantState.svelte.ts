@@ -19,12 +19,14 @@ import { blankSpell, createSpellInline } from '$lib/libraries/spellLibrary';
 import { loadRulesContext } from '$lib/libraries/loadRulesContext';
 import { type Change, type LevelUpQuestion, type LevelUpChangeSet } from '$lib/schemas/levelUp';
 import { FEAT_CATEGORY_DE, searchFeats } from '$lib/libraries/featsLibrary';
-import { featDesc, featDisplayName, type FeatEntry } from '$lib/domain/feats';
+import { featDisplayName, type FeatEntry } from '$lib/domain/feats';
 import type { FeatCategory } from '$lib/schemas/vocabulary';
 import { FIGHTING_STYLE_CATEGORY, featCategoryOptions, pickableFeats, type FightingStyleOption } from '$lib/domain/derived/fightingStyle';
 import { featPrereqMet, type FeatPrereqContext } from '$lib/services/featPrerequisites';
 import { slotTotal, type CategorySlot } from '$lib/services/levelUp/featUnlocks';
 import { type Character } from '$lib/schemas/characterSchema';
+import type { LevelLogEntry, LevelUpInputs } from '$lib/schemas/levelLog';
+import { chosenFeatOf } from '$lib/services/levelUp/features';
 import { type AbilityKey } from '$lib/schemas/abilities';
 import { cappedScore } from '$lib/domain/declaration/abilityIncrease';
 import { SPELL_SCHOOLS } from '$lib/schemas/types';
@@ -40,13 +42,17 @@ export interface SpellCreatorState {
   levels: number[];
 }
 
+export type ApplyLevelUp = (levelUp: { changeSet: LevelUpChangeSet; delta: LevelUpDelta; inputs: LevelUpInputs }) => void;
+
 export interface NewFeature { id: string; key: string; name: string; text: string; badge: '' | 'Unterklasse' | 'Volk' }
 
 export class LevelUpAssistantUi {
   #run: LevelUpRun;
   #getCharacter: () => Character;
-  #onApply: (changeSet: LevelUpChangeSet, delta: LevelUpDelta) => void;
+  #onApply: ApplyLevelUp;
   #onclose: () => void;
+  /** Der protokollierte Aufstieg, der neu bearbeitet wird; `getCharacter` liefert dann den Stand davor. */
+  #redo: LevelLogEntry | null;
 
   classChoice = $state('');
   baseClasses = $state<ClassProgression[]>([]);
@@ -69,12 +75,14 @@ export class LevelUpAssistantUi {
   /** Das Talent der Detailkarte — zuletzt angeklickt, gewählt oder nicht. */
   focusedFeat = $state<FeatEntry | null>(null);
 
-  constructor(run: LevelUpRun, getCharacter: () => Character, onApply: (changeSet: LevelUpChangeSet, delta: LevelUpDelta) => void, onclose: () => void) {
+  constructor(run: LevelUpRun, getCharacter: () => Character, onApply: ApplyLevelUp, onclose: () => void, redo: LevelLogEntry | null) {
     this.#run = run;
     this.#getCharacter = getCharacter;
     this.#onApply = onApply;
     this.#onclose = onclose;
+    this.#redo = redo;
     this.classChoice = (getCharacter().classes ?? []).length ? '0' : 'new';
+    if (redo) this.#selectLogged(redo);
 
     $effect(() => { loadBaseClasses().then((cs) => { this.baseClasses = cs; }); });
     $effect(() => {
@@ -136,6 +144,24 @@ export class LevelUpAssistantUi {
     this.newClassName = found ? found.nameDe || found.name : '';
   }
 
+  #selectLogged(entry: LevelLogEntry) {
+    if (entry.fromLevel === 0) {
+      this.classChoice = 'new';
+      this.newClassKey = entry.classKey;
+      this.newClassName = entry.className;
+    } else {
+      const at = this.#getCharacter().classes.findIndex((c) => c.sourceKey === entry.classKey);
+      if (at >= 0) this.classChoice = String(at);
+    }
+    this.targetLevel = entry.toLevel;
+  }
+
+  /** Nur für dieselbe Klasse und Zielstufe: sonst passten Wurfzahl und Kontingente nicht. */
+  #presetInputs(): LevelUpInputs | null {
+    const e = this.#redo;
+    return e && e.classKey === this.selectedClassKey && e.toLevel === this.targetLevel ? e.inputs : null;
+  }
+
   startFlow() {
     const st = this.st;
     if (st.run.kind === 'running') return;
@@ -144,7 +170,9 @@ export class LevelUpAssistantUi {
       return;
     }
     if (!this.isNewClass && !this.hasClasses) return;
-    this.#run.start(this.classIndex, this.targetLevel, this.isNewClass && this.newClassKey ? { sourceKey: this.newClassKey, name: this.newClassName } : undefined);
+    const preset = this.#presetInputs();
+    this.hpRolls = { ...preset?.hpRolls };
+    this.#run.start(this.classIndex, this.targetLevel, this.isNewClass && this.newClassKey ? { sourceKey: this.newClassKey, name: this.newClassName } : undefined, preset);
   }
 
   setIn(id: string, v: string): void {
@@ -313,23 +341,23 @@ export class LevelUpAssistantUi {
   /** `true`, wenn das Talent neu dazukam. */
   #toggleChosen(entry: FeatEntry, slot: FeatCategory | undefined, limit: number): boolean {
     const st = this.st;
-    const key = entry.sourceKey ?? '';
-    const nameDe = featDisplayName(entry);
-    const name = entry.name || nameDe;
+    const name = entry.name || featDisplayName(entry);
     const idx = st.chosenFeats.findIndex((f) => f.name === name && f.slot === slot);
     if (idx >= 0) { st.chosenFeats = st.chosenFeats.filter((_, i) => i !== idx); return false; }
     if (st.chosenFeats.filter((f) => f.slot === slot).length >= limit) return false;
     if (!entry.repeatable && (this.featMark(entry).blocked || st.chosenFeats.some((f) => f.name === name))) return false;
-    // `grantsChoice`/`grants` reisen mit — nur damit lesen `feat-links` Zauber-Zugang und
-    // pro-Stufe-Effekte aus der Bibliothek.
-    st.chosenFeats = [...st.chosenFeats, { key, name, nameDe, gainedAt: st.delta!.toLevel, desc: entry.desc || featDesc(entry), descDe: entry.descDe, grantsChoice: entry.grantsChoice, grants: entry.grants, grantsSpells: entry.grantsSpells, grantsCasting: entry.grantsCasting, slot }];
+    st.chosenFeats = [...st.chosenFeats, chosenFeatOf(entry, st.delta!.toLevel, slot)];
     return true;
   }
 
 
   apply(): void {
     const st = this.st;
-    if (st.delta) this.#onApply($state.snapshot(this.#run.doc) as LevelUpChangeSet, st.delta);
+    if (st.delta) this.#onApply({
+      changeSet: $state.snapshot(this.#run.doc) as LevelUpChangeSet,
+      delta: st.delta,
+      inputs: $state.snapshot(this.#run.inputs(this.hpRolls)) as LevelUpInputs,
+    });
     st.run = { kind: 'paused', at: 'done' };
     this.#onclose();
   }
@@ -418,8 +446,9 @@ export class LevelUpAssistantUi {
 export function createLevelUpAssistantUi(
   run: LevelUpRun,
   getCharacter: () => Character,
-  onApply: (changeSet: LevelUpChangeSet, delta: LevelUpDelta) => void,
+  onApply: ApplyLevelUp,
   onclose: () => void,
+  redo: LevelLogEntry | null = null,
 ): LevelUpAssistantUi {
-  return new LevelUpAssistantUi(run, getCharacter, onApply, onclose);
+  return new LevelUpAssistantUi(run, getCharacter, onApply, onclose, redo);
 }
