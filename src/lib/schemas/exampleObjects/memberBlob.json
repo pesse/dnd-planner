@@ -48,5 +48,18 @@
       "text": "string",
       "base": "string"
     }
+  ],
+  "knockouts": [
+    {
+      "id": "string",
+      "character": "string",
+      "name": "string",
+      "session": "string",
+      "at": "string",
+      "cause": "string",
+      "updatedAt": "string",
+      "base": "string",
+      "removed": false
+    }
   ]
 }

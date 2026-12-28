@@ -10,7 +10,9 @@ import { loadCampaignCode, saveCampaignCode, writerSecret } from './writerSecret
 import { buildPlayerBundle } from './playerBundle';
 import { CAMPAIGNS_PATH, loadCampaignSource } from './campaignSource';
 import { defangHtml } from './defang';
-import { receiveContributions } from './gmContributions';
+import { readContributions, receiveContributions } from './gmContributions';
+import { receiveKnockouts } from './knockoutChanges';
+import type { MemberKnockouts } from '../../schemas/knockout';
 import type { MemberContributions } from '../../schemas/contribution';
 
 const sharePath = (campaignPath: string) => `${CAMPAIGNS_PATH}/${campaignPath}/share.json`;
@@ -65,7 +67,7 @@ export async function loadPartyCards(campaignPath: string): Promise<PartyCards> 
   }
 }
 
-export interface Fetched { share: CampaignShare; party: PartyCards; adopted: number; waiting: number }
+export interface Fetched { share: CampaignShare; party: PartyCards; adopted: number; waiting: number; knockouts: number }
 
 /** Die vollen Bögen landen als Kopie unter `party/<uid>/` und werden beim nächsten Holen ersetzt. */
 export async function fetchParty(campaignPath: string, share: CampaignShare): Promise<Fetched> {
@@ -73,6 +75,7 @@ export async function fetchParty(campaignPath: string, share: CampaignShare): Pr
   const slots = (await box.list()).filter((s) => s.slot.startsWith('m-'));
   const party: PartyCards = { members: [] };
   const contributions: MemberContributions = [];
+  const changes: MemberKnockouts = [];
   for (const { slot } of slots) {
     const parsed = memberBlobSchema.safeParse(defangHtml(await box.read(slot)));
     if (!parsed.success || parsed.data.format > SHARE_FORMAT) continue;
@@ -85,11 +88,14 @@ export async function fetchParty(campaignPath: string, share: CampaignShare): Pr
       }
     }
     contributions.push({ memberId: slot.slice(2), contributions: parsed.data.contributions });
+    changes.push({ memberId: slot.slice(2), changes: parsed.data.knockouts });
     party.members.push({ memberId: slot.slice(2), cards: parsed.data.characters.map((c) => c.card) });
   }
   await invoke('write_file_content', { path: partyIndexPath(campaignPath), content: JSON.stringify(party, null, 2) + '\n' });
-  const received = await receiveContributions(`${CAMPAIGNS_PATH}/${campaignPath}`, contributions);
+  const campaignDir = `${CAMPAIGNS_PATH}/${campaignPath}`;
+  const received = await receiveContributions(campaignDir, contributions);
+  const knockouts = await receiveKnockouts(campaignDir, (await readContributions(campaignDir)).chroniclers, changes);
   const next = { ...share, fetchedAt: new Date().toISOString() };
   await saveCampaignShare(campaignPath, next);
-  return { share: next, party, ...received };
+  return { share: next, party, ...received, knockouts };
 }

@@ -16,4 +16,26 @@ export const knockoutSchema = sharedKnockoutSchema.extend({
 });
 export type Knockout = z.infer<typeof knockoutSchema>;
 
-export const knockoutsFileSchema = z.object({ knockouts: z.array(knockoutSchema).default([]).describe('In der Reihenfolge des Eintragens.') });
+/** Was ein Chronist sendet: ein neues K.O., ein anderer Grund oder eine Löschung. */
+export const knockoutChangeSchema = sharedKnockoutSchema.extend({
+  updatedAt: z.string().describe('Stand der Änderung (ISO 8601).'),
+  base: z.string().nullable().default(null).describe('Veröffentlichter Grund, auf dem die Änderung aufsetzt; null = noch nicht veröffentlicht.'),
+  removed: z.boolean().default(false),
+});
+export type KnockoutChange = z.infer<typeof knockoutChangeSchema>;
+
+export const memberKnockoutsSchema = z.object({ memberId: z.string(), changes: z.array(knockoutChangeSchema) });
+export type MemberKnockouts = z.infer<typeof memberKnockoutsSchema>[];
+
+export const appliedKnockoutSchema = z.object({
+  id: z.string(),
+  updatedAt: z.string().describe('Der zuletzt verarbeitete Stand der Änderung.'),
+  cause: z.string().describe('Der eingereichte Grund; daran zeigt sich, ob die SL ihn seither geändert hat.'),
+});
+export type AppliedKnockout = z.infer<typeof appliedKnockoutSchema>;
+
+export const knockoutsFileSchema = z.object({
+  knockouts: z.array(knockoutSchema).default([]).describe('In der Reihenfolge des Eintragens.'),
+  applied: z.array(appliedKnockoutSchema).default([]).describe('Verarbeitete Änderungen der Chronisten.'),
+});
+export type KnockoutsFile = z.infer<typeof knockoutsFileSchema>;

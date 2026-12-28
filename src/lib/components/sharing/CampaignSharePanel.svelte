@@ -64,6 +64,7 @@
     share = r.share;
     party = r.party;
     if (r.adopted || r.waiting) pushNotice(`Beiträge zur Chronik: ${r.adopted} vom Chronisten übernommen, ${r.waiting} im Eingang.`);
+    if (r.knockouts) pushNotice(`K.O.-Tafel: ${r.knockouts} ${r.knockouts === 1 ? 'Eintrag' : 'Einträge'} vom Chronisten übernommen.`);
   });
 
   async function copyCode() {

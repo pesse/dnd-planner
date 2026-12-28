@@ -9,7 +9,7 @@ import { defangHtml } from './defang';
 export const authorLabel = (c: { name: string; playerName: string }): string => c.playerName.trim() || c.name.trim();
 
 /** Empfangene Texte sind entschärft, die Vorlage auf der anderen Seite nicht. */
-const sameText = (a: string, b: string): boolean => defangHtml(a).trim() === defangHtml(b).trim();
+export const sameText = (a: string, b: string): boolean => defangHtml(a).trim() === defangHtml(b).trim();
 
 /** Eine Ernennung für eine Session deckt nur deren Einträge, auch nicht das Umhängen fremder dorthin. */
 export function mayChronicle(chroniclers: Chronicler[], memberId: string, session: string, entrySession = session): boolean {

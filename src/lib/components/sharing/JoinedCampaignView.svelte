@@ -13,7 +13,7 @@
   import { bumpSharing } from '../../stores/sharing';
   import CharacterCardView from './CharacterCardView.svelte';
   import { isForCharacters } from '../../services/sharing/playerBundle';
-  import KnockoutTally from '../knockouts/KnockoutTally.svelte';
+  import JoinedKnockouts from './JoinedKnockouts.svelte';
   import JoinedJournal from './JoinedJournal.svelte';
   import SegmentedToggle from '../ui/SegmentedToggle.svelte';
   import '../../utils/ruleText.css';
@@ -169,10 +169,7 @@
       {:else}
         <p class="empty">Noch keine Mitspieler — „Aktualisieren" holt den neuesten Stand.</p>
       {/if}
-      {#if bundle?.knockouts.length}
-        <h3>K.O.-Tafel</h3>
-        <KnockoutTally knockouts={bundle.knockouts} />
-      {/if}
+      <JoinedKnockouts {joined} {bundle} {party} version={contributionVersion} />
     {/if}
   {/if}
 </div>

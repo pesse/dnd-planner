@@ -50,7 +50,7 @@
       {#each free as m (m.memberId)}<option value={m.memberId}>{nameOf(m.memberId)}</option>{/each}
     </select>
   {/if}
-  <p class="hint">Chronisten schreiben ohne Prüfung ins Spieler-Journal und dürfen dort Einträge ändern. Beiträge der übrigen Spieler landen im Eingang der Chronik.</p>
+  <p class="hint">Chronisten schreiben ohne Prüfung ins Spieler-Journal und dürfen dort Einträge ändern, ebenso in der K.O.-Tafel. Beiträge der übrigen Spieler landen im Eingang der Chronik.</p>
   {#if changed}<p class="hint changed">Die Änderung gilt für die Spieler nach dem nächsten Veröffentlichen.</p>{/if}
 </div>
 

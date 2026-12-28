@@ -1,5 +1,6 @@
 /** Beiträge der Spieler zur Chronik: was sie senden, wer ohne Prüfung schreiben darf und wie die SL entschied. */
 import { z } from 'zod';
+import { memberKnockoutsSchema } from './knockout';
 
 export const ENTRY_KINDS = ['event', 'summary'] as const;
 export type EntryKind = (typeof ENTRY_KINDS)[number];
@@ -53,5 +54,6 @@ export type OwnContribution = OwnContributions['items'][number];
 /** Lokale Kopie der gesendeten Beiträge der ernannten Chronisten (`chroniclers.json`). */
 export const memberContributionsSchema = z.object({
   members: z.array(z.object({ memberId: z.string(), contributions: z.array(contributionSchema) })).default([]),
+  knockouts: z.array(memberKnockoutsSchema).default([]),
 });
 export type MemberContributions = z.infer<typeof memberContributionsSchema>['members'];

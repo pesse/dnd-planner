@@ -3,7 +3,7 @@ import type { Npc } from '../../schemas/npc';
 import type { Handout } from '../../schemas/handout';
 import type { Chronicle } from '../../schemas/chronicle';
 import type { ContributionState } from '../../schemas/contribution';
-import type { Knockout } from '../../schemas/knockout';
+import type { AppliedKnockout, Knockout } from '../../schemas/knockout';
 import type { Place } from '../../schemas/place';
 import { THREAD_STATUS_LABEL, type Thread } from '../../schemas/thread';
 import {
@@ -23,6 +23,7 @@ export interface CampaignSource {
   threads: Thread[];
   contributions: Pick<ContributionState, 'chroniclers' | 'decisions'>;
   knockouts: Knockout[];
+  knockoutsApplied: AppliedKnockout[];
 }
 
 /** Freigegebene Einträge, die Orte, auf die sie verweisen, und die Fäden, die die Gruppe kennt. */
@@ -63,5 +64,6 @@ export function buildPlayerBundle(src: CampaignSource, publishedAt: string): Pla
     chroniclers: src.contributions.chroniclers,
     decisions: src.contributions.decisions.map(({ id, updatedAt, state }) => ({ id, updatedAt, state })),
     knockouts: playerKnockouts(src.knockouts),
+    knockoutsApplied: src.knockoutsApplied.map(({ id, updatedAt }) => ({ id, updatedAt })),
   };
 }

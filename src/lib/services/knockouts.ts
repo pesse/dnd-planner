@@ -1,25 +1,29 @@
 /** Die K.O.s einer Kampagne lesen und fortschreiben. `campaignDir` wie in `chronicle.ts`. */
 import { invoke } from '@tauri-apps/api/core';
-import { knockoutsFileSchema, type Knockout, type SharedKnockout } from '../schemas/knockout';
+import { knockoutsFileSchema, type Knockout, type KnockoutsFile, type SharedKnockout } from '../schemas/knockout';
 import { newUid } from '../utils/uid';
 
 const knockoutsPath = (campaignDir: string): string => `${campaignDir}/knockouts.json`;
 
 /** Wirft bei einer beschädigten Datei, damit ein neuer Eintrag die alten nicht überschreibt. */
-async function load(campaignDir: string): Promise<Knockout[]> {
+async function load(campaignDir: string): Promise<KnockoutsFile> {
   const raw = await invoke<string>('read_file_content', { path: knockoutsPath(campaignDir) }).catch(() => null);
-  return raw === null ? [] : knockoutsFileSchema.parse(JSON.parse(raw)).knockouts;
+  return knockoutsFileSchema.parse(raw === null ? {} : JSON.parse(raw));
 }
 
-export const readKnockouts = (campaignDir: string): Promise<Knockout[]> => load(campaignDir).catch(() => []);
+export const readKnockoutsFile = (campaignDir: string): Promise<KnockoutsFile> => load(campaignDir).catch(() => ({ knockouts: [], applied: [] }));
+export const readKnockouts = async (campaignDir: string): Promise<Knockout[]> => (await readKnockoutsFile(campaignDir)).knockouts;
 
 const listeners = new Set<() => void>();
 
-async function change(campaignDir: string, fn: (list: Knockout[]) => Knockout[]): Promise<void> {
-  const knockouts = fn(await load(campaignDir));
-  await invoke('write_file_content', { path: knockoutsPath(campaignDir), content: `${JSON.stringify({ knockouts }, null, 2)}\n` });
+export async function changeKnockouts(campaignDir: string, fn: (file: KnockoutsFile) => KnockoutsFile): Promise<void> {
+  const file = fn(await load(campaignDir));
+  await invoke('write_file_content', { path: knockoutsPath(campaignDir), content: `${JSON.stringify(file, null, 2)}\n` });
   for (const notify of listeners) notify();
 }
+
+const change = (campaignDir: string, fn: (list: Knockout[]) => Knockout[]): Promise<void> =>
+  changeKnockouts(campaignDir, (file) => ({ ...file, knockouts: fn(file.knockouts) }));
 
 export type NewKnockout = Omit<Knockout, 'id' | 'causeHidden'>;
 

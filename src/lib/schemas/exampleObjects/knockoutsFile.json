@@ -9,5 +9,12 @@
       "cause": "string",
       "causeHidden": false
     }
+  ],
+  "applied": [
+    {
+      "id": "string",
+      "updatedAt": "string",
+      "cause": "string"
+    }
   ]
 }

@@ -1,8 +1,9 @@
 <script lang="ts">
   /** Die K.O.-Tafel auf der Kampagnenseite: nachtragen, korrigieren, Gründe vor den Spielern verbergen. */
   import type { Knockout } from '../../schemas/knockout';
+  import { listSessions } from '../../services/chronicle';
   import { listCharacterRefs } from '../../services/characterDirectory';
-  import { readKnockouts, removeKnockout, updateKnockout, watchKnockouts } from '../../services/knockouts';
+  import { addKnockouts, readKnockouts, removeKnockout, updateKnockout, watchKnockouts } from '../../services/knockouts';
   import { CAMPAIGNS_PATH } from '../../services/sharing/campaignSource';
   import { loadPartyCards } from '../../services/sharing/gmShare';
   import { sharingVersion } from '../../stores/sharing';
@@ -15,6 +16,7 @@
 
   const campaignDir = $derived(`${CAMPAIGNS_PATH}/${campaignPath}`);
   let knockouts = $state<Knockout[]>([]);
+  let sessions = $state<string[]>([]);
   let characters = $state<{ uid: string; name: string }[]>([]);
 
   $effect(() => watchKnockouts(campaignDir, (list) => (knockouts = list)));
@@ -22,8 +24,9 @@
   $effect(() => {
     const path = campaignPath;
     void $sharingVersion;
-    void Promise.all([loadPartyCards(path), listCharacterRefs()]).then(([party, own]) => {
+    void Promise.all([loadPartyCards(path), listCharacterRefs(), listSessions(campaignDir)]).then(([party, own, s]) => {
       if (path !== campaignPath) return;
+      sessions = s;
       const all = [...party.members.flatMap((m) => m.cards), ...own].map(({ uid, name }) => ({ uid, name }));
       characters = [...new Map(all.reverse().map((c) => [c.uid, c])).values()].reverse();
     });
@@ -52,7 +55,7 @@
       <button title="K.O. löschen" aria-label="K.O. löschen" onclick={() => run(removeKnockout(campaignDir, k.id))}>✕</button>
     {/snippet}
   </KnockoutTally>
-  {#key campaignDir}<div class="add"><KnockoutForm {campaignDir} {characters} backfill /></div>{/key}
+  {#key campaignDir}<div class="add"><KnockoutForm {characters} {sessions} multiple onadd={(entry, count) => addKnockouts(campaignDir, entry, count)} /></div>{/key}
   <p class="hint">Im Kampf trägst du ein K.O. am Token des Charakters ein. Ist die Kampagne geteilt, sehen die Spieler die Tafel nach dem nächsten Veröffentlichen.</p>
 </details>
 

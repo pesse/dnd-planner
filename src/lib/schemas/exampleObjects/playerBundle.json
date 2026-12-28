@@ -89,5 +89,11 @@
       "at": "string",
       "cause": "string"
     }
+  ],
+  "knockoutsApplied": [
+    {
+      "id": "string",
+      "updatedAt": "string"
+    }
   ]
 }

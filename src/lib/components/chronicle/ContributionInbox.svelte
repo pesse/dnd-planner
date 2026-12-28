@@ -50,7 +50,7 @@
   const fetchNow = () => run(async () => {
     const r = await fetchParty(campaignPath, share!);
     share = r.share;
-    pushNotice(r.adopted || r.waiting ? `${r.adopted} vom Chronisten übernommen, ${r.waiting} im Eingang.` : 'Keine neuen Beiträge.');
+    pushNotice(r.adopted || r.waiting || r.knockouts ? `${r.adopted} vom Chronisten übernommen, ${r.waiting} im Eingang${r.knockouts ? `, K.O.-Tafel: ${r.knockouts} übernommen` : ''}.` : 'Keine neuen Beiträge.');
   });
 
   type Item = ContributionState['inbox'][number]['contribution'];
