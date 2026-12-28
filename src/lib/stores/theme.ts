@@ -1,25 +1,38 @@
-/** Hell, dunkel oder wie das Betriebssystem. Gilt für diesen Rechner, daher localStorage. */
-import { writable } from 'svelte/store';
+/** Hell oder dunkel: folgt dem Betriebssystem, bis jemand umschaltet. Gilt für diesen Rechner, daher localStorage. */
+import { derived, get, readable, writable } from 'svelte/store';
 
-export type Theme = 'system' | 'light' | 'dark';
-
-export const THEME_LABELS: Record<Theme, string> = { system: 'wie System', light: 'hell', dark: 'dunkel' };
-
-const ORDER: Theme[] = ['system', 'light', 'dark'];
-
-export const nextTheme = (current: Theme): Theme => ORDER[(ORDER.indexOf(current) + 1) % ORDER.length];
+export type Theme = 'light' | 'dark';
 
 // app.html liest denselben Schlüssel vor dem ersten Zeichnen, sonst blitzt der Start hell auf.
 const STORAGE_KEY = 'theme';
 
-function storedTheme(): Theme {
+const prefersDark = matchMedia('(prefers-color-scheme: dark)');
+const themeOf = (dark: boolean): Theme => (dark ? 'dark' : 'light');
+
+const systemTheme = readable<Theme>(themeOf(prefersDark.matches), (set) => {
+  const update = () => set(themeOf(prefersDark.matches));
+  update();
+  prefersDark.addEventListener('change', update);
+  return () => prefersDark.removeEventListener('change', update);
+});
+
+function storedChoice(): Theme | 'system' {
   const saved = localStorage.getItem(STORAGE_KEY);
-  return ORDER.find((t) => t === saved) ?? 'system';
+  return saved === 'light' || saved === 'dark' ? saved : 'system';
 }
 
-export const theme = writable<Theme>(storedTheme());
+const choice = writable<Theme | 'system'>(storedChoice());
 
-theme.subscribe((value) => {
+choice.subscribe((value) => {
   localStorage.setItem(STORAGE_KEY, value);
   document.documentElement.dataset.theme = value;
 });
+
+/** Was gerade zu sehen ist. */
+export const theme = derived([choice, systemTheme], ([$choice, $system]) => ($choice === 'system' ? $system : $choice));
+
+/** Zurück auf den Systemwert heißt: wieder dem System folgen, statt ihn festzuschreiben. */
+export function toggleTheme(): void {
+  const next: Theme = get(theme) === 'dark' ? 'light' : 'dark';
+  choice.set(next === get(systemTheme) ? 'system' : next);
+}

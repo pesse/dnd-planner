@@ -2,8 +2,7 @@
   import { updateState, updateDialogOpen } from '../../stores/update';
   import { libraries, libraryManagerOpen, updateCount, installing, installProgress } from '../../stores/libraries';
   import Logo from '../ui/Logo.svelte';
-  import ThemeIcon from './ThemeIcon.svelte';
-  import { nextTheme, theme, THEME_LABELS } from '../../stores/theme';
+  import { theme, toggleTheme } from '../../stores/theme';
   import InstallProgressBar from '../library/InstallProgressBar.svelte';
   import { revealLogDir } from '../../platform/appLog';
   import { checkForNews, checkingForNews } from '../../app/checkForNews';
@@ -51,10 +50,10 @@
     <button class="header-btn" title="Vault importieren / exportieren" onclick={onTransferClick}><img src="/branding/icons/transfer.png" alt="" /></button>
     <button
       class="header-btn"
-      title={`Darstellung: ${THEME_LABELS[$theme]} — Klick wechselt zu „${THEME_LABELS[nextTheme($theme)]}“`}
+      title={$theme === 'dark' ? 'Dunkle Darstellung — zu hell wechseln' : 'Helle Darstellung — zu dunkel wechseln'}
       aria-label="Darstellung wechseln"
-      onclick={() => theme.update(nextTheme)}
-    ><ThemeIcon theme={$theme} /></button>
+      onclick={() => toggleTheme()}
+    ><img src="/branding/icons/{$theme === 'dark' ? 'moon' : 'sun'}.svg" alt="" /></button>
     <button
       class="header-btn"
       title="Fehlerprotokoll im Explorer zeigen"
