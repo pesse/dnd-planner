@@ -280,8 +280,8 @@
     min-width: 1rem;
     padding: 0 0.2rem;
     border-radius: 0.5rem;
-    background: var(--red);
-    color: var(--on-accent);
+    background: var(--red-fill);
+    color: var(--on-red-fill);
     font-size: 0.65rem;
     font-weight: 700;
     line-height: 1rem;
@@ -326,9 +326,9 @@
   }
   .go {
     padding: 0.2rem 0.7rem;
-    background: var(--red);
-    border-color: var(--red);
-    color: var(--on-accent);
+    background: var(--red-fill);
+    border-color: var(--red-fill);
+    color: var(--on-red-fill);
     font-family: var(--font-display);
     font-weight: 700;
   }

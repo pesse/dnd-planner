@@ -50,8 +50,8 @@
     cursor: pointer;
   }
   button.on {
-    background: var(--red);
-    border-color: var(--red);
-    color: #fff;
+    background: var(--red-fill);
+    border-color: var(--red-fill);
+    color: var(--on-red-fill);
   }
 </style>

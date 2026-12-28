@@ -65,7 +65,7 @@
     width: 100%;
     height: 100%;
     background:
-      linear-gradient(color-mix(in srgb, var(--bg) 55%, transparent)),
+      linear-gradient(var(--art-veil)),
       url('/branding/sidebar-v2.webp') bottom / 100% auto no-repeat,
       var(--bg);
     color: var(--ink);

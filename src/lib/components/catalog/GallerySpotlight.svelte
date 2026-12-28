@@ -213,8 +213,8 @@
 
   footer { display: flex; align-items: center; justify-content: space-between; }
   .open {
-    background: var(--red);
-    color: var(--on-accent);
+    background: var(--red-fill);
+    color: var(--on-red-fill);
     border: none;
     border-radius: 4px;
     padding: 0.35rem 0.9rem;
@@ -222,7 +222,7 @@
     font-size: 0.85rem;
     cursor: pointer;
   }
-  .open:hover { background: var(--red-bright); }
+  .open:hover { background: var(--red-fill-hover); }
   .position { font-size: 0.75rem; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
 
   .nav, .close {

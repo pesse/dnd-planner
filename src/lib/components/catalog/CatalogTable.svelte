@@ -289,8 +289,8 @@
     margin-left: 0.4rem;
     padding: 0 0.1rem 0 0.4rem;
     border-radius: 0.6rem;
-    background: var(--red);
-    color: var(--on-accent);
+    background: var(--red-fill);
+    color: var(--on-red-fill);
     font-size: 0.72rem;
     font-weight: 700;
   }

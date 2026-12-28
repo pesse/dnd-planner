@@ -101,9 +101,9 @@
     gap: 0.35rem;
     padding: 0.25rem 0.4rem;
     font-size: 0.8rem;
-    color: #0d4f4a;
-    background: #d5ece8;
-    border-left: 3px solid #1a8a80;
+    color: var(--teal);
+    background: color-mix(in srgb, var(--teal) 14%, var(--bg));
+    border-left: 3px solid var(--teal);
     border-radius: 4px;
   }
   .concentration img {

@@ -121,7 +121,7 @@
     box-shadow: 0 6px 16px rgba(20, 8, 0, 0.3);
   }
   .menu button:hover {
-    border-color: #5a1e6e;
-    color: #5a1e6e;
+    border-color: var(--arcane);
+    color: var(--arcane);
   }
 </style>

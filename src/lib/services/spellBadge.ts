@@ -9,11 +9,11 @@ export const schoolDirColor = (dir: string): string => SCHOOL_COLORS[SCHOOL_KEY_
 
 export const schoolDirLabel = (dir: string): string => dir.charAt(0).toUpperCase() + dir.slice(1);
 
-/** Zaubertrick leicht aufgehellt, Grad 9 am dunkelsten. */
+/** Je höher der Grad, desto stärker hebt sich das Badge von seiner Schrift ab. */
 export function spellBadgeColor(baseColor: string, level: number): string {
-  if (level <= 0) return `color-mix(in srgb, ${baseColor} 78%, white)`;
-  const darken = Math.min((level - 1) * 6, 48); // 0 % (Grad 1) … 48 % Schwarz (Grad 9)
-  return `color-mix(in srgb, ${baseColor}, black ${darken}%)`;
+  if (level <= 0) return `color-mix(in srgb, ${baseColor} 78%, var(--shade-weak))`;
+  const darken = Math.min((level - 1) * 6, 48); // 0 % (Grad 1) … 48 % (Grad 9)
+  return `color-mix(in srgb, ${baseColor}, var(--shade-strong) ${darken}%)`;
 }
 
 export const levelBadgeText = (level: number): string => (level === 0 ? 'Z' : String(level));

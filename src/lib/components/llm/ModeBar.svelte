@@ -60,9 +60,9 @@
   }
 
   .mode-btn.active {
-    background: var(--red);
-    color: var(--bg);
-    border-color: var(--red);
+    background: var(--red-fill);
+    color: var(--on-red-fill);
+    border-color: var(--red-fill);
   }
 
   .mode-btn.agent-tab.active {

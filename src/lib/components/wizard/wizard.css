@@ -30,14 +30,14 @@
 }
 .wizard .chip:hover { border-color: var(--border-strong); }
 .wizard .chip:disabled { opacity: 0.4; cursor: not-allowed; text-decoration: line-through; }
-.wizard .chip.sel { background: var(--arcane, var(--gold)); color: #fff; border-color: transparent; font-weight: 600; }
+.wizard .chip.sel { background: var(--arcane, var(--gold)); color: var(--on-accent); border-color: transparent; font-weight: 600; }
 
 .wizard .hint { font-size: 0.82rem; color: var(--ink-soft); margin: 0; }
 .wizard .warn { color: var(--danger); font-size: 0.85rem; margin: 0.3rem 0 0; }
 
 .wizard .primary,
 .wizard .secondary { border-radius: 5px; padding: 0.45rem 0.9rem; cursor: pointer; font: inherit; }
-.wizard .primary { background: var(--arcane, var(--gold)); color: #fff; border: none; font-weight: 600; }
+.wizard .primary { background: var(--arcane, var(--gold)); color: var(--on-accent); border: none; font-weight: 600; }
 .wizard .primary:disabled { opacity: 0.5; cursor: not-allowed; }
 .wizard .secondary { background: var(--surface); color: var(--ink-soft); border: 1px solid var(--border); }
 .wizard .secondary:disabled { opacity: 0.5; cursor: not-allowed; }

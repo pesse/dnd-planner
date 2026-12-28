@@ -1,6 +1,9 @@
 <script lang="ts">
   import { updateState, updateDialogOpen } from '../../stores/update';
   import { libraries, libraryManagerOpen, updateCount, installing, installProgress } from '../../stores/libraries';
+  import Logo from '../ui/Logo.svelte';
+  import ThemeIcon from './ThemeIcon.svelte';
+  import { nextTheme, theme, THEME_LABELS } from '../../stores/theme';
   import InstallProgressBar from '../library/InstallProgressBar.svelte';
   import { revealLogDir } from '../../platform/appLog';
   import { checkForNews, checkingForNews } from '../../app/checkForNews';
@@ -19,7 +22,7 @@
 </script>
 
 <div class="sidebar-header ornament-top">
-  <h2><button class="home" title="Startseite" onclick={() => void navigateHome()}><img class="logo" src="/branding/logo.png" alt="DnD Planner" /></button></h2>
+  <h2><button class="home" title="Startseite" onclick={() => void navigateHome()}><Logo width="10.45rem" /></button></h2>
   <div class="header-actions">
     {#if $updateState.status === 'available'}
       <button
@@ -46,6 +49,12 @@
     ><img src="/branding/icons/library.png" alt="" /></button>
     <button class="header-btn" title="Spielgruppen — Kampagnen mit Spielern teilen" onclick={() => shareGroupsOpen.set(true)}><img src="/branding/icons/groups.png" alt="" /></button>
     <button class="header-btn" title="Vault importieren / exportieren" onclick={onTransferClick}><img src="/branding/icons/transfer.png" alt="" /></button>
+    <button
+      class="header-btn"
+      title={`Darstellung: ${THEME_LABELS[$theme]} — Klick wechselt zu „${THEME_LABELS[nextTheme($theme)]}“`}
+      aria-label="Darstellung wechseln"
+      onclick={() => theme.update(nextTheme)}
+    ><ThemeIcon theme={$theme} /></button>
     <button
       class="header-btn"
       title="Fehlerprotokoll im Explorer zeigen"
@@ -93,25 +102,18 @@
     border: none;
     cursor: pointer;
   }
-  .logo {
-    height: 1.9rem;
-    max-width: 100%;
-    object-fit: contain;
-    object-position: left center;
-  }
 
   .header-actions {
     margin-left: auto;
     display: flex;
     align-items: center;
-    gap: 0.1rem;
   }
 
   .header-btn {
     background: none;
     border: none;
     cursor: pointer;
-    padding: 0.1rem 0.3rem;
+    padding: 0.1rem 0.2rem;
     opacity: 0.5;
     transition: opacity 0.1s, filter 0.1s;
   }

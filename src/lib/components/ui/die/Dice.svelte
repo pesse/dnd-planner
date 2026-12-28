@@ -27,6 +27,10 @@
   } = $props();
 
   const STAGGER = 90;
+  // Feste Farben statt Theme-Tokens: auf dem im Dunkeln aufgehellten Lila wären die weißen Ziffern unlesbar.
+  const BODY_COLOR = '#6d3b8e';
+  const GOLD_COLOR = '#786012';
+  const DANGER_COLOR = '#a32114';
   const TENS_COLOR = '#2f5f7a';
 
   type Body = DieSpec & { percentile?: Percentile };
@@ -106,7 +110,7 @@
     void signature;
     const s = stage;
     if (!s) return;
-    const palette = { body: color || css('--arcane', '#6d3b8e'), gold: css('--gold', '#786012'), danger: css('--danger', '#b3261e'), font: css('--font-display', 'serif') };
+    const palette = { body: color || BODY_COLOR, gold: GOLD_COLOR, danger: DANGER_COLOR, font: css('--font-display', 'serif') };
     const built = bodies.map((d) => createDieModel(d.sides, d.value, d.percentile === 'tens' ? { ...palette, body: TENS_COLOR } : palette, d.dim, d.percentile));
     for (const m of built) s.scene.add(m.root);
     models = built;

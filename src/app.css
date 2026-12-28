@@ -4,7 +4,8 @@
  * Die Palette ist aus den bereits im Pergament-Look gestalteten Komponenten
  * (MonsterStatBlock, SpellCard) abgeleitet, damit die ganze App einheitlich
  * wie ein altes Regelwerk wirkt: helles Pergament, Tinten-Schrift, heraldisches
- * Rot & Gold als Akzente.
+ * Rot & Gold als Akzente. Jeder Farbtoken trägt mit `light-dark()` beide Werte; welcher gilt,
+ * entscheidet `color-scheme` (System, oder die Wahl aus stores/theme.ts).
  *
  * Alle Komponenten referenzieren NUR diese Variablen — keine hartcodierten
  * Farbwerte mehr. Wer das Theme ändern will, ändert hier.
@@ -12,42 +13,58 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&display=swap');
 
+:root { color-scheme: light dark; }
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+
 :root {
   /* ---- Pergament-Hintergründe (hell → dunkler = tieferliegend) ---- */
-  --bg:          #f6ecd4; /* Haupt-Inhaltsfläche */
-  --bg-panel:    #ece0c2; /* Sidebar / Toolbar / Panels */
-  --bg-deep:     #e4d5b0; /* tiefste Einlassungen, Wells */
-  --bg-raised:   #f1e7cf; /* leicht erhabene Flächen */
-  --surface:     #e7d9b4; /* Buttons / Badges (dezenter Untergrund) */
+  --bg:          light-dark(#f6ecd4, #1e1812); /* Haupt-Inhaltsfläche */
+  --bg-panel:    light-dark(#ece0c2, #282018); /* Sidebar / Toolbar / Panels */
+  --bg-deep:     light-dark(#e4d5b0, #15100b); /* tiefste Einlassungen, Wells */
+  --bg-raised:   light-dark(#f1e7cf, #2a2219); /* leicht erhabene Flächen */
+  --surface:     light-dark(#e7d9b4, #382c1f); /* Buttons / Badges (dezenter Untergrund) */
 
   /* ---- Ränder ---- */
-  --border:        #cdb784; /* Standard-Rand */
-  --border-strong: #b89f6a; /* kräftigere Trennlinie */
+  --border:        light-dark(#cdb784, #54442f); /* Standard-Rand */
+  --border-strong: light-dark(#b89f6a, #7a6443); /* kräftigere Trennlinie */
 
   /* ---- Tinte (Text) ---- */
-  --ink:        #2f2110; /* Haupttext */
-  --ink-soft:   #5a4a30; /* Sekundärtext */
-  --ink-muted:  #897149; /* gedämpft / Platzhalter */
-  --ink-faint:  #9c855a; /* schwächste Schrift */
+  --ink:        light-dark(#2f2110, #eadfc6); /* Haupttext */
+  --ink-soft:   light-dark(#5a4a30, #cbbb98); /* Sekundärtext */
+  --ink-muted:  light-dark(#897149, #ad9a73); /* gedämpft / Platzhalter */
+  --ink-faint:  light-dark(#9c855a, #927f5b); /* schwächste Schrift */
 
   /* ---- Heraldische Akzente ----
-     Alle Werte sind so dunkel gewählt, dass sie als TEXT auf Pergament
-     (--bg / --bg-panel) den WCAG-AA-Kontrast (≥4.5:1) erreichen — die
+     Alle Werte erreichen in beiden Themes als TEXT auf --bg / --bg-panel den
+     WCAG-AA-Kontrast (≥4.5:1, geprüft in themeContrast.test.ts) — die
      Kategorie-/Zauberfarben werden auch als farbiger Text verwendet. */
-  --red:         #8a2012; /* PRIMÄR-Akzent: interaktiv, Links, Überschriften */
-  --red-bright:  #9c2a18; /* Hover / Betonung */
-  --gold:        #786012; /* Gold-Verzierung / Akzent (antik, textlesbar) */
-  --gold-bright: #735b0d; /* zweiter Goldton (Transmutation), textlesbar */
-  --green:       #356a28; /* Erfolg / Anfügen */
-  --copper:      #9a4e16; /* Item / Peach */
-  --steel:       #2c6483; /* Encounter / Sky */
-  --teal:        #205c50;
-  --arcane:      #6d3b8e; /* NPC / Zauber / Charakter (Mauve) */
-  --magenta:     #9c3a74; /* Pink */
-  --danger:      #a32114; /* Löschen / Fehler */
+  --red:         light-dark(#8a2012, #e8836f); /* PRIMÄR-Akzent: interaktiv, Links, Überschriften */
+  --red-bright:  light-dark(#9c2a18, #f29a86); /* Hover / Betonung */
+  --gold:        light-dark(#786012, #d3b04a); /* Gold-Verzierung / Akzent (antik, textlesbar) */
+  --gold-bright: light-dark(#735b0d, #dfc065); /* zweiter Goldton (Transmutation), textlesbar */
+  --green:       light-dark(#356a28, #85bd74); /* Erfolg / Anfügen */
+  --copper:      light-dark(#9a4e16, #dd9457); /* Item / Peach */
+  --steel:       light-dark(#2c6483, #79b2d2); /* Encounter / Sky */
+  --teal:        light-dark(#205c50, #6dbcab);
+  --arcane:      light-dark(#6d3b8e, #c096e0); /* NPC / Zauber / Charakter (Mauve) */
+  --magenta:     light-dark(#9c3a74, #e08cba); /* Pink */
+  --danger:      light-dark(#a32114, #f07a68); /* Löschen / Fehler */
 
-  /* Text auf gesättigten Akzent-Flächen (= Pergamentton) */
-  --on-accent:  #f6ecd4;
+  /* Abstufung der Grad-Badges: hin zu mehr bzw. weniger Kontrast gegen --on-accent. */
+  --shade-strong: light-dark(black, white);
+  --shade-weak:   light-dark(white, black);
+
+  /* Schleier über den hell gemalten Zierbildern (Seitenleiste). */
+  --art-veil: light-dark(color-mix(in srgb, var(--bg) 55%, transparent), color-mix(in srgb, var(--bg) 88%, transparent));
+
+  /* Text auf gesättigten Akzent-Flächen (= Hintergrundton) */
+  --on-accent:  light-dark(#f6ecd4, #1e1812);
+
+  /* Flächen im Primär-Rot: --red ist im dunklen Theme als Text aufgehellt und als Fläche zu grell. */
+  --red-fill:       light-dark(#8a2012, #962b1c);
+  --red-fill-hover: light-dark(#9c2a18, #ab3725);
+  --on-red-fill:    light-dark(#f6ecd4, #f6ecd4);
 
   /* ---- Typografie ---- */
   --font-display: 'Cinzel', 'Trajan Pro', 'Palatino Linotype', Georgia, serif;
@@ -243,10 +260,10 @@ h1, h2, h3, .file-title {
 }
 
 .primary-btn {
-  background: var(--red);
+  background: var(--red-fill);
   border: none;
   border-radius: 4px;
-  color: #fff;
+  color: var(--on-red-fill);
   padding: 0.35rem 0.9rem;
   cursor: pointer;
   font-family: inherit;

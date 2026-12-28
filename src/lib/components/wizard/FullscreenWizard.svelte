@@ -126,7 +126,7 @@
   .steps li button { cursor: pointer; }
   .steps li button:hover { color: var(--ink); background: var(--surface); }
   .steps li.open:not(.active) > * { color: var(--ink-muted); font-style: italic; }
-  .steps li.active > * { background: var(--arcane, var(--gold)); color: #fff; font-weight: 600; }
+  .steps li.active > * { background: var(--arcane, var(--gold)); color: var(--on-accent); font-weight: 600; }
 
   .body {
     flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr);

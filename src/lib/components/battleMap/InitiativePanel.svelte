@@ -138,9 +138,9 @@
     margin: 0 0 0.2rem 0.6rem;
     padding: 0.2rem 0.35rem;
     font-size: 0.75rem;
-    color: #7a2a06;
-    background: #f6dcc4;
-    border-left: 3px solid #c2410c;
+    color: var(--copper);
+    background: color-mix(in srgb, var(--copper) 14%, var(--bg));
+    border-left: 3px solid var(--copper);
     border-radius: 4px;
   }
   .reminder img {
@@ -171,9 +171,9 @@
     flex: 1;
   }
   .primary {
-    background: var(--red);
-    border-color: var(--red);
-    color: var(--on-accent);
+    background: var(--red-fill);
+    border-color: var(--red-fill);
+    color: var(--on-red-fill);
   }
   .primary:disabled {
     opacity: 0.5;

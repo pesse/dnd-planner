@@ -91,7 +91,7 @@
     font-weight: 700;
     font-variant: normal;
     background: var(--c);
-    color: white;
+    color: var(--on-accent);
     border-radius: 2px;
     padding: 1px 4px;
     vertical-align: middle;

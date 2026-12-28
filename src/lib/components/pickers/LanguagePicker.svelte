@@ -90,7 +90,7 @@
     border-radius: 999px; padding: 0.25rem 0.65rem; cursor: pointer; font: inherit; font-size: 0.82rem;
   }
   .lp-chip:hover:not(:disabled) { border-color: var(--border-strong); }
-  .lp-chip.sel { background: var(--arcane, var(--gold)); color: #fff; border-color: transparent; font-weight: 600; }
+  .lp-chip.sel { background: var(--arcane, var(--gold)); color: var(--on-accent); border-color: transparent; font-weight: 600; }
   .lp-chip:disabled { opacity: 0.45; cursor: not-allowed; }
   .lp-chip.known { text-decoration: line-through; }
   .lp-input {

@@ -154,5 +154,5 @@
     font-family: inherit;
   }
   .json-btn:hover { border-color: var(--ink-muted); color: var(--ink); }
-  .json-btn.on { background: var(--red); border-color: var(--red); color: #fff; }
+  .json-btn.on { background: var(--red-fill); border-color: var(--red-fill); color: var(--on-red-fill); }
 </style>

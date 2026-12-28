@@ -129,5 +129,5 @@
     cursor: pointer;
   }
   button:hover { color: var(--red); }
-  button.current { background: var(--red); color: var(--on-accent); }
+  button.current { background: var(--red-fill); color: var(--on-red-fill); }
 </style>

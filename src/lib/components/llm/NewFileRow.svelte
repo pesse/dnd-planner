@@ -56,8 +56,8 @@
   .new-file-input:focus { border-color: var(--red); }
 
   .new-file-save-btn {
-    background: var(--red);
-    color: var(--bg);
+    background: var(--red-fill);
+    color: var(--on-red-fill);
     border: none;
     border-radius: 4px;
     padding: 0.25rem 0.6rem;

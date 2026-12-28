@@ -155,5 +155,5 @@
   .msg-apply-btn.copy     { background: var(--surface); color: var(--ink); border: 1px solid var(--border); flex: 0 0 auto; min-width: 2rem; }
   .msg-apply-btn.append  { background: var(--green); color: var(--bg); }
   .msg-apply-btn.replace { background: var(--gold); color: var(--bg); }
-  .msg-apply-btn.new-file { background: var(--red); color: var(--bg); }
+  .msg-apply-btn.new-file { background: var(--red-fill); color: var(--on-red-fill); }
 </style>

@@ -215,7 +215,7 @@
 
   .apply-btn.append  { background: var(--green); color: var(--bg); }
   .apply-btn.replace { background: var(--gold); color: var(--bg); }
-  .apply-btn.new-file { background: var(--red); color: var(--bg); }
+  .apply-btn.new-file { background: var(--red-fill); color: var(--on-red-fill); }
   .apply-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 
   .json-save-row {

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Logo from '../ui/Logo.svelte';
   import StartArtCanvas from './StartArtCanvas.svelte';
   import { characterSection } from '../sidebar/characterSectionState.svelte';
   import { campaignTree } from '../sidebar/campaignTreeState.svelte';
@@ -47,7 +48,7 @@
   {:else}
     <div class="panel" bind:this={panel} transition:scale={{ duration: 220, start: 0.94 }}>
       <button class="minimize" title="Menü ausblenden, nur die Bilder zeigen" onclick={() => setMinimized(true)}>–</button>
-      <img class="logo" src="/branding/logo.png" alt="DnD Planner" />
+      <Logo width="min(16rem, 70%)" />
 
       <div class="primary">
         <button class="start-card" onclick={() => (characterSection.showChooser = true)}>
@@ -98,10 +99,6 @@
     border-radius: 10px;
     box-shadow: 0 8px 32px rgba(47, 33, 16, 0.18);
     backdrop-filter: blur(2px);
-  }
-
-  .logo {
-    width: min(16rem, 70%);
   }
 
   .minimize {

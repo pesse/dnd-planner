@@ -92,9 +92,9 @@
     margin-left: 0;
   }
   .present.on {
-    background: var(--red);
-    border-color: var(--red);
-    color: #fff;
+    background: var(--red-fill);
+    border-color: var(--red-fill);
+    color: var(--on-red-fill);
   }
   .portrait {
     display: block;
@@ -134,8 +134,8 @@
     min-width: 1.1rem;
     padding: 0 0.3rem;
     border-radius: 999px;
-    background: var(--red);
-    color: var(--bg);
+    background: var(--red-fill);
+    color: var(--on-red-fill);
     font-size: 0.7rem;
     text-align: center;
   }
