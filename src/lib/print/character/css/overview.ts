@@ -12,7 +12,7 @@ const SHIELD: [number, number][] = [
 const SHIELD_LINE_MM = 0.45;
 
 /** Außen- und Innenlinie als ein Ring; jede schließt an ihrem Startpunkt, sonst bleibt ein Spalt. */
-const SHIELD_OUTLINE = ((): string => {
+export const SHIELD_OUTLINE = ((): string => {
   const ring = (inset: number): string => [...SHIELD, SHIELD[0]]
     .map((point) => point.map((p) => `calc(${p}% + ${(inset * (1 - p / 50)).toFixed(3)}mm)`).join(' '))
     .join(', ');

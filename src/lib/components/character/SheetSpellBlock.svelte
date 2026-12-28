@@ -1,23 +1,16 @@
 <script lang="ts">
-  /**
-   * Zauberwirken auf der Karte — dieselbe Gruppierung wie im Editor
-   * (`domain/spellcasting/grouped.ts`): je Quelle ihre Kontingente, dann Plätze und Bestand.
-   * Read-only, aber mit den Zauber-Verknüpfungen und dem Kartendruck.
-   */
+  /** Das Zauberblatt auf der Karte: ein Kasten je Satz Zauberwerte. */
   import './sheet.css';
-  import { sign } from '../../utils/num';
   import { navigateTo } from '../../app/navigation';
   import { SCHOOL_COLORS } from '../../libraries/spellLibrary';
-import { matchSpell, type SpellIndex, type SpellInfo } from '../../domain/spells';
+  import { matchSpell, type SpellIndex, type SpellInfo } from '../../domain/spells';
   import { prepareMultiSpellPrint } from '../../print/printSpell';
   import { createSpellHover, loadSpellCached } from '../ui/spellHover.svelte';
-  import { CLASS_NAME_DE_BY_SLUG } from '../../domain/core/classProgression';
-  import { ABILITY_LABEL_BY_NAME } from '../../schemas/abilities';
-  import { resourceViews } from '../../domain/resources/project';
-  import ResourcePoolCards from './ResourcePoolCards.svelte';
-  import { groupedSpellcasting } from '../../domain/spellcasting/grouped';
+  import { groupedSpellcasting, groupedSpellOf } from '../../domain/spellcasting/grouped';
+  import { asListedSpells, mergedSpells, spellSourceGroups, type ListedSpell } from '../../domain/spellcasting/sheetSpells';
   import { castTimeOf } from '../../domain/spellcasting/spellTraits';
   import type { LoadedSpellcasting } from '../../domain/spellcasting/project';
+  import SheetSpellGroup from './SheetSpellGroup.svelte';
   import SpellTooltip from '../tooltips/SpellTooltip.svelte';
   import type { Spell } from '../../schemas/types';
 
@@ -30,36 +23,27 @@ import { matchSpell, type SpellIndex, type SpellInfo } from '../../domain/spells
   interface CardSpell {
     key: string;
     label: string;
-    /** Nur beim Altbestand aussagekräftig: dort steht die Vorbereitung am Zauber. */
-    prepared: boolean;
   }
 
   const view = $derived(casting ? groupedSpellcasting(casting.state, casting.lookup) : null);
   /** Noch nicht umgezogene Dateien: Kopfzeile und Zauber stehen im alten Block (`spellsFix`). */
   const legacy = $derived(casting?.legacy ?? { row: null, spells: [] });
-  const resources = $derived(resourceViews(view?.resources ?? []));
 
-  const loose = $derived<CardSpell[]>([
-    ...(view?.extra ?? []).map((s) => ({ key: s.key, label: s.label, prepared: true })),
-    ...legacy.spells.map((s) => ({ key: s.key, label: s.label, prepared: s.prepared })),
-  ]);
-  const spells = $derived<CardSpell[]>([
-    ...(view?.sources ?? []).flatMap((src) =>
-      src.quotas.flatMap((q) => q.spells.map((s) => ({ key: s.key, label: s.label, prepared: true }))),
-    ),
-    ...loose,
-  ]);
-  const hasContent = $derived(
-    !!view &&
-      (view.sources.length > 0 ||
-        resources.length > 0 ||
-        spells.length > 0 ||
-        !!legacy.row ||
-        // Ohne die Issues bliebe die Karte leer und verschwiege, dass etwas fehlt.
-        view.issues.length > 0),
-  );
-
-  const listLabel = (lists: string[]): string => lists.map((l) => CLASS_NAME_DE_BY_SLUG[l] ?? l).join(', ');
+  const groups = $derived(spellSourceGroups(view?.sources ?? []).map((g) => {
+    const quotas = g.sources.flatMap((s) => s.quotas);
+    return { ...g, quotas, spells: mergedSpells(quotas) };
+  }));
+  const loose = $derived.by<ListedSpell[]>(() => {
+    if (!casting || !view) return [];
+    const placed = new Set(groups.flatMap((g) => g.spells.map((s) => s.spell.key)));
+    const extra = asListedSpells(view.extra.filter((s) => !placed.has(s.key)));
+    const old = legacy.spells.map((s) => {
+      const key = s.key || infoOf(s)?.key || '';
+      return { ...asListedSpells([{ ...groupedSpellOf(key, casting.lookup), label: s.label }])[0], prepared: s.prepared };
+    });
+    return [...extra, ...old];
+  });
+  const spells = $derived<CardSpell[]>([...groups.flatMap((g) => g.spells), ...loose].map((s) => s.spell));
 
   const infoOf = (s: CardSpell): SpellInfo | undefined =>
     matchSpell(spellIndex, { sourceKey: s.key || undefined, name: s.label });
@@ -74,6 +58,10 @@ import { matchSpell, type SpellIndex, type SpellInfo } from '../../domain/spells
   );
   const hover = createSpellHover(() => byLabel, () => byLabel.keys());
   let hoverNote = $state<string | undefined>();
+
+  /** Woher der Zauber kommt und wie er gewirkt wird; je Kontingent eine Angabe. */
+  const originOf = (s: ListedSpell): string | undefined =>
+    [...new Set(s.quotas.map((q) => `${q.label}, ${q.castNote}`))].join(' · ') || undefined;
 
   async function openSpellPage(s: CardSpell) {
     const info = infoOf(s);
@@ -115,97 +103,35 @@ import { matchSpell, type SpellIndex, type SpellInfo } from '../../domain/spells
   }
 </script>
 
-{#snippet chip(s: CardSpell)}
-  {@const info = infoOf(s)}
-  <span class="tag spell-chip" class:linked={!!info?.path} class:unprepared={!s.prepared}
-    style="color:{colorOf(s) || 'inherit'}"
+{#snippet name(s: ListedSpell)}
+  {@const info = infoOf(s.spell)}
+  <span class="spell-name" class:linked={!!info?.path} style="--school:{colorOf(s.spell) || 'var(--ink)'}"
     role="button" tabindex="0"
-    onclick={() => openSpellPage(s)}
-    onkeydown={(e) => e.key === 'Enter' && openSpellPage(s)}
-    onmouseenter={(e) => { hoverNote = s.prepared ? undefined : 'Nicht vorbereitet'; hover.show(e, s.label); }}
+    onclick={() => openSpellPage(s.spell)}
+    onkeydown={(e) => e.key === 'Enter' && openSpellPage(s.spell)}
+    onmouseenter={(e) => { hoverNote = originOf(s); hover.show(e, s.spell.label); }}
     onmousemove={(e) => hover.move(e)}
-    onmouseleave={() => hover.hide()}>{s.label}{#if info?.concentration}<span class="spell-badge" title="Konzentration">K</span>{/if}{#if castTimeOf(info?.casting_time) === 'bonus'}<span class="spell-badge" title="Bonusaktion">B</span>{:else if castTimeOf(info?.casting_time) === 'reaction'}<span class="spell-badge" title="Reaktion">Re</span>{/if}{#if info?.ritual}<span class="spell-badge" title="Ritual">R</span>{/if}</span>
+    onmouseleave={() => hover.hide()}>{s.spell.label}</span>
 {/snippet}
 
-{#if hasContent && view}
-  <div class="section">
-    <div class="section-head-row">
-      <h3>Zauberwirken</h3>
-      <button class="btn-spell-pdf" onclick={printSpellList} disabled={printingSpells}
-        title="Alle Zauber als druckbare Karten (A6, 9/Seite)">
-        {printingSpells ? '…' : '🖨 PDF'}
-      </button>
-    </div>
+{#each view?.issues ?? [] as issue (issue.kind + issue.text)}
+  <p class="casting-issue">{issue.text}</p>
+{/each}
 
-    {#each view.issues as issue (issue.kind + issue.text)}
-      <p class="casting-issue">{issue.text}</p>
-    {/each}
+{#each groups as g (g.id)}
+  <SheetSpellGroup title={g.label} hint={g.hint} values={g.sources[0]} spells={g.spells} quotas={g.quotas}
+    blocks={view?.blocks ?? []} {name} />
+{/each}
+{#if loose.length || legacy.row}
+  <SheetSpellGroup title={legacy.row?.label || 'Weitere Zauber'} values={legacy.row}
+    hint={legacy.row ? 'aus dem alten Zauberblock' : 'keiner Quelle zugeordnet'} spells={loose} {name} />
+{/if}
 
-    {#each view.sources as source (source.id)}
-      <div class="source-block">
-        <div class="source-head">
-          <div class="source-title">
-            <span class="source-label">{source.label}</span>
-            {#if source.featureDe}<span class="source-feature">{source.featureDe}</span>{/if}
-          </div>
-          {#if source.abilityDe || source.saveDC !== null}
-            <span class="source-values">
-              {[source.abilityDe, source.saveDC !== null && `SG ${source.saveDC}`, source.attackBonus !== null && `Angriff ${sign(source.attackBonus)}`].filter(Boolean).join(' · ')}
-            </span>
-          {:else if source.abilityOptions.length}
-            <span class="source-open">
-              Zauberattribut offen ({source.abilityOptions.map((a) => ABILITY_LABEL_BY_NAME[a]).join('/')})
-            </span>
-          {/if}
-        </div>
-
-        {#each source.quotas as quota (quota.quotaId)}
-          <div class="quota-row">
-            <span class="quota-label">
-              {quota.label}
-              {#if !quota.fixed}<span class="quota-count">{quota.spells.length} / {quota.count}</span>{/if}
-              {#if quota.lists.length}<span class="quota-lists">{listLabel(quota.lists)}</span>
-            {:else if quota.from}<span class="quota-lists">aus „{quota.from.label}"</span>{/if}
-              <span class="quota-cast">{quota.castNote}</span>
-            </span>
-            <div class="tag-list quota-spells">
-              {#each quota.spells as spell (spell.key)}
-                {@render chip({ key: spell.key, label: spell.label, prepared: true })}
-              {/each}
-            </div>
-          </div>
-        {/each}
-      </div>
-    {/each}
-
-    {#if legacy.row}
-      <!-- Freitext-Kopfzeile einer Datei vor dem Umzug: ungerechnet, wie sie dort steht. -->
-      <div class="source-block">
-        <div class="source-head">
-          <div class="source-title">
-            <span class="source-label">{legacy.row.label}</span>
-            <span class="source-feature">aus dem alten Zauberblock</span>
-          </div>
-          <span class="source-values">
-            {legacy.row.abilityDe}{#if legacy.row.saveDC !== null} · SG {legacy.row.saveDC}{/if}{#if legacy.row.attackBonus !== null} · Angriff {sign(legacy.row.attackBonus)}{/if}
-          </span>
-        </div>
-      </div>
-    {/if}
-
-    {#if resources.length}<ResourcePoolCards {resources} />{/if}
-
-    {#if loose.length}
-      <div class="quota-row">
-        <span class="quota-label">Ohne Quelle</span>
-        <div class="tag-list quota-spells">
-          {#each loose as spell (spell.key || spell.label)}
-            {@render chip(spell)}
-          {/each}
-        </div>
-      </div>
-    {/if}
-  </div>
+{#if spells.length}
+  <button class="btn-spell-pdf" onclick={printSpellList} disabled={printingSpells}
+    title="Alle Zauber als druckbare Karten (A6, 9 je Seite)">
+    {printingSpells ? '…' : '🖨 Zauberkarten drucken'}
+  </button>
 {/if}
 
 <SpellTooltip spell={hover.spell} x={hover.x} y={hover.y} note={hoverNote} />
@@ -218,59 +144,12 @@ import { matchSpell, type SpellIndex, type SpellInfo } from '../../domain/spells
     padding-left: 0.55rem;
     border-left: 2px solid var(--danger);
   }
-  .source-block {
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 0.4rem 0.55rem;
-    margin-bottom: 0.4rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-  }
-  .source-head { display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; }
-  .source-title { display: flex; flex-direction: column; gap: 0.05rem; }
-  .source-label { font-weight: 600; font-family: var(--font-display, inherit); }
-  .source-feature { font-size: 0.72rem; color: var(--ink-muted); }
-  .source-values { font-size: 0.78rem; color: var(--ink-muted); }
-  .source-open { font-size: 0.75rem; color: var(--ink-muted); font-style: italic; }
-
-  .quota-row { display: flex; align-items: flex-start; gap: 0.5rem; flex-wrap: wrap; }
-  .quota-label {
-    font-size: 0.75rem;
-    color: var(--ink-muted);
-    min-width: 11rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.1rem;
-  }
-  .quota-count { font-variant-numeric: tabular-nums; }
-  .quota-lists { font-style: italic; }
-  .quota-cast { font-size: 0.7rem; color: var(--ink-faint); }
-  .quota-spells { flex: 1 1 12rem; margin-bottom: 0; }
-
-  .spell-chip { cursor: help; user-select: none; }
-  .spell-chip.linked { cursor: pointer; }
-  .spell-chip:hover { background: var(--bg-raised); }
-  .spell-chip.unprepared { opacity: 0.6; font-style: italic; }
-
-  .spell-badge {
-    margin-left: 0.15rem;
-    font-size: 0.58rem;
-    font-weight: 700;
-    font-style: normal;
-    vertical-align: super;
-    opacity: 0.75;
-  }
-
-  .section-head-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 0.3rem;
-  }
-  .section-head-row h3 { margin-bottom: 0; }
+  .spell-name { color: var(--school); cursor: help; }
+  .spell-name.linked { cursor: pointer; }
+  .spell-name.linked:hover { text-decoration: underline; }
 
   .btn-spell-pdf {
+    align-self: flex-end;
     background: var(--surface);
     border: 1px solid var(--border);
     color: var(--ink-soft);

@@ -23,3 +23,6 @@ export function firstInt(v: unknown): number {
 export function sign(n: number): string {
   return n >= 0 ? `+${n}` : `${n}`;
 }
+
+/** Angriffsbonus oder Initiative als Text aus der Datei; „3“ ist dort ein Wurfbonus, „SG 15“ bleibt. */
+export const withSign = (bonus: string): string => (/^\d/.test(bonus) ? `+${bonus}` : bonus);

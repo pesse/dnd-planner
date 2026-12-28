@@ -4,7 +4,7 @@
  */
 
 /** Eine Einheit ist 0,1 mm; die Eckkachel ist damit genau so breit wie der Rahmen. */
-const CORNER = 24;
+export const CORNER = 24;
 const SIDE = 80;
 
 /**
@@ -95,7 +95,7 @@ const FRAME_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="${SIDE}" heigh
   + `</svg>`;
 
 /** Die Palette lebt in CSS-Variablen, die eine Data-URL nicht sieht — die Tinte kommt als Wert. */
-const frameUrl = (ink: string): string =>
+export const frameUrl = (ink: string): string =>
   `url("data:image/svg+xml,${encodeURIComponent(FRAME_SVG.replace(/INK/g, ink))}")`;
 
 export const FRAME_WIDTH_MM = CORNER / 10;

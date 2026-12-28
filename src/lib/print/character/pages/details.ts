@@ -46,12 +46,12 @@ export function renderPinnedFeatures(d: CharacterPrintData): string {
   return block('Gepinnte Merkmale', entries.map(feature).join(''), { cls: 'wide cols' });
 }
 
-const PERSONALITY_ROWS: [string, keyof CharacterPrintData['character']][] = [
+export const PERSONALITY_ROWS: [string, keyof CharacterPrintData['character']][] = [
   ['Persönlichkeitsmerkmale', 'traits'], ['Ideale', 'ideals'],
   ['Bindungen', 'bonds'], ['Makel', 'flaws'],
 ];
 
-const PERSONAL_ROWS: [string, keyof CharacterPrintData['character']['personal']][] = [
+export const PERSONAL_ROWS: [string, keyof CharacterPrintData['character']['personal']][] = [
   ['Alter', 'alter'], ['Gesinnung', 'gesinnung'],
   ['Glaube', 'glaube'], ['Größe', 'sizeCat'], ['Körpergröße', 'koerpergroesse'],
   ['Gewicht', 'gewicht'], ['Augen', 'augenfarbe'], ['Haar', 'haarfarbe'],

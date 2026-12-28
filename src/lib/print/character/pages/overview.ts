@@ -10,7 +10,7 @@ import { ABILITY_ABBR_DE, ABILITY_KEYS, ABILITY_LABEL } from '$lib/schemas/abili
 import { SKILL_DEFS } from '$lib/schemas/skills';
 import { PROFICIENCY_FLAGS, proficiencyLabel } from '$lib/domain/proficiencies';
 import { formatClassLevel, formatSpecies } from '$lib/schemas/classLevelText';
-import { sign } from '$lib/utils/num';
+import { sign, withSign } from '$lib/utils/num';
 import { linkLabels } from '$lib/utils/text';
 import { effectiveProficiencyBonus } from '$lib/domain/core/classProgression';
 import { attackFootnoteHtml, attackOriginIcon, attackOriginLegend } from '$lib/services/attackOrigin';
@@ -188,9 +188,6 @@ const vitalsBox = (d: CharacterPrintData): string => {
     <div class="o-savecol">${savesBox(d)}${death}</div>
   </div>`;
 };
-
-/** Der Rechner liefert die Zahl ohne Vorzeichen — auf dem Bogen ist sie ein Wurfbonus. */
-const withSign = (bonus: string): string => (/^\d/.test(bonus) ? `+${bonus}` : bonus);
 
 /** Mehr, als der Kasten je fasst — `.o-atkfill` schneidet ab, was unter den Rand reicht. */
 const WRITE_ROWS = 40;

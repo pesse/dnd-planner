@@ -227,7 +227,7 @@ export function swapNote(quota: QuotaState): string {
   return `Zauber: ${parts[0]} · Zaubertricks: ${parts[1]}`;
 }
 
-const spellOf = (key: string, lookup: ProjectionLookup): GroupedSpell => {
+export const groupedSpellOf = (key: string, lookup: ProjectionLookup): GroupedSpell => {
   const info = lookup.spell(key);
   return {
     key,
@@ -261,7 +261,7 @@ export function groupedSpellcasting(state: SpellcastingState, lookup: Projection
     return {
       quotas: parts.map((q) => ({ sourceId: q.view.sourceId, quotaId: q.view.quotaId })),
       label: labelOf(from),
-      spells: keys.map((key) => spellOf(key, lookup)),
+      spells: keys.map((key) => groupedSpellOf(key, lookup)),
     };
   };
 
@@ -303,7 +303,7 @@ export function groupedSpellcasting(state: SpellcastingState, lookup: Projection
           count: quota.view.count,
           tier: quota.view.tier,
           fixed: quota.view.fixed,
-          spells: quota.spells.map((key) => spellOf(key, lookup)),
+          spells: quota.spells.map((key) => groupedSpellOf(key, lookup)),
           open: quota.open,
         };
       }),
@@ -313,7 +313,7 @@ export function groupedSpellcasting(state: SpellcastingState, lookup: Projection
   return {
     sources,
     resources: state.resources,
-    extra: state.extra.map((key) => spellOf(key, lookup)),
+    extra: state.extra.map((key) => groupedSpellOf(key, lookup)),
     // Eine fehlende Klasse meldet jede ihrer Quellen; der Bogen zeigt den Hinweis einmal.
     issues: [...new Map(state.issues.map((i) => groupedIssue(i, lookup)).map((i) => [i.kind + i.text, i])).values()],
     blocks: state.blocks,

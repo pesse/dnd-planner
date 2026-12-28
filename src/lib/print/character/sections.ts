@@ -13,7 +13,8 @@ import {
   renderPinnedFeatures, renderSpeciesFeatures,
 } from './pages/details';
 import { renderImageCards } from './pages/imageCards';
-import { renderExtraSpells, renderSpellSource, renderSpellTop, spellSourceGroups } from './pages/spells';
+import { renderExtraSpells, renderSpellSource, renderSpellTop } from './pages/spells';
+import { spellSourceGroups } from '$lib/domain/spellcasting/sheetSpells';
 
 export type SheetPageId = 'overview' | 'details' | 'spells' | 'pinned' | 'spellCards' | 'itemCards' | 'imageCards';
 
@@ -106,7 +107,7 @@ const STATIC_SECTIONS: Record<StaticSectionId, SectionDef> = {
 
 /** Ein Kasten je Satz Zauberwerte; die Id der ersten Quelle ist stabil über ein Neuladen. */
 const spellSections = (d: CharacterPrintData): SheetSection[] =>
-  spellSourceGroups(d).map((group) => ({
+  spellSourceGroups(d.grouped.sources).map((group) => ({
     id: `spells:${group.id}` as const,
     label: [group.label, group.hint].filter(Boolean).join(' · '),
     page: 'spells' as const,

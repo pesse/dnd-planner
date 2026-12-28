@@ -7,7 +7,7 @@ import { characterAuras, type CharacterAura } from '../domain/derived/auras';
 import { effectiveProficiencyBonus } from '../domain/core/classProgression';
 import type { AbilityResolution } from '../domain/derived/effectiveAbilities';
 import type { OwnedGrantFeature } from '../domain/derived/hitPoints';
-import { deathSaveAdvantage, savingThrowDerivations, savingThrowSources, type SavingThrowDerivation } from '../domain/derived/savingThrows';
+import { deathSaveAdvantage, savingThrowDerivations, savingThrowNotes, savingThrowSources, type SavingThrowDerivation, type SavingThrowNote } from '../domain/derived/savingThrows';
 import { idleItemsIn, wornItemsIn } from '../domain/core/wornItems';
 
 type SaveInput = Pick<Character, 'saveProfs' | 'proficiencyBonus' | 'combatAdjustments' | 'classes' | 'inventory'>;
@@ -22,10 +22,11 @@ export function createSavingThrows(
   readonly saves: Record<AbilityKey, SavingThrowDerivation> | null;
   readonly auras: CharacterAura[];
   readonly deathSaveAdvantage: string[];
+  readonly notes: SavingThrowNote[];
 } {
   const result = $derived.by(() => {
     const c = input();
-    if (!c) return { saves: null, auras: [], deathSaveAdvantage: [] };
+    if (!c) return { saves: null, auras: [], deathSaveAdvantage: [], notes: [] };
     const resolved = abilities();
     const mods = abilityRecordOf((k) => mod(resolved[k].score));
     const ctx = rules();
@@ -39,11 +40,12 @@ export function createSavingThrows(
       sources,
       idle: ctx && owned ? idleItemsIn(ctx.items, c.inventory ?? []) : [],
     });
-    return { saves, auras, deathSaveAdvantage: deathSaveAdvantage(sources) };
+    return { saves, auras, deathSaveAdvantage: deathSaveAdvantage(sources), notes: savingThrowNotes(sources, mods, effectiveProficiencyBonus(c)) };
   });
   return {
     get saves() { return result.saves; },
     get auras() { return result.auras; },
+    get notes() { return result.notes; },
     get deathSaveAdvantage() { return result.deathSaveAdvantage; },
   };
 }

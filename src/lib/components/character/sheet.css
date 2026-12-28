@@ -2,48 +2,97 @@
    Karte eigene Komponenten sind und dieselben Abschnitts-, Werte- und Tooltip-Regeln
    brauchen. Muster wie sidebar/tree.css. */
 
-.sheet .section h3 {
-  margin: 0 0 0.4rem;
-  font-size: 0.75rem;
+/* `-webkit-mask-box-image` streckt den Rahmen des Druckbogens und lässt sich mit einer
+   Theme-Farbe füllen — ein `border-image` sähe die CSS-Variablen nicht. */
+.sheet .box {
+  position: relative;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 0.85rem 0.8rem 0.75rem;
+  background: var(--bg);
+  border: 3px double var(--ink-soft);
+  border-radius: 6px;
+}
+@supports (-webkit-mask-box-image: none) {
+  .sheet .box { border-color: transparent; }
+  .sheet .box::before {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    background: var(--ink-soft);
+    -webkit-mask-box-image: var(--frame) var(--frame-slice) / 10px stretch;
+    pointer-events: none;
+  }
+}
+
+/* Die Beschriftung deckt die Rahmenlinie auf ihrer Breite ab. */
+.sheet .box-cap, .sheet .box-hint {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 1.2rem);
+  box-sizing: border-box;
+  padding: 0.05rem 0.45rem 0;
+  background: var(--bg);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.4;
+}
+.sheet .box-cap {
+  top: -0.45rem;
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--ink-muted);
-  border-bottom: 1px solid var(--surface);
-  padding-bottom: 0.2rem;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.sheet .two-col {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-}
-
-.sheet .stats-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.2rem 0.5rem;
-  margin-bottom: 0.75rem;
-}
-
-.sheet .stat { display: flex; justify-content: space-between; }
-.sheet .sl { color: var(--ink-muted); font-size: 0.8rem; }
-.sheet .sv { font-weight: 600; color: var(--ink); }
-
-.sheet .tag-list { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-bottom: 0.5rem; }
-.sheet .tag {
-  background: var(--surface);
-  border-radius: 4px;
-  padding: 0.1rem 0.4rem;
-  font-size: 0.75rem;
+  letter-spacing: 0.06em;
   color: var(--ink);
 }
+.sheet .box-cap.explained { cursor: help; }
+.sheet .box-hint { bottom: -0.4rem; font-size: 0.68rem; font-style: italic; color: var(--ink-soft); }
 
-.sheet .prof-dot { font-size: 0.65rem; color: var(--ink-muted); width: 0.8rem; }
-.sheet .proficient .prof-dot,
-.sheet .expertise .prof-dot { color: var(--green); }
+.sheet .panel { background: var(--surface); border-radius: 10px; padding: 0.7rem 0.5rem 0.5rem; }
+
+.sheet .lbl {
+  font-size: 0.64rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-soft);
+}
+.sheet .term { text-decoration: underline dotted; text-underline-offset: 0.18em; cursor: help; }
+.sheet .soft { color: var(--ink-soft); }
+.sheet .note { margin: 0.35rem 0 0; font-size: 0.74rem; font-style: italic; color: var(--ink-soft); }
+.sheet .row { padding: 0.2rem 0; font-size: 0.84rem; }
+.sheet .row + .row { border-top: 1px dotted var(--border-strong); }
+
+.sheet .badge {
+  display: inline-block;
+  padding: 0 0.35rem;
+  border: 1px solid color-mix(in srgb, currentColor 45%, transparent);
+  border-radius: 99px;
+  font-size: 0.64rem;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--ink-soft);
+}
+.sheet .badge.good { color: var(--green); }
+
+/* Übungsgrad: leer, gefüllt, gefüllt mit Ring = Expertise. */
+.sheet .ring {
+  display: inline-block;
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  width: 0.72rem;
+  height: 0.72rem;
+  border: 1px solid var(--ink-soft);
+  border-radius: 50%;
+}
+.sheet .ring.on { background: var(--ink-soft); }
+.sheet .ring.exp { outline: 1px solid var(--ink-soft); outline-offset: 1.5px; }
 
 .sheet .preformatted { white-space: pre-wrap; font-size: 0.82rem; color: var(--ink-soft); }
 
@@ -57,7 +106,7 @@
   flex-shrink: 0;
 }
 
-/* ── Herleitungs-Tooltips (services/characterSheetTips.ts) ── */
+/* Herleitungs-Tooltips (services/characterSheetTips.ts) */
 .sheet .has-tip {
   position: relative;
   cursor: help;
@@ -77,6 +126,7 @@
   padding: 0.45rem 0.7rem;
   font-size: 0.75rem;
   font-weight: 400;
+  text-align: left;
   white-space: nowrap;
   width: max-content;
   max-width: min(24rem, 80vw);
@@ -102,6 +152,18 @@
 }
 .sheet .tip.tip-left::after {
   left: 1rem;
+  transform: none;
+}
+
+/* Für die rechte Spalte: dort schnitte der Kartenrand ihn ab. */
+.sheet .tip.tip-right {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+.sheet .tip.tip-right::after {
+  left: auto;
+  right: 1rem;
   transform: none;
 }
 

@@ -61,7 +61,7 @@
           <button onclick={() => (sheetOpen = false)} title="Schließen (Esc)">✕</button>
         </header>
         <div class="popup-body">
-          <ModelSheetView {model} companionImageUrl={side.companionImageUrl} figureUrl={side.figureUrl} />
+          <ModelSheetView {model} portraitUrl={side.portraitUrl} companionImageUrl={side.companionImageUrl} figureUrl={side.figureUrl} />
         </div>
       </div>
     </div>

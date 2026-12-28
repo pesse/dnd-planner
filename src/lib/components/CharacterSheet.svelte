@@ -109,7 +109,7 @@
         style="--ep-accent: var(--arcane)"
       >
         {#snippet karte()}
-          <ModelSheetView {model} companionImageUrl={side.companionImageUrl} figureUrl={side.figureUrl} />
+          <ModelSheetView {model} portraitUrl={portraitUrl()} companionImageUrl={side.companionImageUrl} figureUrl={side.figureUrl} />
         {/snippet}
 
         {#snippet bearbeiten()}

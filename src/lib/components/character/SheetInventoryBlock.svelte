@@ -2,13 +2,15 @@
   import './sheet.css';
   import { openItemPage } from '../../app/vaultLinks';
   import { structuralType } from '../../libraries/itemLibrary';
-import { displayName, matchItem, type ItemIndex } from '../../domain/items';
+  import { displayName, matchItem, type ItemIndex } from '../../domain/items';
   import { CATEGORY_COLORS } from '../../domain/core/itemLabels';
   import { formatRarity, weaponDamageLine } from '../../libraries/itemFormat';
   import { lineWeightKg, totalWeightKg, formatKg } from '../../utils/inventoryWeight';
   import { createItemHover } from '../ui/itemHover.svelte';
   import ItemTooltip from '../tooltips/ItemTooltip.svelte';
   import EquipmentFigure from './EquipmentFigure.svelte';
+  import SheetBox from './SheetBox.svelte';
+  import { textTip } from '../ui/textTip.svelte';
   import { itemTrainingNote, type ItemTrainingNote } from '../../services/itemProficiency';
   import type { Character } from '../../schemas/characterSchema';
   import type { ItemInfo } from '../../domain/items';
@@ -21,6 +23,16 @@ import { displayName, matchItem, type ItemIndex } from '../../domain/items';
     itemTrainingNote(lib, character.proficiencies, dexMod, (n) => matchItem(itemIndex, { name: n }));
   let hoverTraining = $state<ItemTrainingNote | undefined>();
 
+  const COINS = [
+    ['km', 'Kupfer', 'Kupfermünzen: 100 sind ein Gold'],
+    ['sm', 'Silber', 'Silbermünzen: 10 sind ein Gold'],
+    ['em', 'Elektrum', 'Elektrummünzen: 2 sind ein Gold'],
+    ['gm', 'Gold', 'Goldmünzen'],
+    ['pm', 'Platin', 'Platinmünzen: 1 ist 10 Gold wert'],
+  ] as const;
+
+  const load = $derived(totalWeightKg(character.inventory));
+
   const libOf = (line: { name: string; sourceKey?: string }) => matchItem(itemIndex, line);
 
   // Volldaten vorab laden: der Tooltip soll ohne Verzögerung erscheinen, und die
@@ -30,146 +42,95 @@ import { displayName, matchItem, type ItemIndex } from '../../domain/items';
   );
 </script>
 
-<div class="section">
-  <h3>Inventar</h3>
-  <div class="currency-row">
-    {#each [['KM','Kupfer'],['SM','Silber'],['EM','Elektrum'],['GM','Gold'],['PM','Platin']] as [key, label]}
-      {@const val = (character.currency as unknown as Record<string, string>)[key.toLowerCase()]}
-      <div class="coin" class:empty={!val}>
-        <span class="coin-val">{val || '—'}</span>
-        <span class="coin-lbl">{key}</span>
-      </div>
-    {/each}
-  </div>
-
-  {#if character.inventory.length}
-    <div class="inv-layout">
-      {#if character.inventory.some((i) => i.equipped)}
-        <EquipmentFigure inventory={character.inventory} {itemIndex}
-          speciesKey={character.species.sourceKey} presentation={character.presentation}
-          ownSrc={character.figureFile ? figureUrl : undefined} {trainingOf} />
-      {/if}
-      <div class="inv-main">
-        <table class="inv-table">
-          <thead><tr><th>Gegenstand</th><th>Anz.</th><th>Gew.</th></tr></thead>
-          <tbody>
-            {#each character.inventory as item}
-              {@const libItem = libOf(item)}
-              {@const fullItem = libItem ? hover.data(libItem.path) : null}
-              <tr
-                class:inv-linked={!!libItem}
-                onclick={() => libItem && openItemPage(libItem)}
-                onmouseenter={(e) => {
-                  if (!libItem) return;
-                  hoverTraining = trainingOf(libItem);
-                  hover.show(e, libItem.path, item.resistance);
-                }}
-                onmousemove={(e) => hover.move(e)}
-                onmouseleave={() => hover.hide()}
-              >
-                <td>
-                  {#if libItem}
-                    <span class="inv-dot" style="background:{CATEGORY_COLORS[libItem.category] ?? 'var(--border-strong)'}"></span>
-                  {/if}
-                  {libItem ? displayName(libItem) : item.name}
-                  {#if fullItem && structuralType(fullItem) === 'weapon' && fullItem.damage}
-                    <span class="inv-weapon-info">{weaponDamageLine(fullItem, true)}</span>
-                  {:else if fullItem && structuralType(fullItem) === 'armor' && fullItem.armor_class}
-                    <span class="inv-weapon-info">RK {fullItem.armor_class.base}{fullItem.armor_class.dex_bonus ? '+GES' : ''}</span>
-                  {:else if fullItem?.rarity}
-                    <span class="inv-weapon-info">{formatRarity(fullItem.rarity)}</span>
-                  {/if}
-                </td>
-                <td class="num">{item.count || '—'}</td>
-                <td class="num">{lineWeightKg(item) > 0 ? formatKg(lineWeightKg(item)) + ' kg' : '—'}</td>
-              </tr>
-            {/each}
-          </tbody>
-        </table>
-        {#if totalWeightKg(character.inventory) > 0}
-          <div class="weight-total">Gesamtlast: <strong>{formatKg(totalWeightKg(character.inventory))} kg</strong></div>
-        {/if}
-      </div>
+<SheetBox title="Ausrüstung &amp; Geldmittel" hint={load > 0 ? `Gesamtlast ${formatKg(load)} kg` : ''}>
+  <div class="layout">
+    {#if character.inventory.some((i) => i.equipped)}
+      <EquipmentFigure inventory={character.inventory} {itemIndex}
+        speciesKey={character.species.sourceKey} presentation={character.presentation}
+        ownSrc={character.figureFile ? figureUrl : undefined} {trainingOf} />
+    {/if}
+    <div class="items">
+      {#each character.inventory as item}
+        {@const libItem = libOf(item)}
+        {@const fullItem = libItem ? hover.data(libItem.path) : null}
+        {@const weight = lineWeightKg(item)}
+        <div class="item">
+          <span class="count" use:textTip={'Anzahl'}>{item.count || '1'}×</span>
+          <span class="item-name" class:linked={!!libItem} role="button" tabindex="0"
+            onclick={() => libItem && openItemPage(libItem)}
+            onkeydown={(e) => e.key === 'Enter' && libItem && openItemPage(libItem)}
+            onmouseenter={(e) => {
+              if (!libItem) return;
+              hoverTraining = trainingOf(libItem);
+              hover.show(e, libItem.path, item.resistance);
+            }}
+            onmousemove={(e) => hover.move(e)}
+            onmouseleave={() => hover.hide()}
+          >
+            {#if libItem}<span class="inv-dot" style="background:{CATEGORY_COLORS[libItem.category] ?? 'var(--border-strong)'}"></span>{/if}{libItem ? displayName(libItem) : item.name}
+            {#if fullItem && structuralType(fullItem) === 'weapon' && fullItem.damage}
+              <span class="info">{weaponDamageLine(fullItem, true)}</span>
+            {:else if fullItem && structuralType(fullItem) === 'armor' && fullItem.armor_class}
+              <span class="info">Rüstungsklasse {fullItem.armor_class.base}{fullItem.armor_class.dex_bonus ? ' + Geschicklichkeit' : ''}</span>
+            {:else if fullItem?.rarity}
+              <span class="info">{formatRarity(fullItem.rarity)}</span>
+            {/if}
+          </span>
+          <span class="weight">{weight > 0 ? `${formatKg(weight)} kg` : ''}</span>
+        </div>
+      {:else}
+        <p class="note">Kein Inventar eingetragen</p>
+      {/each}
+      {#if character.inventoryNotes}<p class="preformatted">{character.inventoryNotes}</p>{/if}
     </div>
-  {:else}
-    <span class="empty-hint">Kein Inventar eingetragen</span>
-  {/if}
-
-  {#if character.inventoryNotes}
-    <p class="preformatted" style="margin-top: 0.5rem">{character.inventoryNotes}</p>
-  {/if}
-</div>
+    <div class="money">
+      {#each COINS as [key, label, tip] (key)}
+        <div class="coin" class:empty={!character.currency[key]} use:textTip={tip}>
+          <span class="lbl">{label}</span><strong>{character.currency[key] || '—'}</strong>
+        </div>
+      {/each}
+    </div>
+  </div>
+</SheetBox>
 
 <ItemTooltip item={hover.item} x={hover.x} y={hover.y} training={hoverTraining} />
 
 <style>
-  .currency-row {
+  .layout { display: flex; gap: 1rem; align-items: flex-start; flex-wrap: wrap; }
+  .items { flex: 1 1 18rem; min-width: 0; columns: 15rem 2; column-gap: 1.4rem; }
+  .item {
+    display: grid;
+    grid-template-columns: 2rem 1fr auto;
+    gap: 0.4rem;
+    padding: 0.2rem 0;
+    border-bottom: 1px dotted var(--border-strong);
+    break-inside: avoid;
+    font-size: 0.84rem;
+  }
+  .count, .weight { color: var(--ink-soft); font-size: 0.78rem; }
+  .count { text-align: right; cursor: help; }
+  .weight { white-space: nowrap; }
+  .item-name { min-width: 0; }
+  .item-name.linked { cursor: pointer; }
+  .item-name.linked:hover { color: var(--red); }
+  .info { display: block; font-size: 0.72rem; font-style: italic; color: var(--ink-muted); }
+
+  .money {
     display: flex;
-    gap: 0.5rem;
-    margin-bottom: 0.75rem;
-    flex-wrap: wrap;
+    flex-direction: column;
+    gap: 0.3rem;
+    width: 5.5rem;
+    padding-left: 0.9rem;
+    border-left: 1px dotted var(--border-strong);
   }
+  .coin { border: 1px solid var(--ink-soft); border-radius: 5px; padding: 0.1rem 0.3rem 0.2rem; text-align: center; cursor: help; }
+  .coin .lbl { display: block; letter-spacing: 0; }
+  .coin strong { color: var(--gold); }
+  .coin.empty { border-color: var(--border-strong); }
+  .coin.empty strong { color: var(--ink-faint); }
 
-  .coin {
-    background: var(--surface);
-    border-radius: 6px;
-    padding: 0.3rem 0.6rem;
-    text-align: center;
-    min-width: 46px;
-  }
-  .coin.empty { opacity: 0.4; }
-  .coin-val { display: block; font-weight: 700; font-size: 0.95rem; color: var(--gold); }
-  .coin-lbl { display: block; font-size: 0.65rem; color: var(--ink-muted); text-transform: uppercase; }
-
-  .inv-layout {
-    display: flex;
-    gap: 1.25rem;
-    align-items: flex-start;
-    flex-wrap: wrap;
-  }
-  .inv-main { flex: 1; min-width: 20rem; }
-
-  .inv-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.82rem;
-    margin-bottom: 0.4rem;
-  }
-  .inv-table th {
-    text-align: left;
-    color: var(--ink-muted);
-    font-weight: 400;
-    padding: 0.15rem 0.4rem 0.15rem 0;
-    border-bottom: 1px solid var(--surface);
-  }
-  .inv-table td {
-    padding: 0.2rem 0.4rem 0.2rem 0;
-    color: var(--ink);
-    border-bottom: 1px solid var(--bg);
-  }
-  .inv-table td.num { color: var(--ink-soft); text-align: right; padding-right: 0.75rem; }
-
-  .inv-linked { cursor: pointer; }
-  .inv-linked:hover td { background: var(--bg); filter: brightness(1.15); }
-
-  .inv-weapon-info {
-    margin-left: 0.4rem;
-    font-size: 0.74rem;
-    color: var(--ink-muted);
-    font-style: italic;
-  }
-
-  .weight-total {
-    font-size: 0.78rem;
-    color: var(--ink-muted);
-    text-align: right;
-    margin-top: 0.2rem;
-  }
-  .weight-total strong { color: var(--ink-soft); }
-
-  .empty-hint {
-    font-size: 0.8rem;
-    color: var(--border);
-    font-style: italic;
+  @container card (max-width: 640px) {
+    .money { flex-direction: row; width: 100%; padding: 0; border: none; }
+    .coin { flex: 1; }
   }
 </style>

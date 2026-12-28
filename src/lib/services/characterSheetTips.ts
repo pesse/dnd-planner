@@ -6,7 +6,7 @@ import { sign } from '../utils/num';
 import { linkLabels } from '../utils/text';
 import { effectiveProficiencyBonus } from '../domain/core/classProgression';
 import { esc } from '../utils/html';
-import { mod, ABILITY_ABBR_DE, type AbilityKey } from '../schemas/abilities';
+import { mod, ABILITY_LABEL, type AbilityKey } from '../schemas/abilities';
 import type { AbilityResolution } from '../domain/derived/effectiveAbilities';
 import { abilityStepNotes, type HpDerivation } from '../domain/derived/hitPointDerivation';
 import type { ArmorClassDerivation } from '../domain/derived/armorClass';
@@ -102,10 +102,9 @@ export function skillTip(
   fx: SkillCheckEffects = { rows: [], notes: [], advantage: false },
 ): string {
   if (!attr) return '';
-  const attrLabel = ABILITY_ABBR_DE[attr];
   const attrMod = character.mods[attr];
   const pb = effectiveProficiencyBonus(character);
-  const head = row(`${attrLabel}-Mod`, attrMod);
+  const head = row(ABILITY_LABEL[attr], attrMod);
   const declared = fx.rows.map((r) => row(esc(r.labelDe), r.value)).join('');
   const tail = steps(fx.notes);
   if (skill.exp) return head + row('2× Übungsbonus', pb * 2) + declared + divider() + total(skill.value) + tail;

@@ -4,71 +4,29 @@
  */
 import type { CastingState, ComponentWaiver } from '$lib/schemas/casting';
 import type { BlockedState } from '$lib/domain/spellcasting/resolve';
-import type { GroupedSpell, SpellQuotaGroup } from '$lib/domain/spellcasting/grouped';
+import type { GroupedSpell } from '$lib/domain/spellcasting/grouped';
+import {
+  COMPONENT_LETTER, STATE_DE, stateMarking, waivedComponents, type SpellRiders, type StateMarking,
+} from '$lib/domain/spellcasting/sheetSpells';
 import { esc } from '../../../utils/html';
 
-const STATE_DE: Record<CastingState, string> = { 'wild-shape': 'Tiergestalt', rage: 'Kampfrausch' };
 const STATE_MARK: Record<CastingState, string> = { 'wild-shape': 'T', rage: 'KR' };
-const COMPONENT_LETTER = { verbal: 'V', somatic: 'S', material: 'M' } as const;
 
-/** Was eine Zeile aus ihren Kontingenten mitbringt; gesammelt über alle, die sie führen. */
-export interface SpellRiders {
-  castableIn: Set<CastingState>;
-  waivers: ComponentWaiver[];
-}
-
-export const noRiders = (): SpellRiders => ({ castableIn: new Set(), waivers: [] });
-
-export function addRiders(riders: SpellRiders, q: SpellQuotaGroup, s: GroupedSpell): void {
-  const castable = q.castableIn;
-  if (castable && !(castable.exceptCostlyMaterial && s.costlyMaterial)) riders.castableIn.add(castable.state);
-  riders.waivers.push(...q.waivers);
-}
-
-/** „ohne V, S" — nur Komponenten, die der Zauber hat; teures Material bleibt, wo die Regel es sagt. */
+/** „ohne V, S" */
 export function waiverNote(s: GroupedSpell, waivers: ComponentWaiver[]): string {
-  const notes = waivers.flatMap((w) => {
-    if (w.schools.length && !w.schools.some((school) => school === s.school)) return [];
-    const letters = w.omit
-      .filter((c) => !(c === 'material' && w.keepCostlyMaterial && s.costlyMaterial))
-      .map((c) => COMPONENT_LETTER[c])
-      .filter((l) => s.components.includes(l));
-    if (!letters.length) return [];
-    return [`${w.whenDe.trim() ? `${w.whenDe.trim()} ` : ''}ohne ${letters.join(', ')}`];
-  });
+  const notes = waivedComponents(s, waivers).map(({ whenDe, components }) =>
+    `${whenDe ? `${whenDe} ` : ''}ohne ${components.map((c) => COMPONENT_LETTER[c]).join(', ')}`);
   return [...new Set(notes)].join(' · ');
 }
 
-/** Ein gesperrter Zustand im Kasten: welche Zeilen ein Zeichen tragen, und was es heißt. */
-interface StateMarking {
-  state: CastingState;
-  /** true = das Zeichen markiert die Ausnahmen, die NICHT gehen. */
-  inverted: boolean;
-  marked: Set<string>;
-  note: string;
-}
-
-/**
- * Markiert wird die Minderheit: beim Mondzirkel die wenigen Zirkelzauber, beim Erzdruiden die
- * wenigen Zauber mit teurem Material — ein Zeichen an jeder Zeile sagte nichts mehr.
- */
-function stateMarking(block: BlockedState, spells: { key: string; riders: SpellRiders }[]): StateMarking {
-  const name = STATE_DE[block.state];
-  const mark = STATE_MARK[block.state];
-  const conc = block.concentration === 'kept' ? 'Konzentration bleibt' : 'Konzentration endet';
-  const castable = spells.filter((s) => s.riders.castableIn.has(block.state)).map((s) => s.key);
-  const blocked = spells.filter((s) => !s.riders.castableIn.has(block.state)).map((s) => s.key);
-  const base = { state: block.state, inverted: false, marked: new Set<string>() };
-  if (!castable.length) return { ...base, note: `${name}: kein Zaubern, ${conc}` };
-  if (!blocked.length) return { ...base, note: `${name}: alle Zauber dieses Kastens wirkbar, ${conc}` };
-  if (castable.length <= blocked.length)
-    return { ...base, marked: new Set(castable), note: `${name}: nur mit <b>${mark}</b> markierte Zauber, ${conc}` };
-  return {
-    ...base,
-    inverted: true,
-    marked: new Set(blocked),
-    note: `${name}: alle Zauber außer mit <s><b>${mark}</b></s> markierten, ${conc}`,
-  };
+function markingNote(m: StateMarking): string {
+  const mark = `<b>${STATE_MARK[m.state]}</b>`;
+  const which = {
+    none: 'kein Zaubern',
+    all: 'alle Zauber dieses Kastens wirkbar',
+    marked: m.inverted ? `alle Zauber außer mit <s>${mark}</s> markierten` : `nur mit ${mark} markierte Zauber`,
+  }[m.scope];
+  return `${STATE_DE[m.state]}: ${which}, ${m.concentrationDe}`;
 }
 
 export interface BoxMarks {
@@ -86,7 +44,7 @@ export function boxMarks(
   blocks: BlockedState[],
   alwaysWithChosen: boolean,
 ): BoxMarks {
-  const states = blocks.map((b) => stateMarking(b, spells.map((s) => ({ key: s.spell.key, riders: s.riders }))));
+  const states = blocks.map((b) => stateMarking(b, spells));
   const has = (pred: (s: GroupedSpell) => boolean) => spells.some(({ spell }) => pred(spell));
 
   const marksOf = (s: GroupedSpell): string =>
@@ -106,5 +64,5 @@ export function boxMarks(
     has((s) => s.castTime === 'reaction') ? '<b>Re</b> Reaktion' : '',
     alwaysWithChosen ? '<i class="cbox always"></i> immer vorbereitet, zählt nicht gegen die Vorbereitung' : '',
   ].filter(Boolean);
-  return { marksOf, legend: [...(keys.length ? [keys.join(' · ')] : []), ...states.map((m) => m.note)] };
+  return { marksOf, legend: [...(keys.length ? [keys.join(' · ')] : []), ...states.map(markingNote)] };
 }

@@ -76,6 +76,3 @@ export function weaponProficiencyLabels(
 }
 
 export const armorProficiencyLabels = (pf: ProficiencyFlags): string[] => setFlagLabels(pf, 'armor');
-
-export const hasAnyProficiency = (pf: ProficiencyFlags): boolean =>
-  weaponProficiencyLabels(pf, { withProse: true }).length > 0 || armorProficiencyLabels(pf).length > 0;
