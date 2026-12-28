@@ -25,20 +25,21 @@
   }
 </script>
 
-<div class="markdown-field" class:compact role="group" aria-label={label} {onkeydowncapture}>
-  <RichTextEditor bind:this={editor} {value} {onChange} {label} collapsedToolbar={compact} lineBreaks />
-  {#if placeholder && !value}<span class="placeholder" aria-hidden="true">{placeholder}</span>{/if}
+<div class="markdown-field" class:empty={!value} role="group" aria-label={label} {onkeydowncapture}>
+  <RichTextEditor bind:this={editor} {value} {onChange} {label} {placeholder} collapsedToolbar={compact} lineBreaks />
 </div>
 
 <style>
-  .markdown-field { position: relative; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+  .markdown-field { display: flex; flex-direction: column; min-height: 6.5rem; box-sizing: border-box; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; resize: vertical; }
   .markdown-field:focus-within { border-color: var(--red); }
   .markdown-field :global(.editor-shell) { background: var(--surface); }
-  .markdown-field :global(.editor-mount) { max-height: 40vh; }
+  .markdown-field :global(.editor-mount) { position: relative; max-height: 40vh; }
+  /* Beim Ziehen am Griff setzt der Browser die Höhe als style-Attribut. */
+  .markdown-field:global([style*='height']) :global(.editor-mount) { max-height: none; }
+  .markdown-field:global([style*='height']) :global(.ProseMirror) { min-height: 100%; }
   .markdown-field :global(.ProseMirror) { min-height: 5rem; padding: 0.5rem 0.6rem; font: inherit; line-height: 1.5; box-sizing: border-box; }
   .markdown-field :global(.ProseMirror :is(h1, h2, h3)) { font-size: 1.1em; margin: 0.4rem 0 0.2rem; }
   .markdown-field :global(.ProseMirror :is(p, ul, ol)) { margin-bottom: 0.5rem; }
   .markdown-field :global(.source-ta) { min-height: 5rem; padding: 0.5rem 0.6rem; background: var(--surface); }
-  .placeholder { position: absolute; bottom: 3.2rem; left: 0.65rem; color: var(--ink-muted); pointer-events: none; }
-  .compact .placeholder { top: 0.5rem; bottom: auto; }
+  .empty :global(.editor-mount)::before { content: attr(data-placeholder); position: absolute; top: 0.5rem; left: 0.65rem; color: var(--ink-muted); pointer-events: none; }
 </style>
