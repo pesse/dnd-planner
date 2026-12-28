@@ -66,5 +66,12 @@ export function tallyKnockouts<K extends SharedKnockout>(list: readonly K[]): Kn
   return [...byCharacter.values()].sort((a, b) => b.knockouts.length - a.knockouts.length || a.name.localeCompare(b.name, 'de'));
 }
 
+/** Die bekannten Gründe, der häufigste zuerst. */
+export function causesOf(list: readonly SharedKnockout[]): { cause: string; count: number }[] {
+  const counts = new Map<string, number>();
+  for (const { cause } of list) if (cause) counts.set(cause, (counts.get(cause) ?? 0) + 1);
+  return [...counts].map(([cause, count]) => ({ cause, count })).sort((a, b) => b.count - a.count);
+}
+
 export const playerKnockouts = (list: readonly Knockout[]): SharedKnockout[] =>
   list.map(({ causeHidden, ...k }) => ({ ...k, cause: causeHidden ? '' : k.cause }));

@@ -2,17 +2,15 @@
 import { invoke } from '@tauri-apps/api/core';
 import {
   joinedCampaignSchema, memberBlobSchema, partyCardsSchema, playerBundleSchema, SHARE_FORMAT,
-  type JoinedCampaign, type MemberBlob, type PartyCards, type PlayerBundle, type SharedCharacter, type SharedImage,
+  type JoinedCampaign, type MemberBlob, type PartyCards, type PlayerBundle, type SharedCharacter,
 } from '../../schemas/sharing';
-import type { Character } from '../../schemas/characterSchema';
 import { normalizeCharacter } from '../../schemas/schemaValidation';
 import { CHARACTERS_PATH } from '../characterDirectory';
 import { CampaignMailbox, GM_SLOT, memberSlot } from './shareClient';
 import { campaignIdOf, isValidCode, normalizeCode, randomId } from './shareCrypto';
 import { loadCampaignCode, saveCampaignCode, writerSecret } from './writerSecret';
-import { portraitArtNames } from '../art/originArt';
 import { characterCard } from './characterCard';
-import { readSharedImage } from './sharedImages';
+import { sharedPortrait } from './portraits';
 import { defangHtml } from './defang';
 import { memberContributionsSchema, type Contribution, type MemberContributions } from '../../schemas/contribution';
 import type { KnockoutChange, MemberKnockouts } from '../../schemas/knockout';
@@ -102,16 +100,6 @@ export async function setJoinedCharacters(joined: JoinedCampaign, characterUids:
   const next = { ...joined, characters: characterUids };
   await writeJson(joinedFilePath(joined.campaignId), next);
   return next;
-}
-
-/** Das Stimmungsbild reist mit, weil Mitspieler das Bild-Pack nicht haben müssen. */
-async function sharedPortrait(character: Character, dir: string): Promise<SharedImage | undefined> {
-  if (character.portraitFile) return readSharedImage(`${dir}/${character.portraitFile}`);
-  for (const name of portraitArtNames(character)) {
-    const image = await readSharedImage(`./vault/art/${name}.avif`);
-    if (image) return image;
-  }
-  return undefined;
 }
 
 async function sharedCharacter(uid: string): Promise<SharedCharacter | null> {

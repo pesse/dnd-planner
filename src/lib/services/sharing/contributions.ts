@@ -90,6 +90,9 @@ export function journalWithChroniclers(
 
 export interface JournalGroup<T> { session: string; summaries: T[]; events: T[]; knockouts: SharedKnockout[] }
 
+/** `session-07` und `7` lesen sich als „Session 7", alles andere bleibt, wie es benannt ist. */
+export const sessionTitle = (session: string): string => session.trim().replace(/^(?:session[-_ ]*)?0*(\d+)$/i, 'Session $1');
+
 /** Nach Sessions, neueste zuerst; die Zusammenfassung steht über den Ereignissen. K.O.s ohne Session stehen nur in der Tafel. */
 export function groupBySession<T extends { session: string; at: string; kind: SharedEntry['kind'] }>(
   entries: T[], knockouts: SharedKnockout[] = [],

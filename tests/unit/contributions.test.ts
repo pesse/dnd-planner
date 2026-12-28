@@ -3,7 +3,7 @@ import { chronicleEntrySchema } from '../../src/lib/schemas/chronicle';
 import { contributionSchema, contributionStateSchema, type Contribution } from '../../src/lib/schemas/contribution';
 import { sharedEntrySchema } from '../../src/lib/schemas/sharing';
 import {
-  authorLabel, groupBySession, journalWithChroniclers, recordDecision, statusOf, triage,
+  authorLabel, groupBySession, sessionTitle, journalWithChroniclers, recordDecision, statusOf, triage,
 } from '../../src/lib/services/sharing/contributions';
 
 const T = (n: number) => `2026-12-28T1${n}:00:00.000Z`;
@@ -100,6 +100,10 @@ describe('Journal der Spieler', () => {
     const k = (id: string, session: string, at = '') => ({ id, character: 'c', name: 'C', session, at, cause: '' });
     const groups = groupBySession([e], [k('k1', 's1'), k('k2', 's2', T(2)), k('k3', '')]);
     expect(groups.map((g) => [g.session, g.events.length, g.knockouts.map((x) => x.id)])).toEqual([['s2', 0, ['k2']], ['s1', 1, ['k1']]]);
+  });
+
+  it('macht aus Dateinamen lesbare Session-Titel', () => {
+    expect(['session-07', '7', 'Session 12', 'Das Fest', ''].map(sessionTitle)).toEqual(['Session 7', 'Session 7', 'Session 12', 'Das Fest', '']);
   });
 
   it('meldet den Stand eines eigenen Beitrags', () => {

@@ -1,6 +1,6 @@
 <script lang="ts">
   /** Als Spieler zur Chronik beitragen: schreiben, eigene Beiträge verfolgen, gesammelt senden. */
-  import { untrack } from 'svelte';
+  import { tick, untrack } from 'svelte';
   import type { Chronicler, ContributionDecision, EntryKind, OwnContribution } from '../../schemas/contribution';
   import type { JoinedCampaign, SharedEntry } from '../../schemas/sharing';
   import { statusOf, type ContributionStatus } from '../../services/sharing/contributions';
@@ -32,6 +32,7 @@
   let draft = $state<Draft>(blank(untrack(() => grant?.session || sessions[0] || '')));
   let chosen = $state('');
   let busy = $state(false);
+  let open = $state(false);
   let field = $state<MarkdownField>();
 
   const author = $derived(authors.includes(chosen) ? chosen : (authors[0] ?? ''));
@@ -47,15 +48,21 @@
     });
   });
 
+  async function show() {
+    open = true;
+    await tick();
+    field?.focus();
+  }
+
   export function editEntry(entry: SharedEntry, base: string) {
     draft = { id: entry.id, at: entry.at, text: entry.text, session: entry.session, kind: entry.kind, base };
-    field?.focus();
+    void show();
   }
 
   function editOwn(item: OwnContribution) {
     const base = published.find((e) => e.id === item.id)?.text ?? item.base;
     draft = { id: item.id, at: item.at, text: item.text, session: item.session, kind: item.kind, base };
-    field?.focus();
+    void show();
   }
 
   async function run(task: () => Promise<void>) {
@@ -78,6 +85,7 @@
   const send = () => run(async () => {
     items = (await sendContributions(joined)).items;
     await onsent();
+    if (!draft.text.trim()) open = false;
     pushNotice(grant ? 'Gesendet. Die Mitspieler sehen es nach „Aktualisieren".' : 'An die Spielleitung gesendet.');
   });
 
@@ -87,60 +95,75 @@
   });
 </script>
 
-<div class="box">
-  <header class="head">
-    <h3>Zur Chronik beitragen</h3>
-    {#if authors.length}<button class="primary-btn" disabled={busy || !unsent} onclick={send} title="Gespeicherte Beiträge senden; deine Charakterbögen gehen nicht mit">Senden{unsent ? ` (${unsent})` : ''}</button>{/if}
-  </header>
-  <p class="muted">
-    {#if grant}
-      Du bist Chronist{grant.session ? ` für „${grant.session}"` : ''}: Was du sendest, steht ohne Prüfung im Journal, und du kannst vorhandene Einträge ändern.
-    {:else}
-      Die Spielleitung entscheidet, was ins Journal kommt.
-    {/if}
-  </p>
-  {#if !authors.length}
-    <p class="muted">Wähle zuerst unter „Gruppe" den Charakter, mit dem du mitspielst.</p>
-  {:else}
-    <MarkdownField bind:this={field} value={draft.text} onChange={(md) => (draft.text = md)} label="Beitrag zur Chronik" placeholder="Was ist passiert?" onsubmit={() => { if (draft.text.trim() && !busy) void save(); }} />
-    <div class="row">
-      <input list="contribution-sessions" bind:value={draft.session} placeholder="Session" aria-label="Session" />
-      <datalist id="contribution-sessions">{#each sessions as s (s)}<option value={s}></option>{/each}</datalist>
-      <label><input type="checkbox" checked={draft.kind === 'summary'} onchange={(e) => (draft.kind = e.currentTarget.checked ? 'summary' : 'event')} /> Zusammenfassung der Session</label>
-      {#if authors.length > 1}
-        <label>Schreibt als
-          <select value={author} onchange={(e) => (chosen = e.currentTarget.value)}>{#each authors as a (a)}<option>{a}</option>{/each}</select>
-        </label>
-      {/if}
-      <span class="actions">
-        {#if draft.id}<button class="secondary-btn small" onclick={() => (draft = blank(draft.session))}>Abbrechen</button>{/if}
-        <button class="secondary-btn" disabled={busy || !draft.text.trim()} onclick={save}>{draft.id ? 'Änderung speichern' : 'Speichern'}</button>
+{#snippet sendButton()}
+  <button class="primary-btn" disabled={busy || !unsent} onclick={send} title="Gespeicherte Beiträge senden; deine Charakterbögen gehen nicht mit">Senden{unsent ? ` (${unsent})` : ''}</button>
+{/snippet}
+
+{#if !open}
+  <div class="closed">
+    {#if unsent && authors.length}{@render sendButton()}{/if}
+    <button class="secondary-btn" onclick={show}>Etwas beitragen</button>
+  </div>
+{:else}
+  <div class="box">
+    <header class="head">
+      <h3>Zur Chronik beitragen</h3>
+      <span class="head-actions">
+        {#if authors.length}{@render sendButton()}{/if}
+        <button class="secondary-btn" onclick={() => (open = false)}>Schließen</button>
       </span>
-    </div>
-  {/if}
-  {#if items.length}
-    <details open={!!unsent}>
-      <summary>Meine Beiträge ({items.length})</summary>
-      <ul>
-        {#each [...items].reverse() as item (item.id)}
-          <li>
-            <header>
-              <span class="muted">{item.session ? `${item.session} · ` : ''}{item.kind === 'summary' ? 'Zusammenfassung · ' : ''}{item.author} · {STATUS[statusOf(item, decisions, journal)]}</span>
-              <span>
-                <button class="icon" title="Bearbeiten" aria-label="Beitrag bearbeiten" onclick={() => editOwn(item)}>✎</button>
-                <button class="icon" title="Entfernen; schon Übernommenes bleibt im Journal" aria-label="Beitrag entfernen" disabled={busy} onclick={() => withdraw(item.id)}>🗑</button>
-              </span>
-            </header>
-            <div class="md">{@html renderUntrustedMarkdown(item.text)}</div>
-          </li>
-        {/each}
-      </ul>
-    </details>
-  {/if}
-</div>
+    </header>
+    <p class="muted">
+      {#if grant}
+        Du bist Chronist{grant.session ? ` für „${grant.session}"` : ''}: Was du sendest, steht ohne Prüfung im Journal, und du kannst vorhandene Einträge ändern.
+      {:else}
+        Die Spielleitung entscheidet, was ins Journal kommt.
+      {/if}
+    </p>
+    {#if !authors.length}
+      <p class="muted">Wähle zuerst unter „Gruppe" den Charakter, mit dem du mitspielst.</p>
+    {:else}
+      <MarkdownField bind:this={field} value={draft.text} onChange={(md) => (draft.text = md)} label="Beitrag zur Chronik" placeholder="Was ist passiert?" onsubmit={() => { if (draft.text.trim() && !busy) void save(); }} />
+      <div class="row">
+        <input list="contribution-sessions" bind:value={draft.session} placeholder="Session" aria-label="Session" />
+        <datalist id="contribution-sessions">{#each sessions as s (s)}<option value={s}></option>{/each}</datalist>
+        <label><input type="checkbox" checked={draft.kind === 'summary'} onchange={(e) => (draft.kind = e.currentTarget.checked ? 'summary' : 'event')} /> Zusammenfassung der Session</label>
+        {#if authors.length > 1}
+          <label>Schreibt als
+            <select value={author} onchange={(e) => (chosen = e.currentTarget.value)}>{#each authors as a (a)}<option>{a}</option>{/each}</select>
+          </label>
+        {/if}
+        <span class="actions">
+          {#if draft.id}<button class="secondary-btn small" onclick={() => (draft = blank(draft.session))}>Abbrechen</button>{/if}
+          <button class="secondary-btn" disabled={busy || !draft.text.trim()} onclick={save}>{draft.id ? 'Änderung speichern' : 'Speichern'}</button>
+        </span>
+      </div>
+    {/if}
+    {#if items.length}
+      <details open={!!unsent}>
+        <summary>Meine Beiträge ({items.length})</summary>
+        <ul>
+          {#each [...items].reverse() as item (item.id)}
+            <li>
+              <header>
+                <span class="muted">{item.session ? `${item.session} · ` : ''}{item.kind === 'summary' ? 'Zusammenfassung · ' : ''}{item.author} · {STATUS[statusOf(item, decisions, journal)]}</span>
+                <span>
+                  <button class="icon" title="Bearbeiten" aria-label="Beitrag bearbeiten" onclick={() => editOwn(item)}>✎</button>
+                  <button class="icon" title="Entfernen; schon Übernommenes bleibt im Journal" aria-label="Beitrag entfernen" disabled={busy} onclick={() => withdraw(item.id)}>🗑</button>
+                </span>
+              </header>
+              <div class="md">{@html renderUntrustedMarkdown(item.text)}</div>
+            </li>
+          {/each}
+        </ul>
+      </details>
+    {/if}
+  </div>
+{/if}
 
 <style>
-  .box { border: 1px solid var(--border); border-radius: 4px; padding: 0.6rem 0.8rem; }
+  .closed, .head-actions { display: flex; gap: 0.4rem; }
+  .box { flex-basis: 100%; background: var(--bg-raised); border: 1px solid var(--border); border-radius: 4px; padding: 0.6rem 0.8rem; }
   .head { display: flex; align-items: center; justify-content: space-between; }
   h3 { font-size: 0.95rem; margin: 0; }
   .muted { color: var(--ink-muted); font-size: 0.78rem; margin: 0.2rem 0 0.4rem; }

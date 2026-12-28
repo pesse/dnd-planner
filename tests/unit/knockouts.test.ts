@@ -9,7 +9,7 @@ vi.mock('@tauri-apps/api/core', () => ({
   },
 }));
 
-import { addKnockouts, playerKnockouts, readKnockouts, removeKnockout, tallyKnockouts, updateKnockout } from '../../src/lib/services/knockouts';
+import { addKnockouts, causesOf, playerKnockouts, readKnockouts, removeKnockout, tallyKnockouts, updateKnockout } from '../../src/lib/services/knockouts';
 
 const dir = './vault/campaigns/test';
 const ko = (character: string, cause = '') => ({ character, name: character.toUpperCase(), session: '', at: '', cause });
@@ -38,6 +38,11 @@ describe('knockouts', () => {
     const shared = playerKnockouts(await readKnockouts(dir));
     expect(shared).toHaveLength(1);
     expect(JSON.stringify(shared)).not.toMatch(/Verräter|causeHidden/);
+  });
+
+  it('zählt gleiche Gründe zusammen, der häufigste zuerst, und lässt unbekannte weg', () => {
+    const list = ['Sturz', 'Feuerball', '', 'Feuerball'].map((cause, i) => ({ id: `${i}`, character: 'a', name: 'A', session: '', at: '', cause }));
+    expect(causesOf(list)).toEqual([{ cause: 'Feuerball', count: 2 }, { cause: 'Sturz', count: 1 }]);
   });
 
   it('überschreibt eine beschädigte Datei nicht', async () => {

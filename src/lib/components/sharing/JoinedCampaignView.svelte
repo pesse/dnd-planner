@@ -105,7 +105,7 @@
       <h2>{joined.campaignName}</h2>
       <div class="toolbar-sep"></div>
       <button class="secondary-btn" disabled={!!busy} onclick={refresh} title="Neuesten Stand der Spielleitung und der Mitspieler holen">{busy === 'refresh' ? 'Hole…' : 'Aktualisieren'}</button>
-      <button class="primary-btn" disabled={!!busy || !joined.characters.length} onclick={send} title="Den aktuellen Stand deiner Charaktere an die Spielleitung senden">{busy === 'send' ? 'Sende…' : 'Charaktere senden'}</button>
+      <button class={joined.sentAt ? 'secondary-btn' : 'primary-btn'} disabled={!!busy || !joined.characters.length} onclick={send} title="Den aktuellen Stand deiner Charaktere an die Spielleitung senden">{busy === 'send' ? 'Sende…' : 'Charaktere senden'}</button>
       <button class="secondary-btn leave" onclick={leave}>Verlassen</button>
     </header>
     <p class="status">Stand: {when(bundle?.publishedAt ?? '')} veröffentlicht · zuletzt geholt {when(joined.fetchedAt)} · Charaktere zuletzt gesendet {when(joined.sentAt)}</p>
@@ -176,8 +176,9 @@
   .leave { border-color: var(--danger); color: var(--danger); }
   .leave:hover { background: var(--danger); color: var(--bg); }
   .joined { padding: 0 1.2rem 1.5rem; overflow-y: auto; height: 100%; }
-  .toolbar { display: flex; align-items: center; gap: 0.5rem; }
-  h2 { margin: 0.6rem 0; font-size: 1.15rem; }
+  .toolbar-sep { flex: 1; }
+  .toolbar { max-width: 72rem; display: flex; align-items: center; gap: 0.5rem; }
+  h2 { margin: 0.6rem 0; font-size: 1.6rem; }
   h3 { font-size: 0.95rem; margin: 1rem 0 0.4rem; }
   .status, .muted { color: var(--ink-muted); font-size: 0.78rem; }
   .status { margin: 0 0 0.6rem; }
