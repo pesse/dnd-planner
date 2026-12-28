@@ -1,0 +1,13 @@
+{
+  "knockouts": [
+    {
+      "id": "string",
+      "character": "string",
+      "name": "string",
+      "session": "string",
+      "at": "string",
+      "cause": "string",
+      "causeHidden": false
+    }
+  ]
+}

@@ -49,6 +49,7 @@
   import { dragPanelWidth } from '$lib/utils/panelResize';
   import { onMount } from 'svelte';
   import CampaignPrintDialog from '$lib/components/campaign/CampaignPrintDialog.svelte';
+  import KnockoutPanel from '$lib/components/knockouts/KnockoutPanel.svelte';
   import AdventureProgress from '$lib/components/campaign/AdventureProgress.svelte';
   import TemplateUpdateNotice from '$lib/components/campaign/TemplateUpdateNotice.svelte';
   import { buildPrintHtmlMarkdown } from '$lib/print/printEncounter';
@@ -220,6 +221,7 @@
       {#if $activeFile?.type === 'campaign' && $activeCampaign}
         <TemplateUpdateNotice campaignPath={$activeCampaign.path} />
         <AdventureProgress campaignPath={$activeCampaign.path} />
+        <KnockoutPanel campaignPath={$activeCampaign.path} />
         <CampaignSharePanel campaignPath={$activeCampaign.path} campaignName={$activeCampaign.name} />
       {/if}
 

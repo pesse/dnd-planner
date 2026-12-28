@@ -71,6 +71,7 @@ describe('buildPlayerBundle', () => {
       places: [],
       threads: [],
       contributions: { chroniclers: [], decisions: [] },
+      knockouts: [],
     }, '2026-12-17T00:00:00.000Z');
 
     expect(bundle.documents.map((d) => d.title)).toEqual(['Ort']);
@@ -93,6 +94,7 @@ describe('buildPlayerBundle', () => {
       ],
       threads: [threadSchema.parse({ name: 'Ritual', deadline: 'Vollmond', visibility: 'players', text: 'Kael lügt' }), threadSchema.parse({ name: 'Verrat' })],
       contributions: { chroniclers: [], decisions: [] },
+      knockouts: [],
     }, '2026-12-17T00:00:00.000Z');
 
     expect(bundle.journal).toEqual({

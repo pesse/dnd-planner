@@ -1,6 +1,7 @@
 /** Kampagnen teilen: Sichtbarkeit in der Kampagne und was zwischen SL und Spielern über den Gruppenserver geht. */
 import { z } from 'zod';
 import { chroniclerSchema, contributionDecisionSchema, contributionSchema, entryKindField } from './contribution';
+import { sharedKnockoutSchema } from './knockout';
 
 export const VISIBILITY = ['gm', 'players'] as const;
 export type Visibility = (typeof VISIBILITY)[number];
@@ -84,6 +85,7 @@ export const playerBundleSchema = z.object({
   journal: sharedJournalSchema.default({ entries: [], places: [], threads: [] }),
   chroniclers: z.array(chroniclerSchema).default([]).describe('Wessen Beiträge ohne Prüfung im Journal stehen.'),
   decisions: z.array(contributionDecisionSchema).default([]),
+  knockouts: z.array(sharedKnockoutSchema).default([]),
 });
 export type PlayerBundle = z.infer<typeof playerBundleSchema>;
 

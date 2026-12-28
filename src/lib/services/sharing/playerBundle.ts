@@ -3,11 +3,13 @@ import type { Npc } from '../../schemas/npc';
 import type { Handout } from '../../schemas/handout';
 import type { Chronicle } from '../../schemas/chronicle';
 import type { ContributionState } from '../../schemas/contribution';
+import type { Knockout } from '../../schemas/knockout';
 import type { Place } from '../../schemas/place';
 import { THREAD_STATUS_LABEL, type Thread } from '../../schemas/thread';
 import {
   SHARE_FORMAT, type PlayerBundle, type SharedDocument, type SharedImage, type SharedJournal,
 } from '../../schemas/sharing';
+import { playerKnockouts } from '../knockouts';
 import { playerMarkdown } from './visibleMarkdown';
 
 export interface CampaignSource {
@@ -20,6 +22,7 @@ export interface CampaignSource {
   places: { ref: string; place: Place }[];
   threads: Thread[];
   contributions: Pick<ContributionState, 'chroniclers' | 'decisions'>;
+  knockouts: Knockout[];
 }
 
 /** Freigegebene Einträge, die Orte, auf die sie verweisen, und die Fäden, die die Gruppe kennt. */
@@ -59,5 +62,6 @@ export function buildPlayerBundle(src: CampaignSource, publishedAt: string): Pla
     format: SHARE_FORMAT, campaignName: src.campaignName, publishedAt, documents, npcs, handouts, journal: buildJournal(src),
     chroniclers: src.contributions.chroniclers,
     decisions: src.contributions.decisions.map(({ id, updatedAt, state }) => ({ id, updatedAt, state })),
+    knockouts: playerKnockouts(src.knockouts),
   };
 }

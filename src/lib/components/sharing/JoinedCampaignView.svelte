@@ -13,6 +13,7 @@
   import { bumpSharing } from '../../stores/sharing';
   import CharacterCardView from './CharacterCardView.svelte';
   import { isForCharacters } from '../../services/sharing/playerBundle';
+  import KnockoutTally from '../knockouts/KnockoutTally.svelte';
   import JoinedJournal from './JoinedJournal.svelte';
   import SegmentedToggle from '../ui/SegmentedToggle.svelte';
   import '../../utils/ruleText.css';
@@ -167,6 +168,10 @@
         <div class="cards">{#each others as card (card.uid)}<CharacterCardView {card} />{/each}</div>
       {:else}
         <p class="empty">Noch keine Mitspieler — „Aktualisieren" holt den neuesten Stand.</p>
+      {/if}
+      {#if bundle?.knockouts.length}
+        <h3>K.O.-Tafel</h3>
+        <KnockoutTally knockouts={bundle.knockouts} />
       {/if}
     {/if}
   {/if}
