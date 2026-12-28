@@ -56,7 +56,7 @@ export function threadsForScene(threads: ThreadEntry[], refs: ReadonlySet<string
 
 /** Der erste Satz eines Texts als Name eines Fadens, ohne Markdown und gekürzt. */
 export function threadNameFrom(text: string, max = 80): string {
-  const plain = text.replace(/[*_>#`]/g, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').trim();
+  const plain = text.replace(/^\s*[-+]\s+/gm, '').replace(/[*_>#`]/g, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').trim();
   const first = plain.split(/(?<=[.!?])\s|\n/)[0].trim();
   return first.length > max ? `${first.slice(0, max - 1).trimEnd()}…` : first;
 }

@@ -1,6 +1,7 @@
 <script lang="ts">
   /** Chronik-Einträge lesen, ändern und löschen; neueste oben. */
   import Markdown from '../ui/Markdown.svelte';
+  import MarkdownField from '../ui/MarkdownField.svelte';
   import AudiencePicker from '../sharing/AudiencePicker.svelte';
   import type { ChronicleEntry } from '../../schemas/chronicle';
   import { listLinkTargets, removeEntry, updateEntry, type LinkTarget } from '../../services/chronicle';
@@ -68,7 +69,7 @@
         </span>
       </header>
       {#if editing === entry.id}
-        <textarea bind:value={draft} rows="4" aria-label="Eintrag bearbeiten"></textarea>
+        <MarkdownField value={draft} onChange={(md) => (draft = md)} label="Eintrag bearbeiten" onsubmit={() => void save(entry.id)} />
         <div class="edit-row">
           <button onclick={() => (editing = null)}>Abbrechen</button>
           <button onclick={() => save(entry.id)}>Speichern</button>
@@ -139,10 +140,6 @@
     background: none;
     padding: 0 0.2rem;
     cursor: pointer;
-  }
-  textarea {
-    width: 100%;
-    box-sizing: border-box;
   }
   .edit-row {
     display: flex;

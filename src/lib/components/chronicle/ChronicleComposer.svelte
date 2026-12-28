@@ -1,6 +1,7 @@
 <script lang="ts">
   /** Einen Chronik-Eintrag schreiben: freier Text, Session, verknüpfte Orte und NSCs. */
   import { addEntry, listLinkTargets, listSessions, newEntry, type LinkTarget } from '../../services/chronicle';
+  import MarkdownField from '../ui/MarkdownField.svelte';
 
   let {
     campaignDir,
@@ -61,13 +62,7 @@
 </script>
 
 <div class="composer" class:compact>
-  <textarea
-    bind:value={draft.text}
-    rows={compact ? 3 : 4}
-    placeholder="Was ist passiert?"
-    aria-label="Chronik-Eintrag"
-    onkeydown={(e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); void submit(); } }}
-  ></textarea>
+  <MarkdownField value={draft.text} onChange={(md) => (draft.text = md)} label="Chronik-Eintrag" placeholder="Was ist passiert?" {compact} onsubmit={() => void submit()} />
   {#if draft.links.length}
     <ul class="links" aria-label="Verknüpft">
       {#each draft.links as ref (ref)}

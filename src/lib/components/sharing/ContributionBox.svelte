@@ -10,6 +10,7 @@
   import { pushError, pushNotice } from '../../platform/toasts';
   import { newUid } from '../../utils/uid';
   import { renderUntrustedMarkdown } from '../../utils/markdown';
+  import MarkdownField from '../ui/MarkdownField.svelte';
 
   let { joined, authors, sessions, grant, decisions, published, journal, onsent }: {
     joined: JoinedCampaign;
@@ -31,7 +32,7 @@
   let draft = $state<Draft>(blank(untrack(() => grant?.session || sessions[0] || '')));
   let chosen = $state('');
   let busy = $state(false);
-  let field = $state<HTMLTextAreaElement>();
+  let field = $state<MarkdownField>();
 
   const author = $derived(authors.includes(chosen) ? chosen : (authors[0] ?? ''));
   const unsent = $derived(items.filter((i) => i.sentVersion !== i.updatedAt).length);
@@ -98,7 +99,7 @@
   {#if !authors.length}
     <p class="muted">Wähle zuerst unter „Gruppe" den Charakter, mit dem du mitspielst.</p>
   {:else}
-    <textarea bind:this={field} bind:value={draft.text} rows="4" placeholder="Was ist passiert?" aria-label="Beitrag zur Chronik"></textarea>
+    <MarkdownField bind:this={field} value={draft.text} onChange={(md) => (draft.text = md)} label="Beitrag zur Chronik" placeholder="Was ist passiert?" onsubmit={() => { if (draft.text.trim() && !busy) void save(); }} />
     <div class="row">
       <input list="contribution-sessions" bind:value={draft.session} placeholder="Session" aria-label="Session" />
       <datalist id="contribution-sessions">{#each sessions as s (s)}<option value={s}></option>{/each}</datalist>
@@ -140,8 +141,7 @@
   .box { border: 1px solid var(--border); border-radius: 4px; padding: 0.6rem 0.8rem; }
   h3 { font-size: 0.95rem; margin: 0; }
   .muted { color: var(--ink-muted); font-size: 0.78rem; margin: 0.2rem 0 0.4rem; }
-  textarea { width: 100%; box-sizing: border-box; }
-  textarea, .row input:not([type='checkbox']), select { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 0.25rem 0.4rem; }
+  .row input:not([type='checkbox']), select { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 0.25rem 0.4rem; }
   .row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.4rem; font-size: 0.82rem; }
   .actions { display: flex; gap: 0.3rem; margin-left: auto; }
   details { margin-top: 0.6rem; font-size: 0.88rem; }

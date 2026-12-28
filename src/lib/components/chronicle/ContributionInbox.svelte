@@ -8,6 +8,7 @@
   import { acceptContribution, readContributions, rejectContribution } from '../../services/sharing/gmContributions';
   import { pushError, pushNotice } from '../../platform/toasts';
   import Markdown from '../ui/Markdown.svelte';
+  import MarkdownField from '../ui/MarkdownField.svelte';
 
   let { campaignDir }: { campaignDir: string } = $props();
 
@@ -75,7 +76,7 @@
         {#if current}
           <details><summary>Bisheriger Text</summary><Markdown source={current.text} untrusted /></details>
         {/if}
-        <textarea rows="4" value={final.text} aria-label="Beitrag von {c.author}" oninput={(e) => edit(c, { text: e.currentTarget.value })}></textarea>
+        <MarkdownField value={final.text} onChange={(md) => edit(c, { text: md })} label="Beitrag von {c.author}" />
         <div class="row">
           <select value={final.session} aria-label="Session" onchange={(e) => edit(c, { session: e.currentTarget.value })}>
             <option value="">Ohne Session</option>
@@ -98,6 +99,5 @@
   article { border-top: 1px solid var(--border); margin-top: 0.5rem; padding-top: 0.5rem; }
   .meta { margin: 0.2rem 0; color: var(--ink-muted); font-size: 0.78rem; }
   details { font-size: 0.85rem; }
-  textarea { width: 100%; box-sizing: border-box; }
-  .row { display: flex; gap: 0.4rem; justify-content: flex-end; }
+  .row { display: flex; gap: 0.4rem; margin-top: 0.4rem; justify-content: flex-end; }
 </style>
