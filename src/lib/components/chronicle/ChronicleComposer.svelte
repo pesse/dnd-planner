@@ -17,6 +17,7 @@
   let sessions = $state<string[]>([]);
   let session = $state('');
   let targets = $state<LinkTarget[]>([]);
+  let summary = $state(false);
   let busy = $state(false);
   let error = $state('');
 
@@ -40,9 +41,10 @@
     busy = true;
     error = '';
     try {
-      await addEntry(campaignDir, newEntry(draft.text, session, draft.links));
+      await addEntry(campaignDir, newEntry(draft.text, session, draft.links, new Date(), summary ? 'summary' : 'event'));
       draft.text = '';
       draft.links = [];
+      summary = false;
       oncreated?.();
     } catch {
       error = 'Der Eintrag konnte nicht gespeichert werden.';
@@ -86,6 +88,7 @@
         {#each sessions as s (s)}<option value={s}>{s}</option>{/each}
       </select>
     {/if}
+    {#if !compact}<label class="kind"><input type="checkbox" bind:checked={summary} /> Zusammenfassung der Session</label>{/if}
     <button class="primary primary-btn" disabled={!draft.text.trim() || busy} title="Strg+Enter" onclick={submit}>Eintragen</button>
   </div>
   {#if error}<p class="error" role="alert">{error}</p>{/if}
@@ -109,6 +112,9 @@
   .row select {
     flex: 1;
     min-width: 6rem;
+  }
+  .kind {
+    font-size: 0.8rem;
   }
   .primary {
     margin-left: auto;

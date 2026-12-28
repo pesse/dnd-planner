@@ -2,7 +2,7 @@
 import { invoke } from '@tauri-apps/api/core';
 import {
   joinedCampaignSchema, memberBlobSchema, partyCardsSchema, playerBundleSchema, SHARE_FORMAT,
-  type JoinedCampaign, type PartyCards, type PlayerBundle, type SharedCharacter,
+  type JoinedCampaign, type MemberBlob, type PartyCards, type PlayerBundle, type SharedCharacter,
 } from '../../schemas/sharing';
 import { normalizeCharacter } from '../../schemas/schemaValidation';
 import { CHARACTERS_PATH } from '../characterDirectory';
@@ -12,6 +12,7 @@ import { loadCampaignCode, saveCampaignCode, writerSecret } from './writerSecret
 import { characterCard } from './characterCard';
 import { readSharedImage } from './sharedImages';
 import { defangHtml } from './defang';
+import { memberContributionsSchema, type Contribution, type MemberContributions } from '../../schemas/contribution';
 
 export const JOINED_PATH = './vault/joined';
 export const joinedDir = (campaignId: string) => `${JOINED_PATH}/${campaignId}`;
@@ -48,6 +49,11 @@ export async function loadJoinedBundle(campaignId: string): Promise<PlayerBundle
 export async function loadJoinedParty(campaignId: string): Promise<PartyCards> {
   const parsed = partyCardsSchema.safeParse(await readJson(`${joinedDir(campaignId)}/party.json`).catch(() => null));
   return parsed.success ? parsed.data : { members: [] };
+}
+
+export async function loadChroniclerContributions(campaignId: string): Promise<MemberContributions> {
+  const parsed = memberContributionsSchema.safeParse(await readJson(`${joinedDir(campaignId)}/chroniclers.json`).catch(() => null));
+  return parsed.success ? parsed.data.members : [];
 }
 
 async function mailboxOf(joined: JoinedCampaign): Promise<CampaignMailbox> {
@@ -105,13 +111,28 @@ async function sharedCharacter(uid: string): Promise<SharedCharacter | null> {
   return { card: characterCard({ ...character, uid }, portrait), sheet: { ...sheet, uid } };
 }
 
+async function readOwnBlob(box: CampaignMailbox, slot: string): Promise<MemberBlob | null> {
+  const raw = await box.read(slot);
+  return raw === null ? null : memberBlobSchema.parse(raw);
+}
+
+/** Ersetzt nur die Beiträge auf dem eigenen Platz; die zuletzt gesendeten Bögen bleiben, wie sie sind. */
+export async function updateSentContributions(joined: JoinedCampaign, change: (sent: Contribution[]) => Contribution[]): Promise<void> {
+  const box = await mailboxOf(joined);
+  const slot = memberSlot(joined.memberId);
+  const known = (await readOwnBlob(box, slot)) ?? { format: SHARE_FORMAT, sentAt: '', characters: [], contributions: [] };
+  await box.write(slot, await writerSecret(joined.campaignId, slot), { ...known, contributions: change(known.contributions) });
+  await fetchPartyCards(box, joined.campaignId);
+}
+
 /** Schickt den aktuellen Stand der gewählten Charaktere — nur auf ausdrücklichen Wunsch. */
 export async function sendCharacters(joined: JoinedCampaign): Promise<JoinedCampaign> {
   const box = await mailboxOf(joined);
   const characters = (await Promise.all(joined.characters.map(sharedCharacter))).filter((c): c is SharedCharacter => !!c);
   const sentAt = new Date().toISOString();
   const slot = memberSlot(joined.memberId);
-  await box.write(slot, await writerSecret(joined.campaignId, slot), { format: SHARE_FORMAT, sentAt, characters });
+  const contributions = (await readOwnBlob(box, slot))?.contributions ?? [];
+  await box.write(slot, await writerSecret(joined.campaignId, slot), { format: SHARE_FORMAT, sentAt, characters, contributions });
   const next = { ...joined, sentAt };
   await writeJson(joinedFilePath(joined.campaignId), next);
   await fetchPartyCards(box, joined.campaignId);
@@ -135,14 +156,20 @@ export async function refreshJoined(joined: JoinedCampaign): Promise<JoinedCampa
   return next;
 }
 
-/** Von den Mitspielern bleibt lokal nur das Haupt-Datenblatt. */
+/** Von den Mitspielern bleibt lokal nur das Haupt-Datenblatt, dazu die Beiträge der ernannten Chronisten. */
 async function fetchPartyCards(box: CampaignMailbox, campaignId: string): Promise<void> {
   const party: PartyCards = { members: [] };
+  const chroniclers = (await loadJoinedBundle(campaignId))?.chroniclers ?? [];
+  const contributions: MemberContributions = [];
   for (const { slot } of (await box.list()).filter((s) => s.slot.startsWith('m-'))) {
     const parsed = memberBlobSchema.safeParse(defangHtml(await box.read(slot)));
-    if (parsed.success) party.members.push({ memberId: slot.slice(2), cards: parsed.data.characters.map((c) => c.card) });
+    if (!parsed.success) continue;
+    const memberId = slot.slice(2);
+    party.members.push({ memberId, cards: parsed.data.characters.map((c) => c.card) });
+    if (chroniclers.some((c) => c.memberId === memberId)) contributions.push({ memberId, contributions: parsed.data.contributions });
   }
   await writeJson(`${joinedDir(campaignId)}/party.json`, party);
+  await writeJson(`${joinedDir(campaignId)}/chroniclers.json`, { members: contributions });
 }
 
 export async function leaveCampaign(joined: JoinedCampaign): Promise<void> {

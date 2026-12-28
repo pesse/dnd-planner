@@ -1,12 +1,15 @@
 {
   "entries": [
     {
+      "id": "string",
       "session": "string",
       "at": "string",
       "text": "string",
       "audience": [
         "string"
-      ]
+      ],
+      "kind": "event",
+      "author": "string"
     }
   ],
   "places": [

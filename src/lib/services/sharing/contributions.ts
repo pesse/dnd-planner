@@ -1,0 +1,110 @@
+/** Die Regeln für Beiträge zur Chronik: was ohne Prüfung gilt, was die SL entscheidet und was Spieler sofort sehen. */
+import type { ChronicleEntry } from '../../schemas/chronicle';
+import type {
+  Chronicler, Contribution, ContributionDecision, ContributionState, MemberContributions, OwnContribution,
+} from '../../schemas/contribution';
+import type { SharedEntry } from '../../schemas/sharing';
+import { defangHtml } from './defang';
+
+export const authorLabel = (c: { name: string; playerName: string }): string => c.playerName.trim() || c.name.trim();
+
+/** Empfangene Texte sind entschärft, die Vorlage auf der anderen Seite nicht. */
+const sameText = (a: string, b: string): boolean => defangHtml(a).trim() === defangHtml(b).trim();
+
+/** Eine Ernennung für eine Session deckt nur deren Einträge, auch nicht das Umhängen fremder dorthin. */
+export function mayChronicle(chroniclers: Chronicler[], memberId: string, session: string, entrySession = session): boolean {
+  return chroniclers.some((c) => c.memberId === memberId && (!c.session || (c.session === session && c.session === entrySession)));
+}
+
+const isDecided = (decisions: ContributionDecision[], c: Contribution): boolean =>
+  decisions.some((d) => d.id === c.id && d.updatedAt >= c.updatedAt);
+
+export function applyContribution(entries: ChronicleEntry[], c: Contribution): ChronicleEntry[] {
+  const known = entries.find((e) => e.id === c.id);
+  if (!known) {
+    const { id, session, at, text, kind, author } = c;
+    return [...entries, { id, session, at, text, kind, author, links: [], shared: true, audience: [], editedBy: '' }];
+  }
+  const changed = { ...known, text: c.text, kind: c.kind, session: c.session || known.session, editedBy: c.author === known.author ? known.editedBy : c.author };
+  return entries.map((e) => (e.id === c.id ? changed : e));
+}
+
+export function recordDecision(state: ContributionState, c: Contribution, decision: ContributionDecision['state']): ContributionState {
+  return {
+    ...state,
+    inbox: state.inbox.filter((i) => i.contribution.id !== c.id || i.contribution.updatedAt !== c.updatedAt),
+    decisions: [...state.decisions.filter((d) => d.id !== c.id), { id: c.id, updatedAt: c.updatedAt, state: decision, text: c.text }],
+  };
+}
+
+/** Überschreibt nie, was die SL seither selbst geändert, zurückgezogen oder gelöscht hat. */
+function appliesCleanly(c: Contribution, entry: ChronicleEntry | undefined, last: ContributionState['decisions'][number] | undefined): boolean {
+  if (!entry) return c.base === null && !last;
+  if (!entry.shared) return false;
+  return (c.base !== null && sameText(entry.text, c.base)) || (last?.state === 'accepted' && sameText(entry.text, last.text));
+}
+
+/** Verteilt abgeholte Beiträge: Chronisten direkt in die Chronik, alles Übrige in den Eingang. */
+export function triage(
+  state: ContributionState, entries: ChronicleEntry[], members: MemberContributions,
+): { state: ContributionState; entries: ChronicleEntry[]; adopted: number } {
+  let next: ContributionState = { ...state, inbox: [] };
+  let adopted = 0;
+  for (const { memberId, contributions } of members) {
+    for (const c of contributions) {
+      if (isDecided(next.decisions, c)) continue;
+      const entry = entries.find((e) => e.id === c.id);
+      const last = next.decisions.find((d) => d.id === c.id);
+      if (mayChronicle(next.chroniclers, memberId, c.session, entry?.session) && appliesCleanly(c, entry, last)) {
+        entries = applyContribution(entries, c);
+        next = recordDecision(next, c, 'accepted');
+        adopted++;
+      } else {
+        next.inbox.push({ memberId, contribution: c });
+      }
+    }
+  }
+  return { state: next, entries, adopted };
+}
+
+/** Das Journal samt dem, was Chronisten seit der letzten Veröffentlichung geschrieben haben. */
+export function journalWithChroniclers(
+  journal: SharedEntry[], grants: Pick<ContributionState, 'chroniclers'> & { decisions: ContributionDecision[] }, members: MemberContributions,
+): SharedEntry[] {
+  let entries = journal;
+  for (const { memberId, contributions } of members) {
+    for (const c of contributions) {
+      const entry = entries.find((e) => e.id === c.id);
+      if (isDecided(grants.decisions, c) || !mayChronicle(grants.chroniclers, memberId, c.session, entry?.session)) continue;
+      if (entry && c.base !== null && sameText(entry.text, c.base)) {
+        entries = entries.map((e) => (e.id === c.id ? { ...e, text: c.text, kind: c.kind, session: c.session || e.session } : e));
+      } else if (!entry && c.base === null && !grants.decisions.some((d) => d.id === c.id)) {
+        const { id, session, at, text, kind, author } = c;
+        entries = [...entries, { id, session, at, text, kind, author, audience: [] }];
+      }
+    }
+  }
+  return entries;
+}
+
+export interface JournalGroup<T> { session: string; summaries: T[]; events: T[] }
+
+/** Nach Sessions, neueste zuerst; die Zusammenfassung steht über den Ereignissen. */
+export function groupBySession<T extends { session: string; at: string; kind: SharedEntry['kind'] }>(entries: T[]): JournalGroup<T>[] {
+  const groups = new Map<string, JournalGroup<T>>();
+  for (const e of [...entries].sort((a, b) => b.at.localeCompare(a.at))) {
+    const group = groups.get(e.session) ?? { session: e.session, summaries: [], events: [] };
+    groups.set(e.session, group);
+    (e.kind === 'summary' ? group.summaries : group.events).push(e);
+  }
+  return [...groups.values()];
+}
+
+export type ContributionStatus = 'draft' | 'pending' | 'live' | 'accepted' | 'rejected';
+
+/** `journal` ist das, was die Spieler gerade sehen; bei einem Konflikt fehlt der Beitrag darin. */
+export function statusOf(c: OwnContribution, decisions: ContributionDecision[], journal: SharedEntry[]): ContributionStatus {
+  if (c.sentVersion !== c.updatedAt) return 'draft';
+  const decision = decisions.find((d) => d.id === c.id && d.updatedAt >= c.updatedAt);
+  return decision?.state ?? (journal.some((e) => e.id === c.id && sameText(e.text, c.text)) ? 'live' : 'pending');
+}

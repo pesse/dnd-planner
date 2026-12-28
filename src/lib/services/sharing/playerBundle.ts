@@ -2,6 +2,7 @@
 import type { Npc } from '../../schemas/npc';
 import type { Handout } from '../../schemas/handout';
 import type { Chronicle } from '../../schemas/chronicle';
+import type { ContributionState } from '../../schemas/contribution';
 import type { Place } from '../../schemas/place';
 import { THREAD_STATUS_LABEL, type Thread } from '../../schemas/thread';
 import {
@@ -18,6 +19,7 @@ export interface CampaignSource {
   /** `ref` relativ zur Kampagne, wie die Chronik verknüpft. */
   places: { ref: string; place: Place }[];
   threads: Thread[];
+  contributions: Pick<ContributionState, 'chroniclers' | 'decisions'>;
 }
 
 /** Freigegebene Einträge, die Orte, auf die sie verweisen, und die Fäden, die die Gruppe kennt. */
@@ -30,7 +32,7 @@ export function buildJournal(src: Pick<CampaignSource, 'chronicle' | 'places' | 
     return [{ name: place.name, readAloud: place.readAloud, audience }];
   });
   return {
-    entries: shared.map(({ session, at, text, audience }) => ({ session, at, text, audience })),
+    entries: shared.map(({ id, session, at, text, audience, kind, author }) => ({ id, session, at, text, audience, kind, author })),
     places,
     threads: src.threads
       .filter((t) => t.visibility === 'players')
@@ -53,5 +55,9 @@ export function buildPlayerBundle(src: CampaignSource, publishedAt: string): Pla
   const handouts = src.handouts
     .filter(({ handout }) => handout.visibility === 'players')
     .map(({ handout, image }) => ({ name: handout.name, text: handout.text, audience: handout.audience, ...(image ? { image } : {}) }));
-  return { format: SHARE_FORMAT, campaignName: src.campaignName, publishedAt, documents, npcs, handouts, journal: buildJournal(src) };
+  return {
+    format: SHARE_FORMAT, campaignName: src.campaignName, publishedAt, documents, npcs, handouts, journal: buildJournal(src),
+    chroniclers: src.contributions.chroniclers,
+    decisions: src.contributions.decisions.map(({ id, updatedAt, state }) => ({ id, updatedAt, state })),
+  };
 }

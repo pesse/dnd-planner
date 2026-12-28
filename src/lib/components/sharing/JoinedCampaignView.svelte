@@ -13,6 +13,7 @@
   import { bumpSharing } from '../../stores/sharing';
   import CharacterCardView from './CharacterCardView.svelte';
   import { isForCharacters } from '../../services/sharing/playerBundle';
+  import JoinedJournal from './JoinedJournal.svelte';
   import SegmentedToggle from '../ui/SegmentedToggle.svelte';
   import '../../utils/ruleText.css';
 
@@ -25,6 +26,7 @@
   let ownCharacters = $state<CharacterRef[]>([]);
   let tab = $state<Tab>('journal');
   let docIndex = $state(0);
+  let contributionVersion = $state(0);
   let busy = $state<'' | 'refresh' | 'send'>('');
   let picking = $state(false);
 
@@ -69,6 +71,7 @@
   const refresh = () => run('refresh', async () => {
     joined = await refreshJoined(joined!);
     [bundle, party] = await Promise.all([loadJoinedBundle(campaignId), loadJoinedParty(campaignId)]);
+    contributionVersion++;
     docIndex = Math.min(docIndex, Math.max(0, (bundle?.documents.length ?? 1) - 1));
   });
 
@@ -110,43 +113,7 @@
     <SegmentedToggle options={tabs} value={tab} onselect={(t) => (tab = t)} />
 
     {#if tab === 'journal'}
-      {@const journal = bundle ? { entries: bundle.journal.entries.filter((e) => forMe(e.audience)), places: bundle.journal.places.filter((p) => forMe(p.audience)), threads: bundle.journal.threads.filter((t) => forMe(t.audience)) } : null}
-      {#if journal && (journal.entries.length || journal.threads.length || journal.places.length)}
-        <div class="journal">
-          <section>
-            <h3>Was geschah</h3>
-            {#each [...journal.entries].reverse() as e, i (i)}
-              <article class="entry">
-                <span class="muted">{e.session ? `${e.session} · ` : ''}{new Date(e.at).toLocaleDateString('de-DE')}</span>
-                <div class="md">{@html renderUntrustedMarkdown(e.text)}</div>
-              </article>
-            {:else}
-              <p class="empty">Noch nichts eingetragen.</p>
-            {/each}
-          </section>
-          <aside>
-            {#if journal.threads.length}
-              <h3>Offene Fäden</h3>
-              <ul class="threads">
-                {#each journal.threads as t, i (i)}
-                  <li>{t.name} <span class="muted">· {t.status}{t.deadline ? ` · ${t.deadline}` : ''}</span></li>
-                {/each}
-              </ul>
-            {/if}
-            {#if journal.places.length}
-              <h3>Besuchte Orte</h3>
-              {#each journal.places as p, i (i)}
-                <details class="place">
-                  <summary>{p.name}</summary>
-                  {#if p.readAloud}<div class="md">{@html renderUntrustedMarkdown(p.readAloud)}</div>{/if}
-                </details>
-              {/each}
-            {/if}
-          </aside>
-        </div>
-      {:else}
-        <p class="empty">Die Spielleitung hat noch nichts ins Journal übernommen.</p>
-      {/if}
+      <JoinedJournal {joined} {bundle} {ownCharacters} version={contributionVersion} />
     {:else if tab === 'documents'}
       {#if bundle?.documents.length}
         <div class="docs">
@@ -231,12 +198,8 @@
   figure img { width: 100%; border-radius: 4px; }
   figcaption p { margin: 0.3rem 0 0; font-size: 0.85rem; white-space: pre-line; }
   .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 0.7rem; }
-  .journal { display: grid; grid-template-columns: 1fr minmax(200px, 280px); gap: 1.2rem; }
-  .entry { border-left: 3px solid var(--border); padding: 0.3rem 0.7rem; margin-bottom: 0.6rem; }
-  .threads, .facts { margin: 0; padding-left: 1.1rem; font-size: 0.88rem; }
+  .facts { margin: 0; padding-left: 1.1rem; font-size: 0.88rem; }
   .facts { margin-top: 0.3rem; }
-  .place summary { cursor: pointer; font-size: 0.88rem; padding: 0.15rem 0; }
-  .place .md { font-style: italic; font-size: 0.85rem; }
   .pick { list-style: none; padding: 0; margin: 0; }
   .link { background: none; border: none; padding: 0; color: var(--red); font: inherit; font-size: 0.78rem; cursor: pointer; text-decoration: underline; }
 </style>

@@ -5,10 +5,12 @@
   import {
     enableSharing, fetchParty, loadCampaignShare, loadPartyCards, partyDir, publishCampaign, shareCode,
   } from '../../services/sharing/gmShare';
+  import { CAMPAIGNS_PATH } from '../../services/sharing/campaignSource';
   import { navigateTo } from '../../app/navigation';
   import { pushError, pushNotice } from '../../platform/toasts';
   import { shareGroupsOpen, sharingVersion } from '../../stores/sharing';
   import CharacterCardView from './CharacterCardView.svelte';
+  import ChroniclerPanel from './ChroniclerPanel.svelte';
 
   let { campaignPath, campaignName }: { campaignPath: string; campaignName: string } = $props();
 
@@ -61,6 +63,7 @@
     const r = await fetchParty(campaignPath, share!);
     share = r.share;
     party = r.party;
+    if (r.adopted || r.waiting) pushNotice(`Beiträge zur Chronik: ${r.adopted} vom Chronisten übernommen, ${r.waiting} im Eingang.`);
   });
 
   async function copyCode() {
@@ -107,7 +110,7 @@
     </div>
     <p class="hint">Geht an alle Spieler: freigegebene Dokumente, NPCs und Handouts, dazu das Journal aus den Chronik-Einträgen mit 👁, den Orten, auf die sie verweisen (mit Vorlesetext), freigegebenen Fäden und dem, was NPCs erzählt haben. Was nur für einzelne Charaktere bestimmt ist, zeigt die App nur deren Spielern.</p>
     <div class="row">
-      <button class="secondary-btn" disabled={!!busy || !code} onclick={fetchCards}>{busy === 'fetch' ? 'Hole…' : 'Bögen der Gruppe holen'}</button>
+      <button class="secondary-btn" disabled={!!busy || !code} onclick={fetchCards}>{busy === 'fetch' ? 'Hole…' : 'Bögen und Beiträge holen'}</button>
       <span class="hint">zuletzt {when(share.fetchedAt)}</span>
     </div>
     {#if cards.length}
@@ -117,6 +120,7 @@
         {/each}
       </div>
       <p class="hint">Die Bögen sind Kopien und werden beim nächsten Holen ersetzt.</p>
+      <ChroniclerPanel campaignDir={`${CAMPAIGNS_PATH}/${campaignPath}`} {party} publishedAt={share.publishedAt} />
     {/if}
   {/if}
 </details>

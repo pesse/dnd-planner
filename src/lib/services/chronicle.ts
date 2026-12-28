@@ -4,6 +4,7 @@
  */
 import { invoke } from '@tauri-apps/api/core';
 import { chronicleSchema, type Chronicle, type ChronicleEntry } from '../schemas/chronicle';
+import type { EntryKind } from '../schemas/contribution';
 import { newUid } from '../utils/uid';
 import { placeTitle } from '../schemas/place';
 import { listPlaces, placeRef } from './places';
@@ -25,8 +26,8 @@ export async function writeChronicle(campaignDir: string, chronicle: Chronicle):
   await invoke('write_file_content', { path: chroniclePath(campaignDir), content: `${JSON.stringify(chronicle, null, 2)}\n` });
 }
 
-export function newEntry(text: string, session: string, links: string[] = [], now = new Date()): ChronicleEntry {
-  return { id: newUid(), session, at: now.toISOString(), text: text.trim(), links: [...new Set(links)], shared: false, audience: [] };
+export function newEntry(text: string, session: string, links: string[] = [], now = new Date(), kind: EntryKind = 'event'): ChronicleEntry {
+  return { id: newUid(), session, at: now.toISOString(), text: text.trim(), links: [...new Set(links)], shared: false, audience: [], kind, author: '', editedBy: '' };
 }
 
 /** Liest frisch, damit zwei offene Ansichten sich nicht gegenseitig Einträge überschreiben. */
@@ -80,7 +81,7 @@ export function onChronicleChange(fn: () => void): () => void {
   return () => listeners.delete(fn);
 }
 
-function notifyChronicle(): void {
+export function notifyChronicle(): void {
   for (const fn of listeners) fn();
 }
 

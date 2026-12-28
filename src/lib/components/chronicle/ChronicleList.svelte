@@ -59,7 +59,7 @@
   {#each newestFirst as entry (entry.id)}
     <li class:shared={entry.shared}>
       <header>
-        <span class="meta">{showSession && entry.session ? `${entry.session} · ` : ''}{when(entry.at)}{#if entry.shared}<span class="journal"> · im Spieler-Journal</span>{/if}</span>
+        <span class="meta">{#if entry.kind === 'summary'}<strong>Zusammenfassung</strong>{' · '}{/if}{showSession && entry.session ? `${entry.session} · ` : ''}{when(entry.at)}{entry.author ? ` · von ${entry.author}` : ''}{entry.editedBy ? ` · bearbeitet von ${entry.editedBy}` : ''}{#if entry.shared}<span class="journal">{' · '}im Spieler-Journal</span>{/if}</span>
         <span class="tools">
           <button title={entry.shared ? 'Aus dem Spieler-Journal nehmen' : 'Ins Spieler-Journal übernehmen'} aria-label={entry.shared ? 'Aus dem Spieler-Journal nehmen' : 'Ins Spieler-Journal übernehmen'} onclick={() => updateEntry(campaignDir, entry.id, { shared: !entry.shared })}>👁</button>
           <button title="Faden daraus machen" aria-label="Faden daraus machen" onclick={() => toThread(entry)}>🧵</button>
@@ -74,7 +74,7 @@
           <button onclick={() => save(entry.id)}>Speichern</button>
         </div>
       {:else}
-        <Markdown source={entry.text} />
+        <Markdown source={entry.text} untrusted={!!(entry.author || entry.editedBy)} />
       {/if}
       {#if entry.shared}
         <AudiencePicker {campaignDir} audience={entry.audience} onchange={(audience) => updateEntry(campaignDir, entry.id, { audience })} />

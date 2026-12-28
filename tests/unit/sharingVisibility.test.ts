@@ -70,6 +70,7 @@ describe('buildPlayerBundle', () => {
       chronicle: { entries: [] },
       places: [],
       threads: [],
+      contributions: { chroniclers: [], decisions: [] },
     }, '2026-12-17T00:00:00.000Z');
 
     expect(bundle.documents.map((d) => d.title)).toEqual(['Ort']);
@@ -79,7 +80,7 @@ describe('buildPlayerBundle', () => {
   });
 
   it('führt im Journal nur Freigegebenes: Einträge, ihre Orte, bekannte Fäden und Erzähltes', () => {
-    const entry = (id: string, text: string, shared: boolean, links: string[] = [], audience: string[] = []) => ({ id, session: 's1', at: `2026-12-0${id}T00:00:00Z`, text, links, shared, audience });
+    const entry = (id: string, text: string, shared: boolean, links: string[] = [], audience: string[] = []) => ({ id, session: 's1', at: `2026-12-0${id}T00:00:00Z`, text, links, shared, audience, kind: 'event' as const, author: '', editedBy: '' });
     const bundle = buildPlayerBundle({
       campaignName: 'Test',
       documents: [],
@@ -91,10 +92,11 @@ describe('buildPlayerBundle', () => {
         { ref: 'places/gruft.json', place: placeSchema.parse({ name: 'Gruft' }) },
       ],
       threads: [threadSchema.parse({ name: 'Ritual', deadline: 'Vollmond', visibility: 'players', text: 'Kael lügt' }), threadSchema.parse({ name: 'Verrat' })],
+      contributions: { chroniclers: [], decisions: [] },
     }, '2026-12-17T00:00:00.000Z');
 
     expect(bundle.journal).toEqual({
-      entries: [{ session: 's1', at: '2026-12-02T00:00:00Z', text: 'Ihr betretet die Halle.', audience: [] }],
+      entries: [{ id: '2', session: 's1', at: '2026-12-02T00:00:00Z', text: 'Ihr betretet die Halle.', audience: [], kind: 'event', author: '' }],
       places: [{ name: 'Halle', readAloud: 'Moos.', audience: [] }],
       threads: [{ name: 'Ritual', status: 'offen', deadline: 'Vollmond', audience: [] }],
     });
@@ -104,11 +106,12 @@ describe('buildPlayerBundle', () => {
 
   it('gibt Einträge für einzelne Charaktere mit Zielgruppe weiter, auch an ihre Orte', () => {
     const at = (d: string) => `2026-12-0${d}T00:00:00Z`;
+    const own = { kind: 'event' as const, author: '', editedBy: '' };
     const journal = buildJournal({
       chronicle: { entries: [
-        { id: '1', session: '', at: at('1'), text: 'Traum', links: ['places/turm.json'], shared: true, audience: ['silvy'] },
-        { id: '2', session: '', at: at('2'), text: 'Alle sehen den Hafen', links: ['places/hafen.json'], shared: true, audience: [] },
-        { id: '3', session: '', at: at('3'), text: 'Brenna auch', links: ['places/hafen.json'], shared: true, audience: ['brenna'] },
+        { id: '1', session: '', at: at('1'), text: 'Traum', links: ['places/turm.json'], shared: true, audience: ['silvy'], ...own },
+        { id: '2', session: '', at: at('2'), text: 'Alle sehen den Hafen', links: ['places/hafen.json'], shared: true, audience: [], ...own },
+        { id: '3', session: '', at: at('3'), text: 'Brenna auch', links: ['places/hafen.json'], shared: true, audience: ['brenna'], ...own },
       ] },
       places: [
         { ref: 'places/turm.json', place: placeSchema.parse({ name: 'Turm' }) },

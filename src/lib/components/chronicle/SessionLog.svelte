@@ -19,13 +19,16 @@
   });
 
   const entries = $derived(entriesOfSession(chronicle, session));
+  const summaries = $derived(entries.filter((e) => e.kind === 'summary'));
+  const events = $derived(entries.filter((e) => e.kind === 'event'));
   const labelOf = (ref: string): string => targets.find((t) => t.ref === ref)?.label ?? ref;
 </script>
 
 {#if entries.length}
   <details class="session-log" bind:open>
     <summary>Chronik dieser Session ({entries.length})</summary>
-    <ChronicleList {campaignDir} {entries} showSession={false} />
+    {#if summaries.length}<ChronicleList {campaignDir} entries={summaries} showSession={false} />{/if}
+    {#if events.length}<ChronicleList {campaignDir} entries={events} showSession={false} />{/if}
   </details>
 {/if}
 

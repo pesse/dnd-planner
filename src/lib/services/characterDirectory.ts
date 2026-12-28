@@ -11,6 +11,7 @@ export const CHARACTERS_PATH = './vault/characters';
 export interface CharacterRef {
   uid: string;
   name: string;
+  playerName: string;
   classLevel: string;
 }
 
@@ -62,10 +63,11 @@ export async function listCharacterRefs(): Promise<CharacterRef[]> {
         return {
           uid,
           name: (data.name as string | undefined)?.trim() || '',
+          playerName: (data.playerName as string | undefined)?.trim() || '',
           classLevel: (data.classLevel as string | undefined)?.trim() || '',
         };
       } catch {
-        return { uid, name: '', classLevel: '' };
+        return { uid, name: '', playerName: '', classLevel: '' };
       }
     })
   );

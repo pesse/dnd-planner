@@ -1,5 +1,6 @@
 /** Kampagnen teilen: Sichtbarkeit in der Kampagne und was zwischen SL und Spielern über den Gruppenserver geht. */
 import { z } from 'zod';
+import { chroniclerSchema, contributionDecisionSchema, contributionSchema, entryKindField } from './contribution';
 
 export const VISIBILITY = ['gm', 'players'] as const;
 export type Visibility = (typeof VISIBILITY)[number];
@@ -54,8 +55,19 @@ export const sharedHandoutSchema = z.object({
 });
 export type SharedHandout = z.infer<typeof sharedHandoutSchema>;
 
+export const sharedEntrySchema = z.object({
+  id: z.string().default(''),
+  session: z.string(),
+  at: z.string(),
+  text: z.string(),
+  audience: audienceField(),
+  kind: entryKindField(),
+  author: z.string().default(''),
+});
+export type SharedEntry = z.infer<typeof sharedEntrySchema>;
+
 export const sharedJournalSchema = z.object({
-  entries: z.array(z.object({ session: z.string(), at: z.string(), text: z.string(), audience: audienceField() })).default([]).describe('Freigegebene Chronik, älteste zuerst.'),
+  entries: z.array(sharedEntrySchema).default([]).describe('Freigegebene Chronik, älteste zuerst.'),
   places: z.array(z.object({ name: z.string(), readAloud: z.string(), audience: audienceField() })).default([]).describe('Orte aus freigegebenen Einträgen, mit dem, was vorgelesen wurde.'),
   threads: z.array(z.object({ name: z.string(), status: z.string(), deadline: z.string(), audience: audienceField() })).default([]),
 });
@@ -70,6 +82,8 @@ export const playerBundleSchema = z.object({
   npcs: z.array(sharedNpcSchema).default([]),
   handouts: z.array(sharedHandoutSchema).default([]),
   journal: sharedJournalSchema.default({ entries: [], places: [], threads: [] }),
+  chroniclers: z.array(chroniclerSchema).default([]).describe('Wessen Beiträge ohne Prüfung im Journal stehen.'),
+  decisions: z.array(contributionDecisionSchema).default([]),
 });
 export type PlayerBundle = z.infer<typeof playerBundleSchema>;
 
@@ -102,11 +116,12 @@ export const sharedCharacterSchema = z.object({
 });
 export type SharedCharacter = z.infer<typeof sharedCharacterSchema>;
 
-/** Was ein Spieler sendet: seine Charaktere für diese Kampagne. */
+/** Was ein Spieler sendet: seine Charaktere für diese Kampagne und seine Beiträge zur Chronik. */
 export const memberBlobSchema = z.object({
   format: z.number().int(),
   sentAt: z.string(),
   characters: z.array(sharedCharacterSchema).default([]),
+  contributions: z.array(contributionSchema).default([]),
 });
 export type MemberBlob = z.infer<typeof memberBlobSchema>;
 

@@ -9,6 +9,7 @@ import { readSharedImage } from './sharedImages';
 import { readChronicle } from '../chronicle';
 import { listPlaces, placeRef } from '../places';
 import { listThreads } from '../threads';
+import { readContributions } from './gmContributions';
 
 export const CAMPAIGNS_PATH = './vault/campaigns';
 
@@ -62,11 +63,12 @@ export async function loadCampaignSource(campaignPath: string, campaignName: str
     } catch { /* dito */ }
   }
 
-  const [chronicle, places, threads] = await Promise.all([
+  const [chronicle, places, threads, contributions] = await Promise.all([
     readChronicle(base),
     listPlaces(base).then((list) => list.map(({ path, place }) => ({ ref: placeRef(base, path), place }))),
     listThreads(base).then((list) => list.map((t) => t.thread)),
+    readContributions(base),
   ]);
 
-  return { campaignName, documents, npcs, handouts, chronicle, places, threads };
+  return { campaignName, documents, npcs, handouts, chronicle, places, threads, contributions };
 }

@@ -36,12 +36,15 @@
   "journal": {
     "entries": [
       {
+        "id": "string",
         "session": "string",
         "at": "string",
         "text": "string",
         "audience": [
           "string"
-        ]
+        ],
+        "kind": "event",
+        "author": "string"
       }
     ],
     "places": [
@@ -63,5 +66,18 @@
         ]
       }
     ]
-  }
+  },
+  "chroniclers": [
+    {
+      "memberId": "string",
+      "session": "string"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "string",
+      "updatedAt": "string",
+      "state": "accepted"
+    }
+  ]
 }

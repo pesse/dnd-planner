@@ -36,5 +36,17 @@
         "<key>": null
       }
     }
+  ],
+  "contributions": [
+    {
+      "id": "string",
+      "updatedAt": "string",
+      "kind": "event",
+      "session": "string",
+      "at": "string",
+      "author": "string",
+      "text": "string",
+      "base": "string"
+    }
   ]
 }
