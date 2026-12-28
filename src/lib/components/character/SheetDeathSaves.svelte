@@ -17,8 +17,8 @@
 
   /** Leer, solange gewürfelt werden darf. */
   const blocked = $derived(
-    (c.deathSaves?.failures ?? 0) >= 3 ? 'Drei Fehlschläge: tot'
-    : (c.deathSaves?.successes ?? 0) >= 3 ? 'Drei Erfolge: stabil'
+    (c.deathSaves?.failures ?? 0) >= 3 ? 'Tot'
+    : (c.deathSaves?.successes ?? 0) >= 3 ? 'Stabil'
     : (currentHp(c) ?? 0) > 0 ? 'Erst bei 0 Trefferpunkten' : '');
 
   const ROWS = [['successes', 'Erfolge'], ['failures', 'Fehlschläge']] as const;

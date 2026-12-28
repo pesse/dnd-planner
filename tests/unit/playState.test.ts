@@ -9,9 +9,22 @@ describe('Trefferpunkte am Tisch', () => {
     expect(damaged(hp('20', '5'), 8)).toEqual({ hpCurrent: '17', hpTemp: '' });
     expect(damaged(hp('20', '5'), 3)).toEqual({ hpCurrent: '20', hpTemp: '2' });
   });
-  it('rechnet bei leerem Feld vom Maximum und fällt nicht unter 0', () => {
+  it('rechnet bei leerem Feld vom Maximum und fällt unter 0', () => {
     expect(damaged(hp(''), 7)).toEqual({ hpCurrent: '20' });
-    expect(damaged(hp('3'), 30)).toEqual({ hpCurrent: '0' });
+    expect(damaged(hp('3'), 8)).toEqual({ hpCurrent: '-5' });
+  });
+  it('tötet, wenn der überschüssige Schaden das Maximum erreicht', () => {
+    expect(damaged(hp('6', '', '12'), 17)).toEqual({ hpCurrent: '-11' });
+    expect(damaged(hp('6', '', '12'), 18)).toEqual({ hpCurrent: '-12', deathSaves: { successes: 0, failures: 3 } });
+    expect(damaged(hp('-8', '', '12'), 5).deathSaves).toEqual({ successes: 0, failures: 1 });
+  });
+  it('zählt Treffer am Boden als Fehlschlag, außer temporäre Trefferpunkte fangen alles ab', () => {
+    expect(damaged({ ...hp('0'), deathSaves: { successes: 1, failures: 1 } }, 4)).toEqual({ hpCurrent: '-4', deathSaves: { successes: 1, failures: 2 } });
+    expect(damaged({ ...hp('-2'), deathSaves: { successes: 3, failures: 0 } }, 4).deathSaves).toEqual({ successes: 0, failures: 1 });
+    expect(damaged(hp('0', '5'), 4)).toEqual({ hpCurrent: '0', hpTemp: '1' });
+  });
+  it('heilt aus dem Minus ab 0', () => {
+    expect(healed(hp('-9'), 5).hpCurrent).toBe('5');
   });
   it('heilt höchstens bis zum Maximum und löscht die Todesrettungswürfe', () => {
     expect(healed(hp('0'), 5)).toEqual({ hpCurrent: '5', deathSaves: undefined });

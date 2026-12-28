@@ -27,7 +27,7 @@
 
 <span class="num">
   {#if steps}<button type="button" aria-label="{label} verringern" disabled={current <= min} onclick={() => onchange(String(clamp(current - 1)))}>−</button>{/if}
-  <input inputmode="numeric" aria-label={label} placeholder="—" {value} style="width:{size}"
+  <input inputmode={min < 0 ? 'text' : 'numeric'} aria-label={label} placeholder="—" {value} style="width:{size}"
     onchange={(e) => commit(e.currentTarget)} onfocus={(e) => e.currentTarget.select()}
     onkeydown={(e) => e.key === 'Enter' && e.currentTarget.blur()} />
   {#if steps}<button type="button" aria-label="{label} erhöhen" disabled={max !== undefined && current >= max} onclick={() => onchange(String(clamp(current + 1)))}>+</button>{/if}

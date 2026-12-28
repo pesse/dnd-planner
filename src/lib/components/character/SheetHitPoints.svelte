@@ -31,7 +31,7 @@
     {#if hpTipHtml}<span class="tip tip-left tip-below">{@html hpTipHtml}</span>{/if}
   </div>
   <div class="big" class:has-tip={tips.hpCurrent}>
-    <SheetNumber label="Aktuelle Trefferpunkte" value={c.hpCurrent} size="4.5rem" onchange={(hpCurrent) => onPlay({ hpCurrent })} />
+    <SheetNumber label="Aktuelle Trefferpunkte" value={c.hpCurrent} min={-Infinity} size="4.5rem" onchange={(hpCurrent) => onPlay({ hpCurrent })} />
     {#if tips.hpCurrent}<span class="tip">{@html tips.hpCurrent}</span>{/if}
   </div>
   <div class="book">

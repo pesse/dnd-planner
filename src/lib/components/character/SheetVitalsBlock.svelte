@@ -45,7 +45,7 @@
         {#each hitDice as s (s.die)}
           <SheetStock label="Trefferwürfel W{s.die}" name="W{s.die}" left={leftOf(s, c.hitDiceSpent)} max={s.total}
             onchange={(left) => onPlay({ hitDiceSpent: withHitDiceLeft(c.hitDiceSpent, s, left) })}
-            spend={{ title: `W${s.die} ${sign(c.mods.con)} würfeln und heilen`, blocked: currentHp(c) === 0 ? 'Eine Kurze Rast braucht mindestens 1 Trefferpunkt' : '', run: () => onPlay(rollHitDie(c, s.die)) }} />
+            spend={{ title: `W${s.die} ${sign(c.mods.con)} würfeln und heilen`, blocked: (currentHp(c) ?? 1) <= 0 ? 'Eine Kurze Rast braucht mindestens 1 Trefferpunkt' : '', run: () => onPlay(rollHitDie(c, s.die)) }} />
         {:else}{c.hitDice || '—'}{/each}</div></SheetBox>
     </div>
   </div>

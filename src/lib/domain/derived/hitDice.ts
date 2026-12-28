@@ -61,10 +61,11 @@ export function withHitDiceLeft(spent: HitDiceSpent | undefined, s: HitDieStock,
 /** SRD 5.2, kurze Rast: Wurf plus KON-Modifikator, mindestens 1 je Würfel. */
 export const hitDieHealing = (roll: number, conMod: number): number => Math.max(1, roll + conMod);
 
-/** `hpCurrent` ist Freitext; leer heißt unverletzt. Ohne bekanntes Maximum wird nicht gedeckelt. */
+/** `hpCurrent` ist Freitext; leer heißt unverletzt. Ohne bekanntes Maximum wird nicht gedeckelt.
+ *  Heilung zählt ab 0 (SRD 5.2), auch wenn überschüssiger Schaden im Minus steht. */
 export function healedHp(hpCurrent: string, hpMax: number | null, amount: number): string {
   const current = Number.parseInt(hpCurrent.trim(), 10);
   if (Number.isNaN(current)) return hpCurrent;
-  const healed = current + amount;
+  const healed = Math.max(0, current) + amount;
   return String(hpMax === null ? healed : Math.min(hpMax, healed));
 }

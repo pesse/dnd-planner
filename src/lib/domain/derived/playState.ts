@@ -16,15 +16,29 @@ type HitPoints = Pick<Character, 'hpCurrent' | 'hpTemp' | 'hpMax'>;
 /** Leer heißt unverletzt. null = weder aktueller Wert noch Maximum bekannt. */
 export const currentHp = (c: HitPoints): number | null => numberIn(c.hpCurrent) ?? numberIn(c.hpMax);
 
-/** Temporäre Trefferpunkte gehen zuerst. */
-export function damaged(c: HitPoints, amount: number): PlayPatch {
+/**
+ * Temporäre Trefferpunkte gehen zuerst. Unter 0 steht der überschüssige Schaden: Erreicht der eines
+ * Treffers das Maximum, ist die Figur tot (SRD 5.2); jeder Treffer am Boden ist ein Fehlschlag.
+ */
+export function damaged(c: HitPoints & Pick<Character, 'deathSaves'>, amount: number): PlayPatch {
   const hp = currentHp(c);
   if (hp === null) return {};
   const temp = Math.max(0, numberIn(c.hpTemp) ?? 0);
   const absorbed = Math.min(temp, amount);
+  const taken = amount - absorbed;
+  const max = numberIn(c.hpMax);
+  const { successes = 0, failures = 0 } = c.deathSaves ?? {};
+  const killed = !!max && taken - Math.max(0, hp) >= max;
   return {
-    hpCurrent: String(Math.max(0, hp - (amount - absorbed))),
+    hpCurrent: String(hp - taken),
     ...(absorbed ? { hpTemp: temp > absorbed ? String(temp - absorbed) : '' } : {}),
+    ...(killed || (hp <= 0 && taken > 0) ? {
+      deathSaves: {
+        // Wer stabil war, würfelt nach einem Treffer von vorn.
+        successes: successes >= 3 ? 0 : successes,
+        failures: killed ? 3 : Math.min(3, failures + 1),
+      },
+    } : {}),
   };
 }
 
