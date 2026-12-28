@@ -5,6 +5,20 @@
  */
 import { FRAME_WIDTH_MM } from './frames';
 
+/** Eckpunkte des Schilds in Prozent seines Kastens. */
+const SHIELD: [number, number][] = [
+  [50, 0], [100, 5], [100, 63], [90, 79], [70, 92], [50, 100], [30, 92], [10, 79], [0, 63], [0, 5],
+];
+const SHIELD_LINE_MM = 0.45;
+
+/** Außen- und Innenlinie als ein Ring; jede schließt an ihrem Startpunkt, sonst bleibt ein Spalt. */
+const SHIELD_OUTLINE = ((): string => {
+  const ring = (inset: number): string => [...SHIELD, SHIELD[0]]
+    .map((point) => point.map((p) => `calc(${p}% + ${(inset * (1 - p / 50)).toFixed(3)}mm)`).join(' '))
+    .join(', ');
+  return `polygon(evenodd, ${ring(0)}, ${ring(SHIELD_LINE_MM)})`;
+})();
+
 export const OVERVIEW_CSS = `
 .sheet {
   display: grid;
@@ -124,14 +138,11 @@ export const OVERVIEW_CSS = `
 .o-discs > .o-shield { flex: 0 0 26mm; max-width: 26mm; }
 .o-disc { position: relative; flex: 1 1 0; padding: 0.4mm 0.2mm 0.2mm; text-align: center;
           display: flex; flex-direction: column; align-items: center; justify-content: center; }
-/* Der Schild ist ein zweifach beschnittener Kasten: die untere Ebene trägt die Kontur. */
-.o-shield { --shield: polygon(50% 0%, 100% 5%, 100% 63%, 90% 79%, 70% 92%, 50% 100%,
-                              30% 92%, 10% 79%, 0% 63%, 0% 5%);
-            position: relative; padding: 2.2mm 1mm 5mm;
-            background: var(--rule); clip-path: var(--shield);
-            max-width: 32mm; margin: 0 auto; width: 100%; }
-.o-shield::before { content: ''; position: absolute; inset: 0.45mm; background: var(--paper);
-                    clip-path: var(--shield); }
+/* Nur die Kontur ist gefüllt: eine weiße Fläche über einer schwarzen verschluckt den Wert,
+   sobald ein PDF-Betrachter im Dunkelmodus die Schrift aufhellt. */
+.o-shield { padding: 2.2mm 1mm 5mm; max-width: 32mm; margin: 0 auto; width: 100%; }
+.o-shield::before { content: ''; position: absolute; inset: 0; background: var(--rule);
+                    clip-path: ${SHIELD_OUTLINE}; }
 .o-shield > * { position: relative; }
 /* Auch ohne Wert bleibt die Zeile stehen — der Kasten ist dann die Schreibfläche. */
 .o-disc-val { display: block; font-size: 13pt; font-weight: 700; line-height: 1.05;

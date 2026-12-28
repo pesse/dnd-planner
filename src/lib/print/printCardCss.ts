@@ -2,7 +2,7 @@
  * Geometrie und Stylesheet der gedruckten Karten (3×3 auf A4), für Zauber wie Gegenstände.
  * Die Maße teilt sich das Mess-Div der Pagination, siehe `printCards.ts`.
  */
-import { RULE_TEXT_PRINT_CSS } from './printCss';
+import { PAPER_CSS, RULE_TEXT_PRINT_CSS } from './printCss';
 import { PRINT_ART_CSS } from './printArt';
 
 export const FONT_FAMILY = "'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif";
@@ -182,7 +182,7 @@ ${RULE_TEXT_PRINT_CSS}
 `;
 
 export const CARD_CSS = `
-@page { size: A4 portrait; margin: 0; }
+${PAPER_CSS}@page { size: A4 portrait; margin: 0; }
 * { box-sizing: border-box; margin: 0; padding: 0;
     -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 body { font-family: ${FONT_FAMILY}; background: white; color: #1a0a00; }

@@ -1,7 +1,7 @@
 import type { Encounter, Monster } from '../schemas/types';
 import { monsterSizeLabel, monsterTypeLabel, monsterAlignmentLabel } from '../schemas/types';
 import { renderMarkdown, renderMarkdownInline } from '../utils/markdown';
-import { RULE_TEXT_PRINT_CSS } from './printCss';
+import { PAPER_CSS, RULE_TEXT_PRINT_CSS } from './printCss';
 import { mod } from '../schemas/abilities';
 import { ABILITY_ABBR_DE, ABILITY_KEYS } from '../schemas/abilities';
 import {
@@ -118,7 +118,7 @@ export function buildPrintHtmlMarkdown(title: string, bodyHtml: string): string 
 <meta charset="utf-8">
 <title>${esc(title)}</title>
 <style>
-@page { margin: 2cm; }
+${PAPER_CSS}@page { margin: 2cm; }
 * { box-sizing: border-box; }
 body { font-family: 'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif; color: #1a1008; background: white; font-size: 11pt; line-height: 1.7; margin: 0; }
 h1 { font-size: 20pt; font-variant: small-caps; color: #5c1a00; border-bottom: 3px solid #8c6a1a; padding-bottom: 0.3rem; margin-bottom: 0.8rem; }
@@ -160,7 +160,7 @@ export function buildPrintHtml(draft: Encounter, printMonsters: PrintMonster[]):
 <meta charset="utf-8">
 <title>${esc(draft.name)}</title>
 <style>
-@page { margin: 1.5cm; }
+${PAPER_CSS}@page { margin: 1.5cm; }
 * { box-sizing: border-box; }
 body { font-family: 'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif; color: #1a1008; background: white; font-size: 10pt; line-height: 1.5; margin: 0; }
 .header { border-bottom: 3px solid #8c6a1a; padding-bottom: 0.4rem; margin-bottom: 0.6rem; display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; }

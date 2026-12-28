@@ -4,7 +4,7 @@
 import type { Item } from '../schemas/types';
 import { renderMarkdown } from '../utils/markdown';
 import { itemCardFacts } from './itemCardFacts';
-import { RULE_TEXT_PRINT_CSS } from './printCss';
+import { PAPER_CSS, RULE_TEXT_PRINT_CSS } from './printCss';
 import { printArtHtml, PRINT_ART_CSS } from './printArt';
 
 function esc(s: string): string {
@@ -16,7 +16,7 @@ const FONT_FAMILY = "'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif";
 const ORNDIV = `<div class="orndiv"><div class="ol"></div><span class="og">◆</span><div class="ol"></div></div>`;
 
 const CARD_CSS = `
-@page { size: A4 portrait; margin: 16mm; }
+${PAPER_CSS}@page { size: A4 portrait; margin: 16mm; }
 * { box-sizing: border-box; margin: 0; padding: 0;
     -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 body { font-family: ${FONT_FAMILY}; background: white; color: #1a0a00;

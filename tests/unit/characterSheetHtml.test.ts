@@ -75,6 +75,13 @@ describe('HTML-Charakterbogen', () => {
     expect(html).toContain('<title>Miriel Sturmklinge – Charakterbogen</title>');
   });
 
+  it('bleibt im Dunkelmodus und im Windows-Kontrastdesign helles Papier', () => {
+    const html = full();
+
+    expect(html).toContain('color-scheme: only light');
+    expect(html).toContain('forced-color-adjust: none');
+  });
+
   it('bringt jede Übungsquelle auf den Bogen: Kategorien als Ringe, Einzelwaffe und Freitext als Text', () => {
     const html = full();
 

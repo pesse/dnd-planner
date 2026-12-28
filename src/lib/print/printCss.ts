@@ -5,6 +5,16 @@
  */
 import ruleTextCss from '../utils/ruleText.css?inline';
 
+/**
+ * Hält Papier hell. Ohne `only light` färbt ein erzwungener Dunkelmodus, ohne
+ * `forced-color-adjust` ein Windows-Kontrastdesign die Flächen um — Rahmen und Schild
+ * behalten dabei ihre dunkle Tinte und verschwinden.
+ */
+export const PAPER_CSS = `
+:root { color-scheme: only light; forced-color-adjust: none; }
+@page { background: #fff; }
+`;
+
 // Auf `.md` gesetzt, nicht auf :root — die Druck-Seiten haben eigene Paletten.
 const RULE_TEXT_PAPER_VARS = `
 .md {

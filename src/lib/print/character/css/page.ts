@@ -3,6 +3,7 @@
  * Taendler-Bogen: gerahmte Kästen, Kapitälchen-Beschriftungen, Serifenschrift.
  */
 import { FONT_FAMILY } from '$lib/print/printCardCss';
+import { PAPER_CSS } from '$lib/print/printCss';
 import { FRAME_WIDTH_MM } from './frames';
 
 /** Das Iframe-Dokument sieht app.css nicht; die Werte stehen deshalb hier als Literale. */
@@ -21,7 +22,7 @@ const PALETTE = `
 `;
 
 export const PAGE_CSS = `
-${PALETTE}
+${PAPER_CSS}${PALETTE}
 @page { size: A4 portrait; margin: 5mm 4mm; }
 
 * { box-sizing: border-box; margin: 0; padding: 0;
