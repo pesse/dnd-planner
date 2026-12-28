@@ -88,7 +88,10 @@
 </script>
 
 <div class="box">
-  <h3>Zur Chronik beitragen</h3>
+  <header class="head">
+    <h3>Zur Chronik beitragen</h3>
+    {#if authors.length}<button class="primary-btn" disabled={busy || !unsent} onclick={send} title="Gespeicherte Beiträge senden; deine Charakterbögen gehen nicht mit">Senden{unsent ? ` (${unsent})` : ''}</button>{/if}
+  </header>
   <p class="muted">
     {#if grant}
       Du bist Chronist{grant.session ? ` für „${grant.session}"` : ''}: Was du sendest, steht ohne Prüfung im Journal, und du kannst vorhandene Einträge ändern.
@@ -111,8 +114,7 @@
       {/if}
       <span class="actions">
         {#if draft.id}<button class="secondary-btn small" onclick={() => (draft = blank(draft.session))}>Abbrechen</button>{/if}
-        <button class="secondary-btn" disabled={busy || !draft.text.trim()} onclick={save}>{draft.id ? 'Änderung merken' : 'Merken'}</button>
-        <button class="primary-btn" disabled={busy || !unsent} onclick={send} title="Gemerkte Beiträge senden; deine Charakterbögen gehen nicht mit">Senden{unsent ? ` (${unsent})` : ''}</button>
+        <button class="secondary-btn" disabled={busy || !draft.text.trim()} onclick={save}>{draft.id ? 'Änderung speichern' : 'Speichern'}</button>
       </span>
     </div>
   {/if}
@@ -139,6 +141,7 @@
 
 <style>
   .box { border: 1px solid var(--border); border-radius: 4px; padding: 0.6rem 0.8rem; }
+  .head { display: flex; align-items: center; justify-content: space-between; }
   h3 { font-size: 0.95rem; margin: 0; }
   .muted { color: var(--ink-muted); font-size: 0.78rem; margin: 0.2rem 0 0.4rem; }
   .row input:not([type='checkbox']), select { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 0.25rem 0.4rem; }
