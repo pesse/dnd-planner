@@ -73,7 +73,7 @@
         <div class="popup-body">
           <ModelSheetView {model} portraitUrl={side.portraitUrl} companionImageUrl={side.companionImageUrl} figureUrl={side.figureUrl} onPlay={play} />
         </div>
-        {#if model.shown}<SheetDice character={model.shown} sharable onPlay={play} />{/if}
+        {#if model.shown}<SheetDice character={model.shown} resources={model.spellcasting?.state.resources} hitDice={model.hitDice} sharable onPlay={play} />{/if}
       </div>
     </div>
   {/if}

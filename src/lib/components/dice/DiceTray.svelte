@@ -6,7 +6,7 @@
 
 <script lang="ts">
   /** Frei verschiebbare Würfel-Box über Kampfkarte oder Bogen; der letzte Wurf rollt in 3D. Lage über `--dice-top/-right/-bottom`. */
-  import { onMount } from 'svelte';
+  import { onMount, type Snippet } from 'svelte';
   import { textTip } from '../ui/textTip.svelte';
   import { withRule } from '../ui/ruleTips.svelte';
   import { addToPool, EMPTY_POOL, parsePool, poolDe } from '../../utils/dice';
@@ -15,12 +15,14 @@
   import { diceLog, type Roll } from '../../services/dice/diceLog.svelte';
   import { diceTray, rollFormula, rollMode } from '../../services/dice/diceTray.svelte';
 
-  let { target, sharable = false, tip = textTip, onclose }: {
+  let { target, sharable = false, tip = textTip, above, onclose }: {
     /** Wer den Wurf als Schaden oder Heilung bekommt; null = niemand gewählt, undefined = gibt es hier nicht. */
     target: { name: string; apply: (sign: 1 | -1, amount: number) => void } | null | undefined;
     /** Es gibt ein Spielerfenster, das die Würfe zeigen kann. */
     sharable?: boolean;
     tip?: typeof textTip;
+    /** Knöpfe über der Box; sie wandern beim Verschieben mit. */
+    above?: Snippet;
     onclose: () => void;
   } = $props();
 
@@ -88,6 +90,7 @@
 {/snippet}
 
 <section bind:this={box} class="tray" data-no-dice-refs style={pos ? `left: ${pos.x}px; top: ${pos.y}px; right: auto; bottom: auto;` : ''} aria-label="Würfel">
+  {@render above?.()}
   <!-- svelte-ignore a11y_no_static_element_interactions -->
   <header onpointerdown={grab} onpointermove={move} onpointerup={() => (drag = null)}>
     <span class="title">Würfel</span>

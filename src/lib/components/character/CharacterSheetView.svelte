@@ -2,7 +2,6 @@
   /** Die Charakterkarte im Raster des Druckbogens (`print/character`). */
   import './sheet.css';
   import { CORNER, frameUrl } from '../../print/character/css/frames';
-  import type { RestKind } from '../../domain/derived/rest';
   import { resourceViews } from '../../domain/resources/project';
   import type { PlayPatch } from '../../domain/derived/playState';
   import type { HitDieStock } from '../../domain/derived/hitDice';
@@ -33,7 +32,6 @@
   import SheetAuraBlock from './SheetAuraBlock.svelte';
   import SheetDefenseBlock from './SheetDefenseBlock.svelte';
   import SheetMovementBlock from './SheetMovementBlock.svelte';
-  import SheetRestDialog from './SheetRestDialog.svelte';
   import SheetResourceRow from './SheetResourceRow.svelte';
   import SheetSessionNotes from './SheetSessionNotes.svelte';
   import SheetPersonalBlock from './SheetPersonalBlock.svelte';
@@ -72,8 +70,6 @@
     hitDice: readonly HitDieStock[];
     onPlay: (patch: PlayPatch) => void;
   } = $props();
-
-  let resting = $state<RestKind | null>(null);
 </script>
 
 <div class="sheet card" style='--frame:{frameUrl('#000')};--frame-slice:{CORNER}'>
@@ -83,8 +79,7 @@
     <SheetSkillBlock {character} {checks} tips={combatTips} {onPlay} />
     <div class="extra"><SheetProficiencyBlock {character} {masteryChips} /></div>
     <div class="main">
-      <SheetVitalsBlock {character} tips={combatTips} {hpTipHtml} {hitDice} {saves} {saveNotes} {deathSaveAdvantage}
-        restReady={!!spellcasting} onRest={(kind) => (resting = kind)} {onPlay} />
+      <SheetVitalsBlock {character} tips={combatTips} {hpTipHtml} {hitDice} {saves} {saveNotes} {deathSaveAdvantage} {onPlay} />
       <SheetAttackBlock {character} {masteryOf} {attackCtx} {attackNotes} />
       {#if movement.length}<SheetMovementBlock lines={movement} />{/if}
       {#if defenses.length}<SheetDefenseBlock {defenses} />{/if}
@@ -99,9 +94,6 @@
   <SheetSpellBlock characterName={character.name} casting={spellcasting} {spellIndex} />
   <SheetPersonalBlock {character} {companionImageUrl} />
 </div>
-{#if resting && spellcasting}
-  <SheetRestDialog {character} kind={resting} resources={spellcasting.state.resources} {hitDice} {onPlay} onclose={() => (resting = null)} />
-{/if}
 
 <style>
   .card {

@@ -142,7 +142,7 @@
         {/snippet}
       </EditorPanel>
 
-      {#if ed.tab === 'karte' && model.shown}<SheetDice character={model.shown} right="calc({feats.width}px + 2.4rem)" onPlay={editor.play} />{/if}
+      {#if ed.tab === 'karte' && model.shown}<SheetDice character={model.shown} resources={model.spellcasting?.state.resources} hitDice={model.hitDice} right="calc({feats.width}px + 2.4rem)" onPlay={editor.play} />{/if}
 
       <SheetFeatureSidebar {feats} {dirPath} draft={ed.draft} rules={rules.current} saved={editor.saved}
         applyContext={editor.applyContext} onApplyChanges={editor.apply}
