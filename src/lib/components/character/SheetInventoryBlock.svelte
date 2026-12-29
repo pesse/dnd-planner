@@ -2,10 +2,10 @@
   import './sheet.css';
   import { openItemPage } from '../../app/vaultLinks';
   import { structuralType } from '../../libraries/itemLibrary';
-  import { displayName, matchItem, type ItemIndex } from '../../domain/items';
+  import { matchItem, type ItemIndex } from '../../domain/items';
   import { CATEGORY_COLORS } from '../../domain/core/itemLabels';
   import { formatRarity, weaponDamageLine } from '../../libraries/itemFormat';
-  import { lineWeightKg, totalWeightKg, formatKg } from '../../utils/inventoryWeight';
+  import { totalWeightKg, formatKg } from '../../utils/inventoryWeight';
   import { createItemHover } from '../ui/itemHover.svelte';
   import ItemTooltip from '../tooltips/ItemTooltip.svelte';
   import EquipmentFigure from './EquipmentFigure.svelte';
@@ -15,10 +15,11 @@
   import { textTip } from '../ui/textTip.svelte';
   import { itemTrainingNote, type ItemTrainingNote } from '../../services/itemProficiency';
   import type { Character } from '../../schemas/characterSchema';
+  import type { SheetItem } from '../../services/characterSheetValues';
   import type { ItemInfo } from '../../domain/items';
 
-  let { character, itemIndex, figureUrl, dexMod, onPlay }: {
-    character: Character; itemIndex: ItemIndex; figureUrl: string; dexMod: number; onPlay: (patch: PlayPatch) => void;
+  let { character, items, itemIndex, figureUrl, dexMod, onPlay }: {
+    character: Character; items: SheetItem[]; itemIndex: ItemIndex; figureUrl: string; dexMod: number; onPlay: (patch: PlayPatch) => void;
   } = $props();
 
   const trainingOf = (lib: ItemInfo) =>
@@ -35,12 +36,10 @@
 
   const load = $derived(totalWeightKg(character.inventory));
 
-  const libOf = (line: { name: string; sourceKey?: string }) => matchItem(itemIndex, line);
-
   // Volldaten vorab laden: der Tooltip soll ohne Verzögerung erscheinen, und die
   // Waffen-/Rüstungszeile in der Tabelle hängt an denselben Daten.
   const hover = createItemHover(() =>
-    character.inventory.map((i) => libOf(i)?.path).filter((p): p is string => !!p),
+    items.map((i) => i.lib?.path).filter((p): p is string => !!p),
   );
 </script>
 
@@ -52,24 +51,22 @@
         ownSrc={character.figureFile ? figureUrl : undefined} {trainingOf} />
     {/if}
     <div class="items">
-      {#each character.inventory as item}
-        {@const libItem = libOf(item)}
+      {#each items as { line, lib: libItem, name, count, weight }}
         {@const fullItem = libItem ? hover.data(libItem.path) : null}
-        {@const weight = lineWeightKg(item)}
         <div class="item">
-          <span class="count" use:textTip={'Anzahl'}>{item.count || '1'}×</span>
+          <span class="count" use:textTip={'Anzahl'}>{count}×</span>
           <span class="item-name" class:linked={!!libItem} role="button" tabindex="0"
             onclick={() => libItem && openItemPage(libItem)}
             onkeydown={(e) => e.key === 'Enter' && libItem && openItemPage(libItem)}
             onmouseenter={(e) => {
               if (!libItem) return;
               hoverTraining = trainingOf(libItem);
-              hover.show(e, libItem.path, item.resistance);
+              hover.show(e, libItem.path, line.resistance);
             }}
             onmousemove={(e) => hover.move(e)}
             onmouseleave={() => hover.hide()}
           >
-            {#if libItem}<span class="inv-dot" style="background:{CATEGORY_COLORS[libItem.category] ?? 'var(--border-strong)'}"></span>{/if}{libItem ? displayName(libItem) : item.name}
+            {#if libItem}<span class="inv-dot" style="background:{CATEGORY_COLORS[libItem.category] ?? 'var(--border-strong)'}"></span>{/if}{name}
             {#if fullItem && structuralType(fullItem) === 'weapon' && fullItem.damage}
               <span class="info">{weaponDamageLine(fullItem, true)}</span>
             {:else if fullItem && structuralType(fullItem) === 'armor' && fullItem.armor_class}
@@ -78,7 +75,7 @@
               <span class="info">{formatRarity(fullItem.rarity)}</span>
             {/if}
           </span>
-          <span class="weight">{weight > 0 ? `${formatKg(weight)} kg` : ''}</span>
+          <span class="weight">{weight}</span>
         </div>
       {:else}
         <p class="note">Kein Inventar eingetragen</p>

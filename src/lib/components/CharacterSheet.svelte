@@ -6,7 +6,6 @@
   import { createFormLibraries } from '../services/characterFormLibraries.svelte';
   import { createRulesView } from '../stores/rulesContext.svelte';
   import { createPanelLayout } from '../utils/panelLayout.svelte';
-  import { masteryLabel } from '../domain/core/itemLabels';
   import { deleteActiveEntry } from '../app/deleteEntry';
   import { arrivalReader, registerViewState } from '../app/viewState';
   import { onMount, untrack } from 'svelte';
@@ -43,7 +42,6 @@
   const character = $derived(editor.character);
 
   const model = createCharacterSheetModel(() => character ?? null, () => rules.current);
-  const spellcasting = $derived(model.spellcasting);
 
   const side = createCharacterSideFiles({
     dirPath: () => dirPath,
@@ -90,8 +88,6 @@
           figureUrl: side.figureUrl,
           freetext: side.details,
           images: gallery.printed,
-          masteryOf: (n) => { const m = model.masteryOf(n); return m ? masteryLabel(m) : undefined; },
-          loaded: spellcasting,
           rules: rules.current,
         }} />
     {/if}
@@ -161,7 +157,7 @@
         {/snippet}
       </EditorPanel>
 
-      {#if ed.tab === 'karte' && model.shown}<SheetDice character={model.shown} resources={model.spellcasting?.state.resources} hitDice={model.hitDice} right="calc({feats.width}px + 2.4rem)" onPlay={editor.play} />{/if}
+      {#if ed.tab === 'karte' && model.sheet}<SheetDice character={model.sheet.character} resources={model.sheet.resources} hitDice={model.sheet.derivation.combat.hitDice} right="calc({feats.width}px + 2.4rem)" onPlay={editor.play} />{/if}
 
       <SheetFeatureSidebar {feats} {dirPath} draft={ed.draft} rules={rules.current} saved={editor.saved}
         applyContext={editor.applyContext} onApplyChanges={editor.apply}

@@ -61,7 +61,7 @@
   <CharacterPeekCard {character} dirPath={entry.dirPath!}>
     {#snippet classAction()}<button class="sheet-btn" onclick={() => (sheetOpen = true)}>📜 Bogen</button>{/snippet}
   </CharacterPeekCard>
-  <CharacterTableBlock {character} {model} />
+  {#if model.sheet}<CharacterTableBlock sheet={model.sheet} />{/if}
 
   {#if sheetOpen}
     <div class="backdrop" role="presentation" onclick={(e) => e.target === e.currentTarget && (sheetOpen = false)}>
@@ -73,7 +73,7 @@
         <div class="popup-body">
           <ModelSheetView {model} portraitUrl={side.portraitUrl} companionImageUrl={side.companionImageUrl} figureUrl={side.figureUrl} onPlay={play} />
         </div>
-        {#if model.shown}<SheetDice character={model.shown} resources={model.spellcasting?.state.resources} hitDice={model.hitDice} sharable onPlay={play} />{/if}
+        {#if model.sheet}<SheetDice character={model.sheet.character} resources={model.sheet.resources} hitDice={model.sheet.derivation.combat.hitDice} sharable onPlay={play} />{/if}
       </div>
     </div>
   {/if}

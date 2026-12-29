@@ -8,19 +8,20 @@
   import {
     attackBonusPartsTip, attackBonusTip, attackDamagePartsTip, attackDamageTip,
   } from '../../services/characterSheetTips';
-  import { attackBaseDice, attackBonusParts, attackDamageParts, computeAttackBonus, computeAttackDamage } from '../../services/attackCalc';
+  import { attackBaseDice, attackBonusParts, attackDamageParts } from '../../services/attackCalc';
   import { rollDamage } from '../../services/dice/diceTray.svelte';
   import { isRollable } from '../../services/dice/rollMath';
   import { rollSheetCheck } from '../../services/sheetRolls';
   import type { AttackCalcContext } from '../../services/attackContext';
-  import type { WeaponMastery } from '../../schemas/vocabulary';
+  import type { SheetAttack } from '../../services/characterSheetValues';
   import type { Character } from '../../schemas/characterSchema';
-  import { attackCountOf, attackCountTip, ownWeaponNotes, type AttackFootnote } from '../../domain/derived/attackEffects';
-  import { attackFootnoteHtml, attackOriginIcon, attackOriginOf } from '../../services/attackOrigin';
+  import { attackCountTip, type AttackFootnote } from '../../domain/derived/attackEffects';
+  import { attackFootnoteHtml, attackOriginIcon } from '../../services/attackOrigin';
 
-  let { character, masteryOf, attackCtx, attackNotes }: {
+  let { character, attacks, attackCtx, attackNotes }: {
     character: Character;
-    masteryOf: (name: string) => WeaponMastery | undefined;
+    /** Zeile für Zeile zu `character.attacks`. */
+    attacks: SheetAttack[];
     /** null, solange Bibliotheken und Merkmale laden — dann stehen die gespeicherten Werte. */
     attackCtx: AttackCalcContext | null;
     /** Leer ohne erweiterten Bereich. */
@@ -30,48 +31,42 @@
   /** Zauber mit „SG 15“ haben keinen Angriffswurf, dort würfelt das Ziel. */
   const hits = (bonus: string): boolean => /^[+-]?\d+$/.test(bonus.trim());
   const attack = (name: string, bonus: string) => rollSheetCheck(character, { title: name, attack: name, bonus: int(bonus) });
-
-  const ownNotes = $derived(character.attacks.map((a) => ownWeaponNotes(a, attackCtx?.declared)));
 </script>
 
 <SheetBox title="Waffen &amp; Angriffszauber">
-  {#if character.attacks.length}
+  {#if attacks.length}
     <table class="attack-table">
       <thead><tr><th>Angriff</th><th>Reichweite</th><th>Bonus</th><th>Schaden</th></tr></thead>
       <tbody>
-        {#each character.attacks as atk, i}
-          {@const atkMastery = masteryOf(atk.name)}
-          {@const calc = atk.auto && attackCtx}
-          {@const bonus = calc ? computeAttackBonus(atk, calc) : atk.bonus}
-          {@const damage = calc ? computeAttackDamage(atk, calc) : atk.damage}
-          {@const dice = calc ? attackBaseDice(atk, calc) : ''}
-          {@const origin = attackOriginOf(atk)}
-          {@const count = attackCountOf(atk, attackCtx?.declared)}
+        {#each attacks as { name, mastery, origin, bonus, count, damage, type, range, note, effects }, i}
+          {@const stored = character.attacks[i]}
+          {@const calc = stored.auto && attackCtx}
+          {@const dice = calc ? attackBaseDice(stored, calc) : ''}
           <tr>
             <td>
-              {#if origin}{@html attackOriginIcon(origin)}{/if}{#if hits(bonus)}<button type="button" class="roll-btn" title="Angriffswurf" onclick={() => attack(atk.name, bonus)}>{atk.name}</button>{:else}{atk.name}{/if}
-              {#if atkMastery}
-                <span class="mastery-tag" use:textTip={MASTERY_INFO[atkMastery].descDe}>{masteryLabel(atkMastery)}</span>
+              {#if origin}{@html attackOriginIcon(origin)}{/if}{#if hits(bonus)}<button type="button" class="roll-btn" title="Angriffswurf" onclick={() => attack(name, bonus)}>{name}</button>{:else}{name}{/if}
+              {#if mastery}
+                <span class="mastery-tag" use:textTip={MASTERY_INFO[mastery].descDe}>{masteryLabel(mastery)}</span>
               {/if}
-              {#if atk.note?.trim()}
-                <span class="attack-note">{atk.note}</span>
+              {#if note}
+                <span class="attack-note">{note}</span>
               {/if}
-              {#each ownNotes[i] ?? [] as n (n.text)}
+              {#each effects as n (n.text)}
                 <span class="attack-note">{@html attackFootnoteHtml(n)}</span>
               {/each}
             </td>
-            <td>{#if atk.range === 'Nah'}<GlossaryTerm term="Nahkampfreichweite">Nah</GlossaryTerm>{:else}{atk.range || '—'}{/if}</td>
+            <td>{#if range === 'Nah'}<GlossaryTerm term="Nahkampfreichweite">Nah</GlossaryTerm>{:else}{range || '—'}{/if}</td>
             <td class="has-tip">
-              {#if hits(bonus)}<button type="button" class="roll-btn num" aria-label="{atk.name}: Angriffswurf" onclick={() => attack(atk.name, bonus)}>{withSign(bonus)}</button>{:else}{bonus}{/if}{#if count}<span class="attack-count" use:textTip={attackCountTip(count)}>{count.count}×</span>{/if}
+              {#if hits(bonus)}<button type="button" class="roll-btn num" aria-label="{name}: Angriffswurf" onclick={() => attack(name, bonus)}>{withSign(bonus)}</button>{:else}{bonus}{/if}{#if count}<span class="attack-count" use:textTip={attackCountTip(count)}>{count.count}×</span>{/if}
               <span class="tip tip-right">{@html calc
-                ? attackBonusPartsTip(attackBonusParts(atk, calc), bonus)
-                : attackBonusTip(atk.bonus)}</span>
+                ? attackBonusPartsTip(attackBonusParts(stored, calc), bonus)
+                : attackBonusTip(bonus)}</span>
             </td>
             <td class="has-tip">
-              {#if isRollable(damage)}<button type="button" class="roll-btn num" aria-label="{atk.name}: Schaden würfeln" onclick={() => rollDamage(atk.name, damage)}>{damage}</button>{:else}{damage}{/if} {atk.type}
+              {#if isRollable(damage)}<button type="button" class="roll-btn num" aria-label="{name}: Schaden würfeln" onclick={() => rollDamage(name, damage)}>{damage}</button>{:else}{damage}{/if} {type}
               <span class="tip tip-right">{@html calc && dice
-                ? attackDamagePartsTip(attackDamageParts(atk, calc), dice, damage, atk.type)
-                : attackDamageTip(damage, atk.type)}</span>
+                ? attackDamagePartsTip(attackDamageParts(stored, calc), dice, damage, type)
+                : attackDamageTip(damage, type)}</span>
             </td>
           </tr>
         {/each}

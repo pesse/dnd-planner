@@ -5,47 +5,16 @@
  *   npm run test -- characterSheetHtml
  */
 import { describe, expect, it } from 'vitest';
-import { characterSchema } from '../../src/lib/schemas/characterSchema';
+import { characterSchema, type Character } from '../../src/lib/schemas/characterSchema';
 import { buildCharacterSheetHtml } from '../../src/lib/print/character/document';
 import { defaultSelection, sheetSections } from '../../src/lib/print/character/sections';
 import type { CharacterPrintData } from '../../src/lib/print/character/pages/types';
-import { savingThrowDerivations } from '../../src/lib/domain/derived/savingThrows';
 import type { SpellQuotaGroup } from '../../src/lib/domain/spellcasting/grouped';
 import { allProficienciesCharacter } from '../fixtures/character-all-proficiencies';
-import { effectiveProficiencyBonus } from '../../src/lib/domain/core/classProgression';
+import { printDataOf, sheetAttack } from '../support/printData';
 import { groupedSpell } from '../support/groupedSpell';
 
-const dataFor = (character: CharacterPrintData['character']): CharacterPrintData => ({
-  character,
-  scores: character.abilities,
-  portraitUrl: '',
-  companionImageUrl: '',
-  freetext: '',
-  attacks: [],
-  saves: savingThrowDerivations({ mods: character.mods, profBonus: effectiveProficiencyBonus(character), saveProfs: character.saveProfs, sources: [] }),
-  auras: [],
-  defenses: [],
-  initiativeAdvantage: false,
-  deathSaveAdvantage: false,
-  acForms: [],
-  acSituational: [],
-  saveNotes: [],
-  attackNotes: [],
-  skillAdvantage: [],
-  skillNotes: [],
-  movement: [],
-  features: { speciesGroups: [], classGroups: [], backgroundGroups: [], featEntries: [], orphanChoices: [] },
-  grouped: { sources: [], resources: [], extra: [], issues: [], blocks: [] },
-  mastery: { allowance: 0, className: '', meleeOnly: false, weapons: [] },
-  pools: [],
-  resources: [],
-  values: [],
-  cardItems: [],
-  figure: null,
-  images: [],
-  spellCards: '',
-  itemCards: '',
-});
+const dataFor = (character: Character): CharacterPrintData => printDataOf(character, { attacks: [] });
 
 const build = (d: CharacterPrintData, over: Record<string, boolean> = {}): string =>
   buildCharacterSheetHtml(d, { ...defaultSelection(sheetSections(d)), ...over });
@@ -145,7 +114,7 @@ describe('HTML-Charakterbogen', () => {
       labelDe: 'Zaubereipunkte', origin: 'class', classKey: 'srd-2024_sorcerer', recharge: 'long-rest', shortRestRegain: 0,
       shared: '', kind: 'points', die: '', max: [3], additions: [], restoreDe: [], notesDe: [],
     }];
-    d.values = [{
+    d.classValues = [{
       className: 'Schurke',
       tracks: [{ column: 'Sneak Attack', label: 'Hinterhältiger Angriff', text: '2d6' }],
     }];
@@ -226,7 +195,7 @@ describe('HTML-Charakterbogen', () => {
 
   it('druckt nur, was eingetragen ist — Zeilen zum Nachtragen gibt es nur für offene Wahlen', () => {
     const d = dataFor(allProficienciesCharacter);
-    d.attacks = [{ origin: null, name: 'Kurzschwert', bonus: '5', damage: '1W6+3', type: 'Stich', range: '1,5 m', note: '', effects: [] }];
+    d.attacks = [sheetAttack({ origin: null, name: 'Kurzschwert', bonus: '5', damage: '1W6+3', type: 'Stich', range: '1,5 m', note: '', effects: [] })];
     d.grouped = {
       ...d.grouped,
       sources: [wizardSource([
@@ -249,7 +218,7 @@ describe('HTML-Charakterbogen', () => {
 
   it('druckt Lagen-Zuschläge zur RK und bedingten Vorteil auf Fertigkeiten', () => {
     const d = dataFor(allProficienciesCharacter);
-    d.acSituational = ['+2 gegen Fernkampf'];
+    d.acSituational = [{ labelDe: 'Schild', line: '+2 gegen Fernkampf' }];
     d.skillNotes = [{ scopeDe: 'Heimlichkeit', text: 'Vorteil (Schleicher): in gedämpftem Licht' }];
     const html = build(d);
 
@@ -259,10 +228,10 @@ describe('HTML-Charakterbogen', () => {
 
   it('hängt die Angriffsnotiz unter den Namen', () => {
     const d = dataFor(allProficienciesCharacter);
-    d.attacks = [{
+    d.attacks = [sheetAttack({
       origin: null, name: 'Flammenzunge', bonus: '8', damage: '1W8+5', type: 'Hieb', range: 'Nah',
       note: '+1W6 jede lange Rast', effects: [],
-    }];
+    })];
     const attacks = build(d).split('<table class="o-atk">')[1].split('</table>')[0];
 
     expect(attacks).toContain('<span class="anote">+1W6 jede lange Rast</span>');
@@ -273,8 +242,8 @@ describe('HTML-Charakterbogen', () => {
   it('kennzeichnet Herkunft von Zeilen und Fußnoten, die Legende sitzt oben auf dem Rahmen', () => {
     const d = dataFor(allProficienciesCharacter);
     d.attacks = [
-      { origin: 'weapon', name: 'Langbogen', bonus: '7', damage: '1W8+3', type: 'Stich', range: '45/180 m', note: '', effects: [] },
-      { origin: null, name: 'Handgetippt', bonus: '2', damage: '1W4', type: 'Wucht', range: 'Nah', note: '', effects: [] },
+      sheetAttack({ origin: 'weapon', name: 'Langbogen', bonus: '7', damage: '1W8+3', type: 'Stich', range: '45/180 m', note: '', effects: [] }),
+      sheetAttack({ origin: null, name: 'Handgetippt', bonus: '2', damage: '1W4', type: 'Wucht', range: 'Nah', note: '', effects: [] }),
     ];
     d.attackNotes = [{ origin: 'spell', labelDe: 'Zeichen des Jägers', text: 'Zeichen des Jägers +1W6 Energieschaden: gegen das markierte Ziel' }];
     const box = build(d).split('<table class="o-atk">')[1];

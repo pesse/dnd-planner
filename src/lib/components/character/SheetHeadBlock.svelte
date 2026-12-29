@@ -1,31 +1,25 @@
 <script lang="ts">
   /** Das Kopfband des Bogens: Name, Rüstungsklasse im Schild, Bewegungsrate, Kennfelder. */
   import './sheet.css';
-  import { formatClassLevel, formatSpecies } from '../../schemas/classLevelText';
+  import { identityLines } from '../../services/characterSheetTexts';
   import { SHIELD_OUTLINE } from '../../print/character/css/overview';
   import { textTip } from '../ui/textTip.svelte';
   import SheetBox from './SheetBox.svelte';
   import type { Character } from '../../schemas/characterSchema';
   import type { ArmorClassForm } from '../../domain/derived/armorClass';
 
-  let { character: c, portraitUrl, acTipHtml, speedTipHtml, acForms, acSituational }: {
+  let { character: c, portraitUrl, acTipHtml, speed, speedTipHtml, acForms, acSituational }: {
     character: Character;
     portraitUrl: string;
     /** Leer, solange die Bibliotheken laden. */
     acTipHtml: string;
+    speed: string;
     speedTipHtml: string;
     acForms: ArmorClassForm[];
     acSituational: { labelDe: string; line: string }[];
   } = $props();
 
-  const ids = $derived([
-    ['Klassen & Stufen', c.classLevel || formatClassLevel(c.classes ?? [])],
-    ['Spieler*in', c.playerName],
-    ['Hintergrund', c.background],
-    ['Volk', c.race || formatSpecies(c.species)],
-    ['Erfahrung', c.xp],
-  ].filter(([, value]) => value?.trim()));
-  const speed = $derived(/^[\d.,]+$/.test(c.speed.trim()) ? `${c.speed.trim()} m` : c.speed.trim());
+  const ids = $derived(identityLines(c));
 </script>
 
 <header class="head" style="--shield:{SHIELD_OUTLINE}">

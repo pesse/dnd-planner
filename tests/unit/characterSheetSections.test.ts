@@ -10,49 +10,25 @@ import {
 import type { CharacterPrintData } from '../../src/lib/print/character/pages/types';
 import { itemCardFacts } from '../../src/lib/print/itemCardFacts';
 import type { Item } from '../../src/lib/schemas/types';
-import { savingThrowDerivations } from '../../src/lib/domain/derived/savingThrows';
-import { effectiveProficiencyBonus } from '../../src/lib/domain/core/classProgression';
+import { buildSpellIndex } from '../../src/lib/domain/spells';
+import type { GroupedSpellcasting } from '../../src/lib/domain/spellcasting/grouped';
+import type { LoadedSpellcasting } from '../../src/lib/domain/spellcasting/project';
+import { looseSpellBox } from '../../src/lib/services/looseSpells';
+import { printDataOf } from '../support/printData';
 import { groupedSpell } from '../support/groupedSpell';
 
 const testfigur = characterSchema.parse({ name: 'Testfigur' });
 
-const emptyData = (over: Partial<CharacterPrintData> = {}): CharacterPrintData => ({
-  character: testfigur,
-  scores: { str: 10, dex: 10, con: 10, int: 10, wis: 10, cha: 10 },
-  portraitUrl: '',
-  companionImageUrl: '',
-  freetext: '',
-  attacks: [],
-  saves: savingThrowDerivations({ mods: testfigur.mods, profBonus: effectiveProficiencyBonus(testfigur), saveProfs: testfigur.saveProfs, sources: [] }),
-  auras: [],
-  defenses: [],
-  initiativeAdvantage: false,
-  deathSaveAdvantage: false,
-  acForms: [],
-  acSituational: [],
-  saveNotes: [],
-  attackNotes: [],
-  skillAdvantage: [],
-  skillNotes: [],
-  movement: [],
-  features: { speciesGroups: [], classGroups: [], backgroundGroups: [], featEntries: [], orphanChoices: [] },
-  grouped: { sources: [], resources: [], extra: [], issues: [], blocks: [] },
-  mastery: { allowance: 0, className: '', meleeOnly: false, weapons: [] },
-  pools: [],
-  resources: [],
-  values: [],
-  cardItems: [],
-  figure: null,
-  images: [],
-  spellCards: '',
-  itemCards: '',
-  ...over,
-});
+const emptyData = (over: Partial<CharacterPrintData> = {}): CharacterPrintData => printDataOf(testfigur, over);
 
 const source = (id: string, label: string) => ({
   id, label, featureDe: '', abilityDe: 'Charisma',
   abilityOptions: [], saveDC: 13, attackBonus: 5, quotas: [],
 });
+
+/** Der Kasten ohne Quelle, wie ihn das Bogenmodell aus `grouped` ableitet. */
+const withLoose = (grouped: GroupedSpellcasting): CharacterPrintData =>
+  emptyData({ grouped, looseSpells: looseSpellBox({ legacy: { row: null, spells: [] } } as unknown as LoadedSpellcasting, grouped, buildSpellIndex([])) });
 
 const ids = (d: CharacterPrintData) => sheetSections(d).map((s) => s.id);
 
@@ -66,9 +42,9 @@ describe('Sektionen des Charakterbogens', () => {
     expect(ids(emptyData())).toEqual(['overview', 'inventory']);
   });
 
-  it('blendet Optionen und Ressourcen erst ein, wenn es sie gibt — Waffenmeisterschaft steht auf dem festen Blatt', () => {
+  it('blendet Optionen und Ressourcen erst ein, wenn es sie gibt — Waffenbeherrschung steht auf dem festen Blatt', () => {
     const d = emptyData({
-      mastery: { allowance: 2, className: 'Kämpfer', meleeOnly: false, weapons: [] },
+      masteryAllowance: 2,
       pools: [{ featureKey: 'srd-2024_sorcerer_metamagic', titleDe: 'Metamagie', className: 'Zauberer', allowance: 2, level: 2, options: [], desc: '', descDe: '' }],
       resources: [{
         id: 'srd-2024_barbarian_rage/uses', featureKey: 'srd-2024_barbarian_rage', labelDe: 'Kampfrausch',
@@ -77,10 +53,10 @@ describe('Sektionen des Charakterbogens', () => {
       }],
     });
 
-    // Die Waffenmeisterschaft gehört zu den Angriffen und ist keine abwählbare Sektion mehr.
+    // Die Waffenbeherrschung gehört zu den Angriffen und ist keine abwählbare Sektion mehr.
     expect(ids(d)).not.toContain('masteries');
-    expect(render(d, 'overview')).toContain('Waffenmeisterschaft');
-    expect(render(emptyData(), 'overview')).not.toContain('Waffenmeisterschaft');
+    expect(render(d, 'overview')).toContain('Waffenbeherrschung');
+    expect(render(emptyData(), 'overview')).not.toContain('Waffenbeherrschung');
     // Options-Pools und Klassen-Vorräte gehören zum Kopf des Zauberblatts, nicht je zu einer
     // eigenen Sektion: sie stehen in derselben Reihe wie die Zauberplätze.
     expect(render(d, 'spellTop')).toContain('Metamagie');
@@ -140,12 +116,10 @@ describe('Sektionen des Charakterbogens', () => {
       levels: [], lists: [], schools: [], ritual: false, from: null, into: null, castableIn: null, waivers: [],
       count: 0, tier: 'prepared' as const, fixed: false, spells: [bolt], open: 0,
     };
-    const loose = emptyData({ grouped: { ...emptyData().grouped, extra: [bolt] } });
-    const placed = emptyData({
-      grouped: {
-        ...emptyData().grouped, extra: [bolt],
-        sources: [{ ...source('cls:wizard', 'Magier'), quotas: [quota] }],
-      },
+    const loose = withLoose({ ...emptyData().grouped, extra: [bolt] });
+    const placed = withLoose({
+      ...emptyData().grouped, extra: [bolt],
+      sources: [{ ...source('cls:wizard', 'Magier'), quotas: [quota] }],
     });
 
     expect(ids(loose)).toContain('spellsExtra');
@@ -182,12 +156,10 @@ describe('Sektionen des Charakterbogens', () => {
   it('kennzeichnet Rituale in der Zauberliste', () => {
     const spells = (ritual: boolean) =>
       render(
-        emptyData({
-          grouped: {
-            ...emptyData().grouped,
-            extra: [groupedSpell({ key: 'identify', label: 'Identifizieren', level: 1, ritual })],
-            sources: [source('cls:wizard', 'Magier')],
-          },
+        withLoose({
+          ...emptyData().grouped,
+          extra: [groupedSpell({ key: 'identify', label: 'Identifizieren', level: 1, ritual })],
+          sources: [source('cls:wizard', 'Magier')],
         }),
         'spellsExtra',
       );

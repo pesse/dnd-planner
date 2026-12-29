@@ -15,12 +15,8 @@
 import { createServer } from 'node:http';
 import { extname, join } from 'node:path';
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { characterSchema, type Character } from '$lib/schemas/characterSchema';
+import { characterSchema } from '$lib/schemas/characterSchema';
 import { upgradeCharacter } from '$lib/schemas/characterUpgrades';
-import { getItemsByDir } from '$lib/libraries/itemLibrary';
-import { buildItemIndex, matchItem, type ItemInfo } from '$lib/domain/items';
-import { DIR_TO_CATEGORY, masteryLabel } from '$lib/domain/core/itemLabels';
-import { coversWeapon, weaponNameSet } from '$lib/services/weaponProficiency';
 import { loadCharacterPrintData } from '$lib/print/character/data';
 import { buildCharacterSheetHtml } from '$lib/print/character/document';
 import { defaultSelection, sheetSections } from '$lib/print/character/sections';
@@ -56,18 +52,6 @@ function imageUrl(dir: string, file: string | undefined): string {
   }
 }
 
-/** Derselbe Resolver wie in `CharacterSheet.svelte`: Eigenschaft am Item, Erlaubnis am Charakter. */
-async function masteryResolver(character: Character): Promise<(name: string) => string | undefined> {
-  const byDir: Record<string, ItemInfo[]> = {};
-  for (const dir of Object.keys(DIR_TO_CATEGORY)) byDir[dir] = await getItemsByDir(dir);
-  const index = buildItemIndex(byDir);
-  const mastered = weaponNameSet(character.masteries ?? [], (n) => matchItem(index, { name: n }));
-  return (name) => {
-    const lib = matchItem(index, { name });
-    return lib?.mastery && coversWeapon(mastered, lib) ? masteryLabel(lib.mastery) : undefined;
-  };
-}
-
 async function renderSheet(uid: string): Promise<{ file: string; label: string }> {
   const dir = `${CHARACTERS}/${uid}`;
   const raw = JSON.parse(readFileSync(`${dir}/character.json`, 'utf8'));
@@ -78,7 +62,6 @@ async function renderSheet(uid: string): Promise<{ file: string; label: string }
     companionImageUrl: imageUrl(dir, character.companion?.imageFile),
     figureUrl: imageUrl(dir, character.figureFile),
     freetext: read(`${dir}/details.md`) ?? read(`${dir}/freitext.md`) ?? '',
-    masteryOf: await masteryResolver(character),
   });
 
   const file = `${uid}.html`;

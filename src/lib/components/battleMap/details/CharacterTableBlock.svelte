@@ -1,42 +1,31 @@
 <script lang="ts">
   /** Was die Spielleitung am Tisch von einer Spielerfigur braucht, aus derselben Herleitung wie der Bogen. */
-  import type { Character } from '../../../schemas/characterSchema';
-  import type { CharacterSheetModel } from '../../../services/characterSheetModel.svelte';
+  import type { CharacterSheetValues } from '../../../services/characterSheetValues';
   import { ABILITY_ABBR_DE, ABILITY_KEYS } from '../../../schemas/abilities';
   import { SKILL_DEFS } from '../../../schemas/skills';
-  import { computeAttackBonus, computeAttackDamage } from '../../../services/attackCalc';
-  import { groupedSpellcasting } from '../../../domain/spellcasting/grouped';
   import { rollNow } from '../../../services/dice/diceTray.svelte';
   import { sign } from '../../../utils/num';
 
-  let { character: c, model: m }: { character: Character; model: CharacterSheetModel } = $props();
+  let { sheet }: { sheet: CharacterSheetValues } = $props();
 
-  const shown = $derived(m.shown ?? c);
-  const skillValue = (key: string): number => shown.skills[key]?.value ?? 0;
+  const c = $derived(sheet.character);
+  const skillValue = (key: string): number => c.skills[key]?.value ?? 0;
   const passives = $derived([
-    { label: 'Wahrnehmung', value: Number(shown.passivePerception) || 10 + skillValue('Wahrnehmung') },
+    { label: 'Wahrnehmung', value: Number(c.passivePerception) || 10 + skillValue('Wahrnehmung') },
     { label: 'Motiv erkennen', value: 10 + skillValue('MotivErkennen') },
     { label: 'Nachforschungen', value: 10 + skillValue('Nachforschungen') },
   ]);
   const skills = $derived(SKILL_DEFS.filter((d) => c.skills[d.key]?.prof || c.skills[d.key]?.exp));
-  const attacks = $derived(
-    (m.shown?.attacks ?? []).map((a) => {
-      const calc = a.auto && m.attackCtx;
-      return { name: a.name, bonus: calc ? computeAttackBonus(a, calc) : a.bonus, damage: calc ? computeAttackDamage(a, calc) : a.damage };
-    }),
-  );
-  const grouped = $derived(m.spellcasting ? groupedSpellcasting(m.spellcasting.state, m.spellcasting.lookup) : null);
-
   /** Mehrere Quellen derselben Klasse teilen SG und Angriff — eine Zeile je Wertepaar. */
   const casting = $derived.by(() => {
     const rows = new Map<string, { labels: string[]; saveDC: number | null; attackBonus: number | null }>();
-    for (const src of grouped?.sources ?? []) {
+    for (const src of sheet.grouped.sources) {
       if (src.saveDC === null && src.attackBonus === null) continue;
       const row = rows.get(`${src.saveDC}|${src.attackBonus}`) ?? { labels: [], saveDC: src.saveDC, attackBonus: src.attackBonus };
       if (!row.labels.includes(src.label)) row.labels.push(src.label);
       rows.set(`${src.saveDC}|${src.attackBonus}`, row);
     }
-    const legacy = m.spellcasting?.legacy.row;
+    const legacy = sheet.spellcasting?.legacy.row;
     if (!rows.size && legacy) return [{ labels: [legacy.abilityDe], saveDC: legacy.saveDC, attackBonus: legacy.attackBonus }];
     return [...rows.values()];
   });
@@ -52,19 +41,17 @@
     </div>
   </section>
 
-  {#if m.saves}
     <section>
       <h4>Rettungswürfe</h4>
       <div class="saves">
         {#each ABILITY_KEYS as k}
-          {@const total = m.saves[k].total}
+          {@const total = sheet.saves[k].total}
           <button class="save" class:prof={c.saveProfs[k]} title="Rettungswurf würfeln" onclick={() => rollNow(`W20${sign(total)}`)}>
             <span>{ABILITY_ABBR_DE[k]}</span><b>{sign(total)}</b>
           </button>
         {/each}
       </div>
     </section>
-  {/if}
 
   {#if skills.length}
     <section>
@@ -79,12 +66,12 @@
     </section>
   {/if}
 
-  {#if attacks.length}
+  {#if sheet.attacks.length}
     <section>
       <h4>Angriffe</h4>
       <table>
         <tbody>
-          {#each attacks as a}
+          {#each sheet.attacks as a}
             <tr>
               <td>{a.name}</td>
               <td>
@@ -111,10 +98,10 @@
     </section>
   {/if}
 
-  {#if m.defenses.length}
+  {#if sheet.defenses.length}
     <section>
       <h4>Resistenzen &amp; Immunitäten</h4>
-      {#each m.defenses as d}<p class="line">{d.textDe} <span class="muted">({d.labelDe})</span></p>{/each}
+      {#each sheet.defenses as d}<p class="line">{d.textDe} <span class="muted">({d.labelDe})</span></p>{/each}
     </section>
   {/if}
 

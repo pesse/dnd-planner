@@ -5,6 +5,7 @@
  */
 import { renderMarkdown, ruleText } from '$lib/utils/markdown';
 import type { ResolvedFeature } from '$lib/domain/derived/characterFeatures';
+import { personalProse, personalRows } from '$lib/services/characterSheetTexts';
 import { pinnedFeatures } from '$lib/services/featurePins';
 import type { CharacterPrintData } from './types';
 import { block, row } from './html';
@@ -46,36 +47,13 @@ export function renderPinnedFeatures(d: CharacterPrintData): string {
   return block('Gepinnte Merkmale', entries.map(feature).join(''), { cls: 'wide cols' });
 }
 
-export const PERSONALITY_ROWS: [string, keyof CharacterPrintData['character']][] = [
-  ['Persönlichkeitsmerkmale', 'traits'], ['Ideale', 'ideals'],
-  ['Bindungen', 'bonds'], ['Makel', 'flaws'],
-];
-
-export const PERSONAL_ROWS: [string, keyof CharacterPrintData['character']['personal']][] = [
-  ['Alter', 'alter'], ['Gesinnung', 'gesinnung'],
-  ['Glaube', 'glaube'], ['Größe', 'sizeCat'], ['Körpergröße', 'koerpergroesse'],
-  ['Gewicht', 'gewicht'], ['Augen', 'augenfarbe'], ['Haar', 'haarfarbe'],
-  ['Haut', 'hautfarbe'], ['Lebensstil', 'lebensstil'], ['Tägl. Kosten', 'taeglicheKosten'],
-];
-
 /** Ein Absatz mit Überschrift, wie ein Merkmal: Aussehen, Ideale, Makel. */
 const proseEntry = (label: string, text: string): string =>
-  text.trim()
-    ? `<div class="feat"><div class="feat-name">${esc(label)}</div>` +
-      `<div class="prose">${escLines(text)}</div></div>`
-    : '';
+  `<div class="feat"><div class="feat-name">${esc(label)}</div><div class="prose">${escLines(text)}</div></div>`;
 
 export function renderPersonal(d: CharacterPrintData): string {
-  const p = d.character.personal;
-  // Nur gefüllte Zeilen: zwölf Feldnamen für einen gepflegten Wert kosten ein halbes Blatt,
-  // und der Bogen soll auf zwei Seiten bleiben.
-  const rows = p
-    ? PERSONAL_ROWS.filter(([, key]) => p[key]?.trim()).map(([label, key]) => row(label, esc(p[key]))).join('')
-    : '';
-  const appearance = proseEntry('Aussehen', p?.aussehen ?? '');
-  const personality = PERSONALITY_ROWS
-    .map(([label, key]) => proseEntry(label, String(d.character[key] ?? ''))).join('');
-  const body = rows + appearance + personality;
+  const body = personalRows(d.character).map(([label, text]) => row(label, esc(text))).join('') +
+    personalProse(d.character).map(([label, text]) => proseEntry(label, text)).join('');
   return body ? block('Persönliches', body) : '';
 }
 

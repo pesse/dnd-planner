@@ -1,17 +1,14 @@
 <script lang="ts">
   /** Persönliches, Gefährte und die Freitext-Merkmale. */
   import './sheet.css';
-  import { PERSONAL_ROWS, PERSONALITY_ROWS } from '../../print/character/pages/details';
+  import { personalProse, personalRows } from '../../services/characterSheetTexts';
   import type { Character } from '../../schemas/characterSchema';
   import SheetBox from './SheetBox.svelte';
 
   let { character: c, companionImageUrl }: { character: Character; companionImageUrl: string } = $props();
 
-  const rows = $derived(PERSONAL_ROWS.map(([label, key]) => [label, String(c.personal?.[key] ?? '').trim()]).filter(([, v]) => v));
-  const prose = $derived([
-    ['Aussehen', c.personal?.aussehen ?? ''],
-    ...PERSONALITY_ROWS.map(([label, key]) => [label, String(c[key] ?? '')]),
-  ].filter(([, text]) => text.trim()));
+  const rows = $derived(personalRows(c));
+  const prose = $derived(personalProse(c));
   const features = $derived([
     ['Volksmerkmale', c.personal?.rassenmerkmale ?? ''],
     ['Klassenmerkmale', c.classFeatures ?? ''],

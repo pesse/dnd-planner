@@ -2,10 +2,9 @@
   /** Die Mittelspalte des Bogens: Kapseln, darunter die Fertigkeiten. */
   import './sheet.css';
   import { sign, withSign } from '../../utils/num';
-  import { SKILL_DEFS } from '../../schemas/skills';
-  import { skillCheckEffects, type CheckSource } from '../../domain/derived/abilityChecks';
   import { effectiveProficiencyBonus } from '../../domain/core/classProgression';
   import { skillTip, type CombatTips } from '../../services/characterSheetTips';
+  import type { SheetSkill } from '../../services/characterSheetValues';
   import { rollSheetCheck } from '../../services/sheetRolls';
   import type { PlayPatch } from '../../domain/derived/playState';
   import type { Character } from '../../schemas/characterSchema';
@@ -15,17 +14,14 @@
   import SheetPill from './SheetPill.svelte';
   import SheetValueLine from './SheetValueLine.svelte';
 
-  let { character, checks, tips, onPlay }: {
+  let { character, skills, tips, onPlay }: {
     character: Character;
-    checks: readonly CheckSource[];
+    skills: SheetSkill[];
     tips: CombatTips;
     onPlay: (patch: PlayPatch) => void;
   } = $props();
 
   const profBonus = $derived(effectiveProficiencyBonus(character));
-  const known = new Set<string>(SKILL_DEFS.map((d) => d.key));
-  /** Schlüssel aus Fremd- und Altbestand, die das Vokabular nicht kennt. */
-  const foreign = $derived(Object.entries(character.skills).filter(([key]) => !known.has(key)));
 </script>
 
 <div class="mid">
@@ -44,16 +40,10 @@
 
   <div class="panel">
     <SheetBox title="Fertigkeiten">
-      {#each SKILL_DEFS as def (def.key)}
-        {@const skill = character.skills[def.key] ?? { value: 0, prof: false, exp: false }}
-        {@const fx = skillCheckEffects(def, checks, { mods: character.mods, profBonus })}
-        <SheetValueLine label={def.label} value={skill.value} prof={skill.prof} exp={skill.exp}
-          advantage={fx.advantage} noted={fx.notes.length > 0} tipHtml={skillTip(character, def.attr, skill, fx)}
-          onroll={() => rollSheetCheck(character, { title: def.label, bonus: skill.value, advantage: fx.advantage })} />
-      {/each}
-      {#each foreign as [key, skill] (key)}
-        <SheetValueLine label={key} value={skill.value} prof={skill.prof} exp={skill.exp}
-          onroll={() => rollSheetCheck(character, { title: key, bonus: skill.value })} />
+      {#each skills as s (s.key)}
+        <SheetValueLine label={s.label} value={s.value} prof={s.prof} exp={s.exp}
+          advantage={s.effects.advantage} noted={s.effects.notes.length > 0} tipHtml={skillTip(character, s.attr, s, s.effects)}
+          onroll={() => rollSheetCheck(character, { title: s.label, bonus: s.value, advantage: s.effects.advantage })} />
       {/each}
       {#if character.alleskoenner}
         <p class="note">Alleskönner: halber Übungsbonus auf Fertigkeiten ohne Übung</p>

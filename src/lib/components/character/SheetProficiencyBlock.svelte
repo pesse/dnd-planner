@@ -7,20 +7,16 @@
   import GlossaryTerm from '../ui/GlossaryTerm.svelte';
   import type { WeaponMastery } from '../../schemas/vocabulary';
   import type { Character } from '../../schemas/characterSchema';
+  import { proficiencyLists } from '../../services/characterSheetTexts';
   import SheetBox from './SheetBox.svelte';
   import SheetPill from './SheetPill.svelte';
 
-  let { character, masteryChips }: {
+  let { character, masteries }: {
     character: Character;
-    masteryChips: { name: string; mastery: WeaponMastery | undefined }[];
+    masteries: { name: string; mastery: WeaponMastery | undefined }[];
   } = $props();
 
-  const lists = $derived([
-    ['Sonstige Waffen', [...character.proficiencies.individualWeapons, character.proficiencies.otherWeapons]],
-    ['Sprachen', character.languages],
-    ['Werkzeuge & andere', character.tools],
-  ].map(([label, values]) => [label, (values as string[]).map((v) => v?.trim()).filter(Boolean).join(', ')])
-    .filter(([, text]) => text));
+  const lists = $derived(proficiencyLists(character));
 </script>
 
 {#if character.passivePerception}
@@ -39,9 +35,9 @@
   {/each}
 </SheetBox>
 
-{#if masteryChips.length}
+{#if masteries.length}
   <SheetBox title="Waffenbeherrschung">
-    {#each masteryChips as chip (chip.name)}
+    {#each masteries as chip (chip.name)}
       <div class="row">
         <strong>{chip.name}</strong>
         {#if chip.mastery}

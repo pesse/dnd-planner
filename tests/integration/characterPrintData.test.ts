@@ -25,7 +25,7 @@ type Sheet = Awaited<ReturnType<typeof sheetOf>>['data'];
 const poolFor = (data: Sheet, label: string) => data.resources.find((p) => p.labelDe === label);
 
 const valueFor = (data: Sheet, label: string) =>
-  data.values.flatMap((r) => r.tracks).find((t) => t.label === label);
+  data.classValues.flatMap((r) => r.tracks).find((t) => t.label === label);
 
 describe('Charakterbogen-Bündel über den echten Vault', () => {
   it('zieht die Zaubereipunkte des Zauberers als Kästchen-Vorrat aus der Klassentabelle', async () => {

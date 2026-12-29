@@ -7,15 +7,15 @@
  * Angriffe, Notizen und die Werte, die Rüstung und Zustände laufend ändern.
  */
 import { ABILITY_ABBR_DE, ABILITY_KEYS, ABILITY_LABEL } from '$lib/schemas/abilities';
-import { SKILL_DEFS } from '$lib/schemas/skills';
 import { PROFICIENCY_FLAGS, proficiencyLabel } from '$lib/domain/proficiencies';
-import { formatClassLevel, formatSpecies } from '$lib/schemas/classLevelText';
 import { sign, withSign } from '$lib/utils/num';
 import { linkLabels } from '$lib/utils/text';
 import { effectiveProficiencyBonus } from '$lib/domain/core/classProgression';
 import { attackFootnoteHtml, attackOriginIcon, attackOriginLegend } from '$lib/services/attackOrigin';
 import type { AttackFootnote } from '$lib/domain/derived/attackEffects';
-import type { PrintAttack } from './types';
+import { identityLines, proficiencyLists } from '$lib/services/characterSheetTexts';
+import type { SheetAttack } from '$lib/services/characterSheetValues';
+import { masteryLabel } from '$lib/domain/core/itemLabels';
 import type { CharacterPrintData } from './types';
 import { chainCircles } from './html';
 import { esc } from '../../../utils/html';
@@ -41,33 +41,25 @@ const pill = (label: string, value: string, cls = ''): string =>
  */
 const vitalDiscs = (d: CharacterPrintData): string => {
   const c = d.character;
-  const forms = [...d.acForms.map((f) => `${f.value} ${f.whenDe}`), ...d.acSituational]
+  const forms = [...d.acForms.map((f) => `${f.value} ${f.whenDe}`), ...d.acSituational.map((s) => s.line)]
     .map((t) => `<span class="o-disc-alt">${esc(t)}</span>`).join('');
   // Der Schild beschriftet sich selbst durch seine Form.
   const shield = `<div class="o-disc o-shield" title="Rüstungsklasse"><span class="o-disc-val">${esc(c.ac)}</span>${forms}</div>`;
-  const speed = `<div class="o-disc"><span class="o-disc-val">${esc(c.speed)}</span><span class="tcap">Bewegungsrate</span></div>`;
+  const speed = `<div class="o-disc"><span class="o-disc-val">${esc(d.speed)}</span><span class="tcap">Bewegungsrate</span></div>`;
   return `<div class="o-discs">${shield}${speed}</div>`;
 };
 
 const identity = (d: CharacterPrintData): string => {
   const c = d.character;
-  const ident = (label: string, value: string): string =>
-    value.trim()
-      ? `<div class="o-id"><span class="o-id-val">${value}</span>` +
-        `<span class="tcap left">${esc(label)}</span></div>`
-      : '';
-
   // Die Beschriftung gehört in die Namensspalte, nicht in den Kasten: sonst liegt sie unter
   // dem Porträt.
   const name = (d.portraitUrl ? `<img class="o-portrait" src="${esc(d.portraitUrl)}" alt="">` : '') +
     `<div class="o-namecol"><span class="o-name">${esc(c.name)}</span>` +
     `<span class="tcap left">Charaktername</span></div>`;
 
-  const ids = ident('Klassen & Stufen', esc(c.classLevel || formatClassLevel(c.classes ?? []))) +
-    ident('Spieler*in', esc(c.playerName)) +
-    ident('Hintergrund', esc(c.background)) +
-    ident('Volk', esc(c.race || formatSpecies(c.species))) +
-    ident('Erfahrungspunkte', esc(c.xp));
+  const ids = identityLines(c).map(([label, value]) =>
+    `<div class="o-id"><span class="o-id-val">${esc(value)}</span>` +
+    `<span class="tcap left">${esc(label)}</span></div>`).join('');
 
   return `<header class="o-head${ids ? '' : ' o-head-solo'}">
     <div class="tf o-namebox">${name}</div>
@@ -81,7 +73,7 @@ const abilityStrip = (d: CharacterPrintData): string => {
   const boxes = ABILITY_KEYS.map((k) => `<div class="tf o-attr">
       <span class="tcap o-attr-name">${esc(ABILITY_LABEL[k])}</span>
       <span class="o-attr-mod">${sign(c.mods[k])}</span>
-      <span class="o-attr-score">${d.scores[k]}</span>
+      <span class="o-attr-score">${d.abilities[k].score}</span>
     </div>`).join('');
   return `<div class="o-attrs">${boxes}</div>`;
 };
@@ -104,13 +96,10 @@ const saveNotes = (d: CharacterPrintData): string =>
     `${esc(linkLabels(n.text))}</div>`).join('');
 
 const skillsBox = (d: CharacterPrintData): string => {
-  const c = d.character;
-  const rows = SKILL_DEFS.map((def) => {
-    const row = c.skills[def.key];
-    return `<div class="o-line">${profMark(!!row?.prof, !!row?.exp)}` +
-      `<span class="o-val">${sign(row?.value ?? 0)}${d.skillAdvantage.includes(def.key) ? ' V' : ''}</span>` +
-      `<span class="o-lbl">${esc(def.label)} <em>(${esc(ABILITY_ABBR_DE[def.attr])})</em></span></div>`;
-  }).join('');
+  const rows = d.skills.map((s) =>
+    `<div class="o-line">${profMark(s.prof, s.exp)}` +
+    `<span class="o-val">${sign(s.value)}${s.effects.advantage ? ' V' : ''}</span>` +
+    `<span class="o-lbl">${esc(s.label)}${s.attr ? ` <em>(${esc(ABILITY_ABBR_DE[s.attr])})</em>` : ''}</span></div>`).join('');
   const notes = d.skillNotes.map((n) =>
     `<div class="o-savenote"><b>${n.scopeDe ? esc(n.scopeDe) : 'Alle'}</b> ${esc(n.text)}</div>`).join('');
   return frame('Fertigkeiten', lines(rows) + notes, 'o-skills');
@@ -123,15 +112,7 @@ const headPills = (d: CharacterPrintData): string => {
     : '';
   // Die Initiative steht als Kapsel, nicht im Kopfband: dort nimmt sie dem Namen die Breite.
   return pill('Inspiration', c.heroicInspiration ? '✦' : '') + pill('Übungsbonus', sign(effectiveProficiencyBonus(c))) +
-    pill('Initiative', esc(c.initiative) + (d.initiativeAdvantage ? ' V' : '')) + alles;
-};
-
-/** Eine Aufzählung als Text; ohne Inhalt fällt die Zeile weg, statt leer zu stehen. */
-const listLine = (label: string, values: string[]): string => {
-  const text = values.map((v) => v.trim()).filter(Boolean).join(', ');
-  return text
-    ? `<div class="o-plist"><span class="o-plbl">${esc(label)}</span>${esc(text)}</div>`
-    : '';
+    pill('Initiative', esc(c.initiative) + (d.initiativeAdvantage.length ? ' V' : '')) + alles;
 };
 
 /**
@@ -147,10 +128,8 @@ const proficienciesBox = (d: CharacterPrintData): string => {
 
   return frame('Übung und Sprachen', `
     <div class="o-radios">${radios}</div>
-    ${listLine('Sonstige Waffen',
-      [...c.proficiencies.individualWeapons, c.proficiencies.otherWeapons])}
-    ${listLine('Sprachen', c.languages ?? [])}
-    ${listLine('Werkzeuge & andere', c.tools ?? [])}`);
+    ${proficiencyLists(c).map(([label, text]) =>
+      `<div class="o-plist"><span class="o-plbl">${esc(label)}</span>${esc(text)}</div>`).join('\n    ')}`);
 };
 
 /** Kleine Zeile im Kopf eines Kastens: „Trefferpunkte Maximum 27" über der Abstreichfläche. */
@@ -179,7 +158,7 @@ const vitalsBox = (d: CharacterPrintData): string => {
       (c.hitDice.trim() ? `<div class="o-dice">${esc(c.hitDice)}</div>` : '') + write(''),
       'o-hp o-hp-dice');
 
-  const death = frame(`Rettungswürfe gegen Tod${d.deathSaveAdvantage ? ' · Vorteil' : ''}`,
+  const death = frame(`Rettungswürfe gegen Tod${d.deathSaveAdvantage.length ? ' · Vorteil' : ''}`,
     `<div class="o-death"><span class="o-plbl">Erfolge</span>${chainCircles(3)}</div>` +
     `<div class="o-death"><span class="o-plbl">Fehlschläge</span>${chainCircles(3)}</div>`, 'o-deathbox');
 
@@ -194,17 +173,18 @@ const WRITE_ROWS = 40;
 
 const attacksBox = (d: CharacterPrintData): string => {
   const cell = (v: string, cls = ''): string => `<td class="${cls}">${v}</td>`;
-  const name = (a: PrintAttack): string => (a.origin ? attackOriginIcon(a.origin) : '') +
-    esc(a.name) + (a.note ? `<span class="anote">${esc(a.note)}</span>` : '');
+  const name = (a: SheetAttack): string => (a.origin ? attackOriginIcon(a.origin) : '') +
+    esc(a.mastery ? `${a.name} (${masteryLabel(a.mastery)})` : a.name) + (a.note ? `<span class="anote">${esc(a.note)}</span>` : '');
   const noteRow = (n: AttackFootnote, cls = 'atk-note'): string =>
     `<tr class="${cls}"><td colspan="5"><span class="anote">${attackFootnoteHtml(n)}</span></td></tr>`;
-  const rowClass = (a: PrintAttack): string => {
+  const bonus = (a: SheetAttack): string => withSign(a.count ? `${a.bonus} (${a.count.count}×)` : a.bonus);
+  const rowClass = (a: SheetAttack): string => {
     const cls = [a.note && 'has-note', a.effects.length && 'has-effects'].filter(Boolean).join(' ');
     return cls ? ` class="${cls}"` : '';
   };
   // Was nur diese Waffe kann, steht als eigene Zeile darunter — in der Namensspalte bräche es um.
   const rows = d.attacks.flatMap((a) => [`<tr${rowClass(a)}>${cell(name(a))}` +
-    `${cell(esc(a.range), 'num')}${cell(esc(withSign(a.bonus)), 'num')}` +
+    `${cell(esc(a.range), 'num')}${cell(esc(bonus(a)), 'num')}` +
     `${cell(esc(a.damage), 'num')}${cell(esc(a.type))}</tr>`, ...a.effects.map((n) => noteRow(n, 'atk-effect'))]);
   rows.push(...d.attackNotes.map((n) => noteRow(n)));
   const legend = attackOriginLegend([

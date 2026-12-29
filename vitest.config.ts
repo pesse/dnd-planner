@@ -1,4 +1,5 @@
 import { defineConfig } from 'vitest/config';
+import { svelte } from '@sveltejs/vite-plugin-svelte';
 import { fileURLToPath } from 'node:url';
 
 /**
@@ -10,6 +11,8 @@ const tauriCoreShim = fileURLToPath(new URL('./tests/support/tauriInvokeShim.ts'
 const libDir = fileURLToPath(new URL('./src/lib', import.meta.url));
 
 export default defineConfig({
+  // `sheetParity` rendert die Bogen-Karte.
+  plugins: [svelte({ hot: false })],
   // `invoke` auf den Node-fs-Shim biegen: die Integrationstests lesen den ECHTEN Vault über
   // den Produktions-Ladepfad. Der Shim setzt kein __TAURI_INTERNALS__ → `isTauri()` bleibt
   // false, ein versehentlicher Netzwerk-Call fiele also auf `fetch` und nicht auf Tauri.

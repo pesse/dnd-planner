@@ -6,17 +6,17 @@
   import { matchSpell, type SpellIndex, type SpellInfo } from '../../domain/spells';
   import { prepareMultiSpellPrint } from '../../print/printSpell';
   import { createSpellHover, loadSpellCached } from '../ui/spellHover.svelte';
-  import { groupedSpellcasting, groupedSpellOf } from '../../domain/spellcasting/grouped';
-  import { asListedSpells, mergedSpells, spellSourceGroups, type ListedSpell } from '../../domain/spellcasting/sheetSpells';
-  import { castTimeOf } from '../../domain/spellcasting/spellTraits';
-  import type { LoadedSpellcasting } from '../../domain/spellcasting/project';
+  import type { GroupedSpellcasting } from '../../domain/spellcasting/grouped';
+  import type { LooseSpellBox } from '../../services/looseSpells';
+  import { mergedSpells, spellSourceGroups, type ListedSpell } from '../../domain/spellcasting/sheetSpells';
   import SheetSpellGroup from './SheetSpellGroup.svelte';
   import SpellTooltip from '../tooltips/SpellTooltip.svelte';
   import type { Spell } from '../../schemas/types';
 
-  let { characterName, casting, spellIndex }: {
+  let { characterName, grouped, loose, spellIndex }: {
     characterName: string;
-    casting: LoadedSpellcasting | null;
+    grouped: GroupedSpellcasting;
+    loose: LooseSpellBox | null;
     spellIndex: SpellIndex;
   } = $props();
 
@@ -25,25 +25,11 @@
     label: string;
   }
 
-  const view = $derived(casting ? groupedSpellcasting(casting.state, casting.lookup) : null);
-  /** Noch nicht umgezogene Dateien: Kopfzeile und Zauber stehen im alten Block (`spellsFix`). */
-  const legacy = $derived(casting?.legacy ?? { row: null, spells: [] });
-
-  const groups = $derived(spellSourceGroups(view?.sources ?? []).map((g) => {
+  const groups = $derived(spellSourceGroups(grouped.sources).map((g) => {
     const quotas = g.sources.flatMap((s) => s.quotas);
     return { ...g, quotas, spells: mergedSpells(quotas) };
   }));
-  const loose = $derived.by<ListedSpell[]>(() => {
-    if (!casting || !view) return [];
-    const placed = new Set(groups.flatMap((g) => g.spells.map((s) => s.spell.key)));
-    const extra = asListedSpells(view.extra.filter((s) => !placed.has(s.key)));
-    const old = legacy.spells.map((s) => {
-      const key = s.key || infoOf(s)?.key || '';
-      return { ...asListedSpells([{ ...groupedSpellOf(key, casting.lookup), label: s.label }])[0], prepared: s.prepared };
-    });
-    return [...extra, ...old];
-  });
-  const spells = $derived<CardSpell[]>([...groups.flatMap((g) => g.spells), ...loose].map((s) => s.spell));
+  const spells = $derived<CardSpell[]>([...groups.flatMap((g) => g.spells), ...(loose?.spells ?? [])].map((s) => s.spell));
 
   const infoOf = (s: CardSpell): SpellInfo | undefined =>
     matchSpell(spellIndex, { sourceKey: s.key || undefined, name: s.label });
@@ -114,17 +100,16 @@
     onmouseleave={() => hover.hide()}>{s.spell.label}</span>
 {/snippet}
 
-{#each view?.issues ?? [] as issue (issue.kind + issue.text)}
+{#each grouped.issues as issue (issue.kind + issue.text)}
   <p class="casting-issue">{issue.text}</p>
 {/each}
 
 {#each groups as g (g.id)}
   <SheetSpellGroup title={g.label} hint={g.hint} values={g.sources[0]} spells={g.spells} quotas={g.quotas}
-    blocks={view?.blocks ?? []} {name} />
+    blocks={grouped.blocks} {name} />
 {/each}
-{#if loose.length || legacy.row}
-  <SheetSpellGroup title={legacy.row?.label || 'Weitere Zauber'} values={legacy.row}
-    hint={legacy.row ? 'aus dem alten Zauberblock' : 'keiner Quelle zugeordnet'} spells={loose} {name} />
+{#if loose}
+  <SheetSpellGroup title={loose.title} values={loose.row} hint={loose.hint} spells={loose.spells} {name} />
 {/if}
 
 {#if spells.length}

@@ -5,7 +5,7 @@
  * beieinander bleiben.
  */
 import { resourceViews } from '$lib/domain/resources/project';
-import type { GroupedSpell, SpellQuotaGroup, SpellSourceGroup } from '$lib/domain/spellcasting/grouped';
+import type { SpellQuotaGroup, SpellSourceGroup } from '$lib/domain/spellcasting/grouped';
 import { sign } from '$lib/utils/num';
 import type { CharacterPrintData } from './types';
 import { block, checkbox, slotCircles, tickBoxes } from './html';
@@ -13,7 +13,7 @@ import { esc } from '../../../utils/html';
 import { renderOptionPools } from './extras';
 import { boxMarks, waiverNote, type BoxMarks } from './spellMarks';
 import {
-  asListedSpells, byLevel, mergedSpells, spellSourceGroups, type ListedSpell,
+  byLevel, mergedSpells, spellSourceGroups, type ListedSpell,
 } from '$lib/domain/spellcasting/sheetSpells';
 
 const LEVEL_LABEL = (level: number): string => (level === 0 ? 'Zaubertricks' : `Grad ${level}`);
@@ -71,7 +71,7 @@ const castVal = (label: string, value: string): string =>
  * Attribut, SG und Bonus als eine Zeile statt als Kastenreihe: als Kästen wiederholt eine Figur
  * mit fünf Quellen dasselbe Tripel fünfmal. Ohne eigene Werte erbt die Quelle sie — dann nichts.
  */
-function castHead(source: SpellSourceGroup): string {
+function castHead(source: Pick<SpellSourceGroup, 'abilityDe' | 'saveDC' | 'attackBonus'>): string {
   const vals = [
     source.abilityDe ? castVal('Zauberattribut', esc(source.abilityDe)) : '',
     source.saveDC === null ? '' : castVal('Rettungswurf-SG', String(source.saveDC)),
@@ -119,13 +119,13 @@ function resourcesBox(d: CharacterPrintData): string {
 
 /** Die skalierenden Klassenspalten daneben: Rauschschaden, Hinterhältiger Angriff, Kampfkunst. */
 function valuesBox(d: CharacterPrintData): string {
-  const tracks = d.values.flatMap((cls) => cls.tracks);
+  const tracks = d.classValues.flatMap((cls) => cls.tracks);
   if (!tracks.length) return '';
   const body = tracks.map((t) => `<div class="sp-points">
       <span class="sp-slot-lbl">${esc(t.label)}</span>
       <span class="res-value">${esc(t.text)}</span>
     </div>`).join('');
-  const classes = [...new Set(d.values.map((cls) => cls.className))];
+  const classes = [...new Set(d.classValues.map((cls) => cls.className))];
   return block('Werte', body, { cls: 'sp-tight', hint: classes.length === 1 ? classes[0] : '' });
 }
 
@@ -139,21 +139,10 @@ export function renderSpellTop(d: CharacterPrintData): string {
   return boxes ? `<div class="sp-top">${boxes}</div>` : '';
 }
 
-/**
- * `manual.extra` führt Altbestand, der nach einer Migration zusätzlich in einem Kontingent
- * steht — wer schon oben in seiner Quelle steht, kommt hier nicht ein zweites Mal.
- */
-function unplacedSpells(d: CharacterPrintData): GroupedSpell[] {
-  const placed = new Set(d.grouped.sources.flatMap((s) => s.quotas).flatMap((q) => q.spells).map((s) => s.key));
-  return d.grouped.extra.filter((s) => !placed.has(s.key));
-}
-
 export function renderExtraSpells(d: CharacterPrintData): string {
-  const spells = unplacedSpells(d);
-  if (!spells.length) return '';
-  // Ohne Quelle gibt es keine gerechneten Werte — der Kasten bleibt eine reine Liste.
-  const rows = asListedSpells(spells);
-  const marks = boxMarks(rows, [], false);
-  return block('Weitere Zauber', legendLines(marks) + spellList(rows, marks),
-    { cls: `sp-list ${listWidth(byLevel(rows).length)}`, hint: 'keiner Quelle zugeordnet' });
+  const box = d.looseSpells;
+  if (!box) return '';
+  const marks = boxMarks(box.spells, [], false);
+  return block(box.title, (box.row ? castHead(box.row) : '') + legendLines(marks) + spellList(box.spells, marks),
+    { cls: `sp-list ${listWidth(byLevel(box.spells).length)}`, hint: box.hint });
 }
