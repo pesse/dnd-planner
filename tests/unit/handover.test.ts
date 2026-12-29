@@ -44,8 +44,8 @@ vi.mock('../../src/lib/services/sharing/groups', () => ({
   groupToken: async () => 'dev',
 }));
 
-const { enableSharing, fetchParty, loadCampaignShare, publishCampaign, shareCode } = await import('../../src/lib/services/sharing/gmShare');
-const { joinCampaign, loadJoined, loadJoinedBundle, refreshJoined } = await import('../../src/lib/services/sharing/playerShare');
+const { enableSharing, fetchParty, loadCampaignShare, loadPartyCards, publishCampaign, shareCode } = await import('../../src/lib/services/sharing/gmShare');
+const { joinCampaign, loadJoined, loadJoinedBundle, ownMemberId, refreshJoined } = await import('../../src/lib/services/sharing/playerShare');
 const { acceptHandover, checkHandover, followAsPlayer, offerCampaign, withdrawHandover } = await import('../../src/lib/services/sharing/handover');
 const { isSafePath } = await import('../../src/lib/services/sharing/campaignPackage');
 const { memberLabel, memberLabelWithCode } = await import('../../src/lib/services/sharing/members');
@@ -121,6 +121,9 @@ describe('Kampagne übergeben', () => {
     expect(under('./vault/monsters')).toEqual(['./vault/monsters/tiere/kaikrabbe.json']);
     expect((await loadJoined(share.campaignId)).leading).toBe(true);
     const samShare = (await loadCampaignShare('silberhafen'))!;
+    expect(samShare.fetchedAt).not.toBe('');
+    expect((await loadPartyCards('silberhafen')).members.map((m) => m.memberId)).toContain(miaJoined.memberId);
+    expect(await ownMemberId(share.campaignId)).toBe(samJoined.memberId);
     await publishCampaign('silberhafen', 'Silberhafen II', samShare);
 
     pc = mia;
@@ -200,6 +203,7 @@ describe('Kampagne übergeben', () => {
     pc = sam;
     const again = await followAsPlayer(await checkHandover('silberhafen', samOffer));
     expect(again).toMatchObject({ memberId: samJoined.memberId, displayName: 'Sam', leading: false });
+    expect(await ownMemberId(share.campaignId)).toBe('');
   });
 
   it('teilt große Kampagnen auf mehrere Plätze auf', async () => {

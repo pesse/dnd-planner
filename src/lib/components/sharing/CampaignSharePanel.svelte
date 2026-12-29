@@ -5,6 +5,7 @@
   import {
     enableSharing, fetchParty, loadCampaignShare, loadPartyCards, partyDir, publishCampaign, shareCode,
   } from '../../services/sharing/gmShare';
+  import { ownMemberId } from '../../services/sharing/playerShare';
   import { CAMPAIGNS_PATH } from '../../services/sharing/campaignSource';
   import { navigateTo } from '../../app/navigation';
   import { pushError, pushNotice } from '../../platform/toasts';
@@ -21,10 +22,12 @@
   let groupId = $state('');
   let code = $state('');
   let party = $state<PartyCards>({ members: [] });
+  let ownId = $state('');
   let busy = $state<'' | 'enable' | 'publish' | 'fetch'>('');
 
   const group = $derived(groups.find((g) => g.id === share?.groupId));
-  const withoutCharacter = $derived(party.members.filter((m) => !m.cards.length));
+  const others = $derived(party.members.filter((m) => m.memberId !== ownId));
+  const withoutCharacter = $derived(others.filter((m) => !m.cards.length));
   const cards = $derived(party.members.flatMap((m) => m.cards));
 
   $effect(() => {
@@ -32,9 +35,11 @@
     void $sharingVersion;
     void (async () => {
       const [s, g, p] = await Promise.all([loadCampaignShare(path), listGroups(), loadPartyCards(path)]);
+      const own = s ? await ownMemberId(s.campaignId) : '';
       if (path !== campaignPath) return;
       share = s;
       groups = g;
+      ownId = own;
       party = p;
       groupId ||= g[0]?.id ?? '';
       code = s ? await shareCode(s).catch(() => '') : '';
@@ -130,10 +135,10 @@
       <p class="without">Ohne Charakter dabei: {withoutCharacter.map(memberLabelWithCode).join(', ')}</p>
     {/if}
     {#if party.members.length}
-      <ChroniclerPanel campaignDir={`${CAMPAIGNS_PATH}/${campaignPath}`} {party} publishedAt={share.publishedAt} />
+      <ChroniclerPanel campaignDir={`${CAMPAIGNS_PATH}/${campaignPath}`} {party} {ownId} publishedAt={share.publishedAt} />
     {/if}
     {/if}
-    {#if code}<HandoverPanel {campaignPath} {campaignName} {share} {party} onchange={(s) => (share = s)} />{/if}
+    {#if code}<HandoverPanel {campaignPath} {campaignName} {share} members={others} onchange={(s) => (share = s)} />{/if}
   {/if}
 </details>
 

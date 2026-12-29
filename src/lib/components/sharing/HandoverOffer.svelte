@@ -23,7 +23,7 @@
       invalidateVault();
       bumpSharing();
       pushNotice(published
-        ? 'Du leitest die Kampagne jetzt. Hol als Nächstes „Bögen und Beiträge".'
+        ? 'Du leitest die Kampagne jetzt.'
         : 'Du leitest die Kampagne jetzt. Die Verbindung brach zuletzt ab, bitte einmal „Für Spieler veröffentlichen".');
       await openCampaign(campaignPath);
     } catch (e) {

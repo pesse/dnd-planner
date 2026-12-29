@@ -9,7 +9,7 @@ import {
 } from '../../schemas/sharing';
 import { CAMPAIGNS_PATH } from './campaignSource';
 import { campaignPackageSchema, freeFolder, packCampaign, unpackCampaign } from './campaignPackage';
-import { gmMailbox, loadCampaignShare, saveCampaignShare, shareCode } from './gmShare';
+import { fetchParty, gmMailbox, loadCampaignShare, saveCampaignShare, shareCode } from './gmShare';
 import { openFor, sealFor } from './handoverCrypto';
 import { memberLabel, memberOf } from './members';
 import { joinCampaign, joinedMailbox, loadJoined, refreshJoined, saveJoined } from './playerShare';
@@ -126,10 +126,13 @@ export async function acceptHandover(joined: JoinedCampaign): Promise<Accepted> 
   }
   const writer = await renewWriterSecret(campaignId, GM_SLOT);
   folder = await setOldCopiesAside(folder, pack.folder, campaignId);
-  await saveCampaignShare(folder, { groupId, campaignId, publishedAt: bundle.publishedAt, fetchedAt: '' });
+  const share: CampaignShare = { groupId, campaignId, publishedAt: bundle.publishedAt, fetchedAt: '' };
+  await saveCampaignShare(folder, share);
   await saveJoined({ ...joined, leading: true });
   const published = await box.write(GM_SLOT, writer, { ...raw, handover: undefined }).then(() => true, () => false);
   await discard(box, offer.slots, pack.writer);
+  // Scheitert das, bleibt „Bögen und Beiträge holen"; die Übernahme gilt trotzdem.
+  await fetchParty(folder, share).catch(() => null);
   return { campaignPath: folder, published };
 }
 

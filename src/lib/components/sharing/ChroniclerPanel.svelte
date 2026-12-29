@@ -7,7 +7,7 @@
   import { resolveSession, titleOfSession, type SessionRef } from '../../utils/session';
   import { readContributions, setChroniclers } from '../../services/sharing/gmContributions';
 
-  let { campaignDir, party, publishedAt }: { campaignDir: string; party: PartyCards; publishedAt: string } = $props();
+  let { campaignDir, party, ownId, publishedAt }: { campaignDir: string; party: PartyCards; ownId: string; publishedAt: string } = $props();
 
   let chroniclers = $state<Chronicler[]>([]);
   let sessions = $state<SessionRef[]>([]);
@@ -28,7 +28,7 @@
     const member = party.members.find((m) => m.memberId === memberId);
     return member ? memberLabel(member) : 'unbekannter Spieler';
   };
-  const free = $derived(party.members.filter((m) => !chroniclers.some((c) => c.memberId === m.memberId)));
+  const free = $derived(party.members.filter((m) => m.memberId !== ownId && !chroniclers.some((c) => c.memberId === m.memberId)));
 
   async function set(next: Chronicler[]) {
     chroniclers = (await setChroniclers(campaignDir, next)).chroniclers;

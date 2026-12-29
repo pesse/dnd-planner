@@ -1,6 +1,6 @@
 <script lang="ts">
   /** Die Spielleitung an einen Mitspieler übergeben, solange er nicht übernommen hat auch zurückziehen. */
-  import type { CampaignShare, PartyCards } from '../../schemas/sharing';
+  import type { CampaignShare, PartyMember } from '../../schemas/sharing';
   import { checkHandover, followAsPlayer, offerCampaign, withdrawHandover } from '../../services/sharing/handover';
   import { memberLabel, memberLabelWithCode } from '../../services/sharing/members';
   import { joinedFilePath } from '../../services/sharing/playerShare';
@@ -9,18 +9,18 @@
   import { pushError, pushNotice } from '../../platform/toasts';
   import { bumpSharing } from '../../stores/sharing';
 
-  let { campaignPath, campaignName, share, party, onchange }: {
+  let { campaignPath, campaignName, share, members, onchange }: {
     campaignPath: string;
     campaignName: string;
     share: CampaignShare;
-    party: PartyCards;
+    members: PartyMember[];
     onchange: (share: CampaignShare) => void;
   } = $props();
 
   let memberId = $state('');
   let busy = $state(false);
   const handover = $derived(share.handover);
-  const chosen = $derived(party.members.find((m) => m.memberId === memberId));
+  const chosen = $derived(members.find((m) => m.memberId === memberId));
 
   async function run(task: () => Promise<void>) {
     busy = true;
@@ -77,11 +77,11 @@
     </div>
   {:else}
     <span class="label">Spielleitung übergeben</span>
-    {#if party.members.length}
+    {#if members.length}
       <div class="row">
         <select bind:value={memberId} aria-label="Empfänger">
           <option value="">an wen?</option>
-          {#each party.members as m (m.memberId)}
+          {#each members as m (m.memberId)}
             <option value={m.memberId} disabled={!m.publicKey}>{memberLabelWithCode(m)}{m.publicKey ? '' : ' – muss erst aktualisieren'}</option>
           {/each}
         </select>

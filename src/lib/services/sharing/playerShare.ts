@@ -44,6 +44,12 @@ export async function loadJoined(campaignId: string): Promise<JoinedCampaign> {
   return joinedCampaignSchema.parse(await readJson(joinedFilePath(campaignId)));
 }
 
+/** Der eigene Platz als Spieler, wenn dieser Rechner die Kampagne übernommen hat. */
+export async function ownMemberId(campaignId: string): Promise<string> {
+  const joined = await loadJoined(campaignId).catch(() => null);
+  return joined?.leading ? joined.memberId : '';
+}
+
 export async function saveJoined(joined: JoinedCampaign): Promise<JoinedCampaign> {
   await writeJson(joinedFilePath(joined.campaignId), joined);
   return joined;
