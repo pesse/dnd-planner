@@ -11,6 +11,10 @@
   import { newUid } from '../../utils/uid';
   import { renderUntrustedMarkdown } from '../../utils/markdown';
   import { titleOfSession, type SessionRef } from '../../utils/session';
+  import ImagePick from '../ui/ImagePick.svelte';
+  import EntryImage from '../journal/EntryImage.svelte';
+  import { imageDataUrl } from '../../services/sharing/sharedImages';
+  import type { SharedImage } from '../../schemas/sharedImage';
   import MarkdownField from '../ui/MarkdownField.svelte';
   import SessionSelect from '../journal/SessionSelect.svelte';
 
@@ -28,7 +32,7 @@
     onsent: () => void | Promise<void>;
   } = $props();
 
-  interface Draft { id: string; at: string; text: string; session: string; kind: EntryKind; base: string | null }
+  interface Draft { id: string; at: string; text: string; session: string; kind: EntryKind; base: string | null; image?: SharedImage | null }
   const blank = (session: string): Draft => ({ id: '', at: '', text: '', session, kind: 'event', base: null });
 
   let items = $state<OwnContribution[]>([]);
@@ -63,8 +67,10 @@
   }
 
   function editOwn(item: OwnContribution) {
-    const base = published.find((e) => e.id === item.id)?.text ?? item.base;
-    draft = { id: item.id, at: item.at, text: item.text, session: item.session, kind: item.kind, base };
+    const entry = published.find((e) => e.id === item.id);
+    // Ist das Bild schon im Journal, gilt es als unverändert, sonst käme ein inzwischen entferntes zurück.
+    const image = entry && statusOf(item, decisions, journal) === 'accepted' ? undefined : item.image;
+    draft = { id: item.id, at: item.at, text: item.text, session: item.session, kind: item.kind, base: entry?.text ?? item.base, image };
     void show();
   }
 
@@ -78,6 +84,9 @@
       busy = false;
     }
   }
+
+  const pictureOf = (c: Pick<Draft, 'id' | 'image'>) =>
+    imageDataUrl(c.image === undefined ? published.find((e) => c.id && e.id === c.id)?.image : (c.image ?? undefined));
 
   const save = () => run(async () => {
     const own = await saveDraft(joined.campaignId, { ...draft, id: draft.id || newUid(), at: draft.at || new Date().toISOString(), author });
@@ -129,6 +138,7 @@
       <MarkdownField bind:this={field} value={draft.text} onChange={(md) => (draft.text = md)} label="Beitrag zur Chronik" placeholder="Was ist passiert?" onsubmit={() => { if (draft.text.trim() && !busy) void save(); }} />
       <div class="row">
         <SessionSelect value={draft.session} {sessions} onchange={(s) => (draft.session = s)} />
+        <ImagePick src={pictureOf(draft)} onpick={(image) => (draft.image = image)} onremove={() => (draft.image = null)} />
         <label><input type="checkbox" checked={draft.kind === 'summary'} onchange={(e) => (draft.kind = e.currentTarget.checked ? 'summary' : 'event')} /> Zusammenfassung der Session</label>
         {#if authors.length > 1}
           <label>Schreibt als
@@ -154,6 +164,7 @@
                   <button class="icon" title="Entfernen; schon Übernommenes bleibt im Journal" aria-label="Beitrag entfernen" disabled={busy} onclick={() => withdraw(item.id)}>🗑</button>
                 </span>
               </header>
+              <EntryImage src={pictureOf(item)} />
               <div class="md">{@html renderUntrustedMarkdown(item.text)}</div>
             </li>
           {/each}
@@ -176,6 +187,8 @@
   summary { cursor: pointer; }
   ul { list-style: none; margin: 0.4rem 0 0; padding: 0; }
   li { border-top: 1px solid var(--border); padding: 0.3rem 0; }
+  li::after { content: ''; display: block; clear: both; }
+  li :global(.entry-image img) { max-height: 6rem; }
   li header { display: flex; justify-content: space-between; }
   .icon { border: none; background: none; padding: 0 0.2rem; cursor: pointer; }
 </style>

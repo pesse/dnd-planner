@@ -19,6 +19,8 @@ export interface CampaignSource {
   npcs: Npc[];
   handouts: { handout: Handout; image?: SharedImage }[];
   chronicle: Chronicle;
+  /** Bilder der freigegebenen Einträge nach Dateiname. */
+  images?: Record<string, SharedImage>;
   /** `ref` relativ zur Kampagne, wie die Chronik verknüpft. */
   places: { ref: string; place: Place }[];
   threads: Thread[];
@@ -30,7 +32,7 @@ export interface CampaignSource {
 }
 
 /** Freigegebene Einträge, die Orte, auf die sie verweisen, und die Fäden, die die Gruppe kennt. */
-export function buildJournal(src: Pick<CampaignSource, 'chronicle' | 'places' | 'threads' | 'sessions' | 'knockouts'>): SharedJournal {
+export function buildJournal(src: Pick<CampaignSource, 'chronicle' | 'places' | 'threads' | 'sessions' | 'knockouts' | 'images'>): SharedJournal {
   const shared = src.chronicle.entries.filter((e) => e.shared).sort((a, b) => a.at.localeCompare(b.at));
   const places = src.places.flatMap(({ ref, place }) => {
     const audiences = shared.filter((e) => e.links.includes(ref)).map((e) => e.audience);
@@ -39,7 +41,10 @@ export function buildJournal(src: Pick<CampaignSource, 'chronicle' | 'places' | 
     return [{ name: place.name, readAloud: place.readAloud, audience }];
   });
   return {
-    entries: shared.map(({ id, session, at, text, audience, kind, author }) => ({ id, session, at, text, audience, kind, author })),
+    entries: shared.map(({ id, session, at, text, audience, kind, author, image }) => {
+      const picture = src.images?.[image];
+      return { id, session, at, text, audience, kind, author, ...(picture ? { image: picture } : {}) };
+    }),
     places,
     threads: src.threads
       .filter((t) => t.visibility === 'players')

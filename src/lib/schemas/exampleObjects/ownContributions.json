@@ -10,6 +10,10 @@
       "author": "string",
       "text": "string",
       "base": "string",
+      "image": {
+        "mime": "string",
+        "data": "string"
+      },
       "sentVersion": "string"
     }
   ]

@@ -10,6 +10,8 @@
   import { loadChroniclerContributions, loadChroniclerKnockouts } from '../../services/sharing/playerShare';
   import { renderUntrustedMarkdown } from '../../utils/markdown';
   import { orderSessions, resolveSession, titleOfSession } from '../../utils/session';
+  import { imageDataUrl } from '../../services/sharing/sharedImages';
+  import EntryImage from '../journal/EntryImage.svelte';
   import JournalChapters from '../journal/JournalChapters.svelte';
   import '../journal/story.css';
   import ContributionBox from './ContributionBox.svelte';
@@ -73,6 +75,7 @@
 
 {#snippet entryView(e: SharedEntry)}
   <article class="entry story" class:summary={e.kind === 'summary'}>
+    <EntryImage src={imageDataUrl(e.image)} />
     <div class="md">{@html renderUntrustedMarkdown(e.text)}</div>
     <footer>
       {new Date(e.at).toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' })}{e.author ? ` · erzählt von ${e.author}` : ''}

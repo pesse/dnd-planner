@@ -6,5 +6,9 @@
   "at": "string",
   "author": "string",
   "text": "string",
-  "base": "string"
+  "base": "string",
+  "image": {
+    "mime": "string",
+    "data": "string"
+  }
 }

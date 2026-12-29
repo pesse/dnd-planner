@@ -4,6 +4,10 @@
   import { watchSessions } from '../../services/sessions';
   import type { SessionRef } from '../../utils/session';
   import SessionSelect from '../journal/SessionSelect.svelte';
+  import ImagePick from '../ui/ImagePick.svelte';
+  import type { SharedImage } from '../../schemas/sharedImage';
+  import { storeChronicleImage } from '../../services/chronicleImages';
+  import { imageDataUrl } from '../../services/sharing/sharedImages';
   import MarkdownField from '../ui/MarkdownField.svelte';
 
   let {
@@ -14,7 +18,7 @@
     oncreated,
   }: {
     campaignDir: string;
-    draft?: { text: string; links: string[] };
+    draft?: { text: string; links: string[]; image?: SharedImage };
     compact?: boolean;
     /** Vorausgewählt; ohne Angabe die neueste. */
     initialSession?: string;
@@ -50,9 +54,11 @@
     busy = true;
     error = '';
     try {
-      await addEntry(campaignDir, newEntry(draft.text, session, draft.links, new Date(), summary ? 'summary' : 'event'));
+      const entry = newEntry(draft.text, session, draft.links, new Date(), summary ? 'summary' : 'event');
+      await addEntry(campaignDir, { ...entry, image: await storeChronicleImage(campaignDir, draft.image) });
       draft.text = '';
       draft.links = [];
+      draft.image = undefined;
       summary = false;
       oncreated?.();
     } catch {
@@ -86,6 +92,7 @@
       </select>
     {/if}
     <SessionSelect value={session} {sessions} onchange={(s) => (picked = s)} />
+    <ImagePick src={imageDataUrl(draft.image)} onpick={(image) => (draft.image = image)} onremove={() => (draft.image = undefined)} />
     {#if !compact}<label class="kind"><input type="checkbox" bind:checked={summary} /> Zusammenfassung der Session</label>{/if}
     <button class="primary primary-btn" disabled={!draft.text.trim() || busy} title="Strg+Enter" onclick={submit}>Eintragen</button>
   </div>

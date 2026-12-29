@@ -1,6 +1,8 @@
 /** Kampagnen teilen: Sichtbarkeit in der Kampagne und was zwischen SL und Spielern über den Gruppenserver geht. */
 import { z } from 'zod';
 import { chroniclerSchema, contributionDecisionSchema, contributionSchema, entryKindField } from './contribution';
+import { sharedImageSchema } from './sharedImage';
+export type { SharedImage } from './sharedImage';
 import { appliedKnockoutSchema, knockoutChangeSchema, sharedKnockoutSchema } from './knockout';
 
 export const VISIBILITY = ['gm', 'players'] as const;
@@ -23,12 +25,6 @@ export const shareGroupSchema = z.object({
 export type ShareGroup = z.infer<typeof shareGroupSchema>;
 
 export const shareGroupsFileSchema = z.object({ groups: z.array(shareGroupSchema).default([]) });
-
-export const sharedImageSchema = z.object({
-  mime: z.string(),
-  data: z.string().describe('Base64'),
-});
-export type SharedImage = z.infer<typeof sharedImageSchema>;
 
 export const SHARED_DOCUMENT_KINDS = ['campaign', 'act', 'session', 'world', 'notes'] as const;
 
@@ -57,6 +53,7 @@ export const sharedHandoutSchema = z.object({
 export type SharedHandout = z.infer<typeof sharedHandoutSchema>;
 
 export const sharedEntrySchema = z.object({
+  image: sharedImageSchema.optional(),
   id: z.string().default(''),
   session: z.string(),
   at: z.string(),

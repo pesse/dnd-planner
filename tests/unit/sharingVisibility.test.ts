@@ -83,12 +83,13 @@ describe('buildPlayerBundle', () => {
   });
 
   it('führt im Journal nur Freigegebenes: Einträge, ihre Orte, bekannte Fäden und Erzähltes', () => {
-    const entry = (id: string, text: string, shared: boolean, links: string[] = [], audience: string[] = []) => ({ id, session: 's1', at: `2026-12-0${id}T00:00:00Z`, text, links, shared, audience, kind: 'event' as const, author: '', editedBy: '' });
+    const entry = (id: string, text: string, shared: boolean, links: string[] = [], audience: string[] = []) => ({ id, session: 's1', at: `2026-12-0${id}T00:00:00Z`, text, links, shared, audience, kind: 'event' as const, author: '', editedBy: '', image: `${id}.jpg` });
     const bundle = buildPlayerBundle({
       campaignName: 'Test',
       documents: [],
       npcs: [npcSchema.parse({ name: 'Kael', visibility: 'players', knowledge: [{ id: 'a', text: 'Drei Nächte', told: true }, { id: 'b', text: 'Der Schlüssel', told: false }] })],
       handouts: [],
+      images: { '1.jpg': { mime: 'image/jpeg', data: 'GEHEIM' }, '2.jpg': { mime: 'image/jpeg', data: 'AA==' } },
       chronicle: { entries: [entry('2', 'Ihr betretet die Halle.', true, ['places/halle.json']), entry('1', 'Geheimer Verrat', false, ['places/gruft.json'])] },
       places: [
         { ref: 'places/halle.json', place: placeSchema.parse({ name: 'Halle', key: 'R1', readAloud: 'Moos.', notes: 'Falle!' }) },
@@ -102,18 +103,18 @@ describe('buildPlayerBundle', () => {
     }, '2026-12-17T00:00:00.000Z');
 
     expect(bundle.journal).toEqual({
-      entries: [{ id: '2', session: 's1', at: '2026-12-02T00:00:00Z', text: 'Ihr betretet die Halle.', audience: [], kind: 'event', author: '' }],
+      entries: [{ id: '2', session: 's1', at: '2026-12-02T00:00:00Z', text: 'Ihr betretet die Halle.', audience: [], kind: 'event', author: '', image: { mime: 'image/jpeg', data: 'AA==' } }],
       places: [{ name: 'Halle', readAloud: 'Moos.', audience: [] }],
       threads: [{ name: 'Ritual', status: 'offen', deadline: 'Vollmond', audience: [] }],
       sessions: [{ name: 's1', title: 'Die Halle' }],
     });
     expect(bundle.npcs[0].facts).toEqual(['Drei Nächte']);
-    expect(JSON.stringify(bundle)).not.toMatch(/Verrat|Gruft|Falle|R1|lügt|Schlüssel/);
+    expect(JSON.stringify(bundle)).not.toMatch(/Verrat|Gruft|Falle|R1|lügt|Schlüssel|GEHEIM/);
   });
 
   it('gibt Einträge für einzelne Charaktere mit Zielgruppe weiter, auch an ihre Orte', () => {
     const at = (d: string) => `2026-12-0${d}T00:00:00Z`;
-    const own = { kind: 'event' as const, author: '', editedBy: '' };
+    const own = { kind: 'event' as const, author: '', editedBy: '', image: '' };
     const journal = buildJournal({
       knockouts: [],
       sessions: [],

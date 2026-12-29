@@ -1,6 +1,10 @@
 {
   "entries": [
     {
+      "image": {
+        "mime": "string",
+        "data": "string"
+      },
       "id": "string",
       "session": "string",
       "at": "string",

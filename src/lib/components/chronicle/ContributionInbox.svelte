@@ -10,6 +10,8 @@
   import { acceptContribution, readContributions, rejectContribution } from '../../services/sharing/gmContributions';
   import { pushError, pushNotice } from '../../platform/toasts';
   import Markdown from '../ui/Markdown.svelte';
+  import EntryImage from '../journal/EntryImage.svelte';
+  import { imageDataUrl } from '../../services/sharing/sharedImages';
   import MarkdownField from '../ui/MarkdownField.svelte';
 
   let { campaignDir, sessions }: { campaignDir: string; sessions: SessionRef[] } = $props();
@@ -17,7 +19,8 @@
   let share = $state<CampaignShare | null>(null);
   let inbox = $state<ContributionState['inbox']>([]);
   let chronicle = $state<Chronicle>({ entries: [] });
-  let edits = $state<Record<string, { text: string; session: string }>>({});
+  type Final = Pick<ContributionState['inbox'][number]['contribution'], 'text' | 'session' | 'image'>;
+  let edits = $state<Record<string, Final>>({});
   let busy = $state(false);
 
   const campaignPath = $derived(campaignDir.replace(/^.*\/campaigns\//, ''));
@@ -55,8 +58,8 @@
   type Item = ContributionState['inbox'][number]['contribution'];
   const keyOf = (c: Item) => `${c.id}/${c.updatedAt}`;
   const currentOf = (c: Item) => chronicle.entries.find((e) => e.id === c.id);
-  const finalOf = (c: Item) => edits[keyOf(c)] ?? { text: c.text, session: c.session };
-  const edit = (c: Item, patch: Partial<{ text: string; session: string }>) => (edits[keyOf(c)] = { ...finalOf(c), ...patch });
+  const finalOf = (c: Item) => edits[keyOf(c)] ?? { text: c.text, session: c.session, image: c.image };
+  const edit = (c: Item, patch: Partial<Final>) => (edits[keyOf(c)] = { ...finalOf(c), ...patch });
 </script>
 
 {#if share || inbox.length}
@@ -76,6 +79,13 @@
           <details><summary>Bisheriger Text</summary><Markdown source={current.text} untrusted /></details>
         {/if}
         <MarkdownField value={final.text} onChange={(md) => edit(c, { text: md })} label="Beitrag von {c.author}" />
+        {#if final.image}
+          <div class="picture"><EntryImage src={imageDataUrl(final.image)} /><button class="secondary-btn small" onclick={() => edit(c, { image: undefined })}>Ohne dieses Bild</button></div>
+        {:else if c.image}
+          <p class="meta">Das Bild wird nicht übernommen. <button class="secondary-btn small" onclick={() => edit(c, { image: c.image })}>Doch übernehmen</button></p>
+        {:else if c.image === null && current?.image}
+          <p class="meta">Entfernt das Bild des Eintrags.</p>
+        {/if}
         <div class="row">
           <SessionSelect value={final.session} {sessions} onchange={(session) => edit(c, { session })} />
           <button class="secondary-btn" disabled={busy} onclick={() => run(() => rejectContribution(campaignDir, c))}>Ablehnen</button>
@@ -95,5 +105,7 @@
   article { border-top: 1px solid var(--border); margin-top: 0.5rem; padding-top: 0.5rem; }
   .meta { margin: 0.2rem 0; color: var(--ink-muted); font-size: 0.78rem; }
   details { font-size: 0.85rem; }
+  .picture { display: flex; align-items: flex-end; gap: 0.6rem; margin-top: 0.4rem; }
+  .picture :global(.entry-image) { margin: 0; }
   .row { display: flex; gap: 0.4rem; margin-top: 0.4rem; justify-content: flex-end; }
 </style>

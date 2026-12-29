@@ -16,6 +16,12 @@ vi.mock('@tauri-apps/api/core', () => ({
       case 'write_file_content':
         files.set(args.path, args.content);
         return;
+      case 'write_file_base64':
+        files.set(args.path, args.data);
+        return;
+      case 'delete_path':
+        files.delete(args.path);
+        return;
       case 'list_json_files':
         return childrenOf(args.path).filter((f) => f.endsWith('.json'));
       case 'list_directory':
@@ -29,9 +35,25 @@ vi.mock('@tauri-apps/api/core', () => ({
 const { addEntry, entriesAbout, entriesOfSession, listLinkTargets, newEntry, onChronicleChange, readChronicle, removeEntry, updateEntry } =
   await import('$lib/services/chronicle');
 
+const { chronicleImagePath, storeChronicleImage } = await import('$lib/services/chronicleImages');
+
 const DIR = './vault/campaigns/test';
 
 beforeEach(() => files.clear());
+
+describe('Bilder der Chronik', () => {
+  it('löscht ein Bild erst, wenn kein Eintrag es mehr zeigt', async () => {
+    const image = await storeChronicleImage(DIR, { mime: 'image/jpeg', data: 'AAAA' });
+    const path = chronicleImagePath(DIR, image);
+    const [a, b] = [{ ...newEntry('A', ''), image }, { ...newEntry('B', ''), image }];
+    await addEntry(DIR, a);
+    await addEntry(DIR, b);
+    await removeEntry(DIR, a.id);
+    expect(files.has(path)).toBe(true);
+    await updateEntry(DIR, b.id, { image: '' });
+    expect(files.has(path)).toBe(false);
+  });
+});
 
 describe('Chronik', () => {
   it('liest eine fehlende Chronik als leer', async () => {

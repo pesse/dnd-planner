@@ -10,6 +10,7 @@ import { placeTitle } from '../schemas/place';
 import { sameSession } from '../utils/session';
 import { listPlaces, placeRef } from './places';
 import { ensureSession } from './sessions';
+import { dropUnusedImages } from './chronicleImages';
 
 export const CHRONICLE_FILE = 'chronicle.json';
 
@@ -28,7 +29,7 @@ export async function writeChronicle(campaignDir: string, chronicle: Chronicle):
 }
 
 export function newEntry(text: string, session: string, links: string[] = [], now = new Date(), kind: EntryKind = 'event'): ChronicleEntry {
-  return { id: newUid(), session, at: now.toISOString(), text: text.trim(), links: [...new Set(links)], shared: false, audience: [], kind, author: '', editedBy: '' };
+  return { id: newUid(), session, at: now.toISOString(), text: text.trim(), links: [...new Set(links)], shared: false, audience: [], kind, author: '', editedBy: '', image: '' };
 }
 
 /** Liest frisch, damit zwei offene Ansichten sich nicht gegenseitig Einträge überschreiben. */
@@ -44,16 +45,20 @@ export async function addEntry(campaignDir: string, entry: ChronicleEntry): Prom
 export async function updateEntry(campaignDir: string, id: string, patch: Partial<Omit<ChronicleEntry, 'id'>>): Promise<Chronicle> {
   if (patch.session) patch = { ...patch, session: await ensureSession(campaignDir, patch.session) };
   const chronicle = await readChronicle(campaignDir);
-  chronicle.entries = chronicle.entries.map((e) => (e.id === id ? { ...e, ...patch } : e));
+  const before = chronicle.entries;
+  chronicle.entries = before.map((e) => (e.id === id ? { ...e, ...patch } : e));
   await writeChronicle(campaignDir, chronicle);
+  await dropUnusedImages(campaignDir, before, chronicle.entries);
   notifyChronicle();
   return chronicle;
 }
 
 export async function removeEntry(campaignDir: string, id: string): Promise<Chronicle> {
   const chronicle = await readChronicle(campaignDir);
-  chronicle.entries = chronicle.entries.filter((e) => e.id !== id);
+  const before = chronicle.entries;
+  chronicle.entries = before.filter((e) => e.id !== id);
   await writeChronicle(campaignDir, chronicle);
+  await dropUnusedImages(campaignDir, before, chronicle.entries);
   notifyChronicle();
   return chronicle;
 }

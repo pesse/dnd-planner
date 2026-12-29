@@ -1,6 +1,7 @@
 /** Beiträge der Spieler zur Chronik: was sie senden, wer ohne Prüfung schreiben darf und wie die SL entschied. */
 import { z } from 'zod';
 import { memberKnockoutsSchema } from './knockout';
+import { sharedImageSchema } from './sharedImage';
 
 export const ENTRY_KINDS = ['event', 'summary'] as const;
 export type EntryKind = (typeof ENTRY_KINDS)[number];
@@ -17,6 +18,7 @@ export const contributionSchema = z.object({
   author: z.string().default('').describe('Spielername, ersatzweise Charaktername.'),
   text: z.string(),
   base: z.string().nullable().default(null).describe('Text des Journal-Eintrags, auf dem die Änderung aufsetzt; null = neuer Eintrag.'),
+  image: sharedImageSchema.nullable().optional().describe('Neues Bild; null = Bild entfernen, fehlend = Bild unverändert.'),
 });
 export type Contribution = z.infer<typeof contributionSchema>;
 

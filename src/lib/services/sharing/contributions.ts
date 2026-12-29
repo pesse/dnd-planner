@@ -5,6 +5,7 @@ import type {
 } from '../../schemas/contribution';
 import type { SharedKnockout } from '../../schemas/knockout';
 import type { SharedEntry } from '../../schemas/sharing';
+import { chronicleImageName } from '../chronicleImages';
 import { orderSessions, resolveSession, sameSession, titleOfSession, type SessionRef } from '../../utils/session';
 import { defangHtml } from './defang';
 
@@ -25,9 +26,10 @@ export function applyContribution(entries: ChronicleEntry[], c: Contribution): C
   const known = entries.find((e) => e.id === c.id);
   if (!known) {
     const { id, session, at, text, kind, author } = c;
-    return [...entries, { id, session, at, text, kind, author, links: [], shared: true, audience: [], editedBy: '' }];
+    return [...entries, { id, session, at, text, kind, author, links: [], shared: true, audience: [], editedBy: '', image: chronicleImageName(c.image) }];
   }
-  const changed = { ...known, text: c.text, kind: c.kind, session: c.session || known.session, editedBy: c.author === known.author ? known.editedBy : c.author };
+  const image = c.image === undefined ? known.image : chronicleImageName(c.image);
+  const changed = { ...known, image, text: c.text, kind: c.kind, session: c.session || known.session, editedBy: c.author === known.author ? known.editedBy : c.author };
   return entries.map((e) => (e.id === c.id ? changed : e));
 }
 
@@ -79,10 +81,10 @@ export function journalWithChroniclers(
       const entry = entries.find((e) => e.id === c.id);
       if (isDecided(grants.decisions, c) || !mayChronicle(grants.chroniclers, memberId, c.session, entry?.session)) continue;
       if (entry && c.base !== null && sameText(entry.text, c.base)) {
-        entries = entries.map((e) => (e.id === c.id ? { ...e, text: c.text, kind: c.kind, session: c.session || e.session } : e));
+        entries = entries.map((e) => (e.id === c.id ? { ...e, text: c.text, kind: c.kind, session: c.session || e.session, ...(c.image === undefined ? {} : { image: c.image ?? undefined }) } : e));
       } else if (!entry && c.base === null && !grants.decisions.some((d) => d.id === c.id)) {
         const { id, session, at, text, kind, author } = c;
-        entries = [...entries, { id, session, at, text, kind, author, audience: [] }];
+        entries = [...entries, { id, session, at, text, kind, author, audience: [], ...(c.image ? { image: c.image } : {}) }];
       }
     }
   }
@@ -120,5 +122,5 @@ export type ContributionStatus = 'draft' | 'pending' | 'live' | 'accepted' | 're
 export function statusOf(c: OwnContribution, decisions: ContributionDecision[], journal: SharedEntry[]): ContributionStatus {
   if (c.sentVersion !== c.updatedAt) return 'draft';
   const decision = decisions.find((d) => d.id === c.id && d.updatedAt >= c.updatedAt);
-  return decision?.state ?? (journal.some((e) => e.id === c.id && sameText(e.text, c.text)) ? 'live' : 'pending');
+  return decision?.state ?? (journal.some((e) => e.id === c.id && sameText(e.text, c.text) && (c.image === undefined || e.image?.data === c.image?.data)) ? 'live' : 'pending');
 }

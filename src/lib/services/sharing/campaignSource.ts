@@ -2,11 +2,13 @@
 import { invoke } from '@tauri-apps/api/core';
 import { normalizeNpc } from '../../schemas/schemaValidation';
 import { handoutSchema } from '../../schemas/handout';
+import type { SharedImage } from '../../schemas/sharing';
 import { listActDirs } from '../actOrder';
 import { extractActTitle } from '../../utils/actExtract';
 import type { CampaignSource } from './playerBundle';
 import { readSharedImage } from './sharedImages';
 import { readChronicle } from '../chronicle';
+import { chronicleImagePath } from '../chronicleImages';
 import { listPlaces, placeRef } from '../places';
 import { listThreads } from '../threads';
 import { loadSessions, SESSIONS_SUBDIR } from '../sessions';
@@ -75,5 +77,11 @@ export async function loadCampaignSource(campaignPath: string, campaignName: str
     readKnockoutsFile(base),
   ]);
 
-  return { campaignName, documents, npcs, handouts, chronicle, places, threads, sessions, contributions, knockouts, knockoutsApplied };
+  const images: Record<string, SharedImage> = {};
+  for (const { shared, image } of chronicle.entries) {
+    const read = shared && image && !images[image] ? await readSharedImage(chronicleImagePath(base, image)) : undefined;
+    if (read) images[image] = read;
+  }
+
+  return { images, campaignName, documents, npcs, handouts, chronicle, places, threads, sessions, contributions, knockouts, knockoutsApplied };
 }

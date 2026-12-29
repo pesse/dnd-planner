@@ -1,6 +1,11 @@
 <script lang="ts">
   /** Ein Chronik-Eintrag der Spielleitung: lesen, ändern, zuordnen, freigeben, löschen. */
   import Markdown from '../ui/Markdown.svelte';
+  import ImagePick from '../ui/ImagePick.svelte';
+  import EntryImage from '../journal/EntryImage.svelte';
+  import type { SharedImage } from '../../schemas/sharedImage';
+  import { chronicleImageSrc, storeChronicleImage } from '../../services/chronicleImages';
+  import { imageDataUrl } from '../../services/sharing/sharedImages';
   import MarkdownField from '../ui/MarkdownField.svelte';
   import AudiencePicker from '../sharing/AudiencePicker.svelte';
   import SessionSelect from '../journal/SessionSelect.svelte';
@@ -23,7 +28,15 @@
     story?: boolean;
   } = $props();
 
-  let draft = $state<{ text: string; session: string; summary: boolean } | null>(null);
+  /** `image` fehlt, solange das Bild unverändert bleibt; null entfernt es. */
+  let draft = $state<{ text: string; session: string; summary: boolean; image?: SharedImage | null } | null>(null);
+  let imageSrc = $state('');
+  const imageName = $derived(entry.image);
+
+  $effect(() => {
+    const name = imageName;
+    void chronicleImageSrc(campaignDir, name).then((src) => { if (name === imageName) imageSrc = src; });
+  });
 
   const labelOf = (ref: string): string => targets.find((t) => t.ref === ref)?.label ?? ref.replace(/^.*\//, '').replace(/\.json$/, '');
   const when = $derived(new Date(entry.at).toLocaleString('de-DE', story
@@ -49,7 +62,13 @@
 
   async function save() {
     if (!draft?.text.trim()) return;
-    if (await update({ text: draft.text.trim(), session: draft.session, kind: draft.summary ? 'summary' : 'event' })) draft = null;
+    const { text, session, summary, image } = draft;
+    try {
+      const picture = image === undefined ? {} : { image: await storeChronicleImage(campaignDir, image) };
+      if (await update({ text: text.trim(), session, kind: summary ? 'summary' : 'event', ...picture })) draft = null;
+    } catch {
+      pushError('Das Bild konnte nicht gespeichert werden.');
+    }
   }
 
   async function toThread() {
@@ -82,6 +101,7 @@
     <MarkdownField value={draft.text} onChange={(md) => { if (draft) draft.text = md; }} label="Eintrag bearbeiten" onsubmit={() => void save()} />
     <div class="edit-row">
       <SessionSelect value={draft.session} {sessions} onchange={(s) => { if (draft) draft.session = s; }} />
+      <ImagePick src={draft.image === undefined ? imageSrc : imageDataUrl(draft.image ?? undefined)} onpick={(image) => { if (draft) draft.image = image; }} onremove={() => { if (draft) draft.image = null; }} />
       <label><input type="checkbox" bind:checked={draft.summary} /> Zusammenfassung der Session</label>
       <span class="edit-actions">
         <button class="secondary-btn small" onclick={() => (draft = null)}>Abbrechen</button>
@@ -89,6 +109,7 @@
       </span>
     </div>
   {:else}
+    <EntryImage src={imageSrc} />
     <div class="md"><Markdown source={entry.text} untrusted={!!(entry.author || entry.editedBy)} /></div>
   {/if}
 {/snippet}
@@ -123,6 +144,7 @@
 
 <style>
   .card { padding: 0.5rem 0.7rem; border-left: 3px solid var(--border); background: var(--surface); border-radius: 0 4px 4px 0; }
+  .card::after { content: ''; display: block; clear: both; }
   .card.shared { border-left-color: var(--green); }
   .journal { color: var(--green); }
   header { display: flex; align-items: center; gap: 0.4rem; }

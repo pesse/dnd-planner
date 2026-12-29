@@ -2,7 +2,7 @@
 import { invoke } from '@tauri-apps/api/core';
 import { contributionSchema, ownContributionsSchema, type Contribution, type OwnContributions } from '../../schemas/contribution';
 import type { JoinedCampaign } from '../../schemas/sharing';
-import { joinedDir, updateSentContributions } from './playerShare';
+import { joinedDir, loadJoinedBundle, updateSentContributions } from './playerShare';
 
 const ownPath = (campaignId: string) => `${joinedDir(campaignId)}/own-contributions.json`;
 
@@ -28,7 +28,10 @@ export async function saveDraft(campaignId: string, draft: Omit<Contribution, 'u
 
 export async function sendContributions(joined: JoinedCampaign): Promise<OwnContributions> {
   const own = await loadOwnContributions(joined.campaignId);
-  await updateSentContributions(joined, () => own.items.map((i) => contributionSchema.parse(i)));
+  const decisions = (await loadJoinedBundle(joined.campaignId))?.decisions ?? [];
+  // Über Entschiedenes entscheidet niemand mehr, sein Bild würde das Paket nur vergrößern.
+  const settled = (c: Contribution) => decisions.some((d) => d.id === c.id && d.updatedAt >= c.updatedAt);
+  await updateSentContributions(joined, () => own.items.map((i) => contributionSchema.parse(settled(i) ? { ...i, image: undefined } : i)));
   return save(joined.campaignId, { ...own, items: own.items.map((i) => ({ ...i, sentVersion: i.updatedAt })) });
 }
 

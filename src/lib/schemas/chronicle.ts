@@ -17,6 +17,7 @@ export const chronicleEntrySchema = z.object({
   kind: entryKindField(),
   author: z.string().default('').describe('Spieler oder Charakter, der den Eintrag beigetragen hat; leer = Spielleitung.'),
   editedBy: z.string().default('').describe('Chronist, der den Eintrag zuletzt geändert hat.'),
+  image: z.string().default('').describe('Dateiname im Ordner `chronicle-images/` der Kampagne; leer = kein Bild.'),
 });
 
 export const chronicleSchema = z.object({

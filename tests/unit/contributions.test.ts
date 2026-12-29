@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { chronicleEntrySchema } from '../../src/lib/schemas/chronicle';
 import { contributionSchema, contributionStateSchema, type Contribution } from '../../src/lib/schemas/contribution';
+import { chronicleImageName } from '../../src/lib/services/chronicleImages';
 import { sharedEntrySchema } from '../../src/lib/schemas/sharing';
 import {
   authorLabel, groupBySession, journalWithChroniclers, mayChronicle, recordDecision, statusOf, triage,
@@ -123,5 +124,36 @@ describe('Journal der Spieler', () => {
     expect(statusOf(own, [], [])).toBe('pending');
     expect(statusOf(own, [], [{ ...published, id: 'c1', text: own.text }])).toBe('live');
     expect(statusOf(own, [{ id: 'c1', updatedAt: T(0), state: 'rejected' }], [])).toBe('rejected');
+  });
+});
+
+describe('Bilder an Beiträgen', () => {
+  const image = { mime: 'image/jpeg', data: 'AAAA' };
+  const name = chronicleImageName(image);
+  const adopt = (patch: Partial<Contribution>) => triage(state(''), [entry({ image: 'alt.jpg' })], from('m', contribution({ id: 'e1', base: 'Alt', ...patch }))).entries[0].image;
+
+  it('lässt das Bild stehen, ersetzt oder entfernt es', () => {
+    expect(name).toMatch(/^[0-9a-z]+\.jpg$/);
+    expect([adopt({}), adopt({ image }), adopt({ image: null })]).toEqual(['alt.jpg', name, '']);
+    expect(triage(state(''), [], from('m', contribution({ image }))).entries[0].image).toBe(name);
+  });
+
+  it('zeigt Mitspielern das neue Bild sofort', () => {
+    const old = { mime: 'image/jpeg', data: 'BBBB' };
+    const journal = [sharedEntrySchema.parse({ id: 'e1', session: 's7', at: T(0), text: 'Alt', image: old })];
+    const seen = (patch: Partial<Contribution>) =>
+      journalWithChroniclers(journal, { chroniclers: [{ memberId: 'm', session: '' }], decisions: [] }, from('m', contribution({ id: 'e1', base: 'Alt', ...patch })))[0].image;
+    expect([seen({}), seen({ image }), seen({ image: null })]).toEqual([old, image, undefined]);
+  });
+
+  it('hält ein nur geändertes Bild für offen, bis es im Journal steht', () => {
+    const own = { ...contribution({ id: 'e1', base: 'Alt', text: 'Alt', image }), sentVersion: T(0) };
+    const shown = sharedEntrySchema.parse({ id: 'e1', session: 's7', at: T(0), text: 'Alt' });
+    expect(statusOf(own, [], [shown])).toBe('pending');
+    expect(statusOf(own, [], [{ ...shown, image }])).toBe('live');
+  });
+
+  it('nimmt keine Formate an, die Skripte enthalten können', () => {
+    expect(chronicleImageName({ mime: 'image/svg+xml', data: 'AAAA' })).toBe('');
   });
 });

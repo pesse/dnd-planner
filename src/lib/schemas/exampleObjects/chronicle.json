@@ -14,7 +14,8 @@
       ],
       "kind": "event",
       "author": "string",
-      "editedBy": "string"
+      "editedBy": "string",
+      "image": "string"
     }
   ]
 }
