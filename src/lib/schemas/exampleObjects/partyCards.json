@@ -2,6 +2,8 @@
   "members": [
     {
       "memberId": "string",
+      "displayName": "string",
+      "publicKey": "string",
       "cards": [
         {
           "uid": "string",

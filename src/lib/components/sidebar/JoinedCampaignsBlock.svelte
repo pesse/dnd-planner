@@ -13,7 +13,7 @@
 
   $effect(() => {
     void $sharingVersion;
-    void listJoined().then((j) => (joined = j));
+    void listJoined().then((j) => (joined = j.filter((x) => !x.leading)));
   });
 
   function open(j: JoinedCampaign) {

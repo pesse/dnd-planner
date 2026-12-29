@@ -12,6 +12,7 @@
   let { onclose }: { onclose: () => void } = $props();
 
   let groups = $state<ShareGroup[]>([]);
+  let displayName = $state('');
   let characters = $state<CharacterRef[]>([]);
   let groupId = $state('');
   let code = $state('');
@@ -34,7 +35,7 @@
     busy = true;
     error = '';
     try {
-      const joined = await joinCampaign(groupId, code, chosen);
+      const joined = await joinCampaign(groupId, code, chosen, chosen.length ? '' : displayName);
       bumpSharing();
       onclose();
       await navigateTo({ name: joined.campaignName, path: joinedFilePath(joined.campaignId), type: 'joined' });
@@ -71,6 +72,12 @@
           <p class="hint">Du hast noch keine Charaktere — du kannst sie später wählen.</p>
         {/if}
       </div>
+      {#if !chosen.length}
+        <label class="row"><span>Dein Name für die Gruppe (freiwillig)</span>
+          <input bind:value={displayName} maxlength="40" placeholder="z. B. Sam oder Zuschauer" autocomplete="off" />
+        </label>
+        <p class="hint">Alle in der Kampagne sehen ihn. Ohne Namen erscheinst du als „Gast" mit einem Kürzel.</p>
+      {/if}
       <p class="hint">Gewählte Charaktere werden beim Beitreten einmal gesendet; danach nur, wenn du „Senden" drückst.</p>
       {#if error}<p class="hint err">{error}</p>{/if}
       <div class="actions">

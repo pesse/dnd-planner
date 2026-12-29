@@ -105,5 +105,14 @@
       "id": "string",
       "updatedAt": "string"
     }
-  ]
+  ],
+  "handover": {
+    "id": "string",
+    "to": "string",
+    "at": "string",
+    "publicKey": "string",
+    "slots": [
+      "string"
+    ]
+  }
 }

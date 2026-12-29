@@ -1,6 +1,8 @@
 {
   "format": -9007199254740991,
   "sentAt": "string",
+  "displayName": "string",
+  "publicKey": "string",
   "characters": [
     {
       "card": {

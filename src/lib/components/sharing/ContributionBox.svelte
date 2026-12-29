@@ -42,7 +42,7 @@
   let open = $state(false);
   let field = $state<MarkdownField>();
 
-  const author = $derived(authors.includes(chosen) ? chosen : (authors[0] ?? ''));
+  const author = $derived(authors.includes(chosen) ? chosen : authors[0]);
   const unsent = $derived(items.filter((i) => i.sentVersion !== i.updatedAt).length);
   const STATUS: Record<ContributionStatus, string> = {
     draft: 'noch nicht gesendet', pending: 'liegt bei der Spielleitung', live: 'steht im Journal', accepted: 'übernommen', rejected: 'nicht übernommen',
@@ -113,7 +113,7 @@
 
 {#if !open}
   <div class="closed">
-    {#if unsent && authors.length}{@render sendButton()}{/if}
+    {#if unsent}{@render sendButton()}{/if}
     <button class="secondary-btn" onclick={show}>Etwas beitragen</button>
   </div>
 {:else}
@@ -121,7 +121,7 @@
     <header class="head">
       <h3>Zur Chronik beitragen</h3>
       <span class="head-actions">
-        {#if authors.length}{@render sendButton()}{/if}
+        {@render sendButton()}
         <button class="secondary-btn" onclick={() => (open = false)}>Schließen</button>
       </span>
     </header>
@@ -132,9 +132,6 @@
         Die Spielleitung entscheidet, was ins Journal kommt.
       {/if}
     </p>
-    {#if !authors.length}
-      <p class="muted">Wähle zuerst unter „Gruppe" den Charakter, mit dem du mitspielst.</p>
-    {:else}
       <MarkdownField bind:this={field} value={draft.text} onChange={(md) => (draft.text = md)} label="Beitrag zur Chronik" placeholder="Was ist passiert?" onsubmit={() => { if (draft.text.trim() && !busy) void save(); }} />
       <div class="row">
         <SessionSelect value={draft.session} {sessions} onchange={(s) => (draft.session = s)} />
@@ -150,7 +147,6 @@
           <button class="secondary-btn" disabled={busy || !draft.text.trim()} onclick={save}>{draft.id ? 'Änderung speichern' : 'Speichern'}</button>
         </span>
       </div>
-    {/if}
     {#if items.length}
       <details open={!!unsent}>
         <summary>Meine Beiträge ({items.length})</summary>

@@ -2,6 +2,7 @@
   /** Wer ohne Prüfung an der Chronik schreiben darf: Spieler ernennen, auf eine Session begrenzen, entlassen. */
   import type { Chronicler } from '../../schemas/contribution';
   import type { PartyCards } from '../../schemas/sharing';
+  import { memberLabel } from '../../services/sharing/members';
   import { loadSessions } from '../../services/sessions';
   import { resolveSession, titleOfSession, type SessionRef } from '../../utils/session';
   import { readContributions, setChroniclers } from '../../services/sharing/gmContributions';
@@ -23,9 +24,11 @@
     });
   });
 
-  const nameOf = (memberId: string) =>
-    party.members.find((m) => m.memberId === memberId)?.cards.map((c) => c.name).join(', ') || 'unbekannter Spieler';
-  const free = $derived(party.members.filter((m) => m.cards.length && !chroniclers.some((c) => c.memberId === m.memberId)));
+  const nameOf = (memberId: string) => {
+    const member = party.members.find((m) => m.memberId === memberId);
+    return member ? memberLabel(member) : 'unbekannter Spieler';
+  };
+  const free = $derived(party.members.filter((m) => !chroniclers.some((c) => c.memberId === m.memberId)));
 
   async function set(next: Chronicler[]) {
     chroniclers = (await setChroniclers(campaignDir, next)).chroniclers;

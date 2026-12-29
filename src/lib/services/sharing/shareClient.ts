@@ -50,6 +50,10 @@ export class CampaignMailbox {
     const body = await sealJson(this.key, `${this.campaignId}/${slot}`, value);
     await shareRequest({ url: this.url(slot), method: 'PUT', headers: { ...this.headers(writer), 'Content-Type': 'text/plain' }, body }).catch(explain);
   }
+
+  async remove(slot: string, writer: string): Promise<void> {
+    await shareRequest({ url: this.url(slot), method: 'DELETE', headers: this.headers(writer) }).catch(explain);
+  }
 }
 
 /** Die Fassung von `share-server`, die diese App mindestens braucht. */

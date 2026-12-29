@@ -1,0 +1,9 @@
+{
+  "id": "string",
+  "to": "string",
+  "at": "string",
+  "publicKey": "string",
+  "slots": [
+    "string"
+  ]
+}

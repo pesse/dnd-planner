@@ -2,5 +2,14 @@
   "groupId": "string",
   "campaignId": "string",
   "publishedAt": "string",
-  "fetchedAt": "string"
+  "fetchedAt": "string",
+  "handover": {
+    "id": "string",
+    "to": "string",
+    "at": "string",
+    "slots": [
+      "string"
+    ],
+    "done": false
+  }
 }

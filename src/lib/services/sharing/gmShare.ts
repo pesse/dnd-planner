@@ -10,6 +10,7 @@ import { loadCampaignCode, saveCampaignCode, writerSecret } from './writerSecret
 import { buildPlayerBundle } from './playerBundle';
 import { CAMPAIGNS_PATH, loadCampaignSource } from './campaignSource';
 import { defangHtml } from './defang';
+import { memberOf } from './members';
 import { readContributions, receiveContributions } from './gmContributions';
 import { receiveKnockouts } from './knockoutChanges';
 import type { MemberKnockouts } from '../../schemas/knockout';
@@ -27,7 +28,7 @@ export async function loadCampaignShare(campaignPath: string): Promise<CampaignS
   }
 }
 
-async function saveCampaignShare(campaignPath: string, share: CampaignShare): Promise<void> {
+export async function saveCampaignShare(campaignPath: string, share: CampaignShare): Promise<void> {
   await invoke('write_file_content', { path: sharePath(campaignPath), content: JSON.stringify(share, null, 2) + '\n' });
 }
 
@@ -45,12 +46,17 @@ export async function shareCode(share: CampaignShare): Promise<string> {
   return code;
 }
 
-async function mailbox(share: CampaignShare): Promise<CampaignMailbox> {
+export async function gmMailbox(share: CampaignShare): Promise<CampaignMailbox> {
   return CampaignMailbox.open(share.groupId, await shareCode(share));
 }
 
+async function leadingMailbox(share: CampaignShare): Promise<CampaignMailbox> {
+  if (share.handover) throw new Error('Diese Kampagne ist übergeben oder zur Übergabe angeboten.');
+  return gmMailbox(share);
+}
+
 export async function publishCampaign(campaignPath: string, campaignName: string, share: CampaignShare): Promise<CampaignShare> {
-  const box = await mailbox(share);
+  const box = await leadingMailbox(share);
   const publishedAt = new Date().toISOString();
   const bundle = buildPlayerBundle(await loadCampaignSource(campaignPath, campaignName), publishedAt);
   await box.write(GM_SLOT, await writerSecret(share.campaignId, GM_SLOT), bundle);
@@ -71,7 +77,7 @@ export interface Fetched { share: CampaignShare; party: PartyCards; adopted: num
 
 /** Die vollen Bögen landen als Kopie unter `party/<uid>/` und werden beim nächsten Holen ersetzt. */
 export async function fetchParty(campaignPath: string, share: CampaignShare): Promise<Fetched> {
-  const box = await mailbox(share);
+  const box = await leadingMailbox(share);
   const slots = (await box.list()).filter((s) => s.slot.startsWith('m-'));
   const party: PartyCards = { members: [] };
   const contributions: MemberContributions = [];
@@ -89,7 +95,7 @@ export async function fetchParty(campaignPath: string, share: CampaignShare): Pr
     }
     contributions.push({ memberId: slot.slice(2), contributions: parsed.data.contributions });
     changes.push({ memberId: slot.slice(2), changes: parsed.data.knockouts });
-    party.members.push({ memberId: slot.slice(2), cards: parsed.data.characters.map((c) => c.card) });
+    party.members.push(memberOf(slot.slice(2), parsed.data));
   }
   await invoke('write_file_content', { path: partyIndexPath(campaignPath), content: JSON.stringify(party, null, 2) + '\n' });
   const campaignDir = `${CAMPAIGNS_PATH}/${campaignPath}`;

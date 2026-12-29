@@ -2,7 +2,7 @@
   /** Eine Kampagne aus Spielersicht: der zuletzt geholte Stand, auch offline lesbar. */
   import type { JoinedCampaign, PartyCards, PlayerBundle } from '../../schemas/sharing';
   import {
-    leaveCampaign, loadJoined, loadJoinedBundle, loadJoinedParty, refreshJoined, sendCharacters, setJoinedCharacters,
+    leaveCampaign, loadJoined, loadJoinedBundle, loadJoinedParty, refreshJoined, sendCharacters, setDisplayName, setJoinedCharacters,
   } from '../../services/sharing/playerShare';
   import { characterLabel, listCharacterRefs, type CharacterRef } from '../../services/characterDirectory';
   import { imageDataUrl } from '../../services/sharing/sharedImages';
@@ -14,6 +14,8 @@
   import CharacterCardView from './CharacterCardView.svelte';
   import { isForCharacters } from '../../services/sharing/playerBundle';
   import JoinedJournal from './JoinedJournal.svelte';
+  import HandoverOffer from './HandoverOffer.svelte';
+  import { guestName, memberCode, memberLabel } from '../../services/sharing/members';
   import TabBar from '../ui/TabBar.svelte';
   import '../../utils/ruleText.css';
 
@@ -47,7 +49,9 @@
 
   const forMe = (audience: string[]) => isForCharacters(audience, joined?.characters ?? []);
   const doc = $derived(bundle?.documents[docIndex] ?? null);
-  const others = $derived(party.members.filter((m) => m.memberId !== joined?.memberId).flatMap((m) => m.cards));
+  const otherMembers = $derived(party.members.filter((m) => m.memberId !== joined?.memberId));
+  const others = $derived(otherMembers.flatMap((m) => m.cards));
+  const guests = $derived(otherMembers.filter((m) => !m.cards.length));
   const mine = $derived(party.members.find((m) => m.memberId === joined?.memberId)?.cards ?? []);
   const tabs = $derived<{ id: Tab; label: string; count?: number }[]>([
     { id: 'journal', label: 'Journal' },
@@ -86,6 +90,10 @@
     joined = await setJoinedCharacters(joined!, list);
   }
 
+  const rename = (name: string) => run('send', async () => {
+    joined = await setDisplayName(joined!, name);
+  });
+
   async function leave() {
     if (!joined || !(await confirmAction({ title: 'Kampagne verlassen?', message: `„${joined.campaignName}" verschwindet aus deiner Liste. Mit dem Code kannst du wieder beitreten.`, confirmLabel: 'Verlassen' }))) return;
     await leaveCampaign(joined);
@@ -109,6 +117,8 @@
       <button class="secondary-btn leave" onclick={leave}>Verlassen</button>
     </header>
     <p class="status">Stand: {when(bundle?.publishedAt ?? '')} veröffentlicht · zuletzt geholt {when(joined.fetchedAt)} · Charaktere zuletzt gesendet {when(joined.sentAt)}</p>
+
+    {#if bundle?.handover?.to === joined.memberId}<HandoverOffer {joined} />{/if}
 
     <div class="tabs"><TabBar {tabs} active={tab} label="Bereiche der Kampagne" onselect={(t) => (tab = t)} /></div>
 
@@ -162,10 +172,17 @@
       {:else}
         <p class="empty">{joined.characters.length ? 'Noch nicht gesendet.' : 'Keine Charaktere gewählt.'}</p>
       {/if}
+      {#if !joined.characters.length}
+        <label class="name">Dein Name für die Gruppe
+          <input value={joined.displayName} maxlength="40" placeholder={guestName(joined)} disabled={!!busy} onchange={(e) => rename(e.currentTarget.value)} />
+        </label>
+      {/if}
+      <p class="muted">Dein Kürzel: <strong>{memberCode(joined.memberId)}</strong>. Daran erkennt dich die Spielleitung, wenn sie dir die Kampagne übergeben will.</p>
       <h3>Mitspieler</h3>
+      {#if guests.length}<p>Ohne Charakter dabei: {guests.map(memberLabel).join(', ')}</p>{/if}
       {#if others.length}
         <div class="cards">{#each others as card (card.uid)}<CharacterCardView {card} />{/each}</div>
-      {:else}
+      {:else if !guests.length}
         <p class="empty">Noch keine Mitspieler — „Aktualisieren" holt den neuesten Stand.</p>
       {/if}
     {/if}
@@ -184,6 +201,8 @@
   .status, .muted { color: var(--ink-muted); font-size: 0.78rem; }
   .status { margin: 0 0 0.6rem; }
   .empty { color: var(--ink-muted); font-style: italic; margin-top: 1rem; }
+  .name { display: block; margin-top: 0.6rem; }
+  .name input { margin-left: 0.5rem; padding: 0.3rem 0.5rem; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--surface); border-radius: 4px; }
   .docs { display: grid; grid-template-columns: minmax(160px, 220px) 1fr; gap: 1rem; margin-top: 0.8rem; }
   nav { display: flex; flex-direction: column; gap: 0.15rem; }
   nav button {

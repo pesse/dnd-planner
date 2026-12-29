@@ -6,6 +6,7 @@
   import type { MemberKnockouts } from '../../schemas/knockout';
     import { knockoutsWithChroniclers } from '../../services/sharing/knockoutChanges';
   import { authorLabel, groupBySession, journalWithChroniclers, mayChronicle } from '../../services/sharing/contributions';
+  import { guestName } from '../../services/sharing/members';
   import { isForCharacters } from '../../services/sharing/playerBundle';
   import { loadChroniclerContributions, loadChroniclerKnockouts } from '../../services/sharing/playerShare';
   import { renderUntrustedMarkdown } from '../../utils/markdown';
@@ -52,9 +53,10 @@
   const threads = $derived((bundle?.journal.threads ?? []).filter(forMe));
   const grant = $derived(chroniclers.find((c) => c.memberId === joined.memberId));
   const mine = $derived(ownCharacters.filter((c) => joined.characters.includes(c.uid)));
-  const authors = $derived([
-    ...new Set(mine.map(authorLabel).filter(Boolean)),
-  ]);
+  const authors = $derived.by(() => {
+    const names = [...new Set(mine.map(authorLabel).filter(Boolean))];
+    return names.length ? names : [guestName(joined)];
+  });
   const knockouts = $derived(knockoutsWithChroniclers(bundle?.knockouts ?? [], { chroniclers, applied: bundle?.knockoutsApplied ?? [] }, knockoutChanges));
   const groups = $derived(groupBySession(entries, knockouts, bundle?.journal.sessions));
   const cards = $derived(party.members.flatMap((m) => m.cards));
@@ -69,7 +71,7 @@
   });
 
   const editable = (e: SharedEntry) =>
-    !!authors.length && mayChronicle(chroniclers, joined.memberId, e.session) && published.some((p) => p.id && p.id === e.id);
+    mayChronicle(chroniclers, joined.memberId, e.session) && published.some((p) => p.id && p.id === e.id);
   const change = (e: SharedEntry) => box?.editEntry(e, published.find((p) => p.id === e.id)!.text);
 </script>
 

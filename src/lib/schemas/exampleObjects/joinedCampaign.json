@@ -6,6 +6,8 @@
   "characters": [
     "string"
   ],
+  "displayName": "string",
+  "leading": false,
   "sentAt": "string",
   "fetchedAt": "string"
 }

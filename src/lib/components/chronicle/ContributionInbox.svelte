@@ -66,7 +66,7 @@
   <section class="inbox">
     <header>
       <h2>Beiträge der Spieler{inbox.length ? ` (${inbox.length})` : ''}</h2>
-      {#if share}<button class="secondary-btn small" disabled={busy} onclick={fetchNow} title="Holt auch die aktuellen Bögen der Gruppe">{busy ? 'Moment…' : 'Beiträge holen'}</button>{/if}
+      {#if share && !share.handover}<button class="secondary-btn small" disabled={busy} onclick={fetchNow} title="Holt auch die aktuellen Bögen der Gruppe">{busy ? 'Moment…' : 'Beiträge holen'}</button>{/if}
     </header>
     {#each inbox as { contribution: c } (keyOf(c))}
       {@const current = currentOf(c)}

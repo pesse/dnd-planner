@@ -10,6 +10,8 @@
   import { pushError, pushNotice } from '../../platform/toasts';
   import { shareGroupsOpen, sharingVersion } from '../../stores/sharing';
   import CharacterCardView from './CharacterCardView.svelte';
+  import HandoverPanel from './HandoverPanel.svelte';
+  import { memberLabelWithCode } from '../../services/sharing/members';
   import ChroniclerPanel from './ChroniclerPanel.svelte';
 
   let { campaignPath, campaignName }: { campaignPath: string; campaignName: string } = $props();
@@ -22,6 +24,7 @@
   let busy = $state<'' | 'enable' | 'publish' | 'fetch'>('');
 
   const group = $derived(groups.find((g) => g.id === share?.groupId));
+  const withoutCharacter = $derived(party.members.filter((m) => !m.cards.length));
   const cards = $derived(party.members.flatMap((m) => m.cards));
 
   $effect(() => {
@@ -105,6 +108,7 @@
         <button class="secondary-btn small" disabled={!!busy} onclick={() => enable(share!.groupId)} title="Die Spieler brauchen danach den neuen Code">Neuen Code erzeugen</button>
       {/if}
     </div>
+    {#if !share.handover}
     <div class="row">
       <button class="primary-btn" disabled={!!busy || !code} onclick={publish}>{busy === 'publish' ? 'Veröffentliche…' : 'Für Spieler veröffentlichen'}</button>
       <span class="hint">zuletzt {when(share.publishedAt)}</span>
@@ -121,8 +125,15 @@
         {/each}
       </div>
       <p class="hint">Die Bögen sind Kopien und werden beim nächsten Holen ersetzt.</p>
+    {/if}
+    {#if withoutCharacter.length}
+      <p class="without">Ohne Charakter dabei: {withoutCharacter.map(memberLabelWithCode).join(', ')}</p>
+    {/if}
+    {#if party.members.length}
       <ChroniclerPanel campaignDir={`${CAMPAIGNS_PATH}/${campaignPath}`} {party} publishedAt={share.publishedAt} />
     {/if}
+    {/if}
+    {#if code}<HandoverPanel {campaignPath} {campaignName} {share} {party} onchange={(s) => (share = s)} />{/if}
   {/if}
 </details>
 
@@ -141,6 +152,7 @@
   .code { font-size: 1.15rem; letter-spacing: 0.12em; padding: 0.1rem 0.5rem; background: var(--bg); border-radius: 4px; }
   .hint { color: var(--ink-muted); font-size: 0.78rem; margin: 0.4rem 0 0; }
   .row .hint { margin: 0; }
+  .without { margin: 0.6rem 0 0; }
   .small { padding: 0.15rem 0.6rem; font-size: 0.78rem; }
   .link { background: none; border: none; padding: 0; color: var(--red); font: inherit; cursor: pointer; text-decoration: underline; }
   select { background: var(--bg); border: 1px solid var(--surface); color: var(--ink); border-radius: 4px; padding: 0.3rem; font: inherit; }

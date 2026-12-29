@@ -74,6 +74,16 @@ export const sharedJournalSchema = z.object({
 });
 export type SharedJournal = z.infer<typeof sharedJournalSchema>;
 
+/** Das Angebot an einen Spieler, die Spielleitung zu übernehmen; das Paket kann nur er öffnen. */
+export const handoverOfferSchema = z.object({
+  id: z.string(),
+  to: z.string().describe('memberId des Empfängers.'),
+  at: z.string(),
+  publicKey: z.string(),
+  slots: z.array(z.string()).describe('Plätze des Pakets, in Reihenfolge.'),
+});
+export type HandoverOffer = z.infer<typeof handoverOfferSchema>;
+
 /** Was die Spielleitung veröffentlicht: nur Freigegebenes, SL-Inhalte erreichen den Server nie. */
 export const playerBundleSchema = z.object({
   format: z.number().int(),
@@ -87,6 +97,7 @@ export const playerBundleSchema = z.object({
   decisions: z.array(contributionDecisionSchema).default([]),
   knockouts: z.array(sharedKnockoutSchema).default([]),
   knockoutsApplied: z.array(appliedKnockoutSchema.pick({ id: true, updatedAt: true })).default([]),
+  handover: handoverOfferSchema.optional(),
 });
 export type PlayerBundle = z.infer<typeof playerBundleSchema>;
 
@@ -119,10 +130,16 @@ export const sharedCharacterSchema = z.object({
 });
 export type SharedCharacter = z.infer<typeof sharedCharacterSchema>;
 
+const memberIdentity = {
+  displayName: z.string().default('').describe('Selbst gewählt, für Spieler ohne Charakter.'),
+  publicKey: z.string().default('').describe('Damit lässt sich diesem Spieler die Spielleitung übergeben.'),
+};
+
 /** Was ein Spieler sendet: seine Charaktere für diese Kampagne und seine Beiträge zur Chronik. */
 export const memberBlobSchema = z.object({
   format: z.number().int(),
   sentAt: z.string(),
+  ...memberIdentity,
   characters: z.array(sharedCharacterSchema).default([]),
   contributions: z.array(contributionSchema).default([]),
   knockouts: z.array(knockoutChangeSchema).default([]).describe('Gelten nur, wenn der Spieler Chronist ist.'),
@@ -135,6 +152,13 @@ export const campaignShareSchema = z.object({
   campaignId: z.string(),
   publishedAt: z.string().default(''),
   fetchedAt: z.string().default(''),
+  handover: z.object({
+    id: z.string(),
+    to: z.string().describe('Name des Empfängers.'),
+    at: z.string(),
+    slots: z.array(z.string()),
+    done: z.boolean().default(false).describe('Übernommen; dieser Ordner ist nur noch eine Kopie.'),
+  }).optional(),
 });
 export type CampaignShare = z.infer<typeof campaignShareSchema>;
 
@@ -145,6 +169,8 @@ export const joinedCampaignSchema = z.object({
   campaignName: z.string(),
   memberId: z.string(),
   characters: z.array(z.string()).default([]).describe('UIDs der eigenen Charaktere, die in dieser Kampagne mitspielen.'),
+  displayName: z.string().default(''),
+  leading: z.boolean().default(false).describe('Leitet die Kampagne inzwischen selbst.'),
   sentAt: z.string().default(''),
   fetchedAt: z.string().default(''),
 });
@@ -152,6 +178,7 @@ export type JoinedCampaign = z.infer<typeof joinedCampaignSchema>;
 
 /** Lokale Kopie der Mitspieler eines beigetretenen Spielers (`party.json`). */
 export const partyCardsSchema = z.object({
-  members: z.array(z.object({ memberId: z.string(), cards: z.array(characterCardSchema) })).default([]),
+  members: z.array(z.object({ memberId: z.string(), ...memberIdentity, cards: z.array(characterCardSchema) })).default([]),
 });
+export type PartyMember = z.infer<typeof partyCardsSchema>['members'][number];
 export type PartyCards = z.infer<typeof partyCardsSchema>;

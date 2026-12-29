@@ -9,6 +9,8 @@ import { CHARACTERS_PATH } from '../characterDirectory';
 import { CampaignMailbox, GM_SLOT, memberSlot } from './shareClient';
 import { campaignIdOf, isValidCode, normalizeCode, randomId } from './shareCrypto';
 import { loadCampaignCode, saveCampaignCode, writerSecret } from './writerSecret';
+import { memberPublicKey } from './handoverCrypto';
+import { memberOf } from './members';
 import { characterCard } from './characterCard';
 import { sharedPortrait } from './portraits';
 import { defangHtml } from './defang';
@@ -42,6 +44,11 @@ export async function loadJoined(campaignId: string): Promise<JoinedCampaign> {
   return joinedCampaignSchema.parse(await readJson(joinedFilePath(campaignId)));
 }
 
+export async function saveJoined(joined: JoinedCampaign): Promise<JoinedCampaign> {
+  await writeJson(joinedFilePath(joined.campaignId), joined);
+  return joined;
+}
+
 export async function loadJoinedBundle(campaignId: string): Promise<PlayerBundle | null> {
   const parsed = playerBundleSchema.safeParse(await readJson(`${joinedDir(campaignId)}/bundle.json`).catch(() => null));
   return parsed.success ? parsed.data : null;
@@ -60,7 +67,7 @@ async function loadChroniclerFile(campaignId: string) {
 export const loadChroniclerContributions = async (campaignId: string): Promise<MemberContributions> => (await loadChroniclerFile(campaignId)).members;
 export const loadChroniclerKnockouts = async (campaignId: string): Promise<MemberKnockouts> => (await loadChroniclerFile(campaignId)).knockouts;
 
-async function mailboxOf(joined: JoinedCampaign): Promise<CampaignMailbox> {
+export async function joinedMailbox(joined: JoinedCampaign): Promise<CampaignMailbox> {
   const code = await loadCampaignCode(joined.campaignId);
   if (!code) throw new Error('Der Kampagnencode ist auf diesem Rechner nicht gespeichert — bitte neu beitreten.');
   return CampaignMailbox.open(joined.groupId, code);
@@ -71,7 +78,7 @@ function checkFormat(format: number): void {
 }
 
 /** Prüft den Code am veröffentlichten Stand, bevor irgendetwas gespeichert wird. */
-export async function joinCampaign(groupId: string, rawCode: string, characterUids: string[]): Promise<JoinedCampaign> {
+export async function joinCampaign(groupId: string, rawCode: string, characterUids: string[], displayName = ''): Promise<JoinedCampaign> {
   const code = normalizeCode(rawCode);
   if (!isValidCode(code)) throw new Error('Ein Kampagnencode hat bis zu 8 Buchstaben und Ziffern.');
   const box = await CampaignMailbox.open(groupId, code);
@@ -87,19 +94,18 @@ export async function joinCampaign(groupId: string, rawCode: string, characterUi
     groupId, campaignId, campaignName: bundle.campaignName,
     memberId: known?.memberId ?? randomId(),
     characters: characterUids,
+    displayName: displayName.trim(),
     fetchedAt: new Date().toISOString(),
   });
   await writeJson(`${joinedDir(campaignId)}/bundle.json`, bundle);
   await writeJson(joinedFilePath(campaignId), joined);
   if (characterUids.length) return sendCharacters(joined);
-  await fetchPartyCards(box, campaignId);
+  await updateOwnBlob(joined);
   return joined;
 }
 
 export async function setJoinedCharacters(joined: JoinedCampaign, characterUids: string[]): Promise<JoinedCampaign> {
-  const next = { ...joined, characters: characterUids };
-  await writeJson(joinedFilePath(joined.campaignId), next);
-  return next;
+  return saveJoined({ ...joined, characters: characterUids });
 }
 
 async function sharedCharacter(uid: string): Promise<SharedCharacter | null> {
@@ -120,13 +126,17 @@ async function readOwnBlob(box: CampaignMailbox, slot: string): Promise<MemberBl
 }
 
 /** Ändert den eigenen Platz; was `change` nicht anfasst, etwa die zuletzt gesendeten Bögen, bleibt, wie es ist. */
-async function updateOwnBlob(joined: JoinedCampaign, change: (known: MemberBlob) => MemberBlob): Promise<void> {
-  const box = await mailboxOf(joined);
+async function updateOwnBlob(joined: JoinedCampaign, change: (known: MemberBlob) => MemberBlob = (known) => known): Promise<void> {
+  const box = await joinedMailbox(joined);
   const slot = memberSlot(joined.memberId);
-  const known = (await readOwnBlob(box, slot)) ?? { format: SHARE_FORMAT, sentAt: '', characters: [], contributions: [], knockouts: [] };
-  await box.write(slot, await writerSecret(joined.campaignId, slot), change(known));
+  const known = await readOwnBlob(box, slot);
+  await box.write(slot, await writerSecret(joined.campaignId, slot), change({ ...(known ?? EMPTY_BLOB), ...(await identityOf(joined)) }));
   await fetchPartyCards(box, joined.campaignId);
 }
+
+const EMPTY_BLOB = memberBlobSchema.parse({ format: SHARE_FORMAT, sentAt: '' });
+const identityOf = async (joined: JoinedCampaign) =>
+  ({ format: SHARE_FORMAT, displayName: joined.displayName, publicKey: await memberPublicKey(joined.campaignId) });
 
 export const updateSentContributions = (joined: JoinedCampaign, change: (sent: Contribution[]) => Contribution[]): Promise<void> =>
   updateOwnBlob(joined, (known) => ({ ...known, contributions: change(known.contributions) }));
@@ -136,21 +146,21 @@ export const updateSentKnockouts = (joined: JoinedCampaign, change: (sent: Knock
 
 /** Schickt den aktuellen Stand der gewählten Charaktere — nur auf ausdrücklichen Wunsch. */
 export async function sendCharacters(joined: JoinedCampaign): Promise<JoinedCampaign> {
-  const box = await mailboxOf(joined);
   const characters = (await Promise.all(joined.characters.map(sharedCharacter))).filter((c): c is SharedCharacter => !!c);
   const sentAt = new Date().toISOString();
-  const slot = memberSlot(joined.memberId);
-  const { contributions = [], knockouts = [] } = (await readOwnBlob(box, slot)) ?? {};
-  await box.write(slot, await writerSecret(joined.campaignId, slot), { format: SHARE_FORMAT, sentAt, characters, contributions, knockouts });
-  const next = { ...joined, sentAt };
-  await writeJson(joinedFilePath(joined.campaignId), next);
-  await fetchPartyCards(box, joined.campaignId);
-  return next;
+  await updateOwnBlob(joined, (known) => ({ ...known, sentAt, characters }));
+  return saveJoined({ ...joined, sentAt });
+}
+
+export async function setDisplayName(joined: JoinedCampaign, name: string): Promise<JoinedCampaign> {
+  const next = { ...joined, displayName: name.trim() };
+  await updateOwnBlob(next);
+  return saveJoined(next);
 }
 
 /** Holt Veröffentlichung und Mitspieler. */
 export async function refreshJoined(joined: JoinedCampaign): Promise<JoinedCampaign> {
-  const box = await mailboxOf(joined);
+  const box = await joinedMailbox(joined);
   const raw = await box.read(GM_SLOT);
   let campaignName = joined.campaignName;
   if (raw !== null) {
@@ -159,10 +169,10 @@ export async function refreshJoined(joined: JoinedCampaign): Promise<JoinedCampa
     campaignName = bundle.campaignName;
     await writeJson(`${joinedDir(joined.campaignId)}/bundle.json`, bundle);
   }
-  await fetchPartyCards(box, joined.campaignId);
-  const next = { ...joined, fetchedAt: new Date().toISOString(), campaignName };
-  await writeJson(joinedFilePath(joined.campaignId), next);
-  return next;
+  const [known, identity] = await Promise.all([readOwnBlob(box, memberSlot(joined.memberId)), identityOf(joined)]);
+  if (known?.publicKey === identity.publicKey && known.displayName === identity.displayName) await fetchPartyCards(box, joined.campaignId);
+  else await updateOwnBlob(joined);
+  return saveJoined({ ...joined, fetchedAt: new Date().toISOString(), campaignName });
 }
 
 /** Von den Mitspielern bleibt lokal nur das Haupt-Datenblatt, dazu die Beiträge der ernannten Chronisten. */
@@ -175,7 +185,7 @@ async function fetchPartyCards(box: CampaignMailbox, campaignId: string): Promis
     const parsed = memberBlobSchema.safeParse(defangHtml(await box.read(slot)));
     if (!parsed.success) continue;
     const memberId = slot.slice(2);
-    party.members.push({ memberId, cards: parsed.data.characters.map((c) => c.card) });
+    party.members.push(memberOf(memberId, parsed.data));
     if (!chroniclers.some((c) => c.memberId === memberId)) continue;
     contributions.push({ memberId, contributions: parsed.data.contributions });
     knockouts.push({ memberId, changes: parsed.data.knockouts });
