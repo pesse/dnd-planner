@@ -75,7 +75,7 @@
 
 {#snippet entryView(e: SharedEntry)}
   <article class="entry story" class:summary={e.kind === 'summary'}>
-    <EntryImage src={imageDataUrl(e.image)} />
+    <EntryImage src={imageDataUrl(e.image)} text={e.text} />
     <div class="md">{@html renderUntrustedMarkdown(e.text)}</div>
     <footer>
       {new Date(e.at).toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' })}{e.author ? ` · erzählt von ${e.author}` : ''}

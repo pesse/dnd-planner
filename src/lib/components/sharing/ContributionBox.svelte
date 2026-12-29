@@ -164,7 +164,7 @@
                   <button class="icon" title="Entfernen; schon Übernommenes bleibt im Journal" aria-label="Beitrag entfernen" disabled={busy} onclick={() => withdraw(item.id)}>🗑</button>
                 </span>
               </header>
-              <EntryImage src={pictureOf(item)} />
+              <EntryImage src={pictureOf(item)} text={item.text} />
               <div class="md">{@html renderUntrustedMarkdown(item.text)}</div>
             </li>
           {/each}
@@ -188,7 +188,6 @@
   ul { list-style: none; margin: 0.4rem 0 0; padding: 0; }
   li { border-top: 1px solid var(--border); padding: 0.3rem 0; }
   li::after { content: ''; display: block; clear: both; }
-  li :global(.entry-image img) { max-height: 6rem; }
   li header { display: flex; justify-content: space-between; }
   .icon { border: none; background: none; padding: 0 0.2rem; cursor: pointer; }
 </style>

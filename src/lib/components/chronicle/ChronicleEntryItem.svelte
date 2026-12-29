@@ -109,7 +109,7 @@
       </span>
     </div>
   {:else}
-    <EntryImage src={imageSrc} />
+    <EntryImage src={imageSrc} text={entry.text} />
     <div class="md"><Markdown source={entry.text} untrusted={!!(entry.author || entry.editedBy)} /></div>
   {/if}
 {/snippet}
