@@ -14,7 +14,7 @@
   import CharacterCardView from './CharacterCardView.svelte';
   import { isForCharacters } from '../../services/sharing/playerBundle';
   import JoinedJournal from './JoinedJournal.svelte';
-  import SegmentedToggle from '../ui/SegmentedToggle.svelte';
+  import TabBar from '../ui/TabBar.svelte';
   import '../../utils/ruleText.css';
 
   let { campaignId }: { campaignId: string } = $props();
@@ -49,11 +49,11 @@
   const doc = $derived(bundle?.documents[docIndex] ?? null);
   const others = $derived(party.members.filter((m) => m.memberId !== joined?.memberId).flatMap((m) => m.cards));
   const mine = $derived(party.members.find((m) => m.memberId === joined?.memberId)?.cards ?? []);
-  const tabs = $derived<{ id: Tab; label: string }[]>([
+  const tabs = $derived<{ id: Tab; label: string; count?: number }[]>([
     { id: 'journal', label: 'Journal' },
-    { id: 'documents', label: `Dokumente (${bundle?.documents.length ?? 0})` },
-    { id: 'npcs', label: `NPCs (${bundle?.npcs.length ?? 0})` },
-    { id: 'handouts', label: `Handouts (${bundle?.handouts.filter((h) => forMe(h.audience)).length ?? 0})` },
+    { id: 'documents', label: 'Dokumente', count: bundle?.documents.length },
+    { id: 'npcs', label: 'NPCs', count: bundle?.npcs.length },
+    { id: 'handouts', label: 'Handouts', count: bundle?.handouts.filter((h) => forMe(h.audience)).length },
     { id: 'party', label: 'Gruppe' },
   ]);
 
@@ -110,7 +110,7 @@
     </header>
     <p class="status">Stand: {when(bundle?.publishedAt ?? '')} veröffentlicht · zuletzt geholt {when(joined.fetchedAt)} · Charaktere zuletzt gesendet {when(joined.sentAt)}</p>
 
-    <SegmentedToggle options={tabs} value={tab} onselect={(t) => (tab = t)} />
+    <div class="tabs"><TabBar {tabs} active={tab} label="Bereiche der Kampagne" onselect={(t) => (tab = t)} /></div>
 
     {#if tab === 'journal'}
       <JoinedJournal {joined} {bundle} {party} {ownCharacters} version={contributionVersion} />
@@ -177,6 +177,7 @@
   .leave:hover { background: var(--danger); color: var(--bg); }
   .joined { padding: 0 1.2rem 1.5rem; overflow-y: auto; height: 100%; }
   .toolbar-sep { flex: 1; }
+  .tabs { max-width: 72rem; margin-bottom: 0.8rem; }
   .toolbar { max-width: 72rem; display: flex; align-items: center; gap: 0.5rem; }
   h2 { margin: 0.6rem 0; font-size: 1.6rem; }
   h3 { font-size: 0.95rem; margin: 1rem 0 0.4rem; }
