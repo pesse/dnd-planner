@@ -3,7 +3,8 @@ import { invoke } from '@tauri-apps/api/core';
 import { npcSchema, type Npc } from '../schemas/npc';
 import { normalizeNpc } from '../schemas/schemaValidation';
 import { freeName, slugKeepUmlauts } from '../utils/text';
-import { addEntry, listSessions, newEntry } from './chronicle';
+import { addEntry, newEntry } from './chronicle';
+import { listSessions } from './sessions';
 
 export const NPCS_SUBDIR = 'npcs';
 

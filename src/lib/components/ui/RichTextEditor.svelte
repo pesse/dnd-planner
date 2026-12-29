@@ -13,14 +13,20 @@
     /** Werkzeugleiste eingeklappt hinter einem kleinen Knopf — für enge Notizfelder. */
     collapsedToolbar?: boolean;
     readonly?: boolean;
+    /** Einfache Umbrüche im Markdown bleiben beim Bearbeiten Umbrüche, wie in der Anzeige. */
+    lineBreaks?: boolean;
+    /** Für Screenreader. */
+    label?: string;
   }
 
-  let { value = '', onChange, placeholder = 'Freitext …', collapsedToolbar = false, readonly = false }: Props = $props();
+  let { value = '', onChange, placeholder = 'Freitext …', collapsedToolbar = false, readonly = false, lineBreaks = false, label }: Props = $props();
 
   let toolbarOpen = $state(untrack(() => !collapsedToolbar && !readonly));
 
   let editorEl: HTMLElement | null = null;
   let editor = $state<Editor | null>(null);
+
+  export const focus = () => { editor?.commands.focus('end'); };
 
   // tiptap-markdown (v0.9) ist für TipTap v2 geschrieben — typisierter Zugriff statt
   // verstreuter any-Casts (vgl. MarkdownEditor).
@@ -33,6 +39,9 @@
   let lastEmitted = '';
 
   let tick = $state(0);
+
+  // Verzögert: verschwindet das Feld mit dem Cursor darin, meldet es den blur mitten im Abbau, wo Svelte keine Änderung erlaubt.
+  const bump = () => queueMicrotask(() => { tick++; });
 
   let isBold       = $derived(tick >= 0 && (editor?.isActive('bold') ?? false));
   let isItalic     = $derived(tick >= 0 && (editor?.isActive('italic') ?? false));
@@ -58,19 +67,19 @@
       element: editorEl!,
       extensions: [
         StarterKit,
-        Markdown.configure({ html: false, transformPastedText: true }),
+        Markdown.configure({ html: false, transformPastedText: true, breaks: lineBreaks }),
       ],
       content: value,
       editable: !readonly,
       editorProps: {
-        attributes: { spellcheck: 'false' },
+        attributes: { spellcheck: 'false', ...(label ? { role: 'textbox', 'aria-multiline': 'true', 'aria-label': label } : {}) },
       },
       onUpdate: ({ editor: ed }) => {
         const md = markdownStorage(ed).getMarkdown();
         emit(md);
       },
-      onSelectionUpdate: () => { tick++; },
-      onTransaction:    () => { tick++; },
+      onSelectionUpdate: bump,
+      onTransaction: bump,
     });
     editor = ed;
 

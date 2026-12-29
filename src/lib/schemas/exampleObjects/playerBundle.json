@@ -36,12 +36,19 @@
   "journal": {
     "entries": [
       {
+        "image": {
+          "mime": "string",
+          "data": "string"
+        },
+        "id": "string",
         "session": "string",
         "at": "string",
         "text": "string",
         "audience": [
           "string"
-        ]
+        ],
+        "kind": "event",
+        "author": "string"
       }
     ],
     "places": [
@@ -62,6 +69,41 @@
           "string"
         ]
       }
+    ],
+    "sessions": [
+      {
+        "name": "string",
+        "title": "string"
+      }
     ]
-  }
+  },
+  "chroniclers": [
+    {
+      "memberId": "string",
+      "session": "string"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "string",
+      "updatedAt": "string",
+      "state": "accepted"
+    }
+  ],
+  "knockouts": [
+    {
+      "id": "string",
+      "character": "string",
+      "name": "string",
+      "session": "string",
+      "at": "string",
+      "cause": "string"
+    }
+  ],
+  "knockoutsApplied": [
+    {
+      "id": "string",
+      "updatedAt": "string"
+    }
+  ]
 }

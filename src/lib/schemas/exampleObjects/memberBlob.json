@@ -36,5 +36,34 @@
         "<key>": null
       }
     }
+  ],
+  "contributions": [
+    {
+      "id": "string",
+      "updatedAt": "string",
+      "kind": "event",
+      "session": "string",
+      "at": "string",
+      "author": "string",
+      "text": "string",
+      "base": "string",
+      "image": {
+        "mime": "string",
+        "data": "string"
+      }
+    }
+  ],
+  "knockouts": [
+    {
+      "id": "string",
+      "character": "string",
+      "name": "string",
+      "session": "string",
+      "at": "string",
+      "cause": "string",
+      "updatedAt": "string",
+      "base": "string",
+      "removed": false
+    }
   ]
 }

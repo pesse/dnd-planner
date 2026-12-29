@@ -16,6 +16,12 @@ vi.mock('@tauri-apps/api/core', () => ({
       case 'write_file_content':
         files.set(args.path, args.content);
         return;
+      case 'write_file_base64':
+        files.set(args.path, args.data);
+        return;
+      case 'delete_path':
+        files.delete(args.path);
+        return;
       case 'list_json_files':
         return childrenOf(args.path).filter((f) => f.endsWith('.json'));
       case 'list_directory':
@@ -26,12 +32,28 @@ vi.mock('@tauri-apps/api/core', () => ({
   },
 }));
 
-const { addEntry, entriesAbout, entriesOfSession, listLinkTargets, listSessions, newEntry, onChronicleChange, readChronicle, removeEntry, updateEntry } =
+const { addEntry, entriesAbout, entriesOfSession, listLinkTargets, newEntry, onChronicleChange, readChronicle, removeEntry, updateEntry } =
   await import('$lib/services/chronicle');
+
+const { chronicleImagePath, storeChronicleImage } = await import('$lib/services/chronicleImages');
 
 const DIR = './vault/campaigns/test';
 
 beforeEach(() => files.clear());
+
+describe('Bilder der Chronik', () => {
+  it('löscht ein Bild erst, wenn kein Eintrag es mehr zeigt', async () => {
+    const image = await storeChronicleImage(DIR, { mime: 'image/jpeg', data: 'AAAA' });
+    const path = chronicleImagePath(DIR, image);
+    const [a, b] = [{ ...newEntry('A', ''), image }, { ...newEntry('B', ''), image }];
+    await addEntry(DIR, a);
+    await addEntry(DIR, b);
+    await removeEntry(DIR, a.id);
+    expect(files.has(path)).toBe(true);
+    await updateEntry(DIR, b.id, { image: '' });
+    expect(files.has(path)).toBe(false);
+  });
+});
 
 describe('Chronik', () => {
   it('liest eine fehlende Chronik als leer', async () => {
@@ -58,11 +80,6 @@ describe('Chronik', () => {
     expect(chronicle.entries).toHaveLength(1);
     expect(heard).toHaveBeenCalledTimes(4);
     off();
-  });
-
-  it('sortiert Sessions nach ihrer Nummer', async () => {
-    for (const s of ['session-10.md', 'session-2.md', 'session-1.md', 'notiz.txt']) files.set(`${DIR}/sessions/${s}`, '');
-    expect(await listSessions(DIR)).toEqual(['session-1', 'session-2', 'session-10']);
   });
 
   it('bietet Orte und NSCs als Verknüpfung an', async () => {

@@ -11,7 +11,11 @@
       "shared": false,
       "audience": [
         "string"
-      ]
+      ],
+      "kind": "event",
+      "author": "string",
+      "editedBy": "string",
+      "image": "string"
     }
   ]
 }

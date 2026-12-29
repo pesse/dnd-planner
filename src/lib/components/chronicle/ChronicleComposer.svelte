@@ -1,35 +1,49 @@
 <script lang="ts">
   /** Einen Chronik-Eintrag schreiben: freier Text, Session, verknüpfte Orte und NSCs. */
-  import { addEntry, listLinkTargets, listSessions, newEntry, type LinkTarget } from '../../services/chronicle';
+  import { addEntry, listLinkTargets, newEntry, type LinkTarget } from '../../services/chronicle';
+  import { watchSessions } from '../../services/sessions';
+  import type { SessionRef } from '../../utils/session';
+  import SessionSelect from '../journal/SessionSelect.svelte';
+  import ImagePick from '../ui/ImagePick.svelte';
+  import type { SharedImage } from '../../schemas/sharedImage';
+  import { storeChronicleImage } from '../../services/chronicleImages';
+  import { imageDataUrl } from '../../services/sharing/sharedImages';
+  import MarkdownField from '../ui/MarkdownField.svelte';
 
   let {
     campaignDir,
     draft = $bindable({ text: '', links: [] }),
     compact = false,
+    initialSession,
     oncreated,
   }: {
     campaignDir: string;
-    draft?: { text: string; links: string[] };
+    draft?: { text: string; links: string[]; image?: SharedImage };
     compact?: boolean;
+    /** Vorausgewählt; ohne Angabe die neueste. */
+    initialSession?: string;
     oncreated?: () => void;
   } = $props();
 
-  let sessions = $state<string[]>([]);
-  let session = $state('');
+  let sessions = $state<SessionRef[]>([]);
+  /** Unberührt folgt die Auswahl der Vorgabe. */
+  let picked = $state<string>();
+  const session = $derived(picked ?? initialSession ?? sessions.at(-1)?.name ?? '');
   let targets = $state<LinkTarget[]>([]);
+  let summary = $state(false);
   let busy = $state(false);
   let error = $state('');
 
   $effect(() => {
     const dir = campaignDir;
     let live = true;
-    void Promise.all([listSessions(dir), listLinkTargets(dir)]).then(([s, t]) => {
-      if (!live) return;
-      sessions = s;
-      if (!s.includes(session)) session = s.at(-1) ?? '';
-      targets = t;
-    });
-    return () => { live = false; };
+    picked = undefined;
+    void listLinkTargets(dir).then((t) => { if (live) targets = t; });
+    const off = watchSessions(dir, (s) => (sessions = s));
+    return () => {
+      live = false;
+      off();
+    };
   });
 
   const labelOf = (ref: string): string => targets.find((t) => t.ref === ref)?.label ?? ref.replace(/^.*\//, '').replace(/\.json$/, '');
@@ -40,9 +54,12 @@
     busy = true;
     error = '';
     try {
-      await addEntry(campaignDir, newEntry(draft.text, session, draft.links));
+      const entry = newEntry(draft.text, session, draft.links, new Date(), summary ? 'summary' : 'event');
+      await addEntry(campaignDir, { ...entry, image: await storeChronicleImage(campaignDir, draft.image) });
       draft.text = '';
       draft.links = [];
+      draft.image = undefined;
+      summary = false;
       oncreated?.();
     } catch {
       error = 'Der Eintrag konnte nicht gespeichert werden.';
@@ -59,13 +76,7 @@
 </script>
 
 <div class="composer" class:compact>
-  <textarea
-    bind:value={draft.text}
-    rows={compact ? 3 : 4}
-    placeholder="Was ist passiert?"
-    aria-label="Chronik-Eintrag"
-    onkeydown={(e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); void submit(); } }}
-  ></textarea>
+  <MarkdownField value={draft.text} onChange={(md) => (draft.text = md)} label="Chronik-Eintrag" placeholder="Was ist passiert?" {compact} onsubmit={() => void submit()} />
   {#if draft.links.length}
     <ul class="links" aria-label="Verknüpft">
       {#each draft.links as ref (ref)}
@@ -80,12 +91,9 @@
         {#each free as t (t.ref)}<option value={t.ref}>{t.kind === 'npc' ? '👤' : '📍'} {t.label}</option>{/each}
       </select>
     {/if}
-    {#if sessions.length}
-      <select aria-label="Session" bind:value={session}>
-        <option value="">Ohne Session</option>
-        {#each sessions as s (s)}<option value={s}>{s}</option>{/each}
-      </select>
-    {/if}
+    <SessionSelect value={session} {sessions} onchange={(s) => (picked = s)} />
+    <ImagePick src={imageDataUrl(draft.image)} onpick={(image) => (draft.image = image)} onremove={() => (draft.image = undefined)} />
+    {#if !compact}<label class="kind"><input type="checkbox" bind:checked={summary} /> Zusammenfassung der Session</label>{/if}
     <button class="primary primary-btn" disabled={!draft.text.trim() || busy} title="Strg+Enter" onclick={submit}>Eintragen</button>
   </div>
   {#if error}<p class="error" role="alert">{error}</p>{/if}
@@ -109,6 +117,9 @@
   .row select {
     flex: 1;
     min-width: 6rem;
+  }
+  .kind {
+    font-size: 0.8rem;
   }
   .primary {
     margin-left: auto;

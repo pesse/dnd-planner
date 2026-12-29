@@ -70,6 +70,10 @@ describe('buildPlayerBundle', () => {
       chronicle: { entries: [] },
       places: [],
       threads: [],
+      contributions: { chroniclers: [], decisions: [] },
+      knockouts: [],
+      knockoutsApplied: [],
+      sessions: [],
     }, '2026-12-17T00:00:00.000Z');
 
     expect(bundle.documents.map((d) => d.title)).toEqual(['Ort']);
@@ -79,36 +83,45 @@ describe('buildPlayerBundle', () => {
   });
 
   it('führt im Journal nur Freigegebenes: Einträge, ihre Orte, bekannte Fäden und Erzähltes', () => {
-    const entry = (id: string, text: string, shared: boolean, links: string[] = [], audience: string[] = []) => ({ id, session: 's1', at: `2026-12-0${id}T00:00:00Z`, text, links, shared, audience });
+    const entry = (id: string, text: string, shared: boolean, links: string[] = [], audience: string[] = []) => ({ id, session: 's1', at: `2026-12-0${id}T00:00:00Z`, text, links, shared, audience, kind: 'event' as const, author: '', editedBy: '', image: `${id}.jpg` });
     const bundle = buildPlayerBundle({
       campaignName: 'Test',
       documents: [],
       npcs: [npcSchema.parse({ name: 'Kael', visibility: 'players', knowledge: [{ id: 'a', text: 'Drei Nächte', told: true }, { id: 'b', text: 'Der Schlüssel', told: false }] })],
       handouts: [],
+      images: { '1.jpg': { mime: 'image/jpeg', data: 'GEHEIM' }, '2.jpg': { mime: 'image/jpeg', data: 'AA==' } },
       chronicle: { entries: [entry('2', 'Ihr betretet die Halle.', true, ['places/halle.json']), entry('1', 'Geheimer Verrat', false, ['places/gruft.json'])] },
       places: [
         { ref: 'places/halle.json', place: placeSchema.parse({ name: 'Halle', key: 'R1', readAloud: 'Moos.', notes: 'Falle!' }) },
         { ref: 'places/gruft.json', place: placeSchema.parse({ name: 'Gruft' }) },
       ],
       threads: [threadSchema.parse({ name: 'Ritual', deadline: 'Vollmond', visibility: 'players', text: 'Kael lügt' }), threadSchema.parse({ name: 'Verrat' })],
+      contributions: { chroniclers: [], decisions: [] },
+      knockouts: [],
+      knockoutsApplied: [],
+      sessions: [{ name: 's1', title: 'Die Halle' }, { name: 's9', title: 'Der Verrat des Königs' }],
     }, '2026-12-17T00:00:00.000Z');
 
     expect(bundle.journal).toEqual({
-      entries: [{ session: 's1', at: '2026-12-02T00:00:00Z', text: 'Ihr betretet die Halle.', audience: [] }],
+      entries: [{ id: '2', session: 's1', at: '2026-12-02T00:00:00Z', text: 'Ihr betretet die Halle.', audience: [], kind: 'event', author: '', image: { mime: 'image/jpeg', data: 'AA==' } }],
       places: [{ name: 'Halle', readAloud: 'Moos.', audience: [] }],
       threads: [{ name: 'Ritual', status: 'offen', deadline: 'Vollmond', audience: [] }],
+      sessions: [{ name: 's1', title: 'Die Halle' }],
     });
     expect(bundle.npcs[0].facts).toEqual(['Drei Nächte']);
-    expect(JSON.stringify(bundle)).not.toMatch(/Verrat|Gruft|Falle|R1|lügt|Schlüssel/);
+    expect(JSON.stringify(bundle)).not.toMatch(/Verrat|Gruft|Falle|R1|lügt|Schlüssel|GEHEIM/);
   });
 
   it('gibt Einträge für einzelne Charaktere mit Zielgruppe weiter, auch an ihre Orte', () => {
     const at = (d: string) => `2026-12-0${d}T00:00:00Z`;
+    const own = { kind: 'event' as const, author: '', editedBy: '', image: '' };
     const journal = buildJournal({
+      knockouts: [],
+      sessions: [],
       chronicle: { entries: [
-        { id: '1', session: '', at: at('1'), text: 'Traum', links: ['places/turm.json'], shared: true, audience: ['silvy'] },
-        { id: '2', session: '', at: at('2'), text: 'Alle sehen den Hafen', links: ['places/hafen.json'], shared: true, audience: [] },
-        { id: '3', session: '', at: at('3'), text: 'Brenna auch', links: ['places/hafen.json'], shared: true, audience: ['brenna'] },
+        { id: '1', session: '', at: at('1'), text: 'Traum', links: ['places/turm.json'], shared: true, audience: ['silvy'], ...own },
+        { id: '2', session: '', at: at('2'), text: 'Alle sehen den Hafen', links: ['places/hafen.json'], shared: true, audience: [], ...own },
+        { id: '3', session: '', at: at('3'), text: 'Brenna auch', links: ['places/hafen.json'], shared: true, audience: ['brenna'], ...own },
       ] },
       places: [
         { ref: 'places/turm.json', place: placeSchema.parse({ name: 'Turm' }) },

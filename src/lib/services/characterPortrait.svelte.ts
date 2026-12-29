@@ -1,15 +1,11 @@
 /** Ohne eigenes Portrait zeigt der Charakter das Stimmungsbild seiner Klasse×Volk-Kombination. */
 import type { Character } from '../schemas/characterSchema';
-import { originArtCandidates, resolveOriginArt } from './art/originArt';
+import { artUrl } from '../libraries/artUrl';
+import { portraitArtNames, resolveOriginArt } from './art/originArt';
 import { characterAssetSrc } from './characterSideFiles.svelte';
 
 export const fallbackPortraitCandidates = (c: Character): string[] =>
-  originArtCandidates('class', {
-    classKey: c.classes[0]?.sourceKey ?? '',
-    speciesKey: c.species.sourceKey,
-    backgroundKey: '',
-    presentation: c.presentation,
-  });
+  portraitArtNames(c).map(artUrl);
 
 /** Ein Bild für Listen, die nicht reaktiv nachladen: eigenes Portrait, sonst das Stimmungsbild. */
 export async function resolveCharacterPortrait(c: Character, dirPath: string): Promise<string | null> {

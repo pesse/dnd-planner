@@ -1,12 +1,19 @@
 {
   "entries": [
     {
+      "image": {
+        "mime": "string",
+        "data": "string"
+      },
+      "id": "string",
       "session": "string",
       "at": "string",
       "text": "string",
       "audience": [
         "string"
-      ]
+      ],
+      "kind": "event",
+      "author": "string"
     }
   ],
   "places": [
@@ -26,6 +33,12 @@
       "audience": [
         "string"
       ]
+    }
+  ],
+  "sessions": [
+    {
+      "name": "string",
+      "title": "string"
     }
   ]
 }

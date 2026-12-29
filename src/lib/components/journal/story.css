@@ -1,0 +1,8 @@
+/* Einträge als Erzählung, im Spieler-Journal wie in der Chronik der Spielleitung. */
+.story { margin: 0 0 1.2rem; }
+.story .md { font-family: 'Palatino Linotype', Palatino, Georgia, serif; font-size: 1.08rem; line-height: 1.65; }
+.story .md p { margin: 0 0 0.5em; }
+.story.summary { padding-bottom: 0.8rem; border-bottom: 1px solid var(--border); }
+.story.summary .md { font-size: 1.2rem; }
+.story.summary .md > p:first-child::first-letter { float: left; padding: 0.06em 0.1em 0 0; font-family: var(--font-display); font-size: 3.1em; line-height: 0.8; color: var(--red); }
+.story > footer { clear: both; display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.5rem; color: var(--ink-muted); font-size: 0.78rem; }

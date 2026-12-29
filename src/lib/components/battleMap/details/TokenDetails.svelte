@@ -14,6 +14,8 @@
   import MonsterLoreBlock from '../../monster/MonsterLoreBlock.svelte';
   import { monsterArtSlug } from '../../../libraries/libraryArt';
   import CharacterTokenInfo from './CharacterTokenInfo.svelte';
+  import KnockoutTracker from './KnockoutTracker.svelte';
+  import { CAMPAIGNS_PATH } from '../../../services/sharing/campaignSource';
   import HpTracker from './HpTracker.svelte';
   import ConditionPicker from './ConditionPicker.svelte';
   import TrapTokenInfo from './TrapTokenInfo.svelte';
@@ -149,6 +151,9 @@
     <p class="muted">Keine Werte zu „{t.ref}" gefunden.</p>
   {/if}
 {:else if t.kind === 'character' && t.ref}
+  {#if campaignDir.startsWith(`${CAMPAIGNS_PATH}/`)}
+    <div class="hp">{#key t.id}<KnockoutTracker {editor} token={t} {campaignDir} />{/key}</div>
+  {/if}
   <div class="sheet character"><CharacterTokenInfo uid={t.ref} name={t.name} /></div>
 {/if}
 

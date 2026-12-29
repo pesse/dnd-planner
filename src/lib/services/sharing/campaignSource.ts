@@ -2,18 +2,23 @@
 import { invoke } from '@tauri-apps/api/core';
 import { normalizeNpc } from '../../schemas/schemaValidation';
 import { handoutSchema } from '../../schemas/handout';
+import type { SharedImage } from '../../schemas/sharing';
 import { listActDirs } from '../actOrder';
 import { extractActTitle } from '../../utils/actExtract';
 import type { CampaignSource } from './playerBundle';
 import { readSharedImage } from './sharedImages';
 import { readChronicle } from '../chronicle';
+import { chronicleImagePath } from '../chronicleImages';
 import { listPlaces, placeRef } from '../places';
 import { listThreads } from '../threads';
+import { loadSessions, SESSIONS_SUBDIR } from '../sessions';
+import { readContributions } from './gmContributions';
+import { readKnockoutsFile } from '../knockouts';
 
 export const CAMPAIGNS_PATH = './vault/campaigns';
 
 const MD_SECTIONS = [
-  { subdir: 'sessions', kind: 'session' },
+  { subdir: SESSIONS_SUBDIR, kind: 'session' },
   { subdir: 'world', kind: 'world' },
   { subdir: 'notes', kind: 'notes' },
 ] as const;
@@ -37,8 +42,10 @@ export async function loadCampaignSource(campaignPath: string, campaignName: str
     if (md) documents.push({ kind: 'act', title: extractActTitle(md, dir), markdown: md });
   }
 
+  const sessions = await loadSessions(base);
   for (const { subdir, kind } of MD_SECTIONS) {
-    for (const file of (await listFiles('list_directory', `${base}/${subdir}`)).filter((f) => f.endsWith('.md'))) {
+    const files = kind === 'session' ? sessions.map((s) => `${s.name}.md`) : await listFiles('list_directory', `${base}/${subdir}`);
+    for (const file of files.filter((f) => f.endsWith('.md'))) {
       const md = await read(`${base}/${subdir}/${file}`).catch(() => '');
       if (md) documents.push({ kind, title: titleOf(md, file.replace(/\.md$/, '')), markdown: md });
     }
@@ -62,11 +69,19 @@ export async function loadCampaignSource(campaignPath: string, campaignName: str
     } catch { /* dito */ }
   }
 
-  const [chronicle, places, threads] = await Promise.all([
+  const [chronicle, places, threads, contributions, { knockouts, applied: knockoutsApplied }] = await Promise.all([
     readChronicle(base),
     listPlaces(base).then((list) => list.map(({ path, place }) => ({ ref: placeRef(base, path), place }))),
     listThreads(base).then((list) => list.map((t) => t.thread)),
+    readContributions(base),
+    readKnockoutsFile(base),
   ]);
 
-  return { campaignName, documents, npcs, handouts, chronicle, places, threads };
+  const images: Record<string, SharedImage> = {};
+  for (const { shared, image } of chronicle.entries) {
+    const read = shared && image && !images[image] ? await readSharedImage(chronicleImagePath(base, image)) : undefined;
+    if (read) images[image] = read;
+  }
+
+  return { images, campaignName, documents, npcs, handouts, chronicle, places, threads, sessions, contributions, knockouts, knockoutsApplied };
 }
